@@ -1,0 +1,2462 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Sơ Đồ Lô & Dẫn Đường GPS - ĐSX Trần Văn Lưu</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+  <script>
+  const EXCEL_LAYOUT_KEY = 'tvluu_excel_diagram_layout_2026_v2';
+  const EXCEL_STYLE_KEY = 'tvluu_excel_diagram_styles_2026_v1';
+  const EXCEL_SHAPES_KEY = 'tvluu_excel_diagram_shapes_2026_v1';
+  const ROLE_STORAGE_KEY = 'tvluu_sodo_user_role_2026_v1';
+  const ADMIN_PASS_KEY = 'tvluu_sodo_admin_pass_2026_v1';
+  const DEFAULT_ADMIN_PIN = '1234';
+
+  const EXCEL_ROWS = 25;
+  const EXCEL_COLS = 32;
+
+  const EXCEL_BASE_CELLS = [{"r": 0, "c": 0, "txt": "ĐỘI SẢN XUẤT TRẦN VĂN LƯU", "t": 0, "ri": 0, "bo": 0, "le": 0, "thick": 0}, {"r": 3, "c": 13, "txt": "", "t": 1, "ri": 1, "bo": 1, "le": 1, "thick": 0}, {"r": 3, "c": 16, "txt": "", "t": 1, "ri": 1, "bo": 1, "le": 1, "thick": 0}, {"r": 4, "c": 17, "txt": "", "t": 1, "ri": 1, "bo": 1, "le": 1, "thick": 0}, {"r": 4, "c": 18, "txt": "", "t": 1, "ri": 1, "bo": 1, "le": 1, "thick": 0}, {"r": 4, "c": 19, "txt": "", "t": 1, "ri": 1, "bo": 1, "le": 1, "thick": 0}, {"r": 4, "c": 20, "txt": "", "t": 1, "ri": 1, "bo": 1, "le": 1, "thick": 0}, {"r": 4, "c": 22, "txt": "B", "t": 0, "ri": 0, "bo": 0, "le": 0, "thick": 0}, {"r": 5, "c": 12, "txt": "", "t": 1, "ri": 1, "bo": 1, "le": 1, "thick": 0}, {"r": 5, "c": 13, "txt": "", "t": 1, "ri": 1, "bo": 1, "le": 1, "thick": 0}, {"r": 5, "c": 14, "txt": "", "t": 1, "ri": 1, "bo": 1, "le": 1, "thick": 0}, {"r": 5, "c": 17, "txt": "", "t": 1, "ri": 1, "bo": 1, "le": 1, "thick": 0}, {"r": 5, "c": 18, "txt": "", "t": 1, "ri": 1, "bo": 1, "le": 1, "thick": 0}, {"r": 5, "c": 19, "txt": "", "t": 1, "ri": 1, "bo": 1, "le": 1, "thick": 0}, {"r": 6, "c": 8, "txt": "", "t": 0, "ri": 0, "bo": 1, "le": 0, "thick": 0}, {"r": 6, "c": 9, "txt": "", "t": 1, "ri": 1, "bo": 1, "le": 1, "thick": 0}, {"r": 6, "c": 10, "txt": "", "t": 0, "ri": 0, "bo": 1, "le": 0, "thick": 0}, {"r": 6, "c": 11, "txt": "", "t": 0, "ri": 0, "bo": 1, "le": 0, "thick": 0}, {"r": 6, "c": 12, "txt": "", "t": 1, "ri": 1, "bo": 1, "le": 1, "thick": 0}, {"r": 6, "c": 13, "txt": "", "t": 0, "ri": 0, "bo": 1, "le": 0, "thick": 0}, {"r": 6, "c": 14, "txt": "", "t": 0, "ri": 0, "bo": 1, "le": 0, "thick": 0}, {"r": 6, "c": 15, "txt": "", "t": 0, "ri": 0, "bo": 1, "le": 0, "thick": 0}, {"r": 6, "c": 16, "txt": "", "t": 0, "ri": 0, "bo": 1, "le": 0, "thick": 0}, {"r": 6, "c": 17, "txt": "", "t": 0, "ri": 0, "bo": 1, "le": 0, "thick": 0}, {"r": 6, "c": 18, "txt": "", "t": 1, "ri": 1, "bo": 1, "le": 1, "thick": 0}, {"r": 6, "c": 19, "txt": "", "t": 0, "ri": 0, "bo": 1, "le": 0, "thick": 0}, {"r": 6, "c": 20, "txt": "", "t": 0, "ri": 0, "bo": 1, "le": 0, "thick": 0}, {"r": 6, "c": 21, "txt": "", "t": 0, "ri": 0, "bo": 1, "le": 0, "thick": 0}, {"r": 6, "c": 22, "txt": "", "t": 0, "ri": 0, "bo": 1, "le": 0, "thick": 0}, {"r": 6, "c": 23, "txt": "", "t": 0, "ri": 0, "bo": 1, "le": 0, "thick": 0}, {"r": 6, "c": 24, "txt": "", "t": 0, "ri": 0, "bo": 1, "le": 0, "thick": 0}, {"r": 6, "c": 25, "txt": "", "t": 0, "ri": 0, "bo": 1, "le": 0, "thick": 0}, {"r": 7, "c": 12, "txt": "", "t": 0, "ri": 1, "bo": 1, "le": 1, "thick": 0}, {"r": 7, "c": 13, "txt": "", "t": 0, "ri": 1, "bo": 1, "le": 1, "thick": 0}, {"r": 7, "c": 14, "txt": "", "t": 0, "ri": 1, "bo": 1, "le": 1, "thick": 0}, {"r": 7, "c": 21, "txt": "", "t": 0, "ri": 1, "bo": 1, "le": 1, "thick": 0}, {"r": 7, "c": 24, "txt": "", "t": 0, "ri": 1, "bo": 1, "le": 1, "thick": 0}, {"r": 8, "c": 7, "txt": "", "t": 1, "ri": 1, "bo": 1, "le": 1, "thick": 0}, {"r": 8, "c": 12, "txt": "", "t": 0, "ri": 1, "bo": 1, "le": 1, "thick": 0}, {"r": 8, "c": 13, "txt": "", "t": 1, "ri": 1, "bo": 1, "le": 1, "thick": 0}, {"r": 8, "c": 14, "txt": "", "t": 1, "ri": 1, "bo": 1, "le": 1, "thick": 0}, {"r": 8, "c": 15, "txt": "", "t": 1, "ri": 1, "bo": 1, "le": 0, "thick": 0}, {"r": 8, "c": 21, "txt": "", "t": 1, "ri": 1, "bo": 1, "le": 1, "thick": 0}, {"r": 8, "c": 24, "txt": "", "t": 1, "ri": 1, "bo": 1, "le": 1, "thick": 0}, {"r": 9, "c": 5, "txt": "", "t": 1, "ri": 1, "bo": 1, "le": 1, "thick": 0}, {"r": 9, "c": 7, "txt": "", "t": 1, "ri": 1, "bo": 1, "le": 1, "thick": 0}, {"r": 9, "c": 8, "txt": "", "t": 1, "ri": 1, "bo": 1, "le": 1, "thick": 0}, {"r": 9, "c": 12, "txt": "", "t": 1, "ri": 1, "bo": 1, "le": 1, "thick": 0}, {"r": 9, "c": 13, "txt": "", "t": 1, "ri": 1, "bo": 1, "le": 0, "thick": 0}, {"r": 9, "c": 14, "txt": "", "t": 1, "ri": 1, "bo": 1, "le": 0, "thick": 0}, {"r": 9, "c": 15, "txt": "", "t": 1, "ri": 1, "bo": 1, "le": 0, "thick": 0}, {"r": 9, "c": 16, "txt": "", "t": 1, "ri": 1, "bo": 1, "le": 0, "thick": 0}, {"r": 9, "c": 17, "txt": "", "t": 1, "ri": 1, "bo": 1, "le": 1, "thick": 0}, {"r": 9, "c": 21, "txt": "", "t": 1, "ri": 1, "bo": 1, "le": 1, "thick": 0}, {"r": 10, "c": 7, "txt": "", "t": 1, "ri": 1, "bo": 1, "le": 1, "thick": 0}, {"r": 10, "c": 8, "txt": "", "t": 1, "ri": 1, "bo": 1, "le": 1, "thick": 0}, {"r": 10, "c": 12, "txt": "", "t": 1, "ri": 1, "bo": 1, "le": 1, "thick": 0}, {"r": 10, "c": 13, "txt": "", "t": 1, "ri": 1, "bo": 1, "le": 0, "thick": 0}, {"r": 10, "c": 14, "txt": "", "t": 1, "ri": 1, "bo": 1, "le": 0, "thick": 0}, {"r": 10, "c": 15, "txt": "", "t": 1, "ri": 1, "bo": 0, "le": 0, "thick": 0}, {"r": 10, "c": 16, "txt": "", "t": 1, "ri": 1, "bo": 1, "le": 0, "thick": 0}, {"r": 10, "c": 17, "txt": "", "t": 1, "ri": 1, "bo": 1, "le": 1, "thick": 0}, {"r": 10, "c": 29, "txt": "0", "t": 0, "ri": 0, "bo": 0, "le": 0, "thick": 0}, {"r": 11, "c": 4, "txt": "", "t": 0, "ri": 1, "bo": 1, "le": 0, "thick": 0}, {"r": 11, "c": 6, "txt": "", "t": 1, "ri": 1, "bo": 1, "le": 1, "thick": 0}, {"r": 11, "c": 7, "txt": "", "t": 1, "ri": 1, "bo": 1, "le": 1, "thick": 0}, {"r": 11, "c": 8, "txt": "", "t": 1, "ri": 1, "bo": 1, "le": 1, "thick": 0}, {"r": 11, "c": 9, "txt": "", "t": 1, "ri": 1, "bo": 0, "le": 0, "thick": 0}, {"r": 11, "c": 10, "txt": "", "t": 0, "ri": 1, "bo": 0, "le": 0, "thick": 0}, {"r": 11, "c": 14, "txt": "", "t": 1, "ri": 1, "bo": 1, "le": 1, "thick": 0}, {"r": 11, "c": 16, "txt": "", "t": 1, "ri": 1, "bo": 0, "le": 0, "thick": 0}, {"r": 11, "c": 17, "txt": "", "t": 1, "ri": 1, "bo": 1, "le": 1, "thick": 0}, {"r": 11, "c": 18, "txt": "", "t": 1, "ri": 1, "bo": 1, "le": 1, "thick": 0}, {"r": 12, "c": 3, "txt": "", "t": 1, "ri": 1, "bo": 1, "le": 1, "thick": 0}, {"r": 12, "c": 6, "txt": "", "t": 1, "ri": 1, "bo": 1, "le": 1, "thick": 0}, {"r": 12, "c": 7, "txt": "", "t": 1, "ri": 1, "bo": 0, "le": 1, "thick": 0}, {"r": 12, "c": 8, "txt": "", "t": 1, "ri": 1, "bo": 1, "le": 1, "thick": 0}, {"r": 12, "c": 9, "txt": "", "t": 1, "ri": 1, "bo": 1, "le": 1, "thick": 0}, {"r": 12, "c": 10, "txt": "", "t": 1, "ri": 1, "bo": 1, "le": 1, "thick": 0}, {"r": 12, "c": 13, "txt": "", "t": 1, "ri": 1, "bo": 1, "le": 1, "thick": 0}, {"r": 12, "c": 14, "txt": "", "t": 1, "ri": 1, "bo": 1, "le": 1, "thick": 0}, {"r": 12, "c": 15, "txt": "", "t": 1, "ri": 1, "bo": 1, "le": 1, "thick": 0}, {"r": 12, "c": 16, "txt": "", "t": 0, "ri": 0, "bo": 1, "le": 0, "thick": 0}, {"r": 12, "c": 17, "txt": "", "t": 1, "ri": 1, "bo": 1, "le": 1, "thick": 0}, {"r": 12, "c": 18, "txt": "", "t": 1, "ri": 1, "bo": 1, "le": 1, "thick": 0}, {"r": 12, "c": 19, "txt": "", "t": 1, "ri": 1, "bo": 1, "le": 0, "thick": 0}, {"r": 12, "c": 20, "txt": "", "t": 0, "ri": 0, "bo": 1, "le": 0, "thick": 0}, {"r": 12, "c": 21, "txt": "", "t": 0, "ri": 0, "bo": 1, "le": 0, "thick": 0}, {"r": 13, "c": 2, "txt": "", "t": 1, "ri": 1, "bo": 1, "le": 1, "thick": 0}, {"r": 13, "c": 3, "txt": "", "t": 1, "ri": 1, "bo": 1, "le": 1, "thick": 0}, {"r": 13, "c": 6, "txt": "", "t": 1, "ri": 0, "bo": 1, "le": 0, "thick": 0}, {"r": 13, "c": 7, "txt": "", "t": 0, "ri": 1, "bo": 1, "le": 1, "thick": 0}, {"r": 13, "c": 9, "txt": "", "t": 1, "ri": 1, "bo": 1, "le": 1, "thick": 0}, {"r": 13, "c": 11, "txt": "51", "t": 0, "ri": 0, "bo": 0, "le": 0, "thick": 0}, {"r": 13, "c": 13, "txt": "", "t": 0, "ri": 1, "bo": 1, "le": 1, "thick": 0}, {"r": 13, "c": 14, "txt": "", "t": 0, "ri": 1, "bo": 1, "le": 1, "thick": 0}, {"r": 13, "c": 15, "txt": "", "t": 0, "ri": 1, "bo": 1, "le": 1, "thick": 0}, {"r": 13, "c": 17, "txt": "", "t": 1, "ri": 1, "bo": 1, "le": 1, "thick": 0}, {"r": 13, "c": 18, "txt": "", "t": 1, "ri": 1, "bo": 1, "le": 1, "thick": 0}, {"r": 13, "c": 19, "txt": "", "t": 1, "ri": 1, "bo": 1, "le": 1, "thick": 0}, {"r": 14, "c": 2, "txt": "", "t": 1, "ri": 1, "bo": 1, "le": 0, "thick": 0}, {"r": 14, "c": 3, "txt": "", "t": 1, "ri": 1, "bo": 1, "le": 1, "thick": 0}, {"r": 14, "c": 6, "txt": "", "t": 1, "ri": 1, "bo": 1, "le": 1, "thick": 0}, {"r": 14, "c": 8, "txt": "", "t": 0, "ri": 1, "bo": 1, "le": 1, "thick": 0}, {"r": 14, "c": 9, "txt": "", "t": 1, "ri": 1, "bo": 1, "le": 1, "thick": 0}, {"r": 14, "c": 10, "txt": "", "t": 1, "ri": 1, "bo": 1, "le": 1, "thick": 0}, {"r": 14, "c": 11, "txt": "51", "t": 0, "ri": 0, "bo": 0, "le": 0, "thick": 0}, {"r": 14, "c": 15, "txt": "", "t": 1, "ri": 0, "bo": 0, "le": 0, "thick": 0}, {"r": 14, "c": 17, "txt": "", "t": 1, "ri": 1, "bo": 1, "le": 1, "thick": 0}, {"r": 14, "c": 18, "txt": "", "t": 1, "ri": 1, "bo": 1, "le": 0, "thick": 0}, {"r": 15, "c": 1, "txt": "", "t": 0, "ri": 1, "bo": 1, "le": 1, "thick": 0}, {"r": 15, "c": 2, "txt": "", "t": 1, "ri": 0, "bo": 1, "le": 1, "thick": 0}, {"r": 15, "c": 3, "txt": "", "t": 1, "ri": 1, "bo": 1, "le": 1, "thick": 1}, {"r": 15, "c": 4, "txt": "", "t": 1, "ri": 1, "bo": 1, "le": 1, "thick": 1}, {"r": 15, "c": 5, "txt": "", "t": 1, "ri": 1, "bo": 1, "le": 0, "thick": 0}, {"r": 15, "c": 6, "txt": "", "t": 1, "ri": 1, "bo": 1, "le": 1, "thick": 0}, {"r": 15, "c": 7, "txt": "", "t": 1, "ri": 1, "bo": 1, "le": 1, "thick": 0}, {"r": 15, "c": 8, "txt": "", "t": 1, "ri": 1, "bo": 1, "le": 1, "thick": 0}, {"r": 15, "c": 9, "txt": "", "t": 1, "ri": 1, "bo": 1, "le": 1, "thick": 0}, {"r": 15, "c": 10, "txt": "", "t": 1, "ri": 1, "bo": 1, "le": 1, "thick": 0}, {"r": 15, "c": 11, "txt": "", "t": 0, "ri": 1, "bo": 1, "le": 1, "thick": 0}, {"r": 15, "c": 17, "txt": "", "t": 1, "ri": 1, "bo": 1, "le": 0, "thick": 0}, {"r": 15, "c": 18, "txt": "", "t": 1, "ri": 1, "bo": 0, "le": 0, "thick": 0}, {"r": 15, "c": 19, "txt": "", "t": 1, "ri": 1, "bo": 1, "le": 1, "thick": 0}, {"r": 15, "c": 23, "txt": "Long Hoà", "t": 0, "ri": 0, "bo": 0, "le": 0, "thick": 0}, {"r": 16, "c": 1, "txt": "", "t": 1, "ri": 1, "bo": 1, "le": 1, "thick": 0}, {"r": 16, "c": 2, "txt": "", "t": 1, "ri": 1, "bo": 1, "le": 1, "thick": 0}, {"r": 16, "c": 3, "txt": "", "t": 0, "ri": 0, "bo": 1, "le": 1, "thick": 0}, {"r": 16, "c": 4, "txt": "", "t": 1, "ri": 1, "bo": 1, "le": 1, "thick": 0}, {"r": 16, "c": 5, "txt": "", "t": 1, "ri": 1, "bo": 1, "le": 0, "thick": 0}, {"r": 16, "c": 6, "txt": "", "t": 1, "ri": 1, "bo": 1, "le": 1, "thick": 0}, {"r": 16, "c": 7, "txt": "", "t": 1, "ri": 1, "bo": 1, "le": 1, "thick": 0}, {"r": 16, "c": 8, "txt": "", "t": 1, "ri": 1, "bo": 1, "le": 1, "thick": 0}, {"r": 16, "c": 9, "txt": "", "t": 1, "ri": 1, "bo": 1, "le": 1, "thick": 0}, {"r": 16, "c": 10, "txt": "", "t": 1, "ri": 1, "bo": 1, "le": 1, "thick": 0}, {"r": 16, "c": 11, "txt": "", "t": 1, "ri": 1, "bo": 1, "le": 1, "thick": 0}, {"r": 16, "c": 12, "txt": "", "t": 0, "ri": 1, "bo": 1, "le": 1, "thick": 0}, {"r": 16, "c": 16, "txt": "72", "t": 0, "ri": 0, "bo": 0, "le": 0, "thick": 0}, {"r": 16, "c": 18, "txt": "", "t": 1, "ri": 1, "bo": 1, "le": 0, "thick": 0}, {"r": 16, "c": 19, "txt": "", "t": 1, "ri": 1, "bo": 1, "le": 1, "thick": 0}, {"r": 17, "c": 7, "txt": "31D", "t": 1, "ri": 1, "bo": 1, "le": 1, "thick": 0}, {"r": 17, "c": 8, "txt": "31C", "t": 1, "ri": 1, "bo": 1, "le": 1, "thick": 0}, {"r": 17, "c": 9, "txt": "40D", "t": 1, "ri": 1, "bo": 1, "le": 1, "thick": 0}, {"r": 17, "c": 10, "txt": "40C", "t": 1, "ri": 1, "bo": 1, "le": 1, "thick": 0}, {"r": 18, "c": 7, "txt": "31B", "t": 1, "ri": 1, "bo": 1, "le": 1, "thick": 0}, {"r": 18, "c": 8, "txt": "31A", "t": 1, "ri": 1, "bo": 1, "le": 1, "thick": 0}, {"r": 18, "c": 9, "txt": "40B", "t": 1, "ri": 1, "bo": 1, "le": 1, "thick": 0}, {"r": 18, "c": 10, "txt": "40A", "t": 1, "ri": 1, "bo": 1, "le": 1, "thick": 0}];
+
+  const EXCEL_DEFAULT_LOT_CELLS = {
+    "2,15": "59", "2,16": "70", "2,17": "80", "2,18": "78A", "2,19": "78B", "2,20": "78C",
+    "3,15": "58", "3,16": "69", "3,17": "79", "3,19": "77Bis", "3,21": "87E", "3,22": "87C", "3,23": "95Bis", "3,24": "2A",
+    "4,11": "39", "4,12": "47", "4,15": "57", "4,16": "68", "4,17": "66D", "4,18": "67", "4,19": "77", "4,20": "77C", "4,21": "87", "4,22": "87D", "4,23": "95D", "4,24": "1A",
+    "5,10": "27", "5,11": "38", "5,12": "46", "5,15": "56", "5,16": "55", "5,17": "66C", "5,18": "66A", "5,19": "77B", "5,20": "77D", "5,22": "87B", "5,23": "95B", "5,24": "99",
+    "6,9": "26", "6,10": "36", "6,11": "37", "6,12": "45", "6,14": "54D", "6,15": "54C", "6,16": "65D", "6,17": "65C", "6,22": "86C", "6,23": "94D", "6,24": "98", "6,25": "1B", "6,26": "4B", "6,27": "1C", "6,28": "7C",
+    "7,7": "25Bis", "7,10": "35Bis", "7,14": "54B", "7,15": "54A", "7,16": "65B", "7,17": "65A", "7,18": "76B", "7,19": "76A", "7,20": "86B", "7,22": "86A", "7,23": "94B", "7,25": "97", "7,26": "3B", "7,27": "2B", "7,28": "9C", "7,29": "6C",
+    "8,6": "21E", "8,8": "25C", "8,9": "35D", "8,10": "35C", "8,11": "44D", "8,12": "44C", "8,14": "53D", "8,15": "53C", "8,16": "64D", "8,17": "64C", "8,18": "75D", "8,19": "75C", "8,20": "85D", "8,25": "6B", "8,26": "5B", "8,27": "1D", "8,28": "4C", "8,29": "5C",
+    "9,7": "21D", "9,8": "25A", "9,9": "35B", "9,10": "35A", "9,11": "44B", "9,12": "44A", "9,14": "53B", "9,15": "53A", "9,16": "64B", "9,17": "64A", "9,18": "75B", "9,19": "75A", "9,20": "85B", "9,21": "85A", "9,23": "93", "9,25": "7B", "9,26": "8B", "9,28": "2D",
+    "10,6": "21K", "10,7": "21B", "10,8": "21A", "10,9": "24C", "10,10": "34D", "10,11": "34C", "10,12": "43D", "10,13": "43C", "10,16": "63D", "10,17": "63C", "10,18": "74D", "10,19": "74C", "10,20": "84D", "10,21": "84C", "10,23": "92D", "10,25": "9B", "10,26": "10B",
+    "11,5": "D7", "11,7": "20D", "11,8": "20C", "11,9": "24B", "11,10": "24A", "11,11": "34B", "11,12": "34A", "11,13": "43B", "11,14": "43A", "11,16": "63B", "11,17": "63A", "11,18": "74B", "11,19": "74A", "11,20": "84B", "11,21": "84A", "11,23": "92A",
+    "12,4": "D6", "12,6": "20B", "12,7": "20A", "12,8": "23D", "12,9": "23C", "12,10": "23B", "12,11": "33D", "12,12": "33C", "12,13": "42D", "12,14": "42C", "12,15": "52", "12,16": "62D", "12,17": "62C", "12,18": "73D", "12,19": "73C", "12,20": "83D", "12,21": "83C", "12,22": "91", "12,23": "92B",
+    "13,3": "D5", "13,4": "18C", "13,6": "19D", "13,7": "19C", "13,8": "22D", "13,9": "22C", "13,10": "23A", "13,11": "33D", "13,12": "33A", "13,13": "42B", "13,14": "42A", "13,15": "51C", "13,16": "62B", "13,17": "62A", "13,18": "73B", "13,19": "73A", "13,20": "83B", "13,21": "83A",
+    "14,2": "D4", "14,4": "18B", "14,5": "18A", "14,6": "19B", "14,7": "19A", "14,8": "22B", "14,9": "22A", "14,11": "32D", "14,12": "32C", "14,13": "41D", "14,14": "41C", "14,15": "51B", "14,16": "61D", "14,18": "72D", "14,19": "72", "14,20": "82D", "14,21": "82C", "14,22": "90D", "14,23": "90C",
+    "15,11": "32B", "15,12": "32A", "15,13": "41B", "15,14": "41A", "15,15": "50B", "15,16": "50A", "15,17": "61", "15,18": "72B", "15,19": "72A", "15,20": "82B", "15,21": "82A", "15,22": "90B", "15,23": "90A",
+    "17,7": "31D",
+    "17,8": "31C",
+    "17,9": "40D",
+    "17,10": "40C",
+    "18,7": "31B",
+    "18,8": "31A",
+    "18,9": "40B",
+    "18,10": "40A"
+  };
+
+  let excelLotMap = {};
+  let excelCellStyles = {};
+  let excelShapes = [];
+  let excelEditMode = false;
+  let selectedExcelKey = null;
+  let selectedShapeId = null;
+  let pinnedExcelLotName = null;
+  let activeShapeTool = null; // 'rect' | 'ellipse' | 'arrow' | 'label' | null
+  let currentUserRole = 'viewer'; // 'admin' | 'viewer'
+
+  function getStoredRole() {
+    const r = localStorage.getItem(ROLE_STORAGE_KEY);
+    return r === 'admin' ? 'admin' : 'viewer';
+  }
+
+  function getAdminPin() {
+    return localStorage.getItem(ADMIN_PASS_KEY) || DEFAULT_ADMIN_PIN;
+  }
+
+  function isAdmin() {
+    return currentUserRole === 'admin';
+  }
+
+  function applyRolePermissions() {
+    currentUserRole = getStoredRole();
+    const admin = isAdmin();
+    document.body.classList.toggle('role-admin', admin);
+    document.body.classList.toggle('role-viewer', !admin);
+
+    const badge = document.getElementById('roleBadgeBtn');
+    if (badge) {
+      if (admin) {
+        badge.textContent = '🛡️ Chế độ: ADMIN (Bấm để về Người xem)';
+        badge.className = 'role-pill is-admin';
+      } else {
+        badge.textContent = '👁️ Chế độ: Người xem (Bấm đăng nhập Admin)';
+        badge.className = 'role-pill is-viewer';
+      }
+    }
+
+    document.querySelectorAll('.admin-only').forEach(el => {
+      const displayType = el.dataset.adminDisplay || '';
+      if (admin) {
+        el.style.display = displayType;
+      } else {
+        el.style.display = 'none';
+      }
+    });
+
+    if (!admin) {
+      excelEditMode = false;
+      activeShapeTool = null;
+      selectedShapeId = null;
+      const editBar = document.getElementById('excelEditBar');
+      if (editBar) editBar.style.display = 'none';
+      const toggleBtn = document.getElementById('toggleEditLayoutBtn');
+      if (toggleBtn) {
+        toggleBtn.classList.remove('btn-warn');
+        toggleBtn.classList.add('btn-outline');
+        toggleBtn.textContent = '🛠️ Chế độ chỉnh tên ô';
+      }
+    }
+
+    renderLots();
+    if (document.getElementById('excelPanel') && document.getElementById('excelPanel').style.display === 'block') {
+      renderExcelDiagram();
+    }
+  }
+
+  function openRoleModal() {
+    const admin = isAdmin();
+    const modal = document.getElementById('roleModal');
+    const pinInput = document.getElementById('adminPinInput');
+    const errEl = document.getElementById('roleModalMsg');
+    if (errEl) errEl.textContent = '';
+    if (pinInput) pinInput.value = '';
+
+    document.getElementById('roleCurrentStatus').innerHTML = admin
+      ? 'Đang hoạt động với quyền <strong>ADMIN</strong> — hiển thị đầy đủ thanh công cụ quản lý, đồng bộ Sheet, chỉnh sửa sơ đồ & Excel.'
+      : 'Đang hoạt động với quyền <strong>NGƯỜI XEM BÌNH THƯỜNG</strong> — chỉ xem sơ đồ, tra cứu lô và dẫn đường GPS (ẩn toàn bộ thanh công cụ quản trị).';
+
+    document.getElementById('switchToViewerBtn').style.display = admin ? 'inline-flex' : 'none';
+    document.getElementById('adminAuthBox').style.display = admin ? 'none' : 'block';
+    modal.classList.add('open');
+    if (!admin && pinInput) {
+      setTimeout(() => pinInput.focus(), 50);
+    }
+  }
+
+  function closeRoleModal() {
+    document.getElementById('roleModal').classList.remove('open');
+  }
+
+  function loginAsAdmin() {
+    const pinInput = document.getElementById('adminPinInput');
+    const errEl = document.getElementById('roleModalMsg');
+    const entered = (pinInput ? pinInput.value : '').trim();
+    if (entered === getAdminPin()) {
+      localStorage.setItem(ROLE_STORAGE_KEY, 'admin');
+      applyRolePermissions();
+      closeRoleModal();
+    } else {
+      if (errEl) errEl.textContent = '❌ Mã PIN Admin không đúng! (Mặc định: 1234)';
+    }
+  }
+
+  function switchToViewerRole() {
+    localStorage.setItem(ROLE_STORAGE_KEY, 'viewer');
+    applyRolePermissions();
+    closeRoleModal();
+  }
+
+  function changeAdminPin() {
+    if (!isAdmin()) return;
+    const current = prompt('Nhập mã PIN Admin hiện tại:');
+    if (current === null) return;
+    if (current.trim() !== getAdminPin()) {
+      alert('Mã PIN hiện tại không đúng!');
+      return;
+    }
+    const nextPin = prompt('Nhập mã PIN Admin mới (tối thiểu 4 ký tự):');
+    if (!nextPin || nextPin.trim().length < 4) {
+      alert('Mã PIN mới phải có ít nhất 4 ký tự.');
+      return;
+    }
+    localStorage.setItem(ADMIN_PASS_KEY, nextPin.trim());
+    alert('Đã cập nhật mã PIN Admin thành công!');
+  }
+
+  function pinExcelLot(lotName, key = null) {
+    const clean = (lotName || '').trim();
+    if (!clean) return;
+    pinnedExcelLotName = clean;
+    if (key) selectedExcelKey = key;
+    renderExcelDiagram();
+    renderInspectorForLotName(clean);
+  }
+
+  function unpinExcelLot() {
+    pinnedExcelLotName = null;
+    selectedExcelKey = null;
+    renderExcelDiagram();
+    const body = document.getElementById('inspectorBody');
+    const countBadge = document.getElementById('inspectorMatchCount');
+    if (countBadge) {
+      countBadge.textContent = '0 lô';
+      countBadge.className = 'badge badge-no';
+    }
+    if (body) {
+      body.innerHTML = 'Đã bỏ ghim lô. Bạn có thể trỏ chuột để xem nhanh hoặc <strong>nhấp vào một ô lô</strong> để cố định thông tin và dẫn đường.';
+    }
+  }
+
+  function deleteExcelCellName(key, skipConfirm = false) {
+    if (!isAdmin()) {
+      alert('Chỉ tài khoản Admin mới có quyền xóa tên ô trên sơ đồ.');
+      return;
+    }
+    if (!key) return;
+    const currentName = (excelLotMap[key] || '').trim();
+    if (!currentName) return;
+    if (!skipConfirm && !confirm(`Xóa tên lô "${currentName}" tại ô (${key}) trên sơ đồ?
+(Dữ liệu lô trong Danh sách Sơ đồ Lô vẫn được giữ nguyên)`)) {
+      return;
+    }
+    delete excelLotMap[key];
+    saveExcelLotMap();
+    if (selectedExcelKey === key) selectedExcelKey = null;
+    if (pinnedExcelLotName && pinnedExcelLotName.trim().toUpperCase() === currentName.toUpperCase()) {
+      pinnedExcelLotName = null;
+    }
+    onExcelCellLeave();
+    renderExcelDiagram();
+    const body = document.getElementById('inspectorBody');
+    const countBadge = document.getElementById('inspectorMatchCount');
+    if (countBadge) {
+      countBadge.textContent = '0 lô';
+      countBadge.className = 'badge badge-no';
+    }
+    if (body) {
+      body.innerHTML = `Đã xóa tên lô <strong>${escapeHtml(currentName)}</strong> khỏi ô (${key}) trên sơ đồ.`;
+    }
+  }
+
+  function loadExcelLotMap() {
+    const saved = localStorage.getItem(EXCEL_LAYOUT_KEY);
+    if (saved) {
+      try {
+        excelLotMap = JSON.parse(saved);
+      } catch (e) {
+        excelLotMap = { ...EXCEL_DEFAULT_LOT_CELLS };
+      }
+    } else {
+      excelLotMap = { ...EXCEL_DEFAULT_LOT_CELLS };
+    }
+
+    const savedStyles = localStorage.getItem(EXCEL_STYLE_KEY);
+    if (savedStyles) {
+      try {
+        excelCellStyles = JSON.parse(savedStyles) || {};
+      } catch (e) {
+        excelCellStyles = {};
+      }
+    } else {
+      excelCellStyles = {};
+    }
+
+    const savedShapes = localStorage.getItem(EXCEL_SHAPES_KEY);
+    if (savedShapes) {
+      try {
+        const parsedShapes = JSON.parse(savedShapes);
+        excelShapes = Array.isArray(parsedShapes) ? parsedShapes : [];
+      } catch (e) {
+        excelShapes = [];
+      }
+    } else {
+      excelShapes = [];
+    }
+  }
+
+  function saveExcelLotMap() {
+    localStorage.setItem(EXCEL_LAYOUT_KEY, JSON.stringify(excelLotMap));
+  }
+
+  function saveExcelStyles() {
+    localStorage.setItem(EXCEL_STYLE_KEY, JSON.stringify(excelCellStyles));
+  }
+
+  function saveExcelShapes() {
+    localStorage.setItem(EXCEL_SHAPES_KEY, JSON.stringify(excelShapes));
+  }
+
+  function resetExcelLayout() {
+    if (!isAdmin()) return;
+    if (!confirm('Khôi phục tên, định dạng chữ/màu và hình vẽ (shapes) trên sơ đồ về mặc định ban đầu?')) return;
+    excelLotMap = { ...EXCEL_DEFAULT_LOT_CELLS };
+    excelCellStyles = {};
+    excelShapes = [];
+    selectedExcelKey = null;
+    selectedShapeId = null;
+    activeShapeTool = null;
+    saveExcelLotMap();
+    saveExcelStyles();
+    saveExcelShapes();
+    updateShapeToolButtons();
+    renderExcelDiagram();
+  }
+
+  function exportExcelLayoutJSON() {
+    if (!isAdmin()) return;
+    const payload = {
+      version: 2,
+      cells: excelLotMap,
+      styles: excelCellStyles,
+      shapes: excelShapes
+    };
+    const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json;charset=utf-8;' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'TVLuu_ViTri_SoDo_Excel_2026.json';
+    a.click();
+  }
+
+  function importExcelLayoutJSON(event) {
+    if (!isAdmin()) return;
+    const file = event.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = function(e) {
+      try {
+        const parsed = JSON.parse(e.target.result);
+        if (parsed && typeof parsed === 'object' && !Array.isArray(parsed)) {
+          if (parsed.cells && typeof parsed.cells === 'object') {
+            excelLotMap = parsed.cells;
+            excelCellStyles = (parsed.styles && typeof parsed.styles === 'object') ? parsed.styles : {};
+            excelShapes = Array.isArray(parsed.shapes) ? parsed.shapes : [];
+          } else {
+            excelLotMap = parsed;
+          }
+          saveExcelLotMap();
+          saveExcelStyles();
+          saveExcelShapes();
+          renderExcelDiagram();
+          alert('Đã nạp cấu hình sơ đồ Excel thành công!');
+        } else {
+          alert('File JSON vị trí sơ đồ không hợp lệ.');
+        }
+      } catch (err) {
+        alert('Lỗi đọc file cấu hình vị trí: ' + err.message);
+      }
+      event.target.value = '';
+    };
+    reader.readAsText(file, 'UTF-8');
+  }
+
+  function toggleExcelLayoutEdit() {
+    if (!isAdmin()) return;
+    excelEditMode = !excelEditMode;
+    const btn = document.getElementById('toggleEditLayoutBtn');
+    const bar = document.getElementById('excelEditBar');
+    if (excelEditMode) {
+      btn.classList.remove('btn-outline');
+      btn.classList.add('btn-warn');
+      btn.textContent = '✅ Xong chỉnh tên ô';
+      bar.style.display = 'block';
+    } else {
+      btn.classList.remove('btn-warn');
+      btn.classList.add('btn-outline');
+      btn.textContent = '🛠️ Chế độ chỉnh tên ô';
+      bar.style.display = 'none';
+    }
+    renderExcelDiagram();
+  }
+
+  function ensureCellStyle(key) {
+    if (!excelCellStyles[key]) {
+      excelCellStyles[key] = {
+        bold: false,
+        italic: false,
+        underline: false,
+        fontSize: 10,
+        color: '',
+        bg: '',
+        align: 'center'
+      };
+    }
+    return excelCellStyles[key];
+  }
+
+  function syncToolbarToSelectedCell() {
+    if (!isAdmin()) return;
+    const st = selectedExcelKey ? (excelCellStyles[selectedExcelKey] || {}) : {};
+    const sizeSel = document.getElementById('excelFontSizeSelect');
+    const colorInp = document.getElementById('excelTextColorInput');
+    const bgInp = document.getElementById('excelBgColorInput');
+    const boldBtn = document.getElementById('excelBoldBtn');
+    const italicBtn = document.getElementById('excelItalicBtn');
+    const underlineBtn = document.getElementById('excelUnderlineBtn');
+    const selLabel = document.getElementById('excelSelectedCellLabel');
+
+    if (selLabel) {
+      selLabel.textContent = selectedExcelKey ? `Ô đang chọn: (${selectedExcelKey})` : 'Chưa chọn ô';
+    }
+    if (sizeSel) sizeSel.value = String(st.fontSize || 10);
+    if (colorInp && st.color) colorInp.value = st.color;
+    if (bgInp && st.bg) bgInp.value = st.bg;
+    if (boldBtn) boldBtn.classList.toggle('active-fmt', Boolean(st.bold));
+    if (italicBtn) italicBtn.classList.toggle('active-fmt', Boolean(st.italic));
+    if (underlineBtn) underlineBtn.classList.toggle('active-fmt', Boolean(st.underline));
+  }
+
+  function toggleExcelFormat(prop) {
+    if (!isAdmin()) return;
+    if (!selectedExcelKey) {
+      alert('Vui lòng bấm chọn một ô trên Sơ đồ Lô Excel trước khi định dạng!');
+      return;
+    }
+    const st = ensureCellStyle(selectedExcelKey);
+    st[prop] = !st[prop];
+    saveExcelStyles();
+    renderExcelDiagram();
+    syncToolbarToSelectedCell();
+  }
+
+  function applyExcelFontSize(val) {
+    if (!isAdmin()) return;
+    if (!selectedExcelKey) return;
+    const st = ensureCellStyle(selectedExcelKey);
+    st.fontSize = Number(val) || 10;
+    saveExcelStyles();
+    renderExcelDiagram();
+  }
+
+  function applyExcelTextColor(val) {
+    if (!isAdmin()) return;
+    if (!selectedExcelKey) {
+      alert('Vui lòng chọn một ô trên sơ đồ trước khi đổi màu chữ.');
+      return;
+    }
+    const st = ensureCellStyle(selectedExcelKey);
+    st.color = val;
+    saveExcelStyles();
+    renderExcelDiagram();
+  }
+
+  function applyExcelBgColor(val) {
+    if (!isAdmin()) return;
+    if (!selectedExcelKey) {
+      alert('Vui lòng chọn một ô trên sơ đồ trước khi đổi màu nền ô.');
+      return;
+    }
+    const st = ensureCellStyle(selectedExcelKey);
+    st.bg = val;
+    saveExcelStyles();
+    renderExcelDiagram();
+  }
+
+  function applyExcelAlign(align) {
+    if (!isAdmin()) return;
+    if (!selectedExcelKey) {
+      alert('Vui lòng chọn một ô trên sơ đồ trước khi canh lề.');
+      return;
+    }
+    const st = ensureCellStyle(selectedExcelKey);
+    st.align = align;
+    saveExcelStyles();
+    renderExcelDiagram();
+  }
+
+  function clearExcelCellFormat() {
+    if (!isAdmin()) return;
+    if (!selectedExcelKey) return;
+    delete excelCellStyles[selectedExcelKey];
+    saveExcelStyles();
+    renderExcelDiagram();
+    syncToolbarToSelectedCell();
+  }
+
+  function setShapeTool(tool) {
+    if (!isAdmin()) return;
+    activeShapeTool = (activeShapeTool === tool) ? null : tool;
+    updateShapeToolButtons();
+  }
+
+  function updateShapeToolButtons() {
+    const map = {
+      rect: 'shapeToolRectBtn',
+      ellipse: 'shapeToolEllipseBtn',
+      arrow: 'shapeToolArrowBtn',
+      label: 'shapeToolLabelBtn'
+    };
+    Object.entries(map).forEach(([type, id]) => {
+      const btn = document.getElementById(id);
+      if (btn) btn.classList.toggle('active-fmt', activeShapeTool === type);
+    });
+    const hint = document.getElementById('shapeActiveHint');
+    if (hint) {
+      const labels = {
+        rect: '🟦 Đang chọn vẽ Hình chữ nhật — Bấm vào vị trí trên sơ đồ để chèn hình',
+        ellipse: '⭕ Đang chọn vẽ Hình tròn/Elip — Bấm vào vị trí trên sơ đồ để chèn hình',
+        arrow: '➡️ Đang chọn vẽ Mũi tên chỉ hướng — Bấm vào vị trí trên sơ đồ để chèn mũi tên',
+        label: '🏷️ Đang chọn chèn Khung chữ / Ghi chú — Bấm vào vị trí trên sơ đồ để nhập chữ'
+      };
+      hint.textContent = activeShapeTool ? labels[activeShapeTool] : '';
+      hint.style.display = activeShapeTool ? 'inline-block' : 'none';
+    }
+  }
+
+  function createShapeAtCell(r, c, type) {
+    if (!isAdmin()) return;
+    const textPrompt = (type === 'label' || type === 'rect' || type === 'ellipse')
+      ? prompt('Nhập nội dung chữ cho Shape (có thể để trống):', type === 'label' ? 'Ghi chú / Trạm' : '')
+      : '';
+    if (textPrompt === null && (type === 'label' || type === 'rect' || type === 'ellipse')) return;
+
+    const colorInp = document.getElementById('excelTextColorInput');
+    const strokeColor = (colorInp && colorInp.value) ? colorInp.value : '#0284c7';
+    const newShape = {
+      id: 'shp_' + Date.now() + '_' + Math.floor(Math.random() * 1000),
+      type: type,
+      r: r,
+      c: c,
+      w: type === 'arrow' ? 3 : (type === 'label' ? 4 : 2),
+      h: type === 'arrow' ? 1 : 2,
+      text: (textPrompt || '').trim(),
+      stroke: strokeColor,
+      fontSize: 11,
+      bold: true,
+      italic: false
+    };
+    excelShapes.push(newShape);
+    selectedShapeId = newShape.id;
+    activeShapeTool = null;
+    saveExcelShapes();
+    updateShapeToolButtons();
+    renderExcelDiagram();
+  }
+
+  function editShapeById(id, e) {
+    if (e) e.stopPropagation();
+    if (!isAdmin()) return;
+    const shp = excelShapes.find(s => s.id === id);
+    if (!shp) return;
+    selectedShapeId = id;
+    const nextText = prompt('Sửa nội dung chữ trên Shape:', shp.text || '');
+    if (nextText !== null) {
+      shp.text = nextText.trim();
+      saveExcelShapes();
+      renderExcelDiagram();
+    }
+  }
+
+  function deleteSelectedShape() {
+    if (!isAdmin()) return;
+    if (!selectedShapeId) {
+      alert('Hãy bấm chọn một Shape trên sơ đồ trước khi xóa.');
+      return;
+    }
+    excelShapes = excelShapes.filter(s => s.id !== selectedShapeId);
+    selectedShapeId = null;
+    saveExcelShapes();
+    renderExcelDiagram();
+  }
+
+  function renderExcelShapesOverlay() {
+    const layer = document.getElementById('excelShapesLayer');
+    const table = document.getElementById('excelDiagramTable');
+    if (!layer || !table) return;
+    const cellW = 34;
+    const cellH = 25;
+    layer.style.width = (EXCEL_COLS * cellW) + 'px';
+    layer.style.height = (EXCEL_ROWS * cellH) + 'px';
+
+    layer.innerHTML = excelShapes.map(shp => {
+      const left = shp.c * cellW;
+      const top = shp.r * cellH;
+      const width = Math.max(cellW, (shp.w || 2) * cellW);
+      const height = Math.max(cellH, (shp.h || 1) * cellH);
+      const isSel = selectedShapeId === shp.id;
+      const fontStyle = [
+        shp.bold ? 'font-weight:700;' : 'font-weight:500;',
+        shp.italic ? 'font-style:italic;' : '',
+        `font-size:${shp.fontSize || 11}px;`
+      ].join('');
+
+      let inner = '';
+      if (shp.type === 'arrow') {
+        inner = `
+          <svg viewBox="0 0 100 40" preserveAspectRatio="none" style="width:100%;height:100%;overflow:visible;">
+            <line x1="4" y1="20" x2="82" y2="20" stroke="${escapeHtml(shp.stroke || '#dc2626')}" stroke-width="4" />
+            <polygon points="82,9 98,20 82,31" fill="${escapeHtml(shp.stroke || '#dc2626')}" />
+          </svg>
+        `;
+      } else {
+        inner = `<span>${escapeHtml(shp.text || '')}</span>`;
+      }
+
+      const clickAttr = isAdmin()
+        ? `onclick="event.stopPropagation(); selectedShapeId='${shp.id}'; renderExcelDiagram();" ondblclick="editShapeById('${shp.id}', event)"`
+        : `style="pointer-events:none;"`;
+
+      return `
+        <div class="excel-shape-item shape-${escapeHtml(shp.type)} ${isSel && isAdmin() ? 'shape-selected' : ''}"
+             style="left:${left}px;top:${top}px;width:${width}px;height:${height}px;border-color:${escapeHtml(shp.stroke || '#0284c7')};color:${escapeHtml(shp.stroke || '#0f172a')};${fontStyle}${!isAdmin() ? 'pointer-events:none;' : ''}"
+             title="${isAdmin() ? 'Bấm chọn, nhấp đúp sửa chữ, bấm Xóa Shape để gỡ' : escapeHtml(shp.text || 'Shape')}"
+             ${clickAttr}>
+          ${inner}
+        </div>
+      `;
+    }).join('');
+  }
+
+  function findMatchingLotsByName(rawName) {
+    if (!rawName) return [];
+    const target = String(rawName).trim().toUpperCase();
+    if (!target) return [];
+    return lots.filter(l => {
+      const ln = (l.lotName || '').trim().toUpperCase();
+      const lid = (l.id || '').trim().toUpperCase();
+      return ln === target || lid === target;
+    });
+  }
+
+  function buildExcelCellLookup() {
+    const map = {};
+    EXCEL_BASE_CELLS.forEach(item => {
+      map[`${item.r},${item.c}`] = item;
+    });
+    return map;
+  }
+
+  function renderExcelDiagram() {
+    loadExcelLotMap();
+    const table = document.getElementById('excelDiagramTable');
+    if (!table) return;
+    const baseMap = buildExcelCellLookup();
+    const admin = isAdmin();
+
+    let html = '';
+    for (let r = 0; r < EXCEL_ROWS; r++) {
+      html += '<tr>';
+      for (let c = 0; c < EXCEL_COLS; c++) {
+        const key = `${r},${c}`;
+        const bCell = baseMap[key] || { r, c, txt: '', t: 0, ri: 0, bo: 0, le: 0, thick: 0 };
+        const customLot = (excelLotMap[key] || '').trim();
+        const isLot = Boolean(customLot);
+        const matches = isLot ? findMatchingLotsByName(customLot) : [];
+        const isDup = matches.length > 1;
+        const isUnmatched = isLot && matches.length === 0;
+        const hasGpsAny = matches.some(m => m.lat && m.lng);
+        const st = excelCellStyles[key] || {};
+
+        let cls = [];
+        if (bCell.t) cls.push('has-border-t');
+        if (bCell.ri) cls.push('has-border-r');
+        if (bCell.bo) cls.push('has-border-b');
+        if (bCell.le) cls.push('has-border-l');
+        if (bCell.thick) cls.push('has-thick');
+        if (isLot) {
+          cls.push('lot-cell');
+          if (isDup) cls.push('dup-lot');
+          else if (isUnmatched) cls.push('unmatched-lot');
+          if (hasGpsAny) cls.push('has-gps-cell');
+        }
+        const isPinnedCell = pinnedExcelLotName && isLot && customLot.trim().toUpperCase() === pinnedExcelLotName.trim().toUpperCase();
+        if (selectedExcelKey === key || isPinnedCell) cls.push('selected-cell');
+        if (isPinnedCell) cls.push('pinned-cell');
+        if (excelEditMode && admin) cls.push('edit-mode-cell');
+
+        const isDefaultLotCell = Object.prototype.hasOwnProperty.call(EXCEL_DEFAULT_LOT_CELLS, key);
+        let displayTxt = isLot ? customLot : (isDefaultLotCell ? '' : bCell.txt);
+        let styleParts = [];
+        if (!isLot && bCell.txt.length > 12) {
+          styleParts.push('text-align:left;overflow:visible;font-size:11px;font-weight:700;color:#0f172a;');
+        } else if (!isLot && ["51", "72", "B", "Long Hoà"].includes(bCell.txt)) {
+          styleParts.push('font-weight:700;color:#0f172a;background:#f1f5f9;');
+        }
+
+        if (st.bold) styleParts.push('font-weight:700;');
+        if (st.italic) styleParts.push('font-style:italic;');
+        if (st.underline) styleParts.push('text-decoration:underline;');
+        if (st.fontSize) styleParts.push(`font-size:${Number(st.fontSize)}px;`);
+        if (st.color) styleParts.push(`color:${st.color};`);
+        if (st.bg) styleParts.push(`background:${st.bg};`);
+        if (st.align) styleParts.push(`text-align:${st.align};`);
+
+        const cellTitle = !admin
+          ? (displayTxt ? `Lô ${displayTxt} (${key}) — Bấm xem thông tin & dẫn đường` : `Ô (${key})`)
+          : (excelEditMode
+            ? `Bấm để nhập/đổi tên lô (${key})`
+            : (displayTxt ? `${displayTxt} (${key}) — Nhấp 1 lần để xem, nhấp đúp để sửa tên` : `Ô trống (${key}) — Bấm trực tiếp để thêm tên lô mới`));
+
+        const dblClickAttr = admin ? `ondblclick="startInlineCellEdit(event, '${key}')"` : '';
+
+        html += `<td class="${cls.join(' ')}" style="${styleParts.join('')}" data-key="${key}" title="${escapeHtml(cellTitle)}"
+          onmouseenter="onExcelCellEnter(event, '${key}')"
+          onmousemove="onExcelCellMove(event)"
+          onmouseleave="onExcelCellLeave()"
+          onclick="onExcelCellClick(event, '${key}')"
+          ${dblClickAttr}>${escapeHtml(displayTxt)}</td>`;
+      }
+      html += '</tr>';
+    }
+    table.innerHTML = html;
+    renderExcelShapesOverlay();
+    syncToolbarToSelectedCell();
+  }
+
+  function startInlineCellEdit(event, key) {
+    if (!isAdmin()) return;
+    event.stopPropagation();
+    onExcelCellLeave();
+    const td = event.currentTarget;
+    if (!td || td.querySelector('input')) return;
+    const currentVal = (excelLotMap[key] || '').trim();
+    const input = document.createElement('input');
+    input.type = 'text';
+    input.className = 'cell-inline-input';
+    input.value = currentVal;
+    td.innerHTML = '';
+    td.appendChild(input);
+    input.focus();
+    input.select();
+
+    let committed = false;
+    const commit = () => {
+      if (committed) return;
+      committed = true;
+      const trimmed = input.value.trim();
+      if (trimmed) {
+        excelLotMap[key] = trimmed;
+      } else {
+        delete excelLotMap[key];
+      }
+      saveExcelLotMap();
+      selectedExcelKey = key;
+      renderExcelDiagram();
+      if (trimmed) renderInspectorForLotName(trimmed);
+    };
+
+    input.addEventListener('blur', commit);
+    input.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        commit();
+      } else if (e.key === 'Escape') {
+        committed = true;
+        renderExcelDiagram();
+      }
+    });
+  }
+
+  function escapeHtml(str) {
+    return String(str || '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+
+  function renderInspectorForLotName(lotName) {
+    const countBadge = document.getElementById('inspectorMatchCount');
+    const body = document.getElementById('inspectorBody');
+    const matches = findMatchingLotsByName(lotName);
+    const isPinned = pinnedExcelLotName && pinnedExcelLotName.trim().toUpperCase() === String(lotName || '').trim().toUpperCase();
+    const admin = isAdmin();
+
+    countBadge.textContent = matches.length > 0 ? `${matches.length} lô khớp` : 'Không có trong DS';
+    countBadge.className = 'badge ' + (matches.length > 1 ? 'badge-no' : (matches.length === 1 ? 'badge-ok' : 'badge-no'));
+
+    const activeCellKey = selectedExcelKey && (excelLotMap[selectedExcelKey] || '').trim().toUpperCase() === String(lotName || '').trim().toUpperCase()
+      ? selectedExcelKey
+      : Object.keys(excelLotMap).find(k => (excelLotMap[k] || '').trim().toUpperCase() === String(lotName || '').trim().toUpperCase());
+
+    const deleteCellBtn = (admin && activeCellKey)
+      ? `<button type="button" class="btn btn-sm btn-outline" style="padding:3px 8px;background:#fff;color:#dc2626;border-color:#fca5a5;" onclick="deleteExcelCellName('${activeCellKey}')">🗑️ Xóa tên ô</button>`
+      : '';
+
+    const pinBanner = isPinned
+      ? `<div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;background:#dcfce7;border:1px solid #4ade80;color:#14532d;padding:7px 10px;border-radius:8px;margin-bottom:8px;font-size:12px;font-weight:700;">
+           <span>📌 Đang cố định: Lô ${escapeHtml(lotName)}</span>
+           <div style="display:flex;gap:4px;">
+             ${deleteCellBtn}
+             <button type="button" class="btn btn-sm btn-outline" style="padding:3px 8px;background:#fff;" onclick="unpinExcelLot()">✖ Bỏ ghim</button>
+           </div>
+         </div>`
+      : `<div style="background:#f1f5f9;border:1px solid #cbd5e1;color:#475569;padding:6px 9px;border-radius:8px;margin-bottom:8px;font-size:11.5px;">
+           💡 Nhấp vào ô lô trên sơ đồ để <strong>cố định bảng thông tin</strong> hoặc mở chỉ đường.
+         </div>`;
+
+    if (matches.length === 0) {
+      body.innerHTML = pinBanner + `
+        <div class="inspector-card">
+          <div><strong>Tên lô trên sơ đồ:</strong> ${escapeHtml(lotName)}</div>
+          <div style="color:#64748b;margin-top:4px;">Chưa tìm thấy bản ghi trùng tên trong <em>Danh sách Sơ đồ Lô</em>.</div>
+        </div>
+      `;
+      return;
+    }
+
+    const dupBanner = matches.length > 1
+      ? `<div style="background:#fef3c7;border:1px solid #f59e0b;color:#92400e;padding:7px 10px;border-radius:8px;margin-bottom:8px;font-size:12px;font-weight:600;">
+           ⚠️ Phát hiện ${matches.length} lô cùng tên "${escapeHtml(lotName)}". Dưới đây là thông tin đầy đủ của cả ${matches.length} lô:
+         </div>`
+      : '';
+
+    const cardsHtml = matches.map((l, idx) => {
+      const hasGps = Boolean(l.lat && l.lng);
+      const navUrl = hasGps ? buildMapsUrl(l.lat, l.lng) : '';
+      return `
+        <div class="inspector-card ${matches.length > 1 ? 'dup-card' : ''}">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
+            <strong style="font-size:14px;color:#14532d;">#${idx + 1} • Lô ${escapeHtml(l.lotName || l.id)}</strong>
+            <span class="badge ${hasGps ? 'badge-ok' : 'badge-no'}">${hasGps ? '✓ Có GPS' : 'Chưa gắn GPS'}</span>
+          </div>
+          <div class="inspector-row"><strong>Mã số lô:</strong> ${escapeHtml(l.lotCode || '—')}</div>
+          <div class="inspector-row"><strong>Cụm khu vực:</strong> ${escapeHtml(l.group || '—')}</div>
+          <div class="inspector-row"><strong>Diện tích:</strong> ${escapeHtml(l.area ? l.area + ' ha' : '—')} | <strong>Năm trồng:</strong> ${escapeHtml(l.plantYear || '—')}</div>
+          <div class="inspector-row"><strong>Giống cây:</strong> ${escapeHtml(l.clone || '—')}</div>
+          <div class="inspector-row"><strong>Trạm giao nhận:</strong> ${escapeHtml(l.station || '—')}</div>
+          <div class="inspector-row"><strong>Ghi chú:</strong> ${escapeHtml(l.note || '—')}</div>
+          <div class="inspector-row"><strong>Tọa độ:</strong> ${hasGps ? `${Number(l.lat).toFixed(6)}, ${Number(l.lng).toFixed(6)}` : 'Chưa có'}</div>
+          <div style="margin-top:8px;display:flex;gap:6px;flex-wrap:wrap;">
+            ${hasGps ? `<a href="${navUrl}" target="_blank" rel="noopener" class="btn btn-sm btn-accent" style="text-decoration:none;flex:1;justify-content:center;">🧭 Dẫn đường</a>` : (admin ? `<button type="button" class="btn btn-sm btn-primary" style="flex:1;justify-content:center;" data-id="${escapeHtml(l.id)}" onclick="openEditModal(this.dataset.id)">📡 Gắn GPS</button>` : '')}
+            ${admin ? `<button type="button" class="btn btn-sm btn-outline" style="flex:1;justify-content:center;" data-id="${escapeHtml(l.id)}" onclick="openEditModal(this.dataset.id)">✏️ Sửa lô / Ghi chú</button>` : ''}
+          </div>
+        </div>
+      `;
+    }).join('');
+
+    body.innerHTML = pinBanner + dupBanner + cardsHtml;
+  }
+
+  function buildHoverHtml(lotName) {
+    const matches = findMatchingLotsByName(lotName);
+    if (matches.length === 0) {
+      return `<div><strong>Lô ${escapeHtml(lotName)}</strong></div><div style="color:#cbd5e1;">Chưa có thông tin chi tiết trong danh sách</div>`;
+    }
+    const titlePrefix = matches.length > 1
+      ? `<div style="color:#fde047;font-weight:700;margin-bottom:4px;">⚠️ Trùng tên "${escapeHtml(lotName)}" (${matches.length} lô):</div>`
+      : '';
+    return titlePrefix + matches.map((l, i) => `
+      <div style="${i > 0 ? 'border-top:1px dashed rgba(255,255,255,0.25);margin-top:5px;padding-top:5px;' : ''}">
+        <div style="font-weight:700;color:#86efac;">${matches.length > 1 ? (i + 1) + '. ' : ''}Lô ${escapeHtml(l.lotName || l.id)} ${l.lotCode ? '(' + escapeHtml(l.lotCode) + ')' : ''}</div>
+        <div>🌱 ${escapeHtml([l.area ? l.area + ' ha' : '', l.plantYear ? 'NT ' + l.plantYear : '', l.clone || ''].filter(Boolean).join(' • ') || '—')}</div>
+        ${l.station ? `<div>🏭 Trạm: ${escapeHtml(l.station)}</div>` : ''}
+        ${l.note ? `<div>📝 ${escapeHtml(l.note)}</div>` : ''}
+        <div>📍 ${(l.lat && l.lng) ? `${Number(l.lat).toFixed(6)}, ${Number(l.lng).toFixed(6)}` : 'Chưa có GPS'}</div>
+      </div>
+    `).join('');
+  }
+
+  function onExcelCellEnter(event, key) {
+    if (excelEditMode) return;
+    const lotName = (excelLotMap[key] || '').trim();
+    if (!lotName) return;
+    const tip = document.getElementById('floatingHoverTip');
+    tip.innerHTML = buildHoverHtml(lotName);
+    tip.style.display = 'block';
+    onExcelCellMove(event);
+    if (!pinnedExcelLotName) {
+      renderInspectorForLotName(lotName);
+    }
+  }
+
+  function onExcelCellMove(event) {
+    const tip = document.getElementById('floatingHoverTip');
+    if (tip.style.display !== 'block') return;
+    const pad = 14;
+    let x = event.clientX + pad;
+    let y = event.clientY + pad;
+    const rect = tip.getBoundingClientRect();
+    if (x + rect.width > window.innerWidth - 10) x = event.clientX - rect.width - pad;
+    if (y + rect.height > window.innerHeight - 10) y = event.clientY - rect.height - pad;
+    tip.style.left = Math.max(8, x) + 'px';
+    tip.style.top = Math.max(8, y) + 'px';
+  }
+
+  function onExcelCellLeave() {
+    const tip = document.getElementById('floatingHoverTip');
+    if (tip) tip.style.display = 'none';
+  }
+
+  function onExcelCellClick(event, key) {
+    selectedExcelKey = key;
+    selectedShapeId = null;
+
+    if (isAdmin() && activeShapeTool) {
+      const parts = key.split(',');
+      const r = parseInt(parts[0], 10);
+      const c = parseInt(parts[1], 10);
+      createShapeAtCell(r, c, activeShapeTool);
+      return;
+    }
+
+    if (isAdmin() && excelEditMode) {
+      startInlineCellEdit(event, key);
+      return;
+    }
+
+    const lotName = (excelLotMap[key] || '').trim();
+    if (lotName) {
+      pinExcelLot(lotName, key);
+    } else if (isAdmin()) {
+      startInlineCellEdit(event, key);
+    } else {
+      renderExcelDiagram();
+    }
+  }
+  </script>
+  <style>
+    :root {
+      --primary: #15803d;
+      --primary-dark: #166534;
+      --primary-light: #dcfce7;
+      --accent: #0284c7;
+      --accent-light: #e0f2fe;
+      --warn: #d97706;
+      --warn-light: #fef3c7;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #cbd5e1;
+      --radius: 12px;
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding-bottom: 40px;
+    }
+    header {
+      background: linear-gradient(135deg, #14532d 0%, #15803d 100%);
+      color: #fff;
+      padding: 14px 16px;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.15);
+    }
+    .header-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      max-width: 1560px;
+      width: 100%;
+      margin: 0 auto;
+      flex-wrap: wrap;
+    }
+    .title-wrap h1 {
+      margin: 0;
+      font-size: 17px;
+      font-weight: 700;
+      letter-spacing: 0.2px;
+    }
+    .title-wrap p {
+      margin: 3px 0 0;
+      font-size: 12px;
+      opacity: 0.9;
+    }
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .role-pill {
+      border: 1.5px solid rgba(255,255,255,0.45);
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+    .role-pill.is-admin {
+      background: #fef08a;
+      color: #713f12;
+      border-color: #fde047;
+    }
+    .role-pill.is-viewer {
+      background: rgba(15,23,42,0.35);
+      color: #fff;
+    }
+    .stats-pill {
+      background: rgba(255,255,255,0.18);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    .container {
+      max-width: 1560px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 12px 16px;
+    }
+    .sync-bar {
+      background: #fff;
+      border-radius: var(--radius);
+      padding: 10px 12px;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+      margin-bottom: 12px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      border-left: 4px solid var(--accent);
+    }
+    .sync-bar input {
+      flex: 1 1 250px;
+      padding: 8px 11px;
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      font-size: 13px;
+      outline: none;
+    }
+    .sync-bar input:focus { border-color: var(--accent); }
+    .sync-status {
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 9px;
+      border-radius: 6px;
+      background: #f1f5f9;
+      color: var(--muted);
+    }
+    .sync-status.ok { background: #dcfce7; color: #166534; }
+    .sync-status.err { background: #fee2e2; color: #991b1b; }
+    .sync-status.loading { background: #fef3c7; color: #92400e; }
+
+    .toolbar {
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 12px;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+      align-items: center;
+    }
+    .search-box {
+      flex: 1 1 220px;
+      position: relative;
+    }
+    .search-box input {
+      width: 100%;
+      padding: 10px 12px 10px 36px;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      font-size: 15px;
+      outline: none;
+    }
+    .search-box input:focus { border-color: var(--primary); }
+    .search-box span {
+      position: absolute;
+      left: 11px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--muted);
+    }
+    select, button {
+      font-family: inherit;
+      font-size: 13px;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+    .filter-select {
+      padding: 10px 12px;
+      border: 1.5px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      font-weight: 500;
+    }
+    .btn {
+      border: none;
+      padding: 10px 13px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: 0.15s;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-dark); }
+    .btn-accent { background: var(--accent); color: #fff; }
+    .btn-outline { background: #fff; border: 1.5px solid var(--border); color: var(--text); }
+    .btn-warn { background: var(--warn); color: #fff; }
+    .btn-sm { padding: 7px 10px; font-size: 12px; border-radius: 8px; }
+    .btn.active-fmt {
+      background: #14532d !important;
+      color: #ffffff !important;
+      border-color: #14532d !important;
+    }
+
+    .tabs {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+    .tab-btn {
+      flex: 1;
+      padding: 10px;
+      background: #e2e8f0;
+      border: none;
+      border-radius: 10px;
+      font-weight: 700;
+      color: #475569;
+      font-size: 14px;
+    }
+    .tab-btn.active {
+      background: var(--primary);
+      color: #fff;
+      box-shadow: 0 2px 6px rgba(21,128,61,0.3);
+    }
+
+    #mapPanel {
+      display: none;
+      background: var(--card);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+      margin-bottom: 12px;
+    }
+    #map {
+      width: 100%;
+      height: 68vh;
+      min-height: 440px;
+    }
+    .map-hint {
+      padding: 10px 14px;
+      background: #f8fafc;
+      border-top: 1px solid var(--border);
+      font-size: 12.5px;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .lot-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(168px, 1fr));
+      gap: 10px;
+    }
+    .lot-card {
+      background: var(--card);
+      border-radius: 12px;
+      padding: 12px;
+      border: 1.5px solid #e2e8f0;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 8px;
+      transition: 0.15s;
+    }
+    .lot-card.has-gps {
+      border-color: #86efac;
+      background: linear-gradient(180deg, #f0fdf4 0%, #ffffff 45%);
+    }
+    .lot-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 4px;
+    }
+    .lot-code {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--text);
+    }
+    .badge {
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 3px 7px;
+      border-radius: 6px;
+    }
+    .badge-ok { background: var(--primary-light); color: var(--primary-dark); }
+    .badge-no { background: #f1f5f9; color: var(--muted); }
+    .lot-meta {
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.4;
+      min-height: 32px;
+    }
+    .lot-coords {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11px;
+      color: #0369a1;
+      background: #f0f9ff;
+      padding: 4px 6px;
+      border-radius: 6px;
+      word-break: break-all;
+    }
+    .lot-actions {
+      display: flex;
+      gap: 6px;
+      margin-top: 2px;
+    }
+    .lot-actions a, .lot-actions button {
+      flex: 1;
+      text-align: center;
+      text-decoration: none;
+      justify-content: center;
+    }
+
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15,23,42,0.55);
+      z-index: 2000;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: #fff;
+      border-radius: 16px;
+      width: 100%;
+      max-width: 440px;
+      padding: 18px;
+      box-shadow: 0 20px 35px rgba(0,0,0,0.25);
+      max-height: 92vh;
+      overflow-y: auto;
+    }
+    .modal h2 {
+      margin: 0 0 4px;
+      font-size: 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .modal p.sub {
+      margin: 0 0 14px;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+    .form-group { margin-bottom: 12px; }
+    .form-group label {
+      display: block;
+      font-size: 12.5px;
+      font-weight: 700;
+      margin-bottom: 5px;
+      color: #334155;
+    }
+    .form-group input {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      font-size: 14px;
+    }
+    .gps-box {
+      background: #f0fdf4;
+      border: 1.5px dashed #4ade80;
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 12px;
+      text-align: center;
+    }
+    .gps-status {
+      font-size: 12px;
+      color: var(--primary-dark);
+      margin-top: 6px;
+      font-weight: 500;
+    }
+    .modal-footer {
+      display: flex;
+      gap: 8px;
+      margin-top: 14px;
+    }
+    .modal-footer button { flex: 1; justify-content: center; padding: 11px; }
+
+    @media (max-width: 480px) {
+      .lot-grid { grid-template-columns: repeat(2, 1fr); gap: 8px; }
+      .lot-code { font-size: 16px; }
+    }
+
+    #excelPanel {
+      display: none;
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 14px;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+      margin-bottom: 12px;
+    }
+    .excel-top-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+    .excel-format-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 8px 10px;
+      margin-bottom: 12px;
+    }
+    .excel-format-toolbar .sep {
+      width: 1px;
+      height: 22px;
+      background: #cbd5e1;
+      margin: 0 2px;
+    }
+    .excel-format-toolbar select,
+    .excel-format-toolbar input[type="color"] {
+      height: 30px;
+      border: 1px solid #cbd5e1;
+      border-radius: 7px;
+      background: #fff;
+      padding: 0 6px;
+      font-size: 12px;
+    }
+    .excel-format-toolbar input[type="color"] {
+      width: 34px;
+      padding: 1px;
+      cursor: pointer;
+    }
+    .excel-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 310px;
+      gap: 12px;
+      align-items: start;
+    }
+    @media (max-width: 1024px) {
+      .excel-layout { grid-template-columns: 1fr; }
+    }
+    .excel-grid-scroll {
+      overflow: auto;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 10px;
+      background: #ffffff;
+      padding: 8px;
+      width: 100%;
+      max-height: 76vh;
+    }
+    .excel-canvas-wrap {
+      position: relative;
+      display: inline-block;
+      min-width: 100%;
+    }
+    .excel-grid-table {
+      border-collapse: collapse;
+      table-layout: fixed;
+      background: #ffffff;
+      user-select: none;
+      width: max-content;
+      min-width: 100%;
+    }
+    .excel-grid-table td {
+      width: 34px;
+      min-width: 34px;
+      height: 25px;
+      padding: 0 2px;
+      text-align: center;
+      vertical-align: middle;
+      font-size: 9.5px;
+      line-height: 1.05;
+      color: #0f172a;
+      border: 1px solid #e2e8f0;
+      position: relative;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      transition: background 0.12s;
+    }
+    .excel-grid-table td.has-border-t { border-top: 1.8px solid #1e293b; }
+    .excel-grid-table td.has-border-r { border-right: 1.8px solid #1e293b; }
+    .excel-grid-table td.has-border-b { border-bottom: 1.8px solid #1e293b; }
+    .excel-grid-table td.has-border-l { border-left: 1.8px solid #1e293b; }
+    .excel-grid-table td.has-thick {
+      border: 2.2px solid #0f172a;
+      background: #e2e8f0;
+      font-weight: 700;
+    }
+    .excel-grid-table td.lot-cell {
+      cursor: pointer;
+      font-weight: 700;
+      background: #f0fdf4;
+      color: #14532d;
+    }
+    .excel-grid-table td.lot-cell.unmatched-lot {
+      background: #fff7ed;
+      color: #9a3412;
+    }
+    .excel-grid-table td.lot-cell.dup-lot {
+      background: #fef9c3;
+      color: #854d0e;
+    }
+    .excel-grid-table td.lot-cell.has-gps-cell {
+      box-shadow: inset 0 -2.5px 0 #0284c7;
+    }
+    .excel-grid-table td.lot-cell:hover,
+    .excel-grid-table td.lot-cell.selected-cell {
+      background: #15803d;
+      color: #ffffff;
+      z-index: 5;
+    }
+    .excel-grid-table td.lot-cell.pinned-cell {
+      background: #166534;
+      color: #ffffff;
+      outline: 2px solid #f59e0b;
+      z-index: 6;
+    }
+    .excel-grid-table td:not(.lot-cell) {
+      cursor: pointer;
+      background: #ffffff;
+    }
+    .excel-grid-table td:not(.lot-cell):hover {
+      background: #e0f2fe;
+      outline: 1.5px dashed #0284c7;
+      color: #0369a1;
+      z-index: 4;
+    }
+    .excel-grid-table td.edit-mode-cell {
+      cursor: text;
+      outline: 1px dashed #0284c7;
+      background: #f8fafc;
+    }
+    .excel-grid-table td.edit-mode-cell:hover {
+      background: #e0f2fe;
+      color: #0369a1;
+    }
+
+    #excelShapesLayer {
+      position: absolute;
+      top: 8px;
+      left: 8px;
+      pointer-events: none;
+      z-index: 12;
+    }
+    .excel-shape-item {
+      position: absolute;
+      pointer-events: auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 2px 4px;
+      cursor: pointer;
+      user-select: none;
+    }
+    .excel-shape-item.shape-rect {
+      border: 2px solid #0284c7;
+      background: rgba(224, 242, 254, 0.35);
+      border-radius: 3px;
+    }
+    .excel-shape-item.shape-ellipse {
+      border: 2px solid #15803d;
+      background: rgba(220, 252, 231, 0.35);
+      border-radius: 50%;
+    }
+    .excel-shape-item.shape-label {
+      border: 1.5px dashed #d97706;
+      background: rgba(254, 243, 199, 0.85);
+      border-radius: 5px;
+      color: #78350f;
+    }
+    .excel-shape-item.shape-arrow {
+      border: none !important;
+      background: transparent !important;
+    }
+    .excel-shape-item.shape-selected {
+      outline: 2px solid #dc2626;
+      box-shadow: 0 0 0 2px rgba(220, 38, 38, 0.25);
+    }
+
+    .cell-inline-input {
+      width: 100%;
+      height: 100%;
+      border: 2px solid #0284c7;
+      background: #ffffff;
+      color: #0f172a;
+      font-size: 10px;
+      font-weight: 700;
+      text-align: center;
+      padding: 0;
+      outline: none;
+    }
+    .lot-inspector {
+      background: #f8fafc;
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      position: sticky;
+      top: 76px;
+      max-height: 72vh;
+      overflow-y: auto;
+    }
+    .inspector-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid #e2e8f0;
+    }
+    .inspector-card {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-left: 4px solid var(--primary);
+      border-radius: 10px;
+      padding: 10px;
+      margin-bottom: 10px;
+      font-size: 12.5px;
+    }
+    .inspector-card.dup-card { border-left-color: #d97706; }
+    .inspector-row { margin: 3px 0; color: #334155; }
+    .inspector-row strong { color: #0f172a; }
+    .floating-hover-tip {
+      position: fixed;
+      pointer-events: none;
+      z-index: 3000;
+      background: rgba(15, 23, 42, 0.96);
+      color: #fff;
+      padding: 8px 11px;
+      border-radius: 10px;
+      font-size: 12px;
+      max-width: 320px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.28);
+      display: none;
+      line-height: 1.38;
+    }
+  </style>
+</head>
+<body class="role-viewer">
+
+<header>
+  <div class="header-top">
+    <div class="title-wrap">
+      <h1>ĐỘI SẢN XUẤT TRẦN VĂN LƯU</h1>
+      <p>Sơ đồ lô cao su &amp; Dẫn đường GPS Google Maps</p>
+    </div>
+    <div class="header-right">
+      <button type="button" id="roleBadgeBtn" class="role-pill is-viewer" onclick="openRoleModal()">👁️ Chế độ: Người xem</button>
+      <div class="stats-pill" id="statsPill">0 / 0 lô có tọa độ</div>
+    </div>
+  </div>
+</header>
+
+<div class="container">
+  <div class="tabs">
+    <button class="tab-btn active" id="tabGridBtn" onclick="switchTab('grid')">📋 Danh sách Sơ đồ Lô</button>
+    <button class="tab-btn" id="tabMapBtn" onclick="switchTab('map')">🗺️ Bản đồ Vệ tinh Trực tuyến</button>
+    <button class="tab-btn" id="tabExcelBtn" onclick="switchTab('excel')">📐 Sơ đồ Lô Excel</button>
+  </div>
+
+  <div class="sync-bar admin-only" data-admin-display="flex" style="display:none;">
+    <span style="font-size:13px;font-weight:700;color:#0f172a;white-space:nowrap;">☁️ Đồng bộ Google Sheets:</span>
+    <input type="text" id="gasUrlInput" placeholder="Dán URL Web App Google Apps Script (https://script.google.com/macros/s/.../exec)" onchange="saveGasUrl(this.value)" />
+    <button class="btn btn-sm btn-accent" onclick="pullFromSheet(true)">⬇️ Tải về từ Sheet</button>
+    <button class="btn btn-sm btn-primary" onclick="pushToSheet(true)">⬆️ Đẩy lên Sheet</button>
+    <button class="btn btn-sm btn-outline" onclick="changeAdminPin()">🔑 Đổi PIN Admin</button>
+    <span class="sync-status" id="syncStatus">Chưa kết nối</span>
+  </div>
+
+  <div class="toolbar">
+    <div class="search-box">
+      <span>🔍</span>
+      <input type="text" id="searchInput" placeholder="Tìm nhanh tên lô, mã số lô, giống, năm trồng (VD: 73A, TL183, RRIV 124...)" oninput="renderLots()" />
+    </div>
+    <select class="filter-select" id="statusFilter" onchange="renderLots()">
+      <option value="all">Tất cả lô</option>
+      <option value="has">Đã gắn tọa độ</option>
+      <option value="missing">Chưa có tọa độ</option>
+    </select>
+    <select class="filter-select" id="groupFilter" onchange="renderLots()">
+      <option value="all">Tất cả cụm lô</option>
+    </select>
+    <button class="btn btn-primary admin-only" data-admin-display="inline-flex" style="display:none;" onclick="openAddLotModal()">➕ Thêm lô</button>
+    <button class="btn btn-outline admin-only" data-admin-display="inline-flex" style="display:none;" onclick="exportCSV()">📥 Xuất CSV</button>
+    <button class="btn btn-outline admin-only" data-admin-display="inline-flex" style="display:none;" onclick="document.getElementById('importFile').click()">📤 Nhập CSV/JSON</button>
+    <input type="file" id="importFile" accept=".csv,.json" style="display:none" onchange="importData(event)" />
+  </div>
+
+  <div id="gridPanel">
+    <div class="lot-grid" id="lotGrid"></div>
+  </div>
+
+  <div id="mapPanel">
+    <div id="map"></div>
+    <div class="map-hint">
+      <span>💡 Bấm vào ghim xanh trên bản đồ để mở chỉ đường Google Maps.</span>
+      <button class="btn btn-sm btn-accent" onclick="locateMeOnMap()">📍 Vị trí hiện tại của tôi</button>
+    </div>
+  </div>
+
+  <div id="excelPanel">
+    <div class="excel-top-bar">
+      <div>
+        <strong style="font-size:15px;color:#14532d;">📐 Sơ Đồ Lô ĐSX Trần Văn Lưu</strong>
+        <div style="font-size:12px;color:#64748b;margin-top:2px;">
+          Tra cứu nhanh lô trên sơ đồ lưới, xem thông tin chi tiết và mở dẫn đường GPS.
+        </div>
+      </div>
+      <div class="admin-only" data-admin-display="flex" style="display:none;flex-wrap:wrap;gap:6px;align-items:center;">
+        <button class="btn btn-sm btn-outline" id="toggleEditLayoutBtn" onclick="toggleExcelLayoutEdit()">🛠️ Chế độ chỉnh tên ô</button>
+        <button class="btn btn-sm btn-outline" onclick="document.getElementById('importExcelLayoutFile').click()">📂 Nạp sơ đồ JSON</button>
+        <input type="file" id="importExcelLayoutFile" accept=".json" style="display:none" onchange="importExcelLayoutJSON(event)" />
+        <button class="btn btn-sm btn-outline" onclick="resetExcelLayout()">↩️ Khôi phục gốc</button>
+        <button class="btn btn-sm btn-accent" onclick="exportExcelLayoutJSON()">💾 Xuất sơ đồ JSON</button>
+      </div>
+    </div>
+
+    <div class="excel-format-toolbar admin-only" data-admin-display="flex" style="display:none;">
+      <span id="excelSelectedCellLabel" style="font-size:12px;font-weight:700;color:#14532d;min-width:118px;">Chưa chọn ô</span>
+      <div class="sep"></div>
+      <button type="button" class="btn btn-sm btn-outline" id="excelBoldBtn" title="In đậm (Bold)" onclick="toggleExcelFormat('bold')"><strong>B</strong></button>
+      <button type="button" class="btn btn-sm btn-outline" id="excelItalicBtn" title="In nghiêng (Italic)" onclick="toggleExcelFormat('italic')"><em>I</em></button>
+      <button type="button" class="btn btn-sm btn-outline" id="excelUnderlineBtn" title="Gạch chân (Underline)" onclick="toggleExcelFormat('underline')"><u>U</u></button>
+      <select id="excelFontSizeSelect" title="Cỡ chữ" onchange="applyExcelFontSize(this.value)">
+        <option value="9">Cỡ 9px</option>
+        <option value="10" selected>Cỡ 10px</option>
+        <option value="11">Cỡ 11px</option>
+        <option value="12">Cỡ 12px</option>
+        <option value="14">Cỡ 14px</option>
+        <option value="16">Cỡ 16px</option>
+      </select>
+      <label style="font-size:11.5px;font-weight:600;display:inline-flex;align-items:center;gap:4px;">
+        Màu chữ
+        <input type="color" id="excelTextColorInput" value="#0f172a" title="Đổi màu chữ" onchange="applyExcelTextColor(this.value)" />
+      </label>
+      <label style="font-size:11.5px;font-weight:600;display:inline-flex;align-items:center;gap:4px;">
+        Nền ô
+        <input type="color" id="excelBgColorInput" value="#f0fdf4" title="Đổi màu nền ô" onchange="applyExcelBgColor(this.value)" />
+      </label>
+      <button type="button" class="btn btn-sm btn-outline" title="Canh trái" onclick="applyExcelAlign('left')">⬅️</button>
+      <button type="button" class="btn btn-sm btn-outline" title="Canh giữa" onclick="applyExcelAlign('center')">↔️</button>
+      <button type="button" class="btn btn-sm btn-outline" title="Canh phải" onclick="applyExcelAlign('right')">➡️</button>
+      <button type="button" class="btn btn-sm btn-outline" title="Xóa định dạng ô" onclick="clearExcelCellFormat()">🧹 Xóa định dạng</button>
+      <div class="sep"></div>
+      <span style="font-size:12px;font-weight:700;color:#0369a1;">Shapes:</span>
+      <button type="button" class="btn btn-sm btn-outline" id="shapeToolRectBtn" onclick="setShapeTool('rect')">⬜ Hình chữ nhật</button>
+      <button type="button" class="btn btn-sm btn-outline" id="shapeToolEllipseBtn" onclick="setShapeTool('ellipse')">⭕ Hình tròn</button>
+      <button type="button" class="btn btn-sm btn-outline" id="shapeToolArrowBtn" onclick="setShapeTool('arrow')">➡️ Mũi tên</button>
+      <button type="button" class="btn btn-sm btn-outline" id="shapeToolLabelBtn" onclick="setShapeTool('label')">🏷️ Khung chữ</button>
+      <button type="button" class="btn btn-sm btn-outline" style="color:#dc2626;border-color:#fca5a5;" onclick="deleteSelectedShape()">🗑️ Xóa Shape</button>
+      <span id="shapeActiveHint" style="display:none;background:#e0f2fe;color:#0369a1;padding:4px 8px;border-radius:6px;font-size:11.5px;font-weight:700;"></span>
+    </div>
+
+    <div id="excelEditBar" style="display:none;background:#eff6ff;border:1px solid #93c5fd;border-radius:10px;padding:10px;margin-bottom:12px;font-size:12.5px;">
+      <strong>🛠️ Đang bật chỉnh tên trực tiếp trên từng ô:</strong> Bấm vào ô cần sửa, gõ tên lô mới rồi nhấn <strong>Enter</strong> (hoặc bấm ra ngoài) để lưu. Để trống rồi nhấn Enter để xóa tên ô.
+    </div>
+
+    <div class="excel-layout">
+      <div class="excel-grid-scroll">
+        <div class="excel-canvas-wrap">
+          <table class="excel-grid-table" id="excelDiagramTable"></table>
+          <div id="excelShapesLayer"></div>
+        </div>
+      </div>
+
+      <div class="lot-inspector" id="lotInspector">
+        <div class="inspector-header">
+          <strong style="font-size:14px;color:#0f172a;">📋 Thông Tin Lô Trên Sơ Đồ</strong>
+          <span class="badge badge-no" id="inspectorMatchCount">0 lô</span>
+        </div>
+        <div id="inspectorBody" style="font-size:12.5px;color:#64748b;">
+          Hãy trỏ chuột hoặc bấm vào một ô lô trên sơ đồ bên trái để xem thông tin chi tiết lấy từ <strong>Danh sách Sơ đồ Lô</strong>.
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="floating-hover-tip" id="floatingHoverTip"></div>
+</div>
+
+<div class="modal-backdrop" id="roleModal">
+  <div class="modal">
+    <h2>
+      <span>🔐 Phân Quyền Sử Dụng</span>
+      <button class="btn btn-sm btn-outline" onclick="closeRoleModal()">✕</button>
+    </h2>
+    <p class="sub" id="roleCurrentStatus"></p>
+
+    <div id="adminAuthBox">
+      <div class="form-group">
+        <label>Nhập mã PIN Admin để mở thanh công cụ quản lý</label>
+        <input type="password" id="adminPinInput" placeholder="Nhập mã PIN Admin (mặc định: 1234)" onkeydown="if(event.key==='Enter') loginAsAdmin();" />
+      </div>
+      <div id="roleModalMsg" style="color:#dc2626;font-size:12.5px;font-weight:600;margin-bottom:10px;"></div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-outline" onclick="closeRoleModal()">Đóng</button>
+        <button type="button" class="btn btn-primary" onclick="loginAsAdmin()">🔓 Đăng nhập Admin</button>
+      </div>
+    </div>
+
+    <div id="switchToViewerBox" style="margin-top:10px;">
+      <button type="button" id="switchToViewerBtn" class="btn btn-warn" style="width:100%;justify-content:center;display:none;" onclick="switchToViewerRole()">
+        👁️ Chuyển sang chế độ Người xem bình thường (ẩn công cụ)
+      </button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="editModal">
+  <div class="modal">
+    <h2>
+      <span>📍 Cập nhật Lô <strong id="modalLotCode" style="color:var(--primary)"></strong></span>
+      <button class="btn btn-sm btn-outline" onclick="closeModal()">✕</button>
+    </h2>
+    <p class="sub">Đứng tại lô và bấm nút lấy GPS tự động, hoặc dán tọa độ từ Google Maps.</p>
+
+    <div class="gps-box">
+      <button type="button" class="btn btn-primary" style="width:100%; justify-content:center; font-size:14px; padding:12px;" onclick="captureCurrentGPS()">
+        📡 LẤY TỌA ĐỘ GPS TỰ ĐỘNG TẠI CHỖ
+      </button>
+      <div class="gps-status" id="gpsStatus">Sẵn sàng bắt tín hiệu vệ tinh GPS từ thiết bị</div>
+    </div>
+
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+      <div class="form-group">
+        <label>Tên Lô *</label>
+        <input type="text" id="lotIdInput" placeholder="VD: 73A, 24C..." oninput="document.getElementById('modalLotCode').textContent = this.value.trim() || currentEditId" />
+      </div>
+      <div class="form-group">
+        <label>Mã số lô</label>
+        <input type="text" id="lotCodeInput" placeholder="VD: TL183, 1.03DT.TV..." />
+      </div>
+    </div>
+    <div class="form-group">
+      <label>Cụm khu vực</label>
+      <input type="text" id="groupInput" placeholder="VD: Cụm 7x" />
+    </div>
+
+    <div class="form-group">
+      <label>Dán nhanh cặp tọa độ (Vĩ độ, Kinh độ)</label>
+      <input type="text" id="pasteCoords" placeholder="VD: 11.284512, 106.361245" oninput="parsePastedCoords(this.value)" />
+    </div>
+
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+      <div class="form-group">
+        <label>Vĩ độ (Latitude)</label>
+        <input type="text" id="latInput" placeholder="11.xxxxxx" />
+      </div>
+      <div class="form-group">
+        <label>Kinh độ (Longitude)</label>
+        <input type="text" id="lngInput" placeholder="106.xxxxxx" />
+      </div>
+    </div>
+
+    <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:8px;">
+      <div class="form-group">
+        <label>Năm trồng</label>
+        <input type="text" id="plantYearInput" placeholder="VD: 2012" />
+      </div>
+      <div class="form-group">
+        <label>Diện tích (ha)</label>
+        <input type="text" id="areaInput" placeholder="VD: 4.52" />
+      </div>
+      <div class="form-group">
+        <label>Giống cây</label>
+        <input type="text" id="cloneInput" placeholder="VD: RRIV 106, PB 260..." />
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label>Trạm giao nhận mủ / Tổ phụ trách</label>
+      <input type="text" id="stationInput" placeholder="VD: Trạm 61, Trạm 87a, Tổ 2..." />
+    </div>
+
+    <div class="form-group">
+      <label>Ghi chú thực địa (đường vào, ranh lô...)</label>
+      <input type="text" id="noteInput" placeholder="VD: Ngã ba đường lô 24, cổng trạm..." />
+    </div>
+
+    <div id="modalPreviewLink" style="margin-top:8px;"></div>
+
+    <div class="modal-footer">
+      <button type="button" class="btn btn-outline" style="color:#dc2626;border-color:#fca5a5;" onclick="deleteLotItem()">🗑️ Xóa lô</button>
+      <button type="button" class="btn btn-outline" onclick="clearLotGPS()">Xóa GPS</button>
+      <button type="button" class="btn btn-primary" onclick="saveLotGPS()">💾 Lưu thay đổi</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="addModal">
+  <div class="modal">
+    <h2>
+      <span>➕ Thêm Mã Lô / Trạm Mới</span>
+      <button class="btn btn-sm btn-outline" onclick="closeAddModal()">✕</button>
+    </h2>
+    <p class="sub">Bổ sung mã lô mới vào sơ đồ Đội sản xuất Trần Văn Lưu.</p>
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+      <div class="form-group">
+        <label>Tên Lô *</label>
+        <input type="text" id="newLotName" placeholder="VD: 73A, 24C..." />
+      </div>
+      <div class="form-group">
+        <label>Mã số lô</label>
+        <input type="text" id="newLotCode" placeholder="VD: TL183..." />
+      </div>
+    </div>
+    <div class="form-group">
+      <label>Cụm khu vực</label>
+      <input type="text" id="newLotGroup" placeholder="VD: Cụm 2x" value="Bổ sung" />
+    </div>
+    <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:8px;">
+      <div class="form-group">
+        <label>Năm trồng</label>
+        <input type="text" id="newLotPlantYear" placeholder="VD: 2015" />
+      </div>
+      <div class="form-group">
+        <label>Diện tích (ha)</label>
+        <input type="text" id="newLotArea" placeholder="VD: 3.80" />
+      </div>
+      <div class="form-group">
+        <label>Giống cây</label>
+        <input type="text" id="newLotClone" placeholder="VD: RRIV 209" />
+      </div>
+    </div>
+    <div class="form-group">
+      <label>Ghi chú</label>
+      <input type="text" id="newLotNote" placeholder="Trạm giao nhận mủ..." />
+    </div>
+    <div class="modal-footer">
+      <button type="button" class="btn btn-outline" onclick="closeAddModal()">Hủy</button>
+      <button type="button" class="btn btn-primary" onclick="confirmAddLot()">Thêm vào sơ đồ</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  const STORAGE_KEY = 'tvluu_sodo_gps_2026_v4';
+  const DEFAULT_LOTS = [{"id": "73A • TL183 (9 ha)", "lotName": "73A", "lotCode": "TL183", "group": "Cụm 7x", "station": "", "lat": "", "lng": "", "note": "", "updatedAt": "", "plantYear": "2004", "area": "9", "clone": "RRIV2"}, {"id": "73B • TL184 (2.17 ha)", "lotName": "73B", "lotCode": "TL184", "group": "Cụm 7x", "station": "", "lat": "", "lng": "", "note": "", "updatedAt": "", "plantYear": "2004", "area": "2.17", "clone": "PB260"}, {"id": "73C • TL185 (2.21 ha)", "lotName": "73C", "lotCode": "TL185", "group": "Cụm 7x", "station": "", "lat": "", "lng": "", "note": "", "updatedAt": "", "plantYear": "2004", "area": "2.21", "clone": "PB260"}, {"id": "73D • TL186 (11.82 ha)", "lotName": "73D", "lotCode": "TL186", "group": "Cụm 7x", "station": "", "lat": "", "lng": "", "note": "", "updatedAt": "", "plantYear": "2004", "area": "11.82", "clone": "PB260"}, {"id": "72A", "lotName": "72A", "lotCode": "TL187", "group": "Cụm 7x", "station": "", "lat": "", "lng": "", "note": "KH tạm giao 2026", "updatedAt": "", "plantYear": "2004", "area": "15.36", "clone": "RRIV2"}, {"id": "72B", "lotName": "72B", "lotCode": "TL188", "group": "Cụm 7x", "station": "", "lat": "", "lng": "", "note": "KH tạm giao 2026", "updatedAt": "", "plantYear": "2004", "area": "8.51", "clone": "RRIV2"}, {"id": "72C • TL189 (7.59 ha)", "lotName": "72C", "lotCode": "TL189", "group": "Cụm 7x", "station": "", "lat": "", "lng": "", "note": "KH tạm giao 2026", "updatedAt": "", "plantYear": "2004", "area": "7.59", "clone": "RRIV2"}, {"id": "72D • TL190 (14.1 ha)", "lotName": "72D", "lotCode": "TL190", "group": "Cụm 7x", "station": "", "lat": "", "lng": "", "note": "KH tạm giao 2026", "updatedAt": "", "plantYear": "2004", "area": "14.1", "clone": "RRIV2"}, {"id": "61 • TL182 (9.03 ha)", "lotName": "61", "lotCode": "TL182", "group": "Cụm 6x", "station": "", "lat": "", "lng": "", "note": "", "updatedAt": "", "plantYear": "2004", "area": "9.03", "clone": "PB260"}, {"id": "77Bis", "lotName": "77Bis", "lotCode": "TL195", "group": "Cụm 7x", "station": "", "lat": "", "lng": "", "note": "", "updatedAt": "", "plantYear": "2005", "area": "4.12", "clone": "PB260"}, {"id": "52", "lotName": "52", "lotCode": "TL181", "group": "Cụm 5x", "station": "", "lat": "", "lng": "", "note": "", "updatedAt": "", "plantYear": "2006", "area": "5.26", "clone": "PB260"}, {"id": "24C", "lotName": "24C", "lotCode": "TL238", "group": "Cụm 2x", "station": "", "lat": "", "lng": "", "note": "", "updatedAt": "", "plantYear": "2008", "area": "26.29", "clone": "PB260"}, {"id": "51D • TL276 (3.27 ha)", "lotName": "51D", "lotCode": "TL276", "group": "Cụm 5x", "station": "", "lat": "", "lng": "", "note": "KH tạm giao 2026", "updatedAt": "", "plantYear": "2011", "area": "3.27", "clone": "RRIV117"}, {"id": "51E", "lotName": "51E", "lotCode": "TL283", "group": "Cụm 5x", "station": "", "lat": "", "lng": "", "note": "KH tạm giao 2026", "updatedAt": "", "plantYear": "2011", "area": "2.12", "clone": "RRIV124"}, {"id": "51VN", "lotName": "51VN", "lotCode": "TL305", "group": "Cụm 5x", "station": "", "lat": "", "lng": "", "note": "", "updatedAt": "", "plantYear": "2012", "area": "1.39", "clone": "POLY"}, {"id": "84D • TL285 (9.91 ha)", "lotName": "84D", "lotCode": "TL285", "group": "Cụm 8x", "station": "", "lat": "", "lng": "", "note": "", "updatedAt": "", "plantYear": "2012", "area": "9.91", "clone": "RRIV117"}, {"id": "25bis", "lotName": "25bis", "lotCode": "TL302", "group": "Cụm 2x", "station": "", "lat": "", "lng": "", "note": "", "updatedAt": "", "plantYear": "2013", "area": "27.07", "clone": "RRIV124"}, {"id": "35bis", "lotName": "35bis", "lotCode": "TL303", "group": "Cụm 3x", "station": "", "lat": "", "lng": "", "note": "", "updatedAt": "", "plantYear": "2013", "area": "20.38", "clone": "RRIV124"}, {"id": "41A", "lotName": "41A", "lotCode": "TL176", "group": "Cụm 4x", "station": "", "lat": "", "lng": "", "note": "", "updatedAt": "", "plantYear": "2003", "area": "23.94", "clone": "RRIV4"}, {"id": "41B", "lotName": "41B", "lotCode": "TL177", "group": "Cụm 4x", "station": "", "lat": "", "lng": "", "note": "", "updatedAt": "", "plantYear": "2003", "area": "23.23", "clone": "RRIV3"}, {"id": "41C", "lotName": "41C", "lotCode": "TL178", "group": "Cụm 4x", "station": "", "lat": "", "lng": "", "note": "", "updatedAt": "", "plantYear": "2003", "area": "24.24", "clone": "RRIV2"}, {"id": "66D", "lotName": "66D", "lotCode": "TL271", "group": "Cụm 6x", "station": "", "lat": "", "lng": "", "note": "", "updatedAt": "", "plantYear": "2010", "area": "23.47", "clone": "RRIV115"}, {"id": "18A", "lotName": "18A", "lotCode": "TL261", "group": "Cụm 1x", "station": "", "lat": "", "lng": "", "note": "", "updatedAt": "", "plantYear": "2010", "area": "23.86", "clone": "RRIV1"}, {"id": "18B", "lotName": "18B", "lotCode": "TL262", "group": "Cụm 1x", "station": "", "lat": "", "lng": "", "note": "", "updatedAt": "", "plantYear": "2010", "area": "8.99", "clone": "RRIV1"}, {"id": "18BIS", "lotName": "18BIS", "lotCode": "TL264", "group": "Cụm 1x", "station": "", "lat": "", "lng": "", "note": "", "updatedAt": "", "plantYear": "2010", "area": "8.62", "clone": "RRIV114"}, {"id": "82B", "lotName": "82B", "lotCode": "TL269", "group": "Cụm 8x", "station": "", "lat": "", "lng": "", "note": "", "updatedAt": "", "plantYear": "2010", "area": "17.47", "clone": "RRIV1"}, {"id": "82A • TL268 (12.53 ha)", "lotName": "82A", "lotCode": "TL268", "group": "Cụm 8x", "station": "", "lat": "", "lng": "", "note": "KH tạm giao 2026", "updatedAt": "", "plantYear": "2010", "area": "12.53", "clone": "RRIV1"}, {"id": "82D • TL270 (24.59 ha)", "lotName": "82D", "lotCode": "TL270", "group": "Cụm 8x", "station": "", "lat": "", "lng": "", "note": "", "updatedAt": "", "plantYear": "2010", "area": "24.59", "clone": "IRIca130"}, {"id": "18C", "lotName": "18C", "lotCode": "TL263", "group": "Cụm 1x", "station": "", "lat": "", "lng": "", "note": "", "updatedAt": "", "plantYear": "2010", "area": "26.25", "clone": "RRIV124"}, {"id": "83A", "lotName": "83A", "lotCode": "TL228", "group": "Cụm 8x", "station": "", "lat": "", "lng": "", "note": "", "updatedAt": "", "plantYear": "2007", "area": "21.21", "clone": "PB260"}, {"id": "35A", "lotName": "35A", "lotCode": "TL265", "group": "Cụm 3x", "station": "", "lat": "", "lng": "", "note": "", "updatedAt": "", "plantYear": "2010", "area": "24.09", "clone": "RRIV114"}, {"id": "35B", "lotName": "35B", "lotCode": "TL266", "group": "Cụm 3x", "station": "", "lat": "", "lng": "", "note": "", "updatedAt": "", "plantYear": "2010", "area": "23.75", "clone": "RRIV1"}, {"id": "35C", "lotName": "35C", "lotCode": "TL267", "group": "Cụm 3x", "station": "", "lat": "", "lng": "", "note": "", "updatedAt": "", "plantYear": "2010", "area": "11.91", "clone": "RRIV1"}, {"id": "33A", "lotName": "33A", "lotCode": "TL201", "group": "Cụm 3x", "station": "", "lat": "", "lng": "", "note": "", "updatedAt": "", "plantYear": "2006", "area": "23.36", "clone": "RRIV4"}, {"id": "33C", "lotName": "33C", "lotCode": "TL203", "group": "Cụm 3x", "station": "", "lat": "", "lng": "", "note": "", "updatedAt": "", "plantYear": "2006", "area": "19.9", "clone": "RRIV4"}, {"id": "24B", "lotName": "24B", "lotCode": "TL237", "group": "Cụm 2x", "station": "", "lat": "", "lng": "", "note": "", "updatedAt": "", "plantYear": "2008", "area": "14.4", "clone": "RRIV3"}, {"id": "24D", "lotName": "24D", "lotCode": "TL239", "group": "Cụm 2x", "station": "", "lat": "", "lng": "", "note": "", "updatedAt": "", "plantYear": "2008", "area": "8.72", "clone": "RRIV3"}, {"id": "83C", "lotName": "83C", "lotCode": "TL230", "group": "Cụm 8x", "station": "", "lat": "", "lng": "", "note": "", "updatedAt": "", "plantYear": "2007", "area": "23.74", "clone": "RRIV3"}, {"id": "73A • TL226 (5.38 ha)", "lotName": "73A", "lotCode": "TL226", "group": "Cụm 7x", "station": "", "lat": "", "lng": "", "note": "", "updatedAt": "", "plantYear": "2007", "area": "5.38", "clone": "RRIV2"}, {"id": "73C • TL227 (3.47 ha)", "lotName": "73C", "lotCode": "TL227", "group": "Cụm 7x", "station": "", "lat": "", "lng": "", "note": "", "updatedAt": "", "plantYear": "2007", "area": "3.47", "clone": "RRIV2"}, {"id": "91", "lotName": "91", "lotCode": "TL242", "group": "Cụm 9x", "station": "", "lat": "", "lng": "", "note": "", "updatedAt": "", "plantYear": "2008", "area": "33.07", "clone": "PB255+260"}, {"id": "92A", "lotName": "92A", "lotCode": "TL243", "group": "Cụm 9x", "station": "", "lat": "", "lng": "", "note": "", "updatedAt": "", "plantYear": "2008", "area": "16.6", "clone": "PB260"}, {"id": "92B", "lotName": "92B", "lotCode": "TL243", "group": "Cụm 9x", "station": "", "lat": "", "lng": "", "note": "", "updatedAt": "", "plantYear": "2008", "area": "13.68", "clone": "PB260"}, {"id": "92D", "lotName": "92D", "lotCode": "TL243", "group": "Cụm 9x", "station": "", "lat": "", "lng": "", "note": "", "updatedAt": "", "plantYear": "2008", "area": "7.39", "clone": "PB260"}, {"id": "93", "lotName": "93", "lotCode": "TL244", "group": "Cụm 9x", "station": "", "lat": "", "lng": "", "note": "", "updatedAt": "", "plantYear": "2008", "area": "6.17", "clone": "PB255"}, {"id": "51A", "lotName": "51A", "lotCode": "TL240", "group": "Cụm 5x", "station": "", "lat": "", "lng": "", "note": "KH tạm giao 2026", "updatedAt": "", "plantYear": "2008", "area": "2.4", "clone": "RRIV4"}, {"id": "51B", "lotName": "51B", "lotCode": "TL240", "group": "Cụm 5x", "station": "", "lat": "", "lng": "", "note": "KH tạm giao 2026", "updatedAt": "", "plantYear": "2008", "area": "19.05", "clone": "RRIV4"}, {"id": "51D • TL240 (5.67 ha)", "lotName": "51D", "lotCode": "TL240", "group": "Cụm 5x", "station": "", "lat": "", "lng": "", "note": "KH tạm giao 2026", "updatedAt": "", "plantYear": "2008", "area": "5.67", "clone": "RRIV4"}, {"id": "23A", "lotName": "23A", "lotCode": "TL232", "group": "Cụm 2x", "station": "", "lat": "", "lng": "", "note": "", "updatedAt": "", "plantYear": "2008", "area": "32.78", "clone": "RRIV4"}, {"id": "23B", "lotName": "23B", "lotCode": "TL233", "group": "Cụm 2x", "station": "", "lat": "", "lng": "", "note": "", "updatedAt": "", "plantYear": "2008", "area": "20.68", "clone": "RRIV3"}, {"id": "23C", "lotName": "23C", "lotCode": "TL234", "group": "Cụm 2x", "station": "", "lat": "", "lng": "", "note": "", "updatedAt": "", "plantYear": "2008", "area": "15.4", "clone": "RRIV3"}, {"id": "23D", "lotName": "23D", "lotCode": "TL235", "group": "Cụm 2x", "station": "", "lat": "", "lng": "", "note": "", "updatedAt": "", "plantYear": "2008", "area": "15.33", "clone": "RRIV 1"}, {"id": "24A", "lotName": "24A", "lotCode": "TL236", "group": "Cụm 2x", "station": "", "lat": "", "lng": "", "note": "", "updatedAt": "", "plantYear": "2008", "area": "9.16", "clone": "RRIV 1"}, {"id": "25D", "lotName": "25D", "lotCode": "TL252", "group": "Cụm 2x", "station": "", "lat": "", "lng": "", "note": "", "updatedAt": "", "plantYear": "2009", "area": "19.68", "clone": "RRIV 1"}, {"id": "25A", "lotName": "25A", "lotCode": "TL249", "group": "Cụm 2x", "station": "", "lat": "", "lng": "", "note": "", "updatedAt": "", "plantYear": "2009", "area": "21.67", "clone": "RRIV1"}, {"id": "86", "lotName": "86", "lotCode": "TL258", "group": "Cụm 8x", "station": "", "lat": "", "lng": "", "note": "", "updatedAt": "", "plantYear": "2009", "area": "2.79", "clone": "RIC121"}, {"id": "90A", "lotName": "90A", "lotCode": "TL254", "group": "Cụm 9x", "station": "", "lat": "", "lng": "", "note": "", "updatedAt": "", "plantYear": "2009", "area": "10.88", "clone": "RIC121"}, {"id": "90B", "lotName": "90B", "lotCode": "TL255", "group": "Cụm 9x", "station": "", "lat": "", "lng": "", "note": "", "updatedAt": "", "plantYear": "2009", "area": "23.6", "clone": "RRIV3"}, {"id": "90C", "lotName": "90C", "lotCode": "TL256", "group": "Cụm 9x", "station": "", "lat": "", "lng": "", "note": "", "updatedAt": "", "plantYear": "2009", "area": "6.44", "clone": "PB255"}, {"id": "90D", "lotName": "90D", "lotCode": "TL257", "group": "Cụm 9x", "station": "", "lat": "", "lng": "", "note": "", "updatedAt": "", "plantYear": "2009", "area": "24.91", "clone": "PB260"}, {"id": "20A", "lotName": "20A", "lotCode": "TL245", "group": "Cụm 2x", "station": "", "lat": "", "lng": "", "note": "", "updatedAt": "", "plantYear": "2009", "area": "14", "clone": "RRIV3"}, {"id": "20B", "lotName": "20B", "lotCode": "TL246", "group": "Cụm 2x", "station": "", "lat": "", "lng": "", "note": "", "updatedAt": "", "plantYear": "2009", "area": "23.93", "clone": "RRIV3"}, {"id": "20C", "lotName": "20C", "lotCode": "TL247", "group": "Cụm 2x", "station": "", "lat": "", "lng": "", "note": "", "updatedAt": "", "plantYear": "2009", "area": "25.65", "clone": "R1+R3"}, {"id": "20D", "lotName": "20D", "lotCode": "TL248", "group": "Cụm 2x", "station": "", "lat": "", "lng": "", "note": "", "updatedAt": "", "plantYear": "2009", "area": "24.82", "clone": "RRIV3"}, {"id": "51 • TL260 (2.16 ha)", "lotName": "51", "lotCode": "TL260", "group": "Cụm 5x", "station": "", "lat": "", "lng": "", "note": "", "updatedAt": "", "plantYear": "2009", "area": "2.16", "clone": "PB255"}, {"id": "25B", "lotName": "25B", "lotCode": "TL250", "group": "Cụm 2x", "station": "", "lat": "", "lng": "", "note": "", "updatedAt": "", "plantYear": "2009", "area": "18.75", "clone": "RRIV3"}, {"id": "22A", "lotName": "22A", "lotCode": "TL222", "group": "Cụm 2x", "station": "", "lat": "", "lng": "", "note": "", "updatedAt": "", "plantYear": "2007", "area": "26.33", "clone": "RRIV 1 + RRIV4"}, {"id": "22B • TL223 (16.23 ha)", "lotName": "22B", "lotCode": "TL223", "group": "Cụm 2x", "station": "", "lat": "", "lng": "", "note": "", "updatedAt": "", "plantYear": "2007", "area": "16.23", "clone": "RRIV1"}, {"id": "22C • TL224 (9.21 ha)", "lotName": "22C", "lotCode": "TL224", "group": "Cụm 2x", "station": "", "lat": "", "lng": "", "note": "", "updatedAt": "", "plantYear": "2007", "area": "9.21", "clone": "RRIV3"}, {"id": "19A", "lotName": "19A", "lotCode": "TL218", "group": "Cụm 1x", "station": "", "lat": "", "lng": "", "note": "", "updatedAt": "", "plantYear": "2007", "area": "22.51", "clone": "RRIV2"}, {"id": "19C", "lotName": "19C", "lotCode": "TL220", "group": "Cụm 1x", "station": "", "lat": "", "lng": "", "note": "", "updatedAt": "", "plantYear": "2007", "area": "19.46", "clone": "RRIV 3 + RRIV4"}, {"id": "22D • TL225 (3.5 ha)", "lotName": "22D", "lotCode": "TL225", "group": "Cụm 2x", "station": "", "lat": "", "lng": "", "note": "", "updatedAt": "", "plantYear": "2007", "area": "3.5", "clone": "RRIV2"}, {"id": "33D", "lotName": "33D", "lotCode": "TL204", "group": "Cụm 3x", "station": "", "lat": "", "lng": "", "note": "", "updatedAt": "", "plantYear": "2006", "area": "11.93", "clone": "RRIV4"}, {"id": "34A", "lotName": "34A", "lotCode": "TL205", "group": "Cụm 3x", "station": "", "lat": "", "lng": "", "note": "", "updatedAt": "", "plantYear": "2006", "area": "20.86", "clone": "RRIV4"}, {"id": "34C", "lotName": "34C", "lotCode": "TL207", "group": "Cụm 3x", "station": "", "lat": "", "lng": "", "note": "", "updatedAt": "", "plantYear": "2006", "area": "19.1", "clone": "RRIV3"}, {"id": "33B • TL202 (20.82 ha)", "lotName": "33B", "lotCode": "TL202", "group": "Cụm 3x", "station": "", "lat": "", "lng": "", "note": "", "updatedAt": "", "plantYear": "2006", "area": "20.82", "clone": "RRIV4"}, {"id": "33B • TL241 (1.19 ha)", "lotName": "33B", "lotCode": "TL241", "group": "Cụm 3x", "station": "", "lat": "", "lng": "", "note": "", "updatedAt": "", "plantYear": "2008", "area": "1.19", "clone": "RRIV4"}, {"id": "34D", "lotName": "34D", "lotCode": "TL208", "group": "Cụm 3x", "station": "", "lat": "", "lng": "", "note": "", "updatedAt": "", "plantYear": "2006", "area": "23.09", "clone": "PB 260+RRIV 4"}, {"id": "83B", "lotName": "83B", "lotCode": "TL229", "group": "Cụm 8x", "station": "", "lat": "", "lng": "", "note": "", "updatedAt": "", "plantYear": "2007", "area": "25.7", "clone": "RRIV4"}, {"id": "83D", "lotName": "83D", "lotCode": "TL231", "group": "Cụm 8x", "station": "", "lat": "", "lng": "", "note": "", "updatedAt": "", "plantYear": "2007", "area": "26.01", "clone": "RRIV4"}, {"id": "19B", "lotName": "19B", "lotCode": "TL219", "group": "Cụm 1x", "station": "", "lat": "", "lng": "", "note": "", "updatedAt": "", "plantYear": "2007", "area": "25.09", "clone": "R1+R2"}, {"id": "19D", "lotName": "19D", "lotCode": "TL221", "group": "Cụm 1x", "station": "", "lat": "", "lng": "", "note": "", "updatedAt": "", "plantYear": "2007", "area": "20.33", "clone": "RRIV3"}, {"id": "51 • TL180 (15.5 ha)", "lotName": "51", "lotCode": "TL180", "group": "Cụm 5x", "station": "", "lat": "", "lng": "", "note": "", "updatedAt": "", "plantYear": "2004", "area": "15.5", "clone": "RRIV4"}, {"id": "66C", "lotName": "66C", "lotCode": "TL192", "group": "Cụm 6x", "station": "", "lat": "", "lng": "", "note": "", "updatedAt": "", "plantYear": "2005", "area": "24.26", "clone": "PB260"}, {"id": "66B", "lotName": "66B", "lotCode": "TL191", "group": "Cụm 6x", "station": "", "lat": "", "lng": "", "note": "", "updatedAt": "", "plantYear": "2005", "area": "17.73", "clone": "RRIV3"}, {"id": "53A", "lotName": "53A", "lotCode": "TL209", "group": "Cụm 5x", "station": "", "lat": "", "lng": "", "note": "", "updatedAt": "", "plantYear": "2006", "area": "15.53", "clone": "RRIV2"}, {"id": "53B", "lotName": "53B", "lotCode": "TL210", "group": "Cụm 5x", "station": "", "lat": "", "lng": "", "note": "", "updatedAt": "", "plantYear": "2006", "area": "12.26", "clone": "RRIV2"}, {"id": "53C", "lotName": "53C", "lotCode": "TL211", "group": "Cụm 5x", "station": "", "lat": "", "lng": "", "note": "", "updatedAt": "", "plantYear": "2006", "area": "22.88", "clone": "RRIV2"}, {"id": "53D", "lotName": "53D", "lotCode": "TL212", "group": "Cụm 5x", "station": "", "lat": "", "lng": "", "note": "", "updatedAt": "", "plantYear": "2006", "area": "6.28", "clone": "RRIV2"}, {"id": "54B • TL217 (0.53 ha)", "lotName": "54B", "lotCode": "TL217", "group": "Cụm 5x", "station": "", "lat": "", "lng": "", "note": "", "updatedAt": "", "plantYear": "2007", "area": "0.53", "clone": "RRIV3"}, {"id": "54B • TL214 (10.98 ha)", "lotName": "54B", "lotCode": "TL214", "group": "Cụm 5x", "station": "", "lat": "", "lng": "", "note": "", "updatedAt": "", "plantYear": "2006", "area": "10.98", "clone": "RRIV2"}, {"id": "54D", "lotName": "54D", "lotCode": "TL216", "group": "Cụm 5x", "station": "", "lat": "", "lng": "", "note": "", "updatedAt": "", "plantYear": "2006", "area": "8.54", "clone": "RRIV4"}, {"id": "78 • TL196 (18.23 ha)", "lotName": "78", "lotCode": "TL196", "group": "Cụm 7x", "station": "", "lat": "", "lng": "", "note": "", "updatedAt": "", "plantYear": "2005", "area": "18.23", "clone": "RRIV4"}, {"id": "54A • TL213 (1.55 ha)", "lotName": "54A", "lotCode": "TL213", "group": "Cụm 5x", "station": "", "lat": "", "lng": "", "note": "", "updatedAt": "", "plantYear": "2006", "area": "1.55", "clone": "RRIV2"}, {"id": "54C • TL215 (5.59 ha)", "lotName": "54C", "lotCode": "TL215", "group": "Cụm 5x", "station": "", "lat": "", "lng": "", "note": "", "updatedAt": "", "plantYear": "2006", "area": "5.59", "clone": "RRIV2"}, {"id": "8B", "lotName": "8B", "lotCode": "TL344", "group": "Cụm 1–10", "station": "", "lat": "", "lng": "", "note": "", "updatedAt": "", "plantYear": "2017", "area": "11.65", "clone": "RRIV 1"}, {"id": "9C", "lotName": "9C", "lotCode": "TL346", "group": "Cụm 1–10", "station": "", "lat": "", "lng": "", "note": "KH tạm giao 2026", "updatedAt": "", "plantYear": "2017", "area": "8.83", "clone": "PB 255"}, {"id": "70", "lotName": "70", "lotCode": "TL331", "group": "Cụm 7x", "station": "", "lat": "", "lng": "", "note": "", "updatedAt": "", "plantYear": "2016", "area": "24.8", "clone": "RRIV 124"}, {"id": "2A", "lotName": "2A", "lotCode": "TL336", "group": "Cụm 1–10", "station": "", "lat": "", "lng": "", "note": "", "updatedAt": "", "plantYear": "2016", "area": "16.67", "clone": "RRIV 124"}, {"id": "27", "lotName": "27", "lotCode": "TL325", "group": "Cụm 2x", "station": "", "lat": "", "lng": "", "note": "", "updatedAt": "", "plantYear": "2016", "area": "17.86", "clone": "RRIV 124"}, {"id": "35", "lotName": "35", "lotCode": "TL338", "group": "Cụm 3x", "station": "", "lat": "", "lng": "", "note": "", "updatedAt": "", "plantYear": "2017", "area": "8", "clone": "RRIV 124"}, {"id": "2D", "lotName": "2D", "lotCode": "TL340", "group": "Cụm 1–10", "station": "", "lat": "", "lng": "", "note": "", "updatedAt": "", "plantYear": "2017", "area": "24.81", "clone": "RRIV 1"}, {"id": "4C", "lotName": "4C", "lotCode": "TL341", "group": "Cụm 1–10", "station": "", "lat": "", "lng": "", "note": "", "updatedAt": "", "plantYear": "2017", "area": "15.36", "clone": "RRIV 124"}, {"id": "21A", "lotName": "21A", "lotCode": "TL277", "group": "Cụm 2x", "station": "", "lat": "", "lng": "", "note": "", "updatedAt": "", "plantYear": "2011", "area": "12.89", "clone": "RRIV1"}, {"id": "D4", "lotName": "D4", "lotCode": "TL279", "group": "Khu A/B/C/D", "station": "", "lat": "", "lng": "", "note": "", "updatedAt": "", "plantYear": "2011", "area": "34.84", "clone": "RRIV114"}, {"id": "D5", "lotName": "D5", "lotCode": "TL280", "group": "Khu A/B/C/D", "station": "", "lat": "", "lng": "", "note": "", "updatedAt": "", "plantYear": "2011", "area": "31.68", "clone": "RRIV115"}, {"id": "D6", "lotName": "D6", "lotCode": "TL281", "group": "Khu A/B/C/D", "station": "", "lat": "", "lng": "", "note": "", "updatedAt": "", "plantYear": "2011", "area": "35.77", "clone": "RRIV1"}, {"id": "D7", "lotName": "D7", "lotCode": "TL282", "group": "Khu A/B/C/D", "station": "", "lat": "", "lng": "", "note": "", "updatedAt": "", "plantYear": "2011", "area": "34.4", "clone": "RRIV1"}, {"id": "21E", "lotName": "21E", "lotCode": "TL288", "group": "Cụm 2x", "station": "", "lat": "", "lng": "", "note": "", "updatedAt": "", "plantYear": "2012", "area": "23.98", "clone": "RRIV115"}, {"id": "77C", "lotName": "77C", "lotCode": "TL284", "group": "Cụm 7x", "station": "", "lat": "", "lng": "", "note": "", "updatedAt": "", "plantYear": "2012", "area": "6.03", "clone": "RRIV106"}, {"id": "21B", "lotName": "21B", "lotCode": "TL286", "group": "Cụm 2x", "station": "", "lat": "", "lng": "", "note": "", "updatedAt": "", "plantYear": "2012", "area": "23.69", "clone": "RRIV1"}, {"id": "21D", "lotName": "21D", "lotCode": "TL287", "group": "Cụm 2x", "station": "", "lat": "", "lng": "", "note": "", "updatedAt": "", "plantYear": "2012", "area": "19.83", "clone": "RRIV1"}, {"id": "21K", "lotName": "21K", "lotCode": "TL289", "group": "Cụm 2x", "station": "", "lat": "", "lng": "", "note": "", "updatedAt": "", "plantYear": "2012", "area": "13.01", "clone": "RRIV115"}, {"id": "87A", "lotName": "87A", "lotCode": "TL290", "group": "Cụm 8x", "station": "", "lat": "", "lng": "", "note": "KH tạm giao 2026", "updatedAt": "", "plantYear": "2012", "area": "26.6", "clone": "PB260"}, {"id": "87C", "lotName": "87C", "lotCode": "TL292", "group": "Cụm 8x", "station": "", "lat": "", "lng": "", "note": "", "updatedAt": "", "plantYear": "2012", "area": "20.53", "clone": "PB255+PB260"}, {"id": "87D", "lotName": "87D", "lotCode": "TL293", "group": "Cụm 8x", "station": "", "lat": "", "lng": "", "note": "", "updatedAt": "", "plantYear": "2012", "area": "20.22", "clone": "RRIV112+LK101+LK203"}, {"id": "87E", "lotName": "87E", "lotCode": "TL294", "group": "Cụm 8x", "station": "", "lat": "", "lng": "", "note": "", "updatedAt": "", "plantYear": "2012", "area": "32.8", "clone": "RRIV114+LK203"}, {"id": "87G", "lotName": "87G", "lotCode": "TL295", "group": "Cụm 8x", "station": "", "lat": "", "lng": "", "note": "", "updatedAt": "", "plantYear": "2012", "area": "8.93", "clone": "PB255"}, {"id": "32A", "lotName": "32A", "lotCode": "TL296", "group": "Cụm 3x", "station": "", "lat": "", "lng": "", "note": "", "updatedAt": "", "plantYear": "2013", "area": "25.65", "clone": "PB260"}, {"id": "32B", "lotName": "32B", "lotCode": "TL297", "group": "Cụm 3x", "station": "", "lat": "", "lng": "", "note": "", "updatedAt": "", "plantYear": "2013", "area": "21.63", "clone": "RRIV114"}, {"id": "32C", "lotName": "32C", "lotCode": "TL298", "group": "Cụm 3x", "station": "", "lat": "", "lng": "", "note": "", "updatedAt": "", "plantYear": "2013", "area": "23.17", "clone": "PB255"}, {"id": "32D", "lotName": "32D", "lotCode": "TL299", "group": "Cụm 3x", "station": "", "lat": "", "lng": "", "note": "", "updatedAt": "", "plantYear": "2013", "area": "21.36", "clone": "RRIV114"}, {"id": "74B", "lotName": "74B", "lotCode": "TL300", "group": "Cụm 7x", "station": "", "lat": "", "lng": "", "note": "", "updatedAt": "", "plantYear": "2013", "area": "23.21", "clone": "RRIV5"}, {"id": "74D", "lotName": "74D", "lotCode": "TL301", "group": "Cụm 7x", "station": "", "lat": "", "lng": "", "note": "", "updatedAt": "", "plantYear": "2013", "area": "24.38", "clone": "RRIV114"}, {"id": "75B • TL309 (12.02 ha)", "lotName": "75B", "lotCode": "TL309", "group": "Cụm 7x", "station": "", "lat": "", "lng": "", "note": "", "updatedAt": "", "plantYear": "2014", "area": "12.02", "clone": "RRIV5"}, {"id": "76A • TL310 (12.89 ha)", "lotName": "76A", "lotCode": "TL310", "group": "Cụm 7x", "station": "", "lat": "", "lng": "", "note": "", "updatedAt": "", "plantYear": "2014", "area": "12.89", "clone": "RRIV5"}, {"id": "42A • TL306 (16.96 ha)", "lotName": "42A", "lotCode": "TL306", "group": "Cụm 4x", "station": "", "lat": "", "lng": "", "note": "", "updatedAt": "", "plantYear": "2014", "area": "16.96", "clone": "RRIV115"}, {"id": "42B", "lotName": "42B", "lotCode": "TL307", "group": "Cụm 4x", "station": "", "lat": "", "lng": "", "note": "", "updatedAt": "", "plantYear": "2014", "area": "23.04", "clone": "PB255+PB260"}, {"id": "42D • TL308 (5.38 ha)", "lotName": "42D", "lotCode": "TL308", "group": "Cụm 4x", "station": "", "lat": "", "lng": "", "note": "", "updatedAt": "", "plantYear": "2014", "area": "5.38", "clone": "PB260"}, {"id": "78 • TL311 (2.92 ha)", "lotName": "78", "lotCode": "TL311", "group": "Cụm 7x", "station": "", "lat": "", "lng": "", "note": "", "updatedAt": "", "plantYear": "2014", "area": "2.92", "clone": "PB255"}, {"id": "39", "lotName": "39", "lotCode": "TL316", "group": "Cụm 3x", "station": "", "lat": "", "lng": "", "note": "", "updatedAt": "", "plantYear": "2015", "area": "10.13", "clone": "IRIca130"}, {"id": "26", "lotName": "26", "lotCode": "TL312", "group": "Cụm 2x", "station": "", "lat": "", "lng": "", "note": "", "updatedAt": "", "plantYear": "2015", "area": "15.87", "clone": "PB260"}, {"id": "36", "lotName": "36", "lotCode": "TL313", "group": "Cụm 3x", "station": "", "lat": "", "lng": "", "note": "", "updatedAt": "", "plantYear": "2015", "area": "22.15", "clone": "RRIV1"}, {"id": "37", "lotName": "37", "lotCode": "TL314", "group": "Cụm 3x", "station": "", "lat": "", "lng": "", "note": "", "updatedAt": "", "plantYear": "2015", "area": "15.87", "clone": "RRIV5"}, {"id": "38", "lotName": "38", "lotCode": "TL315", "group": "Cụm 3x", "station": "", "lat": "", "lng": "", "note": "", "updatedAt": "", "plantYear": "2015", "area": "24.91", "clone": "RRIV124"}, {"id": "45", "lotName": "45", "lotCode": "TL317", "group": "Cụm 4x", "station": "", "lat": "", "lng": "", "note": "", "updatedAt": "", "plantYear": "2015", "area": "11.49", "clone": "PB255"}, {"id": "46", "lotName": "46", "lotCode": "TL318", "group": "Cụm 4x", "station": "", "lat": "", "lng": "", "note": "", "updatedAt": "", "plantYear": "2015", "area": "24.46", "clone": "RRIV124"}, {"id": "47", "lotName": "47", "lotCode": "TL319", "group": "Cụm 4x", "station": "", "lat": "", "lng": "", "note": "", "updatedAt": "", "plantYear": "2015", "area": "11.93", "clone": "PB255"}, {"id": "56", "lotName": "56", "lotCode": "TL320", "group": "Cụm 5x", "station": "", "lat": "", "lng": "", "note": "", "updatedAt": "", "plantYear": "2015", "area": "4.63", "clone": "PB255"}, {"id": "57", "lotName": "57", "lotCode": "TL321", "group": "Cụm 5x", "station": "", "lat": "", "lng": "", "note": "", "updatedAt": "", "plantYear": "2015", "area": "16.71", "clone": "PB255"}, {"id": "78 • TL322 (24.44 ha)", "lotName": "78", "lotCode": "TL322", "group": "Cụm 7x", "station": "", "lat": "", "lng": "", "note": "", "updatedAt": "", "plantYear": "2015", "area": "24.44", "clone": "RRIV124"}, {"id": "45BIS", "lotName": "45BIS", "lotCode": "TL323", "group": "Cụm 4x", "station": "", "lat": "", "lng": "", "note": "", "updatedAt": "", "plantYear": "2015", "area": "2.18", "clone": "PB255"}, {"id": "46BIS", "lotName": "46BIS", "lotCode": "TL324", "group": "Cụm 4x", "station": "", "lat": "", "lng": "", "note": "", "updatedAt": "", "plantYear": "2015", "area": "6.22", "clone": "RRIV124"}, {"id": "55", "lotName": "55", "lotCode": "TL326", "group": "Cụm 5x", "station": "", "lat": "", "lng": "", "note": "", "updatedAt": "", "plantYear": "2016", "area": "23.33", "clone": "RRIV 1"}, {"id": "58", "lotName": "58", "lotCode": "TL327", "group": "Cụm 5x", "station": "", "lat": "", "lng": "", "note": "", "updatedAt": "", "plantYear": "2016", "area": "25.22", "clone": "RRIV 124"}, {"id": "68", "lotName": "68", "lotCode": "TL329", "group": "Cụm 6x", "station": "", "lat": "", "lng": "", "note": "", "updatedAt": "", "plantYear": "2016", "area": "23.8", "clone": "RRIV 124"}, {"id": "69", "lotName": "69", "lotCode": "TL330", "group": "Cụm 6x", "station": "", "lat": "", "lng": "", "note": "", "updatedAt": "", "plantYear": "2016", "area": "20.94", "clone": "RRIV115"}, {"id": "79", "lotName": "79", "lotCode": "TL332", "group": "Cụm 7x", "station": "", "lat": "", "lng": "", "note": "", "updatedAt": "", "plantYear": "2016", "area": "16.21", "clone": "RRIV 1"}, {"id": "99", "lotName": "99", "lotCode": "TL334", "group": "Cụm 9x", "station": "", "lat": "", "lng": "", "note": "", "updatedAt": "", "plantYear": "2016", "area": "9.05", "clone": "RRIV 115"}, {"id": "80", "lotName": "80", "lotCode": "TL333", "group": "Cụm 8x", "station": "", "lat": "", "lng": "", "note": "", "updatedAt": "", "plantYear": "2016", "area": "27.46", "clone": "RRIV115+RrIV,124+RRIV117+PB255"}, {"id": "1A", "lotName": "1A", "lotCode": "TL335", "group": "Cụm 1–10", "station": "", "lat": "", "lng": "", "note": "Đề nghị bổ sung KH 2026", "updatedAt": "", "plantYear": "2016", "area": "10.79", "clone": "RRIV 115"}, {"id": "24", "lotName": "24", "lotCode": "TL337", "group": "Cụm 2x", "station": "", "lat": "", "lng": "", "note": "", "updatedAt": "", "plantYear": "2017", "area": "13.78", "clone": "RRIV 1"}, {"id": "10B", "lotName": "10B", "lotCode": "TL347", "group": "Cụm 1x", "station": "", "lat": "", "lng": "", "note": "", "updatedAt": "", "plantYear": "2017", "area": "6.66", "clone": "PB 255"}, {"id": "5C", "lotName": "5C", "lotCode": "TL342", "group": "Cụm 1–10", "station": "", "lat": "", "lng": "", "note": "", "updatedAt": "", "plantYear": "2017", "area": "8.68", "clone": "RRIV 124"}, {"id": "97", "lotName": "97", "lotCode": "TL348", "group": "Cụm 9x", "station": "", "lat": "", "lng": "", "note": "", "updatedAt": "", "plantYear": "2018", "area": "22.76", "clone": "RRIV 1"}, {"id": "3B", "lotName": "3B", "lotCode": "TL352", "group": "Cụm 1–10", "station": "", "lat": "", "lng": "", "note": "KH tạm giao 2026", "updatedAt": "", "plantYear": "2018", "area": "23.2", "clone": "RRIV 109,RRIV 117,RRIV 205"}, {"id": "7C", "lotName": "7C", "lotCode": "TL358", "group": "Cụm 1–10", "station": "", "lat": "", "lng": "", "note": "", "updatedAt": "", "plantYear": "2018", "area": "29.72", "clone": "RRIV 1,RRIV 114"}, {"id": "59", "lotName": "59", "lotCode": "TL328", "group": "Cụm 5x", "station": "", "lat": "", "lng": "", "note": "", "updatedAt": "", "plantYear": "2016", "area": "6.84", "clone": "RRIV 124"}, {"id": "61 • TL339 (18 ha)", "lotName": "61", "lotCode": "TL339", "group": "Cụm 6x", "station": "", "lat": "", "lng": "", "note": "", "updatedAt": "", "plantYear": "2017", "area": "18", "clone": "RRIV 124"}, {"id": "7B", "lotName": "7B", "lotCode": "TL343", "group": "Cụm 1–10", "station": "", "lat": "", "lng": "", "note": "", "updatedAt": "", "plantYear": "2017", "area": "8.57", "clone": "RRIV 124"}, {"id": "9B", "lotName": "9B", "lotCode": "TL345", "group": "Cụm 1–10", "station": "", "lat": "", "lng": "", "note": "", "updatedAt": "", "plantYear": "2017", "area": "1.8", "clone": "PB 255"}, {"id": "6B", "lotName": "6B", "lotCode": "TL355", "group": "Cụm 1–10", "station": "", "lat": "", "lng": "", "note": "", "updatedAt": "", "plantYear": "2018", "area": "20.9", "clone": "RRIV 1"}, {"id": "21C", "lotName": "21C", "lotCode": "TL278", "group": "Cụm 2x", "station": "", "lat": "", "lng": "", "note": "", "updatedAt": "", "plantYear": "2011", "area": "24.96", "clone": "IRCA30+R117"}, {"id": "87B", "lotName": "87B", "lotCode": "TL291", "group": "Cụm 8x", "station": "", "lat": "", "lng": "", "note": "", "updatedAt": "", "plantYear": "2012", "area": "2.23", "clone": "LK101"}, {"id": "77 • TL194 (4.41 ha)", "lotName": "77", "lotCode": "TL194", "group": "Cụm 7x", "station": "", "lat": "", "lng": "", "note": "", "updatedAt": "", "plantYear": "2005", "area": "4.41", "clone": "PB255"}, {"id": "77 • TL259 (0.78 ha)", "lotName": "77", "lotCode": "TL259", "group": "Cụm 7x", "station": "", "lat": "", "lng": "", "note": "", "updatedAt": "", "plantYear": "2009", "area": "0.78", "clone": "PB255"}, {"id": "34B", "lotName": "34B", "lotCode": "TL206", "group": "Cụm 3x", "station": "", "lat": "", "lng": "", "note": "", "updatedAt": "", "plantYear": "2006", "area": "19.4", "clone": "RRIV4+RRIC"}, {"id": "40B", "lotName": "40B", "lotCode": "TL-DT181", "group": "Cụm 4x", "station": "", "lat": "", "lng": "", "note": "KH tạm giao 2026", "updatedAt": "", "plantYear": "2008", "area": "23.54", "clone": "TNG"}, {"id": "40D", "lotName": "40D", "lotCode": "TL-DT182", "group": "Cụm 4x", "station": "", "lat": "", "lng": "", "note": "KH tạm giao 2026", "updatedAt": "", "plantYear": "2008", "area": "22.85", "clone": "PB255"}, {"id": "40A", "lotName": "40A", "lotCode": "TL-DT151", "group": "Cụm 4x", "station": "", "lat": "", "lng": "", "note": "KH tạm giao 2026", "updatedAt": "", "plantYear": "2006", "area": "23.91", "clone": "RRIV4"}, {"id": "40C", "lotName": "40C", "lotCode": "TL-DT152", "group": "Cụm 4x", "station": "", "lat": "", "lng": "", "note": "KH tạm giao 2026", "updatedAt": "", "plantYear": "2006", "area": "23.3", "clone": "RRIV4"}, {"id": "41D", "lotName": "41D", "lotCode": "TL179", "group": "Cụm 4x", "station": "", "lat": "", "lng": "", "note": "", "updatedAt": "", "plantYear": "2003", "area": "23.41", "clone": "PB260"}, {"id": "31A", "lotName": "31A", "lotCode": "TL-DT222", "group": "Cụm 3x", "station": "", "lat": "", "lng": "", "note": "KH tạm giao 2026", "updatedAt": "", "plantYear": "2011", "area": "23.14", "clone": "PB260"}, {"id": "31B", "lotName": "31B", "lotCode": "TL-DT223", "group": "Cụm 3x", "station": "", "lat": "", "lng": "", "note": "KH tạm giao 2026", "updatedAt": "", "plantYear": "2011", "area": "25.42", "clone": "RRIV115"}, {"id": "31C", "lotName": "31C", "lotCode": "TL-DT224", "group": "Cụm 3x", "station": "", "lat": "", "lng": "", "note": "KH tạm giao 2026", "updatedAt": "", "plantYear": "2011", "area": "25.71", "clone": "RRIV124"}, {"id": "31D", "lotName": "31D", "lotCode": "TL-DT225", "group": "Cụm 3x", "station": "", "lat": "", "lng": "", "note": "KH tạm giao 2026", "updatedAt": "", "plantYear": "2011", "area": "23.56", "clone": "PB260"}, {"id": "1C", "lotName": "1C", "lotCode": "1.03DT.TV.223", "group": "Cụm 1–10", "station": "", "lat": "", "lng": "", "note": "", "updatedAt": "", "plantYear": "2018", "area": "10.11", "clone": "RRIV 124"}, {"id": "98", "lotName": "98", "lotCode": "1.03DT.TV.225", "group": "Cụm 9x", "station": "", "lat": "", "lng": "", "note": "", "updatedAt": "", "plantYear": "2018", "area": "22.68", "clone": "RRIV 124"}, {"id": "6C", "lotName": "6C", "lotCode": "1.03DT.TV.228", "group": "Cụm 1–10", "station": "", "lat": "", "lng": "", "note": "", "updatedAt": "", "plantYear": "2018", "area": "24.07", "clone": "RRIV 1"}, {"id": "1D", "lotName": "1D", "lotCode": "1.03DT.TV.229", "group": "Cụm 1–10", "station": "", "lat": "", "lng": "", "note": "", "updatedAt": "", "plantYear": "2018", "area": "4.79", "clone": "RRIV 1"}, {"id": "2B", "lotName": "2B", "lotCode": "1.03DT.TV.230", "group": "Cụm 1–10", "station": "", "lat": "", "lng": "", "note": "", "updatedAt": "", "plantYear": "2018", "area": "21.8", "clone": "RRIV 124"}, {"id": "1B", "lotName": "1B", "lotCode": "1.03DT.TV.232", "group": "Cụm 1–10", "station": "", "lat": "", "lng": "", "note": "", "updatedAt": "", "plantYear": "2018", "area": "23.34", "clone": "RRIV 124"}, {"id": "4B", "lotName": "4B", "lotCode": "1.03DT.TV.233", "group": "Cụm 1–10", "station": "", "lat": "", "lng": "", "note": "KH tạm giao 2026", "updatedAt": "", "plantYear": "2018", "area": "18.24", "clone": "RRIV 124"}, {"id": "5B", "lotName": "5B", "lotCode": "1.03DT.TV.234", "group": "Cụm 1–10", "station": "", "lat": "", "lng": "", "note": "", "updatedAt": "", "plantYear": "2018", "area": "23.25", "clone": "RRIV 124"}, {"id": "54A • 1.03DT.TV.19.235 (23.06 ha)", "lotName": "54A", "lotCode": "1.03DT.TV.19.235", "group": "Cụm 5x", "station": "", "lat": "", "lng": "", "note": "", "updatedAt": "", "plantYear": "2019", "area": "23.06", "clone": "RRIV1"}, {"id": "54C • 1.03DT.TV.19.236 (15.68 ha)", "lotName": "54C", "lotCode": "1.03DT.TV.19.236", "group": "Cụm 5x", "station": "", "lat": "", "lng": "", "note": "", "updatedAt": "", "plantYear": "2019", "area": "15.68", "clone": "RRIV1"}, {"id": "65A", "lotName": "65A", "lotCode": "1.03DT.TV.19.237", "group": "Cụm 6x", "station": "", "lat": "", "lng": "", "note": "", "updatedAt": "", "plantYear": "2019", "area": "25.3", "clone": "RRIV1, 301,302"}, {"id": "65C", "lotName": "65C", "lotCode": "1.03DT.TV.19.238", "group": "Cụm 6x", "station": "", "lat": "", "lng": "", "note": "", "updatedAt": "", "plantYear": "2019", "area": "23.3", "clone": "RRIV114"}, {"id": "65D", "lotName": "65D", "lotCode": "1.03DT.TV.19.239", "group": "Cụm 6x", "station": "", "lat": "", "lng": "", "note": "", "updatedAt": "", "plantYear": "2019", "area": "23.3", "clone": "RRIV209, 301,302"}, {"id": "66", "lotName": "66", "lotCode": "1.03DT.TV.19.240", "group": "Cụm 6x", "station": "", "lat": "", "lng": "", "note": "", "updatedAt": "", "plantYear": "2019", "area": "18.57", "clone": "RRIV114"}, {"id": "77B", "lotName": "77B", "lotCode": "1.03DT.TV.19.241", "group": "Cụm 7x", "station": "", "lat": "", "lng": "", "note": "", "updatedAt": "", "plantYear": "2019", "area": "18.2", "clone": "RRIV115"}, {"id": "77D", "lotName": "77D", "lotCode": "1.03DT.TV.19.242", "group": "Cụm 7x", "station": "", "lat": "", "lng": "", "note": "", "updatedAt": "", "plantYear": "2019", "area": "12.94", "clone": "RRIV1"}, {"id": "92", "lotName": "92", "lotCode": "1.03DT.TV.207", "group": "Cụm 9x", "station": "", "lat": "", "lng": "", "note": "", "updatedAt": "", "plantYear": "2020", "area": "6.9", "clone": "RRIV206"}, {"id": "64A", "lotName": "64A", "lotCode": "1.03DT.TV.20.243", "group": "Cụm 6x", "station": "", "lat": "", "lng": "", "note": "", "updatedAt": "", "plantYear": "2020", "area": "23.85", "clone": "RRIV103"}, {"id": "64B", "lotName": "64B", "lotCode": "1.03DT.TV.20.244", "group": "Cụm 6x", "station": "", "lat": "", "lng": "", "note": "", "updatedAt": "", "plantYear": "2020", "area": "23.95", "clone": "RRIV1"}, {"id": "64C", "lotName": "64C", "lotCode": "1.03DT.TV.20.245", "group": "Cụm 6x", "station": "", "lat": "", "lng": "", "note": "", "updatedAt": "", "plantYear": "2020", "area": "2.5", "clone": "RRIV114"}, {"id": "64D", "lotName": "64D", "lotCode": "1.03DT.TV.20.246", "group": "Cụm 6x", "station": "", "lat": "", "lng": "", "note": "", "updatedAt": "", "plantYear": "2020", "area": "25", "clone": "RRIV206-RRIV103"}, {"id": "75A", "lotName": "75A", "lotCode": "1.03DT.TV.20.248", "group": "Cụm 7x", "station": "", "lat": "", "lng": "", "note": "", "updatedAt": "", "plantYear": "2020", "area": "24.22", "clone": "RRIV120-RRIV103"}, {"id": "75B • 1.03DT.TV.20.249 (11.79 ha)", "lotName": "75B", "lotCode": "1.03DT.TV.20.249", "group": "Cụm 7x", "station": "", "lat": "", "lng": "", "note": "", "updatedAt": "", "plantYear": "2020", "area": "11.79", "clone": "RRIV1"}, {"id": "75C", "lotName": "75C", "lotCode": "1.03DT.TV.20.250", "group": "Cụm 7x", "station": "", "lat": "", "lng": "", "note": "", "updatedAt": "", "plantYear": "2020", "area": "24.37", "clone": "RRIV114-RO25/298"}, {"id": "75D", "lotName": "75D", "lotCode": "1.03DT.TV.20.251", "group": "Cụm 7x", "station": "", "lat": "", "lng": "", "note": "", "updatedAt": "", "plantYear": "2020", "area": "23.22", "clone": "RRIV103-RO25/298,RO25/254,RO20/100,RRIV302,RRIV120"}, {"id": "65B", "lotName": "65B", "lotCode": "1.03DT.TV.20.247", "group": "Cụm 6x", "station": "", "lat": "", "lng": "", "note": "", "updatedAt": "", "plantYear": "2020", "area": "24.54", "clone": "RRIV1-RO25/254"}, {"id": "76B", "lotName": "76B", "lotCode": "1.03DT.TV.20.253", "group": "Cụm 7x", "station": "", "lat": "", "lng": "", "note": "", "updatedAt": "", "plantYear": "2020", "area": "24.9", "clone": "RRIV1-RRIV109"}, {"id": "76a • 1.03DT.TV.20.252 (11.65 ha)", "lotName": "76a", "lotCode": "1.03DT.TV.20.252", "group": "Cụm 7x", "station": "", "lat": "", "lng": "", "note": "", "updatedAt": "", "plantYear": "2020", "area": "11.65", "clone": "RRIV1"}, {"id": "82A • 1.03DT.TV.21.255 (5 ha)", "lotName": "82A", "lotCode": "1.03DT.TV.21.255", "group": "Cụm 8x", "station": "", "lat": "", "lng": "", "note": "KH tạm giao 2026", "updatedAt": "", "plantYear": "2021", "area": "5", "clone": "RRIV103"}, {"id": "82C", "lotName": "82C", "lotCode": "1.03DT.TV.21.256", "group": "Cụm 8x", "station": "", "lat": "", "lng": "", "note": "", "updatedAt": "", "plantYear": "2021", "area": "22.33", "clone": "RRIV1,103"}, {"id": "82D • 1.03DT.TV.21.257 (2.19 ha)", "lotName": "82D", "lotCode": "1.03DT.TV.21.257", "group": "Cụm 8x", "station": "", "lat": "", "lng": "", "note": "", "updatedAt": "", "plantYear": "2021", "area": "2.19", "clone": "RRIV 103"}, {"id": "95A", "lotName": "95A", "lotCode": "1.03DT.TV.22.260", "group": "Cụm 9x", "station": "", "lat": "", "lng": "", "note": "", "updatedAt": "", "plantYear": "2022", "area": "4.3", "clone": "RRIV103,114"}, {"id": "95B", "lotName": "95B", "lotCode": "1.03DT.TV.22.261", "group": "Cụm 9x", "station": "", "lat": "", "lng": "", "note": "", "updatedAt": "", "plantYear": "2022", "area": "24.3", "clone": "RRIV209,114"}, {"id": "95D", "lotName": "95D", "lotCode": "1.03DT.TV.22.262", "group": "Cụm 9x", "station": "", "lat": "", "lng": "", "note": "", "updatedAt": "", "plantYear": "2022", "area": "24.45", "clone": "RRIV114,115"}, {"id": "95Bis", "lotName": "95Bis", "lotCode": "1.03DT.TV.22.263", "group": "Cụm 9x", "station": "", "lat": "", "lng": "", "note": "", "updatedAt": "", "plantYear": "2022", "area": "32.12", "clone": "RRIV114"}, {"id": "86C", "lotName": "86C", "lotCode": "1.03DT.TV.22.258", "group": "Cụm 8x", "station": "", "lat": "", "lng": "", "note": "", "updatedAt": "", "plantYear": "2022", "area": "25.23", "clone": "RRIV1,114"}, {"id": "94D", "lotName": "94D", "lotCode": "1.03DT.TV.22.259", "group": "Cụm 9x", "station": "", "lat": "", "lng": "", "note": "", "updatedAt": "", "plantYear": "2022", "area": "14.8", "clone": "RRIV120"}, {"id": "86A", "lotName": "86A", "lotCode": "1.03DT.TV.23.193", "group": "Cụm 8x", "station": "", "lat": "", "lng": "", "note": "", "updatedAt": "", "plantYear": "2023", "area": "10.3", "clone": "Rriv115"}, {"id": "94B", "lotName": "94B", "lotCode": "1.03DT.TV.23.210", "group": "Cụm 9x", "station": "", "lat": "", "lng": "", "note": "", "updatedAt": "", "plantYear": "2023", "area": "9.63", "clone": "Rriv114"}, {"id": "67", "lotName": "67", "lotCode": "1.03DT.TV.23.146", "group": "Cụm 6x", "station": "", "lat": "", "lng": "", "note": "", "updatedAt": "", "plantYear": "2023", "area": "3.19", "clone": "Rriv114"}, {"id": "95C", "lotName": "95C", "lotCode": "1.03DT.TV.23.215", "group": "Cụm 9x", "station": "", "lat": "", "lng": "", "note": "", "updatedAt": "", "plantYear": "2023", "area": "8.08", "clone": "Rriv115"}, {"id": "72C • 1.03DT.TV.23.149 (4.61 ha)", "lotName": "72C", "lotCode": "1.03DT.TV.23.149", "group": "Cụm 7x", "station": "", "lat": "", "lng": "", "note": "KH tạm giao 2026", "updatedAt": "", "plantYear": "2023", "area": "4.61", "clone": "Rriv120"}, {"id": "72D • 1.03DT.TV.23.149 (5.39 ha)", "lotName": "72D", "lotCode": "1.03DT.TV.23.149", "group": "Cụm 7x", "station": "", "lat": "", "lng": "", "note": "KH tạm giao 2026", "updatedAt": "", "plantYear": "2023", "area": "5.39", "clone": "Rriv120"}, {"id": "73B • 1.03DT.TV.23.154 (19.93 ha)", "lotName": "73B", "lotCode": "1.03DT.TV.23.154", "group": "Cụm 7x", "station": "", "lat": "", "lng": "", "note": "", "updatedAt": "", "plantYear": "2023", "area": "19.93", "clone": "Rriv114"}, {"id": "73C • 1.03DT.TV.23.154 (7.36 ha)", "lotName": "73C", "lotCode": "1.03DT.TV.23.154", "group": "Cụm 7x", "station": "", "lat": "", "lng": "", "note": "", "updatedAt": "", "plantYear": "2023", "area": "7.36", "clone": "Rriv1"}, {"id": "73D • 1.03DT.TV.23.154 (11.46 ha)", "lotName": "73D", "lotCode": "1.03DT.TV.23.154", "group": "Cụm 7x", "station": "", "lat": "", "lng": "", "note": "", "updatedAt": "", "plantYear": "2023", "area": "11.46", "clone": "Rriv115"}, {"id": "74A", "lotName": "74A", "lotCode": "1.03DT.TV.23.161", "group": "Cụm 7x", "station": "", "lat": "", "lng": "", "note": "", "updatedAt": "", "plantYear": "2023", "area": "21.17", "clone": "Rriv120"}, {"id": "74C", "lotName": "74C", "lotCode": "1.03DT.TV.23.162", "group": "Cụm 7x", "station": "", "lat": "", "lng": "", "note": "", "updatedAt": "", "plantYear": "2023", "area": "24.46", "clone": "Rriv1"}, {"id": "84A", "lotName": "84A", "lotCode": "1.03DT.TV.23.188", "group": "Cụm 8x", "station": "", "lat": "", "lng": "", "note": "", "updatedAt": "", "plantYear": "2023", "area": "24.06", "clone": "Rriv114"}, {"id": "84B", "lotName": "84B", "lotCode": "1.03DT.TV.23.188", "group": "Cụm 8x", "station": "", "lat": "", "lng": "", "note": "", "updatedAt": "", "plantYear": "2023", "area": "24.68", "clone": "Rriv 114"}, {"id": "84C", "lotName": "84C", "lotCode": "1.03DT.TV.23.188", "group": "Cụm 8x", "station": "", "lat": "", "lng": "", "note": "", "updatedAt": "", "plantYear": "2023", "area": "24.88", "clone": "Rriv1"}, {"id": "84D • 1.03DT.TV.23.188 (16.14 ha)", "lotName": "84D", "lotCode": "1.03DT.TV.23.188", "group": "Cụm 8x", "station": "", "lat": "", "lng": "", "note": "", "updatedAt": "", "plantYear": "2023", "area": "16.14", "clone": "Rriv103"}, {"id": "85A", "lotName": "85A", "lotCode": "1.03DT.TV.23.190", "group": "Cụm 8x", "station": "", "lat": "", "lng": "", "note": "", "updatedAt": "", "plantYear": "2023", "area": "24.28", "clone": "Rriv1"}, {"id": "85B", "lotName": "85B", "lotCode": "1.03DT.TV.23.190", "group": "Cụm 8x", "station": "", "lat": "", "lng": "", "note": "", "updatedAt": "", "plantYear": "2023", "area": "14.93", "clone": "Rriv1"}, {"id": "85C", "lotName": "85C", "lotCode": "1.03DT.TV.23.190", "group": "Cụm 8x", "station": "", "lat": "", "lng": "", "note": "", "updatedAt": "", "plantYear": "2023", "area": "22.16", "clone": "Rriv114"}, {"id": "85D", "lotName": "85D", "lotCode": "1.03DT.TV.23.190", "group": "Cụm 8x", "station": "", "lat": "", "lng": "", "note": "", "updatedAt": "", "plantYear": "2023", "area": "21.21", "clone": "Rriv114"}, {"id": "86B", "lotName": "86B", "lotCode": "1.03DT.TV.23.191", "group": "Cụm 8x", "station": "", "lat": "", "lng": "", "note": "", "updatedAt": "", "plantYear": "2023", "area": "12.48", "clone": "Rriv1"}, {"id": "62A", "lotName": "62A", "lotCode": "1.03DT.TV.23.133", "group": "Cụm 6x", "station": "", "lat": "", "lng": "", "note": "", "updatedAt": "", "plantYear": "2023", "area": "22", "clone": "Rriv115"}, {"id": "62B", "lotName": "62B", "lotCode": "1.03DT.TV.23.133", "group": "Cụm 6x", "station": "", "lat": "", "lng": "", "note": "", "updatedAt": "", "plantYear": "2023", "area": "8.8", "clone": "Rriv120"}, {"id": "62C", "lotName": "62C", "lotCode": "1.03DT.TV.23.133", "group": "Cụm 6x", "station": "", "lat": "", "lng": "", "note": "", "updatedAt": "", "plantYear": "2023", "area": "25", "clone": "Rriv115"}, {"id": "62D", "lotName": "62D", "lotCode": "1.03DT.TV.23.131", "group": "Cụm 6x", "station": "", "lat": "", "lng": "", "note": "", "updatedAt": "", "plantYear": "2023", "area": "25.1", "clone": "Rriv115"}, {"id": "63A", "lotName": "63A", "lotCode": "1.03DT.TV.23.136", "group": "Cụm 6x", "station": "", "lat": "", "lng": "", "note": "", "updatedAt": "", "plantYear": "2023", "area": "25", "clone": "Rriv114"}, {"id": "63B", "lotName": "63B", "lotCode": "1.03DT.TV.23.136", "group": "Cụm 6x", "station": "", "lat": "", "lng": "", "note": "", "updatedAt": "", "plantYear": "2023", "area": "25", "clone": "Rriv114"}, {"id": "50A", "lotName": "50A", "lotCode": "1.03DT.DV.24.291", "group": "Cụm 5x", "station": "", "lat": "", "lng": "", "note": "", "updatedAt": "", "plantYear": "2024", "area": "23.86", "clone": "Rriv 103"}, {"id": "50B", "lotName": "50B", "lotCode": "1.03DT.DV.24.292", "group": "Cụm 5x", "station": "", "lat": "", "lng": "", "note": "", "updatedAt": "", "plantYear": "2024", "area": "11.32", "clone": "Rriv115"}, {"id": "50D", "lotName": "50D", "lotCode": "1.03DT.DV.24.293", "group": "Cụm 5x", "station": "", "lat": "", "lng": "", "note": "", "updatedAt": "", "plantYear": "2024", "area": "11.66", "clone": "Rriv 103"}, {"id": "63C", "lotName": "63C", "lotCode": "1.03DT.DV.24.294", "group": "Cụm 6x", "station": "", "lat": "", "lng": "", "note": "", "updatedAt": "", "plantYear": "2024", "area": "25", "clone": "Rriv114"}, {"id": "63D", "lotName": "63D", "lotCode": "1.03DT.DV.24.295", "group": "Cụm 6x", "station": "", "lat": "", "lng": "", "note": "", "updatedAt": "", "plantYear": "2024", "area": "22.96", "clone": "Rriv120"}, {"id": "22D • 1.03DT.DV.24.290 (12.97 ha)", "lotName": "22D", "lotCode": "1.03DT.DV.24.290", "group": "Cụm 2x", "station": "", "lat": "", "lng": "", "note": "", "updatedAt": "", "plantYear": "2024", "area": "12.97", "clone": "Rriv114"}, {"id": "43A", "lotName": "43A", "lotCode": "1.03DT.TV.97.101", "group": "Cụm 4x", "station": "", "lat": "", "lng": "", "note": "", "updatedAt": "", "plantYear": "", "area": "4", "clone": ""}, {"id": "22B • 1.03DT.TV.95.049 (20.43 ha)", "lotName": "22B", "lotCode": "1.03DT.TV.95.049", "group": "Cụm 2x", "station": "", "lat": "", "lng": "", "note": "", "updatedAt": "", "plantYear": "", "area": "20.43", "clone": ""}, {"id": "22C • 1.03DT.TV.95.049 (5.4 ha)", "lotName": "22C", "lotCode": "1.03DT.TV.95.049", "group": "Cụm 2x", "station": "", "lat": "", "lng": "", "note": "", "updatedAt": "", "plantYear": "", "area": "5.4", "clone": ""}, {"id": "43B", "lotName": "43B", "lotCode": "1.03DT.TV.97.101", "group": "Cụm 4x", "station": "", "lat": "", "lng": "", "note": "", "updatedAt": "", "plantYear": "", "area": "20", "clone": ""}, {"id": "43C", "lotName": "43C", "lotCode": "1.03DT.TV.97.101", "group": "Cụm 4x", "station": "", "lat": "", "lng": "", "note": "", "updatedAt": "", "plantYear": "", "area": "23", "clone": ""}, {"id": "43D", "lotName": "43D", "lotCode": "1.03DT.TV.97.101", "group": "Cụm 4x", "station": "", "lat": "", "lng": "", "note": "", "updatedAt": "", "plantYear": "", "area": "20.48", "clone": ""}, {"id": "44A", "lotName": "44A", "lotCode": "1.03DT.TV.97.102", "group": "Cụm 4x", "station": "", "lat": "", "lng": "", "note": "", "updatedAt": "", "plantYear": "", "area": "23.69", "clone": ""}, {"id": "44B", "lotName": "44B", "lotCode": "1.03DT.TV.97.102", "group": "Cụm 4x", "station": "", "lat": "", "lng": "", "note": "", "updatedAt": "", "plantYear": "", "area": "24.49", "clone": ""}, {"id": "44C", "lotName": "44C", "lotCode": "1.03DT.TV.97.102", "group": "Cụm 4x", "station": "", "lat": "", "lng": "", "note": "", "updatedAt": "", "plantYear": "", "area": "3.44", "clone": ""}, {"id": "44D", "lotName": "44D", "lotCode": "1.03DT.TV.97.102", "group": "Cụm 4x", "station": "", "lat": "", "lng": "", "note": "", "updatedAt": "", "plantYear": "", "area": "19.6", "clone": ""}, {"id": "50C", "lotName": "50C", "lotCode": "1.03DT.TV.95.107", "group": "Cụm 5x", "station": "", "lat": "", "lng": "", "note": "", "updatedAt": "", "plantYear": "", "area": "13.91", "clone": ""}, {"id": "42A • 1.03DT.TV.96.096 (7.3 ha)", "lotName": "42A", "lotCode": "1.03DT.TV.96.096", "group": "Cụm 4x", "station": "", "lat": "", "lng": "", "note": "", "updatedAt": "", "plantYear": "", "area": "7.3", "clone": ""}, {"id": "42C • 1.03DT.TV.96.097 (6.7 ha)", "lotName": "42C", "lotCode": "1.03DT.TV.96.097", "group": "Cụm 4x", "station": "", "lat": "", "lng": "", "note": "", "updatedAt": "", "plantYear": "", "area": "6.7", "clone": ""}, {"id": "42D • 1.03DT.TV.96.097 (10.83 ha)", "lotName": "42D", "lotCode": "1.03DT.TV.96.097", "group": "Cụm 4x", "station": "", "lat": "", "lng": "", "note": "", "updatedAt": "", "plantYear": "", "area": "10.83", "clone": ""}, {"id": "42C • 1.03DT.TV.96.097 (3 ha)", "lotName": "42C", "lotCode": "1.03DT.TV.96.097", "group": "Cụm 4x", "station": "", "lat": "", "lng": "", "note": "", "updatedAt": "", "plantYear": "", "area": "3", "clone": ""}];
+
+  let lots = [];
+  let currentEditId = null;
+  let mapInstance = null;
+  let markersLayer = null;
+  let userMarker = null;
+
+  function loadLots() {
+    const saved = localStorage.getItem(STORAGE_KEY);
+    if (saved) {
+      try {
+        const parsed = JSON.parse(saved);
+        if (Array.isArray(parsed) && parsed.length > 0) {
+          lots = parsed;
+        } else {
+          lots = [...DEFAULT_LOTS];
+          saveToStorage(false);
+        }
+      } catch (e) {
+        lots = [...DEFAULT_LOTS];
+        saveToStorage(false);
+      }
+    } else {
+      lots = [...DEFAULT_LOTS];
+      saveToStorage(false);
+    }
+    populateGroupFilter();
+    renderLots();
+  }
+
+  const GAS_URL_KEY = 'tvluu_sodo_gps_gas_url_2026';
+
+  function getGasUrl() {
+    return (localStorage.getItem(GAS_URL_KEY) || '').trim();
+  }
+
+  function saveGasUrl(url) {
+    if (!isAdmin()) return;
+    const clean = url.trim();
+    localStorage.setItem(GAS_URL_KEY, clean);
+    if (clean) {
+      setSyncStatus('Đã lưu link, đang đồng bộ...', 'loading');
+      pullFromSheet(false);
+    } else {
+      setSyncStatus('Chưa kết nối', '');
+    }
+  }
+
+  function setSyncStatus(text, type) {
+    const el = document.getElementById('syncStatus');
+    if (!el) return;
+    el.textContent = text;
+    el.className = 'sync-status' + (type ? ' ' + type : '');
+  }
+
+  async function pullFromSheet(manual = false) {
+    const url = getGasUrl();
+    if (!url) {
+      if (manual && isAdmin()) alert('Vui lòng dán đường link Web App Google Apps Script vào ô phía trên trước!');
+      return;
+    }
+    setSyncStatus('⏳ Đang tải dữ liệu từ Sheet...', 'loading');
+    try {
+      const res = await fetch(url + (url.includes('?') ? '&' : '?') + 'action=get&t=' + Date.now());
+      const json = await res.json();
+      if (json.status === 'ok' && Array.isArray(json.data)) {
+        if (json.data.length > 0) {
+          lots = json.data;
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(lots));
+          populateGroupFilter();
+          renderLots();
+          if (mapInstance) renderMapMarkers();
+          if (document.getElementById('excelPanel') && document.getElementById('excelPanel').style.display === 'block') renderExcelDiagram();
+          setSyncStatus(`✅ Đã đồng bộ (${lots.length} lô) lúc ${new Date().toLocaleTimeString('vi-VN')}`, 'ok');
+          if (manual && isAdmin()) alert(`Đã tải thành công ${lots.length} lô từ Google Sheets!`);
+        } else {
+          setSyncStatus('⚠️ Sheet đang trống, bấm "Đẩy lên Sheet" để khởi tạo', 'loading');
+          if (manual && isAdmin() && confirm('Google Sheet hiện đang trống. Bạn có muốn đẩy toàn bộ danh sách lô hiện tại lên Sheet không?')) {
+            pushToSheet(true);
+          }
+        }
+      } else {
+        throw new Error(json.message || 'Dữ liệu trả về không hợp lệ');
+      }
+    } catch (err) {
+      console.error(err);
+      setSyncStatus('❌ Lỗi tải từ Sheet (đang dùng bản Offline)', 'err');
+      if (manual && isAdmin()) alert('Không thể kết nối Google Sheets: ' + err.message);
+    }
+  }
+
+  async function pushToSheet(manual = false) {
+    if (!isAdmin()) return;
+    const url = getGasUrl();
+    if (!url) {
+      if (manual) alert('Vui lòng dán đường link Web App Google Apps Script vào ô phía trên trước!');
+      return;
+    }
+    setSyncStatus('⏳ Đang đẩy dữ liệu lên Sheet...', 'loading');
+    try {
+      const res = await fetch(url, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({ action: 'syncAll', data: lots })
+      });
+      const json = await res.json();
+      if (json.status === 'ok') {
+        setSyncStatus(`✅ Đã lưu lên Sheet lúc ${new Date().toLocaleTimeString('vi-VN')}`, 'ok');
+        if (manual) alert('Đã đẩy toàn bộ dữ liệu lên Google Sheets thành công!');
+      } else {
+        throw new Error(json.message || 'Lỗi ghi dữ liệu');
+      }
+    } catch (err) {
+      console.error(err);
+      setSyncStatus('❌ Lỗi đẩy lên Sheet (đã lưu cục bộ)', 'err');
+      if (manual) alert('Lỗi khi đẩy dữ liệu lên Google Sheets: ' + err.message);
+    }
+  }
+
+  function saveToStorage(autoSync = true) {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(lots));
+    updateStats();
+    if (mapInstance) renderMapMarkers();
+    if (document.getElementById('excelPanel') && document.getElementById('excelPanel').style.display === 'block') renderExcelDiagram();
+    if (autoSync && isAdmin() && getGasUrl()) {
+      pushToSheet(false);
+    }
+  }
+
+  function updateStats() {
+    const hasCount = lots.filter(l => l.lat && l.lng).length;
+    document.getElementById('statsPill').textContent = `${hasCount} / ${lots.length} lô có tọa độ`;
+  }
+
+  function populateGroupFilter() {
+    const sel = document.getElementById('groupFilter');
+    const groups = [...new Set(lots.map(l => l.group).filter(Boolean))];
+    sel.innerHTML = '<option value="all">Tất cả cụm lô</option>' +
+      groups.map(g => `<option value="${escapeHtml(g)}">${escapeHtml(g)}</option>`).join('');
+  }
+
+  function buildMapsUrl(lat, lng) {
+    return `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(lat)},${encodeURIComponent(lng)}`;
+  }
+
+  function renderLots() {
+    updateStats();
+    const q = document.getElementById('searchInput').value.trim().toLowerCase();
+    const st = document.getElementById('statusFilter').value;
+    const grp = document.getElementById('groupFilter').value;
+    const admin = isAdmin();
+
+    const filtered = lots.filter(l => {
+      const hasGps = Boolean(l.lat && l.lng);
+      if (st === 'has' && !hasGps) return false;
+      if (st === 'missing' && hasGps) return false;
+      if (grp !== 'all' && l.group !== grp) return false;
+      if (q) {
+        const hay = `${l.id} ${l.lotName || ''} ${l.lotCode || ''} ${l.plantYear || ''} ${l.area || ''} ${l.clone || ''} ${l.station || ''} ${l.note || ''} ${l.group || ''}`.toLowerCase();
+        if (!hay.includes(q)) return false;
+      }
+      return true;
+    });
+
+    const grid = document.getElementById('lotGrid');
+    if (filtered.length === 0) {
+      grid.innerHTML = `<div style="grid-column:1/-1;text-align:center;padding:30px;background:#fff;border-radius:12px;color:#64748b;">Không tìm thấy mã lô phù hợp.${admin ? ' Bấm <strong>"➕ Thêm lô"</strong> nếu muốn tạo mới.' : ''}</div>`;
+      return;
+    }
+
+    grid.innerHTML = filtered.map(l => {
+      const hasGps = Boolean(l.lat && l.lng);
+      const navUrl = hasGps ? buildMapsUrl(l.lat, l.lng) : '#';
+      let actionButtons = '';
+      if (hasGps) {
+        actionButtons += `<a href="${navUrl}" target="_blank" rel="noopener" class="btn btn-sm btn-accent">🧭 Dẫn đường</a>`;
+        if (admin) {
+          actionButtons += `<button class="btn btn-sm btn-outline" style="flex:0 0 auto;" data-id="${String(l.id).replace(/"/g, '&quot;')}" onclick="openEditModal(this.dataset.id)" title="Cập nhật tọa độ">✏️</button>`;
+        }
+      } else if (admin) {
+        actionButtons += `<button class="btn btn-sm btn-primary" data-id="${String(l.id).replace(/"/g, '&quot;')}" onclick="openEditModal(this.dataset.id)">📡 Gắn GPS</button>`;
+        actionButtons += `<button class="btn btn-sm btn-outline" style="flex:0 0 auto;" data-id="${String(l.id).replace(/"/g, '&quot;')}" onclick="openEditModal(this.dataset.id)" title="Cập nhật tọa độ">✏️</button>`;
+      } else {
+        actionButtons += `<span style="font-size:11.5px;color:#94a3b8;padding:6px 4px;width:100%;text-align:center;">Chưa có tọa độ GPS</span>`;
+      }
+
+      return `
+        <div class="lot-card ${hasGps ? 'has-gps' : ''}">
+          <div>
+            <div class="lot-head">
+              <div>
+                <div class="lot-code">Lô ${l.lotName || l.id}</div>
+                ${l.lotCode ? `<div style="font-size:11.5px;font-weight:700;color:#15803d;margin-top:2px;">Mã: ${l.lotCode}</div>` : ''}
+              </div>
+              <span class="badge ${hasGps ? 'badge-ok' : 'badge-no'}">${hasGps ? '✓ Có GPS' : 'Chưa gắn'}</span>
+            </div>
+            <div class="lot-meta">
+              ${(l.area || l.plantYear || l.clone) ? `<div style="color:#0f172a;font-weight:500;">🌱 ${[l.area ? l.area + ' ha' : '', l.plantYear ? 'NT ' + l.plantYear : '', l.clone || ''].filter(Boolean).join(' • ')}</div>` : ''}
+              ${l.station ? `<div>🏭 <strong>${l.station}</strong></div>` : ''}
+              ${l.note ? `<div>📝 ${l.note}</div>` : `<div style="color:#94a3b8">${l.group}</div>`}
+            </div>
+            ${hasGps ? `<div class="lot-coords">${Number(l.lat).toFixed(6)}, ${Number(l.lng).toFixed(6)}</div>` : ''}
+          </div>
+          <div class="lot-actions">
+            ${actionButtons}
+          </div>
+        </div>
+      `;
+    }).join('');
+  }
+
+  function openEditModal(id) {
+    if (!isAdmin()) {
+      alert('Chỉ tài khoản Admin mới có quyền chỉnh sửa thông tin và gắn GPS.');
+      return;
+    }
+    currentEditId = id;
+    const lot = lots.find(l => l.id === id);
+    if (!lot) return;
+    document.getElementById('modalLotCode').textContent = lot.lotName || lot.id;
+    document.getElementById('lotIdInput').value = lot.lotName || lot.id;
+    document.getElementById('lotCodeInput').value = lot.lotCode || '';
+    document.getElementById('groupInput').value = lot.group || '';
+    document.getElementById('latInput').value = lot.lat || '';
+    document.getElementById('lngInput').value = lot.lng || '';
+    document.getElementById('pasteCoords').value = (lot.lat && lot.lng) ? `${lot.lat}, ${lot.lng}` : '';
+    document.getElementById('plantYearInput').value = lot.plantYear || '';
+    document.getElementById('areaInput').value = lot.area || '';
+    document.getElementById('cloneInput').value = lot.clone || '';
+    document.getElementById('stationInput').value = lot.station || '';
+    document.getElementById('noteInput').value = lot.note || '';
+    document.getElementById('gpsStatus').textContent = lot.updatedAt
+      ? `Cập nhật lần cuối: ${lot.updatedAt}`
+      : 'Sẵn sàng bắt tín hiệu vệ tinh GPS từ thiết bị';
+    updateModalPreview();
+    document.getElementById('editModal').classList.add('open');
+  }
+
+  function closeModal() {
+    document.getElementById('editModal').classList.remove('open');
+    currentEditId = null;
+  }
+
+  function parsePastedCoords(val) {
+    const m = val.match(/(-?\d+\.\d+)\s*[,;\s]\s*(-?\d+\.\d+)/);
+    if (m) {
+      document.getElementById('latInput').value = m[1];
+      document.getElementById('lngInput').value = m[2];
+      updateModalPreview();
+    }
+  }
+
+  function updateModalPreview() {
+    const lat = document.getElementById('latInput').value.trim();
+    const lng = document.getElementById('lngInput').value.trim();
+    const box = document.getElementById('modalPreviewLink');
+    if (lat && lng && !isNaN(lat) && !isNaN(lng)) {
+      box.innerHTML = `<a href="${buildMapsUrl(lat, lng)}" target="_blank" class="btn btn-accent" style="width:100%;justify-content:center;text-decoration:none;">🗺️ Mở thử trên Google Maps</a>`;
+    } else {
+      box.innerHTML = '';
+    }
+  }
+
+  document.getElementById('latInput').addEventListener('input', updateModalPreview);
+  document.getElementById('lngInput').addEventListener('input', updateModalPreview);
+
+  function captureCurrentGPS() {
+    if (!isAdmin()) return;
+    const statusEl = document.getElementById('gpsStatus');
+    if (!navigator.geolocation) {
+      statusEl.textContent = '⚠️ Trình duyệt không hỗ trợ định vị GPS.';
+      return;
+    }
+    statusEl.textContent = '⏳ Đang dò vệ tinh GPS độ chính xác cao...';
+    navigator.geolocation.getCurrentPosition(
+      (pos) => {
+        const lat = pos.coords.latitude.toFixed(6);
+        const lng = pos.coords.longitude.toFixed(6);
+        const acc = Math.round(pos.coords.accuracy);
+        document.getElementById('latInput').value = lat;
+        document.getElementById('lngInput').value = lng;
+        document.getElementById('pasteCoords').value = `${lat}, ${lng}`;
+        statusEl.textContent = `✅ Đã lấy tọa độ thành công (sai số ~${acc}m). Bấm "Lưu thay đổi" bên dưới!`;
+        updateModalPreview();
+      },
+      (err) => {
+        statusEl.textContent = `❌ Không lấy được GPS (${err.message}). Hãy bật Vị trí (Location) trên điện thoại.`;
+      },
+      { enableHighAccuracy: true, timeout: 15000, maximumAge: 0 }
+    );
+  }
+
+  function saveLotGPS() {
+    if (!isAdmin() || !currentEditId) return;
+    const lot = lots.find(l => l.id === currentEditId);
+    if (!lot) return;
+    const newName = document.getElementById('lotIdInput').value.trim();
+    const newCode = document.getElementById('lotCodeInput').value.trim();
+    const newArea = document.getElementById('areaInput').value.trim();
+    if (!newName) {
+      alert('Tên lô không được để trống!');
+      return;
+    }
+    const lat = document.getElementById('latInput').value.trim();
+    const lng = document.getElementById('lngInput').value.trim();
+    if ((lat && isNaN(lat)) || (lng && isNaN(lng))) {
+      alert('Vĩ độ hoặc Kinh độ chưa đúng định dạng số (VD: 11.284512).');
+      return;
+    }
+    const hasSameName = lots.some(l => l.id !== currentEditId && (l.lotName || l.id).toUpperCase() === newName.toUpperCase());
+    let computedId = newName;
+    if (hasSameName) {
+      computedId = (newCode && newArea) ? `${newName} • ${newCode} (${newArea} ha)` : (newCode ? `${newName} • ${newCode}` : `${newName} (${newArea} ha)`);
+    }
+    if (computedId.toUpperCase() !== currentEditId.toUpperCase() && lots.some(l => l.id.toUpperCase() === computedId.toUpperCase())) {
+      alert('Lô "' + computedId + '" đã tồn tại trong danh sách!');
+      return;
+    }
+    lot.id = computedId;
+    lot.lotName = newName;
+    lot.lotCode = newCode;
+    lot.group = document.getElementById('groupInput').value.trim() || lot.group;
+    lot.lat = lat;
+    lot.lng = lng;
+    lot.plantYear = document.getElementById('plantYearInput').value.trim();
+    lot.area = document.getElementById('areaInput').value.trim();
+    lot.clone = document.getElementById('cloneInput').value.trim();
+    lot.station = document.getElementById('stationInput').value.trim();
+    lot.note = document.getElementById('noteInput').value.trim();
+    lot.updatedAt = new Date().toLocaleString('vi-VN');
+    saveToStorage();
+    populateGroupFilter();
+    renderLots();
+    closeModal();
+  }
+
+  function deleteLotItem() {
+    if (!isAdmin() || !currentEditId) return;
+    if (!confirm('Bạn có chắc muốn xóa hẳn lô "' + currentEditId + '" khỏi sơ đồ?')) return;
+    lots = lots.filter(l => l.id !== currentEditId);
+    saveToStorage();
+    populateGroupFilter();
+    renderLots();
+    closeModal();
+  }
+
+  function clearLotGPS() {
+    if (!isAdmin() || !currentEditId) return;
+    if (!confirm('Xóa tọa độ GPS của lô này?')) return;
+    const lot = lots.find(l => l.id === currentEditId);
+    if (lot) {
+      lot.lat = '';
+      lot.lng = '';
+      lot.updatedAt = '';
+      saveToStorage();
+      renderLots();
+    }
+    closeModal();
+  }
+
+  function openAddLotModal() {
+    if (!isAdmin()) {
+      alert('Chỉ tài khoản Admin mới có quyền thêm lô mới.');
+      return;
+    }
+    document.getElementById('newLotName').value = '';
+    document.getElementById('newLotCode').value = '';
+    document.getElementById('newLotPlantYear').value = '';
+    document.getElementById('newLotArea').value = '';
+    document.getElementById('newLotClone').value = '';
+    document.getElementById('newLotNote').value = '';
+    document.getElementById('addModal').classList.add('open');
+  }
+  function closeAddModal() {
+    document.getElementById('addModal').classList.remove('open');
+  }
+  function confirmAddLot() {
+    if (!isAdmin()) return;
+    const name = document.getElementById('newLotName').value.trim();
+    const code = document.getElementById('newLotCode').value.trim();
+    const area = document.getElementById('newLotArea').value.trim();
+    if (!name) { alert('Vui lòng nhập tên lô!'); return; }
+    const hasSameName = lots.some(l => (l.lotName || l.id).toUpperCase() === name.toUpperCase());
+    const newId = hasSameName ? ((code && area) ? `${name} • ${code} (${area} ha)` : (code ? `${name} • ${code}` : `${name} (${area} ha)`)) : name;
+    if (lots.some(l => l.id.toUpperCase() === newId.toUpperCase())) {
+      alert('Lô này đã tồn tại trong danh sách!');
+      return;
+    }
+    lots.unshift({
+      id: newId,
+      lotName: name,
+      lotCode: code,
+      group: document.getElementById('newLotGroup').value.trim() || 'Bổ sung',
+      plantYear: document.getElementById('newLotPlantYear').value.trim(),
+      area: area,
+      clone: document.getElementById('newLotClone').value.trim(),
+      station: '',
+      lat: '',
+      lng: '',
+      note: document.getElementById('newLotNote').value.trim(),
+      updatedAt: ''
+    });
+    saveToStorage();
+    populateGroupFilter();
+    renderLots();
+    closeAddModal();
+    openEditModal(newId);
+  }
+
+  function switchTab(tab) {
+    const gridBtn = document.getElementById('tabGridBtn');
+    const mapBtn = document.getElementById('tabMapBtn');
+    const excelBtn = document.getElementById('tabExcelBtn');
+    const gridPanel = document.getElementById('gridPanel');
+    const mapPanel = document.getElementById('mapPanel');
+    const excelPanel = document.getElementById('excelPanel');
+
+    gridBtn.classList.remove('active');
+    mapBtn.classList.remove('active');
+    if (excelBtn) excelBtn.classList.remove('active');
+    gridPanel.style.display = 'none';
+    mapPanel.style.display = 'none';
+    if (excelPanel) excelPanel.style.display = 'none';
+
+    if (tab === 'map') {
+      mapBtn.classList.add('active');
+      mapPanel.style.display = 'block';
+      initMap();
+    } else if (tab === 'excel') {
+      if (excelBtn) excelBtn.classList.add('active');
+      if (excelPanel) excelPanel.style.display = 'block';
+      renderExcelDiagram();
+    } else {
+      gridBtn.classList.add('active');
+      gridPanel.style.display = 'block';
+    }
+  }
+
+  function initMap() {
+    if (!mapInstance) {
+      mapInstance = L.map('map').setView([11.2815, 106.3635], 13);
+      const satellite = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {
+        attribution: 'Bản đồ vệ tinh Esri'
+      });
+      const osm = L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        attribution: 'OpenStreetMap'
+      });
+      satellite.addTo(mapInstance);
+      L.control.layers({ 'Vệ tinh': satellite, 'Bản đồ đường': osm }).addTo(mapInstance);
+      markersLayer = L.layerGroup().addTo(mapInstance);
+    }
+    setTimeout(() => mapInstance.invalidateSize(), 150);
+    renderMapMarkers();
+  }
+
+  function renderMapMarkers() {
+    if (!markersLayer) return;
+    markersLayer.clearLayers();
+    const bounds = [];
+    const admin = isAdmin();
+    lots.filter(l => l.lat && l.lng).forEach(l => {
+      const lat = parseFloat(l.lat);
+      const lng = parseFloat(l.lng);
+      if (isNaN(lat) || isNaN(lng)) return;
+      bounds.push([lat, lng]);
+      const url = buildMapsUrl(lat, lng);
+      const editBtnHtml = admin
+        ? `<button data-id="${String(l.id).replace(/"/g, '&quot;')}" onclick="openEditModal(this.dataset.id)" style="background:#f1f5f9;border:1px solid #cbd5e1;padding:6px 8px;border-radius:6px;font-size:12px;">Sửa</button>`
+        : '';
+      const popupHtml = `
+        <div style="min-width:170px;font-family:sans-serif;">
+          <strong style="font-size:15px;color:#14532d;">Lô ${l.lotName || l.id}</strong>${l.lotCode ? ` <span style="font-size:12px;color:#15803d;font-weight:700;">(${l.lotCode})</span>` : ''}<br/>
+          ${(l.area || l.plantYear || l.clone) ? `<span style="font-size:12px;color:#15803d;">🌱 ${[l.area ? l.area + ' ha' : '', l.plantYear ? 'NT ' + l.plantYear : '', l.clone || ''].filter(Boolean).join(' • ')}</span><br/>` : ''}
+          ${l.station ? `<span>Trạm: <b>${l.station}</b></span><br/>` : ''}
+          ${l.note ? `<span style="color:#475569;font-size:12px;">${l.note}</span><br/>` : ''}
+          <span style="font-size:11px;color:#64748b;">${lat.toFixed(6)}, ${lng.toFixed(6)}</span>
+          <div style="margin-top:8px;display:flex;gap:6px;">
+            <a href="${url}" target="_blank" style="flex:1;background:#0284c7;color:#fff;padding:6px 8px;border-radius:6px;text-align:center;text-decoration:none;font-weight:700;font-size:12px;">🧭 Chỉ đường</a>
+            ${editBtnHtml}
+          </div>
+        </div>
+      `;
+      L.marker([lat, lng]).bindPopup(popupHtml).addTo(markersLayer);
+    });
+    if (bounds.length > 0) {
+      mapInstance.fitBounds(bounds, { padding: [40, 40], maxZoom: 16 });
+    }
+  }
+
+  function locateMeOnMap() {
+    if (!navigator.geolocation) return;
+    navigator.geolocation.getCurrentPosition(pos => {
+      const lat = pos.coords.latitude;
+      const lng = pos.coords.longitude;
+      if (userMarker) mapInstance.removeLayer(userMarker);
+      userMarker = L.circleMarker([lat, lng], {
+        radius: 8, fillColor: '#2563eb', color: '#fff', weight: 2, fillOpacity: 1
+      }).addTo(mapInstance).bindPopup('Vị trí hiện tại của bạn').openPopup();
+      mapInstance.setView([lat, lng], 16);
+    });
+  }
+
+  function exportCSV() {
+    if (!isAdmin()) return;
+    const headers = ['ID_Lo', 'Ma_So_Lo', 'Ten_Lo', 'Cum_Khu_Vuc', 'Dien_Tich_Ha', 'Nam_Trong', 'Giong_Cay', 'Tram_Giao_Nhan', 'Vi_Do_Lat', 'Kinh_Do_Lng', 'Link_Google_Maps', 'Ghi_Chu', 'Cap_Nhat'];
+    const rows = lots.map(l => {
+      const link = (l.lat && l.lng) ? buildMapsUrl(l.lat, l.lng) : '';
+      return [l.id, l.lotCode || '', l.lotName || l.id, l.group, l.area, l.plantYear, l.clone, l.station, l.lat, l.lng, link, l.note, l.updatedAt]
+        .map(v => `"${String(v || '').replace(/"/g, '""')}"`).join(',');
+    });
+    const csvContent = '\ufeff' + [headers.join(','), ...rows].join('\n');
+    const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'TVLuu_BanDo_ToaDo_Lo_2026.csv';
+    a.click();
+  }
+
+  function parseCSVLine(line) {
+    const res = [];
+    let cur = '', inQuotes = false;
+    for (let i = 0; i < line.length; i++) {
+      const ch = line[i];
+      if (ch === '"') {
+        if (inQuotes && line[i + 1] === '"') { cur += '"'; i++; }
+        else { inQuotes = !inQuotes; }
+      } else if (ch === ',' && !inQuotes) {
+        res.push(cur.trim());
+        cur = '';
+      } else {
+        cur += ch;
+      }
+    }
+    res.push(cur.trim());
+    return res;
+  }
+
+  function importData(event) {
+    if (!isAdmin()) return;
+    const file = event.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = function(e) {
+      const text = e.target.result;
+      try {
+        if (file.name.endsWith('.json')) {
+          const arr = JSON.parse(text);
+          if (Array.isArray(arr)) {
+            lots = arr;
+            saveToStorage();
+            populateGroupFilter();
+            renderLots();
+            alert('Đã khôi phục dữ liệu thành công!');
+          }
+        } else {
+          const lines = text.replace(/^\ufeff/, '').split(/\r?\n/).filter(Boolean);
+          if (lines.length < 2) return;
+          const headerCols = parseCSVLine(lines[0]).map(h => h.toLowerCase());
+          const isNewFormat = headerCols.includes('nam_trong') || headerCols.includes('dien_tich_ha') || headerCols.includes('giong_cay');
+          let updated = 0;
+          for (let i = 1; i < lines.length; i++) {
+            const clean = parseCSVLine(lines[i]);
+            if (clean.length < 5) continue;
+            let id, group, plantYear = '', area = '', clone = '', station, lat, lng, note, updatedAt;
+            if (isNewFormat) {
+              [id, group, plantYear, area, clone, station, lat, lng, , note, updatedAt] = clean;
+            } else {
+              [id, group, station, lat, lng, , note, updatedAt] = clean;
+            }
+            if (!id) continue;
+            const existing = lots.find(l => l.id.toUpperCase() === id.toUpperCase());
+            if (existing) {
+              if (group) existing.group = group;
+              if (plantYear) existing.plantYear = plantYear;
+              if (area) existing.area = area;
+              if (clone) existing.clone = clone;
+              if (lat) existing.lat = lat;
+              if (lng) existing.lng = lng;
+              if (station) existing.station = station;
+              if (note) existing.note = note;
+              if (updatedAt) existing.updatedAt = updatedAt;
+              updated++;
+            } else {
+              lots.push({ id, group: group || 'Nhập từ CSV', plantYear, area, clone, station: station || '', lat: lat || '', lng: lng || '', note: note || '', updatedAt: updatedAt || '' });
+              updated++;
+            }
+          }
+          saveToStorage();
+          populateGroupFilter();
+          renderLots();
+          alert(`Đã cập nhật ${updated} lô từ file CSV!`);
+        }
+      } catch (err) {
+        alert('Lỗi đọc file: ' + err.message);
+      }
+      event.target.value = '';
+    };
+    reader.readAsText(file, 'UTF-8');
+  }
+
+  document.getElementById('gasUrlInput').value = getGasUrl();
+  loadLots();
+  applyRolePermissions();
+  if (getGasUrl()) {
+    pullFromSheet(false);
+  }
+</script>
+  <script>
+    window.addEventListener('resize', () => {
+      if (typeof mapInstance !== 'undefined' && mapInstance) {
+        mapInstance.invalidateSize();
+      }
+    });
+
+    document.addEventListener('keydown', (e) => {
+      const excelPanel = document.getElementById('excelPanel');
+      if (!excelPanel || excelPanel.style.display !== 'block') return;
+      const activeTag = document.activeElement ? document.activeElement.tagName : '';
+      if (activeTag === 'INPUT' || activeTag === 'TEXTAREA' || activeTag === 'SELECT') return;
+      if (!isAdmin()) return;
+      if (e.key === 'Delete' || e.key === 'Backspace') {
+        if (selectedShapeId) {
+          e.preventDefault();
+          deleteSelectedShape();
+        } else if (selectedExcelKey && excelLotMap[selectedExcelKey]) {
+          e.preventDefault();
+          deleteExcelCellName(selectedExcelKey, false);
+        }
+      }
+    });
+  </script>
+</body>
+</html>
