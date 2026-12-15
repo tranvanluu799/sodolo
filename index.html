@@ -1214,7 +1214,7 @@ function readLots_(ss) {
 function writeLots_(ss, lots) {
   let sh = ss.getSheetByName(SHEET_LOTS);
   if (!sh) sh = ss.insertSheet(SHEET_LOTS);
-  const headers = ['id', 'lotName', 'lotCode', 'group', 'plantYear', 'area', 'clone', 'station', 'lat', 'lng', 'note', 'updatedAt'];
+  const headers = ['id', 'lotName', 'lotCode', 'group', 'plantYear', 'area', 'clone', 'SC', 'SH', 'station', 'lat', 'lng', 'note', 'updatedAt'];
   const rows = [headers];
   lots.forEach(item =&gt; {
     rows.push(headers.map(h =&gt; item[h] !== undefined && item[h] !== null ? String(item[h]) : ''));
@@ -1223,8 +1223,9 @@ function writeLots_(ss, lots) {
   sh.getRange(1, 1, rows.length, headers.length).setValues(rows);
   sh.getRange(2, 3, Math.max(1, rows.length - 1), 1).setNumberFormat('@');
   sh.getRange(2, 6, Math.max(1, rows.length - 1), 1).setNumberFormat('@');
-  sh.getRange(2, 9, Math.max(1, rows.length - 1), 2).setNumberFormat('@');
-  sh.getRange(2, 12, Math.max(1, rows.length - 1), 1).setNumberFormat('@');
+  sh.getRange(2, 8, Math.max(1, rows.length - 1), 2).setNumberFormat('@');
+  sh.getRange(2, 11, Math.max(1, rows.length - 1), 2).setNumberFormat('@');
+  sh.getRange(2, 14, Math.max(1, rows.length - 1), 1).setNumberFormat('@');
 }
 
 function colToLetter_(c) {
@@ -1538,6 +1539,17 @@ function jsonResponse_(obj) {
       </div>
     </div>
 
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+      <div class="form-group">
+        <label>Số cây (SC)</label>
+        <input type="text" id="scInput" placeholder="VD: 2450" />
+      </div>
+      <div class="form-group">
+        <label>Số hàng trên lô (SH)</label>
+        <input type="text" id="shInput" placeholder="VD: 42" />
+      </div>
+    </div>
+
     <div class="form-group">
       <label>Trạm giao nhận mủ / Tổ phụ trách</label>
       <input type="text" id="stationInput" placeholder="VD: Trạm 61, Trạm 87a, Tổ 2..." />
@@ -1591,6 +1603,16 @@ function jsonResponse_(obj) {
       <div class="form-group">
         <label>Giống cây</label>
         <input type="text" id="newLotClone" placeholder="VD: RRIV 209" />
+      </div>
+    </div>
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+      <div class="form-group">
+        <label>Số cây (SC)</label>
+        <input type="text" id="newLotSC" placeholder="VD: 2450" />
+      </div>
+      <div class="form-group">
+        <label>Số hàng trên lô (SH)</label>
+        <input type="text" id="newLotSH" placeholder="VD: 42" />
       </div>
     </div>
     <div class="form-group">
@@ -2089,6 +2111,8 @@ function jsonResponse_(obj) {
         ...item,
         id: cleanId,
         lotName: cleanName,
+        SC: item.SC !== undefined && item.SC !== null ? String(item.SC).trim() : (item.sc !== undefined && item.sc !== null ? String(item.sc).trim() : ''),
+        SH: item.SH !== undefined && item.SH !== null ? String(item.SH).trim() : (item.sh !== undefined && item.sh !== null ? String(item.sh).trim() : ''),
         lat: parsedGps ? parsedGps.latStr : '',
         lng: parsedGps ? parsedGps.lngStr : ''
       };
@@ -3340,7 +3364,7 @@ function jsonResponse_(obj) {
     } else if (matches.length === 1) {
       const m = matches[0];
       const gpsText = (m.lat && m.lng) ? `GPS: ${m.lat}, ${m.lng}` : 'Chưa có GPS';
-      const infoLine = [m.lotCode ? `Mã: ${m.lotCode}` : '', m.plantYear ? `NT ${m.plantYear}` : '', m.area ? `${m.area} ha` : '', m.clone || ''].filter(Boolean).join(' • ');
+      const infoLine = [m.lotCode ? `Mã: ${m.lotCode}` : '', m.plantYear ? `NT ${m.plantYear}` : '', m.area ? `${m.area} ha` : '', m.clone || '', m.SC ? `SC: ${m.SC}` : '', m.SH ? `SH: ${m.SH}` : ''].filter(Boolean).join(' • ');
       tip.innerHTML = `<div style="font-size:13px;font-weight:700;color:#86efac;">Lô ${escapeHtml(m.lotName || lotName)}</div>${infoLine ? `<div style="margin-top:2px;">${escapeHtml(infoLine)}</div>` : ''}<div style="margin-top:2px;color:#bae6fd;">${escapeHtml(gpsText)}</div><div style="margin-top:4px;font-size:11px;color:#cbd5e1;">Nhấp vào ô để ghim thông tin &amp; dẫn đường</div>`;
     } else {
       tip.innerHTML = `<div style="font-size:13px;font-weight:700;color:#fde047;">Lô ${escapeHtml(lotName)} (${matches.length} bản ghi)</div><div style="margin-top:2px;">Nhấp vào ô để xem cả ${matches.length} lô trùng tên ở cột bên phải.</div>`;
@@ -3430,6 +3454,8 @@ function jsonResponse_(obj) {
         m.plantYear ? `<div class="inspector-row"><strong>Năm trồng:</strong> ${escapeHtml(m.plantYear)}</div>` : '',
         m.area ? `<div class="inspector-row"><strong>Diện tích:</strong> ${escapeHtml(m.area)} ha</div>` : '',
         m.clone ? `<div class="inspector-row"><strong>Giống:</strong> ${escapeHtml(m.clone)}</div>` : '',
+        m.SC ? `<div class="inspector-row"><strong>Số cây (SC):</strong> ${escapeHtml(m.SC)}</div>` : '',
+        m.SH ? `<div class="inspector-row"><strong>Số hàng (SH):</strong> ${escapeHtml(m.SH)}</div>` : '',
         m.station ? `<div class="inspector-row"><strong>Trạm/Tổ:</strong> ${escapeHtml(m.station)}</div>` : '',
         m.note ? `<div class="inspector-row"><strong>Ghi chú:</strong> ${escapeHtml(m.note)}</div>` : '',
         hasGps ? `<div class="inspector-row"><strong>Tọa độ:</strong> <code>${escapeHtml(m.lat)}, ${escapeHtml(m.lng)}</code></div>` : `<div class="inspector-row" style="color:#94a3b8;"><strong>Tọa độ:</strong> Chưa gắn GPS</div>`
@@ -3475,7 +3501,7 @@ function jsonResponse_(obj) {
       if (status === 'missing' && hasGps) return false;
       if (group !== 'all' && item.group !== group) return false;
       if (!q) return true;
-      const hay = `${item.id} ${item.lotName || ''} ${item.lotCode || ''} ${item.group || ''} ${item.station || ''} ${item.note || ''} ${item.plantYear || ''} ${item.clone || ''} ${item.area || ''}`.toLowerCase();
+      const hay = `${item.id} ${item.lotName || ''} ${item.lotCode || ''} ${item.group || ''} ${item.station || ''} ${item.note || ''} ${item.plantYear || ''} ${item.clone || ''} ${item.area || ''} ${item.SC || ''} ${item.SH || ''}`.toLowerCase();
       return hay.includes(q);
     });
 
@@ -3492,6 +3518,8 @@ function jsonResponse_(obj) {
       if (item.plantYear) subParts.push(`NT ${item.plantYear}`);
       if (item.area) subParts.push(`${item.area} ha`);
       if (item.clone) subParts.push(item.clone);
+      if (item.SC) subParts.push(`SC: ${item.SC}`);
+      if (item.SH) subParts.push(`SH: ${item.SH}`);
       if (item.station) subParts.push(item.station);
       if (item.note) subParts.push(item.note);
       const metaText = subParts.length ? subParts.join(' • ') : (item.group || 'Đội Trần Văn Lưu');
@@ -3599,6 +3627,8 @@ function jsonResponse_(obj) {
     document.getElementById('plantYearInput').value = item.plantYear || '';
     document.getElementById('areaInput').value = item.area || '';
     document.getElementById('cloneInput').value = item.clone || '';
+    document.getElementById('scInput').value = item.SC || '';
+    document.getElementById('shInput').value = item.SH || '';
     document.getElementById('stationInput').value = item.station || '';
     document.getElementById('noteInput').value = item.note || '';
     document.getElementById('gpsStatus').textContent = item.updatedAt ? `Cập nhật lần cuối: ${item.updatedAt}` : 'Sẵn sàng bắt tín hiệu vệ tinh GPS từ thiết bị';
@@ -3672,6 +3702,8 @@ function jsonResponse_(obj) {
     }
     const newPlantYear = document.getElementById('plantYearInput').value.trim();
     const newClone = document.getElementById('cloneInput').value.trim();
+    const newSC = document.getElementById('scInput').value.trim();
+    const newSH = document.getElementById('shInput').value.trim();
     const newStation = document.getElementById('stationInput').value.trim();
     const newNote = document.getElementById('noteInput').value.trim();
 
@@ -3681,7 +3713,7 @@ function jsonResponse_(obj) {
       if (!lots.some((other, i) => i !== idx && other.id === candidateId)) nextId = candidateId;
     }
 
-    lots[idx] = { ...lots[idx], id: nextId, lotName: newLotName, lotCode: newLotCode, group: newGroup, lat: finalLat, lng: finalLng, plantYear: newPlantYear, area: newArea, clone: newClone, station: newStation, note: newNote, updatedAt: new Date().toLocaleString('vi-VN') };
+    lots[idx] = { ...lots[idx], id: nextId, lotName: newLotName, lotCode: newLotCode, group: newGroup, lat: finalLat, lng: finalLng, plantYear: newPlantYear, area: newArea, clone: newClone, SC: newSC, SH: newSH, station: newStation, note: newNote, updatedAt: new Date().toLocaleString('vi-VN') };
     saveLots(true);
     renderLots();
     if (document.getElementById('mapPanel').style.display === 'block') renderMapMarkers();
@@ -3718,6 +3750,8 @@ function jsonResponse_(obj) {
     document.getElementById('newLotPlantYear').value = '';
     document.getElementById('newLotArea').value = '';
     document.getElementById('newLotClone').value = '';
+    document.getElementById('newLotSC').value = '';
+    document.getElementById('newLotSH').value = '';
     document.getElementById('newLotNote').value = '';
     document.getElementById('addModal').classList.add('open');
   }
@@ -3732,6 +3766,8 @@ function jsonResponse_(obj) {
     const plantYear = document.getElementById('newLotPlantYear').value.trim();
     const area = document.getElementById('newLotArea').value.trim();
     const clone = document.getElementById('newLotClone').value.trim();
+    const SC = document.getElementById('newLotSC').value.trim();
+    const SH = document.getElementById('newLotSH').value.trim();
     const note = document.getElementById('newLotNote').value.trim();
 
     if (!lotName && !lotCode) { showAppMessage('Vui lòng nhập Tên Lô hoặc Mã số lô.', 'err'); return; }
@@ -3740,7 +3776,7 @@ function jsonResponse_(obj) {
 
     if (lots.some(x => x.id.toLowerCase() === uniqueId.toLowerCase())) { showAppMessage('Mã lô này đã tồn tại trong danh sách!', 'err'); return; }
 
-    lots.unshift({ id: uniqueId, lotName: displayName, lotCode, group, station: '', lat: '', lng: '', note, plantYear, area, clone, updatedAt: '' });
+    lots.unshift({ id: uniqueId, lotName: displayName, lotCode, group, station: '', lat: '', lng: '', note, plantYear, area, clone, SC, SH, updatedAt: '' });
     saveLots(true);
     renderLots();
     closeAddModal();
@@ -3748,7 +3784,7 @@ function jsonResponse_(obj) {
 
   function exportCSV() {
     if (!isAdmin()) return;
-    const headers = ['id', 'lotName', 'lotCode', 'group', 'plantYear', 'area', 'clone', 'station', 'lat', 'lng', 'note', 'updatedAt'];
+    const headers = ['id', 'lotName', 'lotCode', 'group', 'plantYear', 'area', 'clone', 'SC', 'SH', 'station', 'lat', 'lng', 'note', 'updatedAt'];
     const lines = [headers.join(',')];
     lots.forEach(r => {
       const row = headers.map(h => `"${String(r[h] || '').replace(/"/g, '""')}"`);
@@ -3790,18 +3826,30 @@ function jsonResponse_(obj) {
             const clean = cols.map(c => c.replace(/^"|"$/g, '').replace(/""/g, '"').trim());
             if (!clean[0]) return;
             const id = clean[0];
-            const existing = mapById.get(id) || { id, lotName: id, lotCode: '', group: 'Bổ sung', station: '', lat: '', lng: '', note: '', plantYear: '', area: '', clone: '', updatedAt: '' };
+            const headerCols = (rows[0].match(/(".*?"|[^",\s]+)(?=\s*,|\s*$)/g) || []).map(c => c.replace(/^"|"$/g, '').trim());
+            const hasScShCols = headerCols.includes('SC') || headerCols.includes('SH');
+            const existing = mapById.get(id) || { id, lotName: id, lotCode: '', group: 'Bổ sung', station: '', lat: '', lng: '', note: '', plantYear: '', area: '', clone: '', SC: '', SH: '', updatedAt: '' };
             existing.lotName = clean[1] || existing.lotName || id;
             existing.lotCode = clean[2] !== undefined ? clean[2] : existing.lotCode;
             existing.group = clean[3] || existing.group;
             existing.plantYear = clean[4] !== undefined ? clean[4] : existing.plantYear;
             existing.area = clean[5] !== undefined ? clean[5] : existing.area;
             existing.clone = clean[6] !== undefined ? clean[6] : existing.clone;
-            existing.station = clean[7] !== undefined ? clean[7] : existing.station;
-            existing.lat = clean[8] !== undefined ? clean[8] : existing.lat;
-            existing.lng = clean[9] !== undefined ? clean[9] : existing.lng;
-            existing.note = clean[10] !== undefined ? clean[10] : existing.note;
-            existing.updatedAt = clean[11] || existing.updatedAt;
+            if (hasScShCols) {
+              existing.SC = clean[7] !== undefined ? clean[7] : existing.SC;
+              existing.SH = clean[8] !== undefined ? clean[8] : existing.SH;
+              existing.station = clean[9] !== undefined ? clean[9] : existing.station;
+              existing.lat = clean[10] !== undefined ? clean[10] : existing.lat;
+              existing.lng = clean[11] !== undefined ? clean[11] : existing.lng;
+              existing.note = clean[12] !== undefined ? clean[12] : existing.note;
+              existing.updatedAt = clean[13] || existing.updatedAt;
+            } else {
+              existing.station = clean[7] !== undefined ? clean[7] : existing.station;
+              existing.lat = clean[8] !== undefined ? clean[8] : existing.lat;
+              existing.lng = clean[9] !== undefined ? clean[9] : existing.lng;
+              existing.note = clean[10] !== undefined ? clean[10] : existing.note;
+              existing.updatedAt = clean[11] || existing.updatedAt;
+            }
             mapById.set(id, existing);
           });
           lots = [...mapById.values()];
@@ -3891,6 +3939,8 @@ function jsonResponse_(obj) {
         plantYear: String(item.plantYear || '').trim(),
         area: looksLikeDateArea ? '' : cleanArea,
         clone: String(item.clone || '').trim(),
+        SC: String(item.SC || '').trim(),
+        SH: String(item.SH || '').trim(),
         station: cleanStation,
         lat: String(item.lat || '').trim(),
         lng: String(item.lng || '').trim(),
