@@ -1214,7 +1214,7 @@ function readLots_(ss) {
 function writeLots_(ss, lots) {
   let sh = ss.getSheetByName(SHEET_LOTS);
   if (!sh) sh = ss.insertSheet(SHEET_LOTS);
-  const headers = ['id', 'lotName', 'lotCode', 'group', 'plantYear', 'area', 'clone', 'SC', 'SH', 'station', 'lat', 'lng', 'note', 'updatedAt'];
+  const headers = ['id', 'lotName', 'lotCode', 'group', 'plantYear', 'area', 'clone', 'SC', 'SH', 'PC', 'station', 'lat', 'lng', 'note', 'updatedAt'];
   const rows = [headers];
   lots.forEach(item =&gt; {
     rows.push(headers.map(h =&gt; item[h] !== undefined && item[h] !== null ? String(item[h]) : ''));
@@ -1223,9 +1223,9 @@ function writeLots_(ss, lots) {
   sh.getRange(1, 1, rows.length, headers.length).setValues(rows);
   sh.getRange(2, 3, Math.max(1, rows.length - 1), 1).setNumberFormat('@');
   sh.getRange(2, 6, Math.max(1, rows.length - 1), 1).setNumberFormat('@');
-  sh.getRange(2, 8, Math.max(1, rows.length - 1), 2).setNumberFormat('@');
-  sh.getRange(2, 11, Math.max(1, rows.length - 1), 2).setNumberFormat('@');
-  sh.getRange(2, 14, Math.max(1, rows.length - 1), 1).setNumberFormat('@');
+  sh.getRange(2, 8, Math.max(1, rows.length - 1), 3).setNumberFormat('@');
+  sh.getRange(2, 12, Math.max(1, rows.length - 1), 2).setNumberFormat('@');
+  sh.getRange(2, 15, Math.max(1, rows.length - 1), 1).setNumberFormat('@');
 }
 
 function colToLetter_(c) {
@@ -1539,7 +1539,7 @@ function jsonResponse_(obj) {
       </div>
     </div>
 
-    <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+    <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:8px;">
       <div class="form-group">
         <label>Số cây (SC)</label>
         <input type="text" id="scInput" placeholder="VD: 2450" />
@@ -1547,6 +1547,10 @@ function jsonResponse_(obj) {
       <div class="form-group">
         <label>Số hàng trên lô (SH)</label>
         <input type="text" id="shInput" placeholder="VD: 42" />
+      </div>
+      <div class="form-group">
+        <label>Phần cây (PC)</label>
+        <input type="text" id="pcInput" placeholder="VD: PC1, 1/2..." />
       </div>
     </div>
 
@@ -1605,7 +1609,7 @@ function jsonResponse_(obj) {
         <input type="text" id="newLotClone" placeholder="VD: RRIV 209" />
       </div>
     </div>
-    <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+    <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:8px;">
       <div class="form-group">
         <label>Số cây (SC)</label>
         <input type="text" id="newLotSC" placeholder="VD: 2450" />
@@ -1613,6 +1617,10 @@ function jsonResponse_(obj) {
       <div class="form-group">
         <label>Số hàng trên lô (SH)</label>
         <input type="text" id="newLotSH" placeholder="VD: 42" />
+      </div>
+      <div class="form-group">
+        <label>Phần cây (PC)</label>
+        <input type="text" id="newLotPC" placeholder="VD: PC1, 1/2..." />
       </div>
     </div>
     <div class="form-group">
@@ -2113,6 +2121,7 @@ function jsonResponse_(obj) {
         lotName: cleanName,
         SC: item.SC !== undefined && item.SC !== null ? String(item.SC).trim() : (item.sc !== undefined && item.sc !== null ? String(item.sc).trim() : ''),
         SH: item.SH !== undefined && item.SH !== null ? String(item.SH).trim() : (item.sh !== undefined && item.sh !== null ? String(item.sh).trim() : ''),
+        PC: item.PC !== undefined && item.PC !== null ? String(item.PC).trim() : (item.pc !== undefined && item.pc !== null ? String(item.pc).trim() : ''),
         lat: parsedGps ? parsedGps.latStr : '',
         lng: parsedGps ? parsedGps.lngStr : ''
       };
@@ -3456,6 +3465,7 @@ function jsonResponse_(obj) {
         m.clone ? `<div class="inspector-row"><strong>Giống:</strong> ${escapeHtml(m.clone)}</div>` : '',
         m.SC ? `<div class="inspector-row"><strong>Số cây (SC):</strong> ${escapeHtml(m.SC)}</div>` : '',
         m.SH ? `<div class="inspector-row"><strong>Số hàng (SH):</strong> ${escapeHtml(m.SH)}</div>` : '',
+        m.PC ? `<div class="inspector-row"><strong>Phần cây (PC):</strong> ${escapeHtml(m.PC)}</div>` : '',
         m.station ? `<div class="inspector-row"><strong>Trạm/Tổ:</strong> ${escapeHtml(m.station)}</div>` : '',
         m.note ? `<div class="inspector-row"><strong>Ghi chú:</strong> ${escapeHtml(m.note)}</div>` : '',
         hasGps ? `<div class="inspector-row"><strong>Tọa độ:</strong> <code>${escapeHtml(m.lat)}, ${escapeHtml(m.lng)}</code></div>` : `<div class="inspector-row" style="color:#94a3b8;"><strong>Tọa độ:</strong> Chưa gắn GPS</div>`
@@ -3520,6 +3530,7 @@ function jsonResponse_(obj) {
       if (item.clone) subParts.push(item.clone);
       if (item.SC) subParts.push(`SC: ${item.SC}`);
       if (item.SH) subParts.push(`SH: ${item.SH}`);
+      if (item.PC) subParts.push(`PC: ${item.PC}`);
       if (item.station) subParts.push(item.station);
       if (item.note) subParts.push(item.note);
       const metaText = subParts.length ? subParts.join(' • ') : (item.group || 'Đội Trần Văn Lưu');
@@ -3629,6 +3640,7 @@ function jsonResponse_(obj) {
     document.getElementById('cloneInput').value = item.clone || '';
     document.getElementById('scInput').value = item.SC || '';
     document.getElementById('shInput').value = item.SH || '';
+    document.getElementById('pcInput').value = item.PC || '';
     document.getElementById('stationInput').value = item.station || '';
     document.getElementById('noteInput').value = item.note || '';
     document.getElementById('gpsStatus').textContent = item.updatedAt ? `Cập nhật lần cuối: ${item.updatedAt}` : 'Sẵn sàng bắt tín hiệu vệ tinh GPS từ thiết bị';
@@ -3704,6 +3716,7 @@ function jsonResponse_(obj) {
     const newClone = document.getElementById('cloneInput').value.trim();
     const newSC = document.getElementById('scInput').value.trim();
     const newSH = document.getElementById('shInput').value.trim();
+    const newPC = document.getElementById('pcInput').value.trim();
     const newStation = document.getElementById('stationInput').value.trim();
     const newNote = document.getElementById('noteInput').value.trim();
 
@@ -3713,7 +3726,7 @@ function jsonResponse_(obj) {
       if (!lots.some((other, i) => i !== idx && other.id === candidateId)) nextId = candidateId;
     }
 
-    lots[idx] = { ...lots[idx], id: nextId, lotName: newLotName, lotCode: newLotCode, group: newGroup, lat: finalLat, lng: finalLng, plantYear: newPlantYear, area: newArea, clone: newClone, SC: newSC, SH: newSH, station: newStation, note: newNote, updatedAt: new Date().toLocaleString('vi-VN') };
+    lots[idx] = { ...lots[idx], id: nextId, lotName: newLotName, lotCode: newLotCode, group: newGroup, lat: finalLat, lng: finalLng, plantYear: newPlantYear, area: newArea, clone: newClone, SC: newSC, SH: newSH, PC: newPC, station: newStation, note: newNote, updatedAt: new Date().toLocaleString('vi-VN') };
     saveLots(true);
     renderLots();
     if (document.getElementById('mapPanel').style.display === 'block') renderMapMarkers();
@@ -3752,6 +3765,7 @@ function jsonResponse_(obj) {
     document.getElementById('newLotClone').value = '';
     document.getElementById('newLotSC').value = '';
     document.getElementById('newLotSH').value = '';
+    document.getElementById('newLotPC').value = '';
     document.getElementById('newLotNote').value = '';
     document.getElementById('addModal').classList.add('open');
   }
@@ -3768,6 +3782,7 @@ function jsonResponse_(obj) {
     const clone = document.getElementById('newLotClone').value.trim();
     const SC = document.getElementById('newLotSC').value.trim();
     const SH = document.getElementById('newLotSH').value.trim();
+    const PC = document.getElementById('newLotPC').value.trim();
     const note = document.getElementById('newLotNote').value.trim();
 
     if (!lotName && !lotCode) { showAppMessage('Vui lòng nhập Tên Lô hoặc Mã số lô.', 'err'); return; }
@@ -3776,7 +3791,7 @@ function jsonResponse_(obj) {
 
     if (lots.some(x => x.id.toLowerCase() === uniqueId.toLowerCase())) { showAppMessage('Mã lô này đã tồn tại trong danh sách!', 'err'); return; }
 
-    lots.unshift({ id: uniqueId, lotName: displayName, lotCode, group, station: '', lat: '', lng: '', note, plantYear, area, clone, SC, SH, updatedAt: '' });
+    lots.unshift({ id: uniqueId, lotName: displayName, lotCode, group, station: '', lat: '', lng: '', note, plantYear, area, clone, SC, SH, PC, updatedAt: '' });
     saveLots(true);
     renderLots();
     closeAddModal();
@@ -3784,7 +3799,7 @@ function jsonResponse_(obj) {
 
   function exportCSV() {
     if (!isAdmin()) return;
-    const headers = ['id', 'lotName', 'lotCode', 'group', 'plantYear', 'area', 'clone', 'SC', 'SH', 'station', 'lat', 'lng', 'note', 'updatedAt'];
+    const headers = ['id', 'lotName', 'lotCode', 'group', 'plantYear', 'area', 'clone', 'SC', 'SH', 'PC', 'station', 'lat', 'lng', 'note', 'updatedAt'];
     const lines = [headers.join(',')];
     lots.forEach(r => {
       const row = headers.map(h => `"${String(r[h] || '').replace(/"/g, '""')}"`);
@@ -3941,6 +3956,7 @@ function jsonResponse_(obj) {
         clone: String(item.clone || '').trim(),
         SC: String(item.SC || '').trim(),
         SH: String(item.SH || '').trim(),
+        PC: String(item.PC || '').trim(),
         station: cleanStation,
         lat: String(item.lat || '').trim(),
         lng: String(item.lng || '').trim(),
