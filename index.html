@@ -1461,7 +1461,7 @@ function jsonResponse_(obj) {
     <div id="adminAuthBox">
       <div class="form-group">
         <label>Nhập mã PIN Admin để mở thanh công cụ quản lý</label>
-        <input type="password" id="adminPinInput" placeholder="Nhập mã PIN Admin (mặc định: 1234)" onkeydown="if(event.key==='Enter') loginAsAdmin();" />
+       <input type="password" id="adminPinInput" placeholder="Nhập mã PIN Admin..." onkeydown="if(event.key==='Enter') loginAsAdmin();" />
       </div>
       <div id="roleModalMsg" style="color:#dc2626;font-size:12.5px;font-weight:600;margin-bottom:10px;"></div>
       <div class="modal-footer">
@@ -2529,7 +2529,7 @@ function jsonResponse_(obj) {
       closeRoleModal();
       showAppMessage('Đã đăng nhập quyền ADMIN.', 'ok');
     } else if (errEl) {
-      errEl.textContent = '❌ Mã PIN Admin không đúng! (Mặc định: 1234)';
+      errEl.textContent = '❌ Mã PIN Admin không đúng! Vui lòng thử lại.';
     }
   }
 
