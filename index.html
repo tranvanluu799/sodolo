@@ -1148,7 +1148,7 @@
  .stream-toggle-btn.active { background: #e2e8f0 !important; border-color: #334155 !important; color: #0f172a !important; }
 
 
-  /* v2.19: Chế độ xem gọn (Ẩn/Hiện công cụ điều chỉnh trên tab Sơ đồ Excel) */
+  /* v2.23: Chế độ xem gọn (Ẩn/Hiện công cụ điều chỉnh trên tab Sơ đồ Excel) */
   #toggleExcelControlsBtn {
     display: inline-flex;
     align-items: center;
@@ -1190,7 +1190,7 @@
     }
   }
 
-  /* v2.19: GPS-First Bản đồ định vị lô nội bộ */
+  /* v2.23: GPS-First Bản đồ định vị lô nội bộ */
   .rn-lot-label {
     background: rgba(255, 255, 255, 0.94) !important;
     color: #0f172a !important;
@@ -1254,6 +1254,242 @@
     color: #14532d !important;
     font-weight: 700;
   }
+
+  /* v2.23: Mobile Field Mode (ưu tiên xem & định vị lô trên điện thoại) */
+  #rnRouteHereBtn {
+    font-weight: 700;
+  }
+  .rn-secondary-bar {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    margin-top: 6px;
+  }
+  @media (max-width: 768px) {
+    header { padding: 10px 12px; }
+    .header-title p { display: none; }
+    .header-title h1 { font-size: 16px; line-height: 1.25; }
+    .header-actions-group { gap: 6px; }
+    .role-pill, .view-mode-pill, .stats-pill { font-size: 11px; padding: 4px 8px; }
+    #routePanel .rn-status-bar { padding: 8px; }
+    #routePanel .rn-primary-actions {
+      display: grid !important;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 6px;
+    }
+    #routePanel .rn-primary-actions .btn {
+      width: 100%;
+      justify-content: center;
+      padding: 9px 6px;
+      font-size: 12.5px;
+    }
+    #routePanel .rn-metrics { display: none; }
+    #routePanel .rn-info-strip { grid-template-columns: 1fr; gap: 6px; }
+    #routePanel .rn-info-strip .rn-card:nth-child(2) { display: none; }
+    #routePanel #routeMap { height: 56vh !important; min-height: 350px !important; }
+    #routePanel .rn-controls-grid { grid-template-columns: 1fr; gap: 8px; }
+  }
+  body.force-mobile-view header { padding: 10px 12px; }
+  body.force-mobile-view .header-title p { display: none; }
+  body.force-mobile-view .header-title h1 { font-size: 16px; line-height: 1.25; }
+  body.force-mobile-view #routePanel .rn-primary-actions {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px;
+  }
+  body.force-mobile-view #routePanel .rn-primary-actions .btn {
+    width: 100%;
+    justify-content: center;
+    padding: 9px 6px;
+    font-size: 12.5px;
+  }
+  body.force-mobile-view #routePanel .rn-metrics { display: none; }
+  body.force-mobile-view #routePanel .rn-info-strip { grid-template-columns: 1fr; gap: 6px; }
+  body.force-mobile-view #routePanel .rn-info-strip .rn-card:nth-child(2) { display: none; }
+  body.force-mobile-view #routePanel #routeMap { height: 56vh !important; min-height: 350px !important; }
+
+  /* v2.23: Phương án A (Gọn nhẹ cho điện thoại) */
+  #mobileToolsDrawerBtn {
+    display: none;
+    width: 100%;
+    margin: 0 0 8px 0;
+    padding: 8px 12px;
+    border-radius: 10px;
+    border: 1px solid #86efac;
+    background: #ecfdf5;
+    color: #14532d;
+    font-size: 13px;
+    font-weight: 700;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    cursor: pointer;
+  }
+  #mobileToolsDrawerBtn.is-open {
+    background: #dcfce7;
+    border-color: #16a34a;
+  }
+  #rnMoreControlsBtn {
+    display: none;
+    width: 100%;
+    margin-top: 6px;
+    padding: 5px 10px;
+    border-radius: 999px;
+    border: 1px solid #cbd5e1;
+    background: #f8fafc;
+    color: #334155;
+    font-size: 11.5px;
+    font-weight: 700;
+    cursor: pointer;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+  }
+  #rnMoreControlsBtn.is-open {
+    background: #e2e8f0;
+    color: #0f172a;
+  }
+  .rn-more-wrap {
+    display: contents;
+  }
+  @media (max-width: 768px) {
+    #mobileToolsDrawerBtn { display: flex; }
+    body:not(.mobile-tools-open) .sync-card,
+    body:not(.mobile-tools-open) #deviceRoleHint,
+    body:not(.mobile-tools-open) .toolbar {
+      display: none !important;
+    }
+    .view-tabs {
+      flex-wrap: nowrap !important;
+      gap: 4px !important;
+      padding: 4px !important;
+      margin-bottom: 8px !important;
+    }
+    .view-tabs .tab-btn {
+      flex: 1 1 0 !important;
+      min-width: 0 !important;
+      font-size: 11px !important;
+      padding: 7px 3px !important;
+      white-space: nowrap !important;
+      overflow: hidden !important;
+      text-overflow: ellipsis !important;
+    }
+    #rnMoreControlsBtn { display: flex; }
+    #routePanel .rn-primary-actions {
+      display: grid !important;
+      grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+      gap: 6px !important;
+    }
+    #routePanel .rn-more-wrap {
+      display: none;
+    }
+    #routePanel.rn-more-open .rn-more-wrap {
+      display: grid !important;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 6px;
+      margin-top: 6px;
+    }
+    #routePanel:not(.rn-more-open) .rn-secondary-bar {
+      display: none !important;
+    }
+    #routePanel.rn-more-open .rn-secondary-bar {
+      display: flex !important;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 6px;
+    }
+    #rnAccWarnBanner {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      padding: 5px 10px !important;
+      font-size: 11.5px !important;
+      line-height: 1.3 !important;
+      margin-bottom: 6px !important;
+    }
+    #routePanel #routeMap {
+      height: 60vh !important;
+      min-height: 360px !important;
+    }
+    header .header-actions-group {
+      flex-wrap: nowrap;
+      overflow-x: auto;
+    }
+  }
+  body.force-mobile-view #mobileToolsDrawerBtn { display: flex; }
+  body.force-mobile-view:not(.mobile-tools-open) .sync-card,
+  body.force-mobile-view:not(.mobile-tools-open) #deviceRoleHint,
+  body.force-mobile-view:not(.mobile-tools-open) .toolbar {
+    display: none !important;
+  }
+  body.force-mobile-view .view-tabs {
+    flex-wrap: nowrap !important;
+    gap: 4px !important;
+    padding: 4px !important;
+  }
+  body.force-mobile-view .view-tabs .tab-btn {
+    flex: 1 1 0 !important;
+    min-width: 0 !important;
+    font-size: 11px !important;
+    padding: 7px 3px !important;
+  }
+  body.force-mobile-view #rnMoreControlsBtn { display: flex; }
+  body.force-mobile-view #routePanel .rn-more-wrap { display: none; }
+  body.force-mobile-view #routePanel.rn-more-open .rn-more-wrap {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px;
+    margin-top: 6px;
+  }
+  body.force-mobile-view #routePanel:not(.rn-more-open) .rn-secondary-bar { display: none !important; }
+  body.force-mobile-view #routePanel.rn-more-open .rn-secondary-bar { display: flex !important; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+  body.force-mobile-view #routePanel #routeMap { height: 60vh !important; min-height: 360px !important; }
+
+  /* v2.23: Chấm vị trí GPS lô trực tiếp trên bản đồ vệ tinh (Admin) */
+  #mapPinPickerBar {
+    display: none;
+    padding: 8px 12px;
+    background: #fffbeb;
+    border-bottom: 2px solid #f59e0b;
+    gap: 8px;
+    flex-wrap: wrap;
+    align-items: center;
+    font-size: 12.5px;
+    color: #78350f;
+  }
+  #mapPinPickerBar.is-active {
+    display: flex;
+  }
+  #mapPinPickerBar select {
+    flex: 1 1 190px;
+    min-width: 150px;
+    padding: 6px 8px;
+    border: 1px solid #f59e0b;
+    border-radius: 6px;
+    background: #ffffff;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: #0f172a;
+  }
+  #mapPinCoordsBadge {
+    font-family: ui-monospace, monospace;
+    background: #fef3c7;
+    border: 1px solid #fcd34d;
+    border-radius: 6px;
+    padding: 4px 8px;
+    font-size: 12px;
+    font-weight: 700;
+    color: #92400e;
+  }
+  #map.is-pin-picking {
+    cursor: crosshair !important;
+  }
+  .btn.is-picking-on {
+    background: #f59e0b !important;
+    border-color: #b45309 !important;
+    color: #ffffff !important;
+    font-weight: 700;
+  }
 </style>
 </head>
 <body>
@@ -1279,6 +1515,7 @@
 </header>
 
 <div class="container">
+ <button type="button" id="mobileToolsDrawerBtn" onclick="toggleMobileToolsDrawer()" aria-expanded="false">⚙️ Quản trị &amp; Lọc ▾</button>
  <div class="sync-card admin-only" data-admin-display="block" style="display:none;">
  <div class="sync-row">
  <input type="url" id="gasUrlInput" placeholder="Dán URL Web App Google Apps Script (https://script.google.com/macros/s/.../exec)" onchange="saveGasUrl(this.value)" />
@@ -1546,22 +1783,37 @@
  <div style="padding:10px 14px; border-bottom:1px solid #e2e8f0; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
  <span style="font-size:13px; color:#334155;">Bấm vào từng điểm ghim lô để xem ghi chú và mở dẫn đường Google Maps.</span>
  <div style="display:flex; gap:6px; flex-wrap:wrap;">
+ <button type="button" class="btn btn-sm btn-outline admin-only" data-admin-display="inline-flex" style="display:none;" id="togglePinPickerBtn" onclick="toggleMapPinPicker()">📌 Chấm GPS lô</button>
  <button type="button" class="btn btn-sm btn-primary" onclick="switchTab('route')">🧭 Dẫn đường GPS</button>
  <button type="button" class="btn btn-sm btn-accent" onclick="locateMeOnMap()">📍 Vị trí của tôi</button>
  </div>
+ </div>
+ <div id="mapPinPickerBar">
+ <strong style="color:#92400e;">📌 Chấm GPS lô:</strong>
+ <select id="mapPinLotSelect" onchange="onMapPinLotChange()"></select>
+ <span id="mapPinCoordsBadge">Chạm bản đồ vệ tinh để chọn điểm</span>
+ <button type="button" class="btn btn-sm btn-primary" id="saveMapPinBtn" onclick="savePickedMapPin()" disabled>💾 Lưu GPS</button>
+ <button type="button" class="btn btn-sm btn-outline" onclick="toggleMapPinPicker(false)">✕ Đóng</button>
  </div>
  <div id="map"></div>
  </div>
 
  <div id="routePanel">
  <div class="rn-status-bar">
- <div class="rn-btn-row" style="margin-top:0;">
- <button type="button" class="btn btn-primary btn-sm" id="rnToggleTrackBtn" onclick="RouteNav.toggleTracking()">▶️ Bật theo dõi GPS</button>
+ <div class="rn-btn-row rn-primary-actions" style="margin-top:0;">
+ <button type="button" class="btn btn-primary btn-sm" id="rnToggleTrackBtn" onclick="RouteNav.toggleTracking()">▶️ Bật GPS</button>
+ <button type="button" class="btn btn-accent btn-sm" id="rnRouteHereBtn" onclick="RouteNav.openGoogleMaps()" title="Mở chỉ đường trên Google Maps khi đi đường nhựa/tỉnh lộ">🗺️ GG Maps</button>
+ <div class="rn-more-wrap">
  <button type="button" class="btn btn-outline btn-sm" id="rnCenterMeBtn" onclick="RouteNav.centerOnUser()">🎯 Về vị trí tôi</button>
+ <button type="button" class="btn btn-outline btn-sm" id="rnWakeBtn" onclick="RouteNav.toggleWakeLock()" title="Giữ màn hình điện thoại luôn sáng khi đang di chuyển ngoài vườn">🔦 Giữ sáng: TẮT</button>
+ </div>
+ </div>
+ <button type="button" id="rnMoreControlsBtn" onclick="RouteNav.toggleMoreControls()" aria-expanded="false">⌄ Mở rộng công cụ GPS</button>
+ <div class="rn-secondary-bar">
  <button type="button" class="btn btn-outline btn-sm rn-toggle-on" id="rnFollowBtn" onclick="RouteNav.toggleFollowUser()" title="Tự động di chuyển bản đồ bám theo vị trí GPS của bạn">🧭 Bám theo tôi: BẬT</button>
  <button type="button" class="btn btn-outline btn-sm rn-toggle-on" id="rnLabelsBtn" onclick="RouteNav.toggleLotLabels()" title="Hiện hoặc ẩn tên lô trên bản đồ vệ tinh">🏷️ Nhãn lô: HIỆN</button>
- <button type="button" class="btn btn-outline btn-sm" id="rnWakeBtn" onclick="RouteNav.toggleWakeLock()" title="Giữ màn hình điện thoại luôn sáng khi đang di chuyển ngoài vườn">🔦 Giữ sáng: TẮT</button>
- <button type="button" class="btn btn-outline btn-sm" id="rnSimToggleBtn" onclick="RouteNav.toggleSimMode()">🧪 Giả lập GPS (trong nhà)</button>
+ <button type="button" class="btn btn-outline btn-sm" id="rnTryOsrmBtn" onclick="RouteNav.routeToTargetOnMap(true)" title="Thử vẽ đường bộ OSRM (chỉ tham khảo đường nhựa lớn, có thể sai trong vườn cao su)">🛣️ Thử OSRM (phụ)</button>
+ <button type="button" class="btn btn-outline btn-sm" id="rnSimToggleBtn" onclick="RouteNav.toggleSimMode()">🧪 Giả lập GPS</button>
  </div>
  <div class="rn-metrics">
  <span class="rn-pill" id="rnTrackStatePill">GPS: Đang tắt</span>
@@ -1592,7 +1844,7 @@
  <div>
  <div id="routeMap"></div>
  <div style="font-size:11.5px;color:#64748b;margin-top:6px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;">
- <span id="rnMapHintText">💡 Chấm xanh = vị trí của bạn • Chấm xanh lá = lô có GPS (bấm để chọn đích) • Vòng vàng = lô gần bạn nhất • Đường đứt đỏ = hướng tới lô đích.</span>
+ <span id="rnMapHintText">💡 Chấm xanh = vị trí bạn • Vòng vàng = lô gần nhất • Đường đứt đỏ = hướng la bàn tới lô đích (bấm "🗺️ GG Maps" khi đi đường lớn).</span>
  <span id="rnFilterStatsText"></span>
  </div>
  </div>
@@ -1611,7 +1863,8 @@
  </div>
  <div class="rn-dest-summary" id="rnDestSummary">Chưa chọn lô đích.</div>
  <div class="rn-btn-row">
- <button type="button" class="btn btn-primary btn-sm" id="rnGoogleMapsBtn" onclick="RouteNav.openGoogleMaps()" disabled>🗺️ Google Maps</button>
+ <button type="button" class="btn btn-accent btn-sm" id="rnDestInlineRouteBtn" onclick="RouteNav.routeToTargetOnMap(true)" disabled>🧭 Chỉ đường tại đây</button>
+ <button type="button" class="btn btn-outline btn-sm" id="rnGoogleMapsBtn" onclick="RouteNav.openGoogleMaps()" disabled>🗺️ App GG Maps</button>
  <button type="button" class="btn btn-accent btn-sm" id="rnJumpExcelBtn" onclick="RouteNav.jumpToExcelLot()" disabled>📊 Xem trên Sơ đồ Excel</button>
  <button type="button" class="btn btn-outline btn-sm" onclick="RouteNav.clearDestination()">✕ Bỏ chọn</button>
  </div>
@@ -1665,7 +1918,7 @@
  <span>📜 Mã Google Apps Script Đồng Bộ 100% Sơ Đồ &amp; GPS</span>
  <button type="button" class="btn btn-sm btn-outline" onclick="closeGasScriptModal()">✕</button>
  </h2>
- <p class="sub">Dán toàn bộ mã dưới đây vào Google Apps Script của file Google Sheet, sau đó Deploy → Quản lý bản triển khai → Phiên bản mới (Execute as: Me, Who has access: Anyone). Bản v2.19 đồng bộ thêm gộp ô (merges) và sheet thứ 5 <strong>DuongNoiBo_GPS</strong> cho tab Dẫn đường nội bộ.</p>
+ <p class="sub">Dán toàn bộ mã dưới đây vào Google Apps Script của file Google Sheet, sau đó Deploy → Quản lý bản triển khai → Phiên bản mới (Execute as: Me, Who has access: Anyone). Bản v2.23 đồng bộ thêm gộp ô (merges) và sheet thứ 5 <strong>DuongNoiBo_GPS</strong> cho tab Dẫn đường nội bộ.</p>
  <pre class="code-box" id="gasScriptCodeBlock">const SHEET_LOTS = &#x27;ToaDo_GPS_Lo&#x27;;
 const SHEET_DIAGRAM = &#x27;SoDo_Excel_Full&#x27;;
 const SHEET_CELLS_VIEW = &#x27;SoDo_O_Lo&#x27;;
@@ -2039,7 +2292,7 @@ function jsonResponse_(obj) {
  .setMimeType(ContentService.MimeType.JSON);
 }
 
-// ===== v2.19: TAB CẤU HÌNH HỆ THỐNG (CauHinh_HeThong) =====
+// ===== v2.23: TAB CẤU HÌNH HỆ THỐNG (CauHinh_HeThong) =====
 // Cho phép đổi DATA_GAS_URL, APP_TITLE, MODE ngay trên Google Sheets mà không cần sửa code trên GitHub.
 function readConfig_(ss) {
   let sh = ss.getSheetByName(SHEET_CONFIG);
@@ -2129,7 +2382,10 @@ function readConfig_(ss) {
 
  <div class="form-group">
  <label>Dán nhanh cặp tọa độ (Vĩ độ, Kinh độ)</label>
- <input type="text" id="pasteCoords" placeholder="VD: 11.284512, 106.361245" oninput="parsePastedCoords(this.value)" />
+ <div style="display:flex; gap:6px; flex-wrap:wrap;">
+ <input type="text" id="pasteCoords" style="flex:1 1 180px;" placeholder="VD: 11.284512, 106.361245" oninput="parsePastedCoords(this.value)" />
+ <button type="button" class="btn btn-sm btn-warn" onclick="openPinPickerFromModal()" title="Chấm thẳng vị trí lô trên bản đồ vệ tinh mà không cần đi tận nơi">📌 Chấm trên bản đồ</button>
+ </div>
  </div>
 
  <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
@@ -2629,7 +2885,7 @@ function readConfig_(ss) {
  return;
  }
  if (_gasPushConfirmedForUrl !== activeUrl) {
- const ok = confirm('⚠️ CẢNH BÁO AN TOÀN DỮ LIỆU:\n\nBạn chuẩn bị GHI ĐÈ (push) dữ liệu bản v2.19 lên Google Sheet:\n' + activeUrl + '\n\nHãy chắc chắn đây là Sheet thử nghiệm hoặc bạn đã sao lưu Sheet đang chạy thật.\nTiếp tục đẩy dữ liệu lên Sheet?');
+ const ok = confirm('⚠️ CẢNH BÁO AN TOÀN DỮ LIỆU:\n\nBạn chuẩn bị GHI ĐÈ (push) dữ liệu bản v2.23 lên Google Sheet:\n' + activeUrl + '\n\nHãy chắc chắn đây là Sheet thử nghiệm hoặc bạn đã sao lưu Sheet đang chạy thật.\nTiếp tục đẩy dữ liệu lên Sheet?');
  if (!ok) {
  setSyncStatus('Đã hủy đẩy dữ liệu để bảo vệ Sheet', 'info');
  return;
@@ -3467,7 +3723,7 @@ function readConfig_(ss) {
  if (scope === 'roads') {
  summary = serverSupportsRoads
  ? `✓ Đã đồng bộ ${respJson.roadsCount} đoạn đường nội bộ (DuongNoiBo_GPS) lúc ${nowStr}`
- : `⚠️ Đã gửi nhưng Apps Script cũ chưa hỗ trợ DuongNoiBo_GPS. Hãy cập nhật mã Apps Script trong v2.19!`;
+ : `⚠️ Đã gửi nhưng Apps Script cũ chưa hỗ trợ DuongNoiBo_GPS. Hãy cập nhật mã Apps Script trong v2.23!`;
  } else {
  summary = `✓ Đã đồng bộ (${lots.length} lô, ${Object.keys(diagramPayload.cells).length} ô sơ đồ, ${diagramPayload.shapes.length} hình vẽ${includeRoads && serverSupportsRoads ? `, ${respJson.roadsCount} đoạn đường` : ''}) lúc ${nowStr}`;
  if (includeRoads && !serverSupportsRoads && pushedRoadsCount > 0) {
@@ -3965,7 +4221,7 @@ function readConfig_(ss) {
  }
 
  
- // v2.19: Hỗ trợ cảm ứng 1 ngón cho vẽ/sửa đường thẳng, đường cong trên điện thoại & iPad
+ // v2.23: Hỗ trợ cảm ứng 1 ngón cho vẽ/sửa đường thẳng, đường cong trên điện thoại & iPad
  function _touchToMouseLike(ev) {
  const t = (ev.touches && ev.touches[0]) || (ev.changedTouches && ev.changedTouches[0]);
  if (!t) return null;
@@ -4156,7 +4412,7 @@ function readConfig_(ss) {
  const entered = prompt('Nhập nội dung chữ cho khung chữ:', createdShape.text || 'Ghi chú');
  if (entered !== null) createdShape.text = entered.trim();
  }
- // v2.19: giữ nguyên công cụ vẽ để vẽ liên tục nhiều đường/nét (bấm ESC hoặc bấm lại nút công cụ để thoát)
+ // v2.23: giữ nguyên công cụ vẽ để vẽ liên tục nhiều đường/nét (bấm ESC hoặc bấm lại nút công cụ để thoát)
  updateShapeToolButtons();
  }
 
@@ -4746,9 +5002,11 @@ function toggleExcelControlsVisibility() {
 }
 
 function loadExcelCompactControlsPref() {
-  let saved = false;
-  try { saved = localStorage.getItem(EXCEL_COMPACT_CONTROLS_KEY) === '1'; } catch (_) {}
-  applyExcelCompactControls(saved, false);
+  let saved = null;
+  try { saved = localStorage.getItem(EXCEL_COMPACT_CONTROLS_KEY); } catch (_) {}
+  const isSmallScreen = (window.innerWidth && window.innerWidth <= 768) || (document.body && document.body.classList.contains('force-mobile-view'));
+  const compact = saved !== null ? (saved === '1') : !!isSmallScreen;
+  applyExcelCompactControls(compact, false);
 }
 
 // Khôi phục trạng thái ẩn/hiện công cụ ngay khi DOM sẵn sàng
@@ -4756,6 +5014,17 @@ if (document.readyState === 'loading') {
   document.addEventListener('DOMContentLoaded', loadExcelCompactControlsPref);
 } else {
   setTimeout(loadExcelCompactControlsPref, 0);
+}
+
+
+function toggleMobileToolsDrawer() {
+  const open = document.body.classList.toggle('mobile-tools-open');
+  const btn = document.getElementById('mobileToolsDrawerBtn');
+  if (btn) {
+    btn.classList.toggle('is-open', open);
+    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    btn.innerHTML = open ? '▲ Thu gọn Quản trị &amp; Lọc' : '⚙️ Quản trị &amp; Lọc ▾';
+  }
 }
 
 function switchTab(tab) {
@@ -4808,6 +5077,10 @@ function switchTab(tab) {
  satellite.addTo(leafletMap);
  L.control.layers({ 'Vệ tinh': satellite, 'Bản đồ đường': street }).addTo(leafletMap);
  markersLayer = L.layerGroup().addTo(leafletMap);
+ leafletMap.on('click', function(ev) {
+ if (!isMapPinPickerActive || !isAdmin()) return;
+ setPickedMapPin(ev.latlng.lat, ev.latlng.lng);
+ });
  }
 
  function renderMapMarkers(shouldFitBounds = true) {
@@ -4859,6 +5132,157 @@ function switchTab(tab) {
  return 'Không lấy được vị trí GPS: ' + ((err && err.message) || 'Không rõ nguyên nhân');
  }
 
+ 
+ // ===== v2.23: CHẤM VỊ TRÍ GPS LÔ TRỰC TIẾP TRÊN BẢN ĐỒ VỆ TINH (ADMIN) =====
+ let isMapPinPickerActive = false;
+ let pickedMapLatLng = null;
+ let pickedPreviewMarker = null;
+
+ function populateMapPinLotSelect(preferredId = '') {
+ const sel = document.getElementById('mapPinLotSelect');
+ if (!sel) return;
+ const prev = preferredId || sel.value || '';
+ const missing = [];
+ const hasGps = [];
+ lots.forEach(item => {
+ const g = parseValidLatLng(item.lat, item.lng);
+ if (g) hasGps.push(item); else missing.push(item);
+ });
+ const sortByName = (a, b) => String(a.lotName || a.id).localeCompare(String(b.lotName || b.id), 'vi', { numeric: true });
+ missing.sort(sortByName);
+ hasGps.sort(sortByName);
+ const opts = ['<option value="">-- Chọn lô cần chấm GPS --</option>'];
+ if (missing.length) {
+ opts.push(`<optgroup label="⚠️ Chưa có GPS (${missing.length} lô)">`);
+ missing.forEach(it => opts.push(`<option value="${escapeHtml(it.id)}">⚠️ ${escapeHtml(it.lotName || it.id)}${it.group ? ' (' + escapeHtml(it.group) + ')' : ''}</option>`));
+ opts.push('</optgroup>');
+ }
+ if (hasGps.length) {
+ opts.push(`<optgroup label="✓ Đã có GPS (${hasGps.length} lô)">`);
+ hasGps.forEach(it => opts.push(`<option value="${escapeHtml(it.id)}">✓ ${escapeHtml(it.lotName || it.id)}${it.group ? ' (' + escapeHtml(it.group) + ')' : ''}</option>`));
+ opts.push('</optgroup>');
+ }
+ sel.innerHTML = opts.join('');
+ if (prev && lots.some(x => x.id === prev)) {
+ sel.value = prev;
+ } else if (missing.length > 0) {
+ sel.value = missing[0].id;
+ }
+ }
+
+ function toggleMapPinPicker(forceState, preferredLotId = '') {
+ if (!isAdmin()) { showAppMessage('Chỉ tài khoản Admin mới có quyền chấm & lưu tọa độ lô.', 'err'); return; }
+ const next = (typeof forceState === 'boolean') ? forceState : !isMapPinPickerActive;
+ isMapPinPickerActive = next;
+ const bar = document.getElementById('mapPinPickerBar');
+ const btn = document.getElementById('togglePinPickerBtn');
+ const mapEl = document.getElementById('map');
+ if (bar) bar.classList.toggle('is-active', isMapPinPickerActive);
+ if (btn) {
+ btn.classList.toggle('is-picking-on', isMapPinPickerActive);
+ btn.textContent = isMapPinPickerActive ? '📌 Đang chấm GPS (Bấm tắt)' : '📌 Chấm GPS lô';
+ }
+ if (mapEl) mapEl.classList.toggle('is-pin-picking', isMapPinPickerActive);
+ if (isMapPinPickerActive) {
+ initMapIfNeeded();
+ populateMapPinLotSelect(preferredLotId);
+ clearPickedPreview();
+ showAppMessage('Bấm trực tiếp vào vị trí lô trên bản đồ vệ tinh để ghim tọa độ (bấm lại để tinh chỉnh).', 'info');
+ } else {
+ clearPickedPreview();
+ }
+ if (leafletMap) setTimeout(() => { try { leafletMap.invalidateSize(); } catch (_) {} }, 120);
+ }
+
+ function openPinPickerFromModal() {
+ const targetId = currentEditId || '';
+ if (typeof closeModal === 'function') {
+ closeModal();
+ } else {
+ const modal = document.getElementById('editModal');
+ if (modal) { modal.classList.remove('open'); modal.style.display = ''; }
+ }
+ switchTab('map');
+ setTimeout(() => {
+ toggleMapPinPicker(true, targetId);
+ const item = lots.find(x => x.id === targetId);
+ const gps = item ? parseValidLatLng(item.lat, item.lng) : null;
+ if (gps && leafletMap) leafletMap.setView([gps.lat, gps.lng], 16);
+ }, 180);
+ }
+
+ function clearPickedPreview() {
+ pickedMapLatLng = null;
+ if (pickedPreviewMarker && leafletMap) {
+ try { leafletMap.removeLayer(pickedPreviewMarker); } catch (_) {}
+ }
+ pickedPreviewMarker = null;
+ const badge = document.getElementById('mapPinCoordsBadge');
+ if (badge) badge.textContent = 'Chạm bản đồ vệ tinh để chọn điểm';
+ const saveBtn = document.getElementById('saveMapPinBtn');
+ if (saveBtn) saveBtn.disabled = true;
+ }
+
+ function onMapPinLotChange() {
+ clearPickedPreview();
+ const sel = document.getElementById('mapPinLotSelect');
+ const item = sel ? lots.find(x => x.id === sel.value) : null;
+ const gps = item ? parseValidLatLng(item.lat, item.lng) : null;
+ if (gps && leafletMap) leafletMap.setView([gps.lat, gps.lng], Math.max(leafletMap.getZoom(), 16));
+ }
+
+ function setPickedMapPin(lat, lng) {
+ const sel = document.getElementById('mapPinLotSelect');
+ if (!sel || !sel.value) {
+ showAppMessage('Vui lòng chọn 1 lô trong danh sách trước khi chấm trên bản đồ.', 'err');
+ return;
+ }
+ const rLat = Number(Number(lat).toFixed(6));
+ const rLng = Number(Number(lng).toFixed(6));
+ pickedMapLatLng = { lat: rLat, lng: rLng };
+ if (leafletMap && typeof L !== 'undefined') {
+ if (pickedPreviewMarker) { try { leafletMap.removeLayer(pickedPreviewMarker); } catch (_) {} }
+ pickedPreviewMarker = L.circleMarker([rLat, rLng], {
+ radius: 10, color: '#b45309', weight: 3, fillColor: '#fbbf24', fillOpacity: 0.9
+ }).addTo(leafletMap);
+ pickedPreviewMarker.bindTooltip('📌 Vị trí mới (bấm Lưu GPS)', { permanent: true, direction: 'top', offset: [0, -10] });
+ }
+ const badge = document.getElementById('mapPinCoordsBadge');
+ if (badge) badge.textContent = `${rLat.toFixed(6)}, ${rLng.toFixed(6)}`;
+ const saveBtn = document.getElementById('saveMapPinBtn');
+ if (saveBtn) saveBtn.disabled = false;
+ }
+
+ function savePickedMapPin() {
+ if (!isAdmin()) return;
+ const sel = document.getElementById('mapPinLotSelect');
+ const lotId = sel ? sel.value : '';
+ const item = lots.find(x => x.id === lotId);
+ if (!item || !pickedMapLatLng) {
+ showAppMessage('Hãy chọn lô và chấm 1 điểm trên bản đồ trước khi lưu.', 'err');
+ return;
+ }
+ item.lat = String(pickedMapLatLng.lat);
+ item.lng = String(pickedMapLatLng.lng);
+ item.updatedAt = new Date().toLocaleString('vi-VN');
+ saveLots(true);
+ updateStats();
+ renderLots();
+ renderMapMarkers(false);
+ if (typeof RouteNav !== 'undefined' && RouteNav.map) {
+ RouteNav.renderLotsOnMap();
+ RouteNav.recomputeAndRender();
+ }
+ if (document.getElementById('excelPanel') && document.getElementById('excelPanel').style.display === 'block') {
+ renderExcelDiagram();
+ }
+ showAppMessage(`✓ Đã lưu GPS lô ${item.lotName || item.id}: ${item.lat}, ${item.lng} (bấm "Đẩy 100% lên Sheet" khi hoàn tất).`, 'ok');
+ // Tự động chuyển sang lô tiếp theo chưa có GPS để chấm liên tục nhanh chóng
+ const nextMissing = lots.find(x => x.id !== item.id && !parseValidLatLng(x.lat, x.lng));
+ populateMapPinLotSelect(nextMissing ? nextMissing.id : '');
+ clearPickedPreview();
+ }
+
  function locateMeOnMap() {
  initMapIfNeeded();
  if (!navigator.geolocation) { showAppMessage('Thiết bị không hỗ trợ định vị GPS.', 'err'); return; }
@@ -4894,7 +5318,7 @@ function switchTab(tab) {
  document.getElementById('noteInput').value = item.note || '';
  document.getElementById('gpsStatus').textContent = item.updatedAt ? `Cập nhật lần cuối: ${item.updatedAt}` : 'Sẵn sàng bắt tín hiệu vệ tinh GPS từ thiết bị';
  updateModalPreview();
- document.getElementById('editModal').classList.add('open');
+ const _em = document.getElementById('editModal'); _em.style.display = ''; _em.classList.add('open');
  }
 
  function closeModal() { document.getElementById('editModal').classList.remove('open'); currentEditId = null; }
@@ -5402,6 +5826,13 @@ function switchTab(tab) {
  showLotLabels: true,
  isFollowUser: true,
  nearestLotId: '',
+ osrmRouteCoords: [],
+ osrmRouteDist: 0,
+ osrmRouteDuration: 0,
+ osrmLastQueryAt: 0,
+ osrmLastKey: '',
+ osrmLastPos: null,
+ osrmFetching: false,
  config: {
  maxAcceptableAccuracy: 120,
  poorAccuracyWarn: 50,
@@ -5565,6 +5996,19 @@ function switchTab(tab) {
  }
  },
 
+ toggleMoreControls() {
+ const panel = document.getElementById('routePanel');
+ const btn = document.getElementById('rnMoreControlsBtn');
+ if (!panel) return;
+ const open = panel.classList.toggle('rn-more-open');
+ if (btn) {
+ btn.classList.toggle('is-open', open);
+ btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+ btn.textContent = open ? '⌃ Thu gọn công cụ GPS' : '⌄ Mở rộng công cụ GPS';
+ }
+ if (this.map) setTimeout(() => { try { this.map.invalidateSize(); } catch (_) {} }, 120);
+ },
+
  toggleFollowUser() {
  this.isFollowUser = !this.isFollowUser;
  this._updateToggleButtons();
@@ -5608,6 +6052,81 @@ function switchTab(tab) {
  } catch (err) {
  showAppMessage('Không bật được giữ sáng màn hình: ' + ((err && err.message) || 'bị chặn'), 'err');
  }
+ },
+
+ async routeToTargetOnMap(force = false) {
+ const dest = this.getGpsLotsReadOnly().find(l => l.id === this.targetLotId);
+ if (!dest) {
+ if (force) showAppMessage('Hãy chọn 1 lô đích (bấm vào lô trên bản đồ hoặc ô tìm kiếm) trước khi chỉ đường.', 'err');
+ return;
+ }
+ if (!this.currentPos) {
+ if (force) showAppMessage('Chưa có vị trí hiện tại — hãy bấm "▶️ Bật GPS" hoặc "🧪 Giả lập GPS" trước.', 'err');
+ return;
+ }
+ const key = `${dest.id}`;
+ const now = Date.now();
+ const movedM = this.osrmLastPos
+ ? this.haversine(this.osrmLastPos[0], this.osrmLastPos[1], this.currentPos.lat, this.currentPos.lng)
+ : Infinity;
+ if (!force && this.osrmLastKey === key && movedM < 25 && (now - this.osrmLastQueryAt) < 10000) {
+ return;
+ }
+ if (this.osrmFetching) return;
+ this.osrmFetching = true;
+ this.osrmLastQueryAt = now;
+ this.osrmLastKey = key;
+ this.osrmLastPos = [this.currentPos.lat, this.currentPos.lng];
+
+ const infoBanner = document.getElementById('rnRouteInfoBanner');
+ if (force && infoBanner) {
+ infoBanner.textContent = `⏳ Đang vẽ tuyến đường thực tế tới lô ${dest.lotName}...`;
+ infoBanner.classList.add('show');
+ }
+
+ const url = `https://router.project-osrm.org/route/v1/driving/${this.currentPos.lng},${this.currentPos.lat};${dest.lng},${dest.lat}?overview=full&geometries=geojson`;
+ try {
+ const controller = (typeof AbortController !== 'undefined') ? new AbortController() : null;
+ const tid = controller ? setTimeout(() => controller.abort(), 7000) : null;
+ const res = await fetch(url, controller ? { signal: controller.signal } : undefined);
+ if (tid) clearTimeout(tid);
+ if (!res.ok) throw new Error('HTTP ' + res.status);
+ const data = await res.json();
+ if (data && data.code === 'Ok' && Array.isArray(data.routes) && data.routes[0] && data.routes[0].geometry && Array.isArray(data.routes[0].geometry.coordinates)) {
+ const route = data.routes[0];
+ this.osrmRouteCoords = route.geometry.coordinates.map(pt => [pt[1], pt[0]]);
+ this.osrmRouteDist = Number(route.distance) || 0;
+ this.osrmRouteDuration = Number(route.duration) || 0;
+ this.recomputeAndRender();
+ if (force && this.map && this.osrmRouteCoords.length >= 2) {
+ const boundsPts = this.osrmRouteCoords.slice();
+ boundsPts.push([dest.lat, dest.lng]);
+ this.map.fitBounds(boundsPts, { padding: [36, 36], maxZoom: 16 });
+ }
+ } else {
+ throw new Error('No road route');
+ }
+ } catch (_) {
+ this.osrmRouteCoords = [];
+ this.osrmRouteDist = 0;
+ this.osrmRouteDuration = 0;
+ if (force && infoBanner) {
+ infoBanner.textContent = `ℹ️ Không tải được đường bộ (mất mạng hoặc khu vực chưa có đường) — đang chỉ hướng thẳng tới lô ${dest.lotName}.`;
+ infoBanner.classList.add('show');
+ }
+ this.recomputeAndRender();
+ } finally {
+ this.osrmFetching = false;
+ }
+ },
+
+ formatEtaVN(sec) {
+ if (!Number.isFinite(sec) || sec <= 0) return '';
+ const mins = Math.max(1, Math.round(sec / 60));
+ if (mins < 60) return `~${mins} phút`;
+ const h = Math.floor(mins / 60);
+ const m = mins % 60;
+ return `~${h}g${m ? m + 'p' : ''}`;
  },
 
  compassDirVN(deg) {
@@ -5844,6 +6363,7 @@ function switchTab(tab) {
  if (this.currentPos) pts.push([this.currentPos.lat, this.currentPos.lng]);
  if (pts.length === 2) {
  this.map.fitBounds(pts, { padding: [42, 42], maxZoom: 16 });
+ // v2.23: không tự gọi OSRM để tránh chỉ vào đường đất cụt/sai tuyến & giới hạn lượt gọi khi nhiều người dùng
  } else {
  this.map.setView([dest.lat, dest.lng], 16);
  }
@@ -5856,6 +6376,11 @@ function switchTab(tab) {
  if (sel) sel.value = '';
  this.activeRouteCoords = [];
  this.activeRouteUsesGraph = false;
+ this.osrmRouteCoords = [];
+ this.osrmRouteDist = 0;
+ this.osrmRouteDuration = 0;
+ this.osrmLastKey = '';
+ this.osrmLastPos = null;
  if (this.routeLayer) this.routeLayer.clearLayers();
  const offBanner = document.getElementById('rnOffRouteBanner');
  if (offBanner) offBanner.classList.remove('show');
@@ -5922,6 +6447,8 @@ function switchTab(tab) {
  const infoBanner = document.getElementById('rnRouteInfoBanner');
 
  if (gmBtn) gmBtn.disabled = !this.targetLotId;
+ const inlineBtn = document.getElementById('rnDestInlineRouteBtn');
+ if (inlineBtn) inlineBtn.disabled = !this.targetLotId;
  if (xlBtn) xlBtn.disabled = !this.targetLotId;
 
  // 1) Vẽ vị trí người dùng
@@ -6067,6 +6594,29 @@ function switchTab(tab) {
  `<div><strong>Đích: Lô ${escapeHtml(dest.lotName)}</strong></div>` +
  `<div>Theo đường nội bộ: <strong>${this.formatDist(pathResult.totalDist)}</strong> (đường thẳng ${this.formatDist(directDist)})</div>` +
  `<div>Hướng la bàn tới đích: <strong>${this.compassLabel(brg)}</strong></div>`;
+ }
+ } else if (Array.isArray(this.osrmRouteCoords) && this.osrmRouteCoords.length >= 2 && this.osrmLastKey === String(dest.id)) {
+ this.activeRouteCoords = this.osrmRouteCoords;
+ this.activeRouteUsesGraph = false;
+ if (this.routeLayer) {
+ L.polyline(this.osrmRouteCoords, { color: '#0284c7', weight: 5, opacity: 0.92 }).addTo(this.routeLayer);
+ const lastPt = this.osrmRouteCoords[this.osrmRouteCoords.length - 1];
+ const tailDist = this.haversine(lastPt[0], lastPt[1], dest.lat, dest.lng);
+ if (tailDist > 15) {
+ L.polyline([lastPt, [dest.lat, dest.lng]], { color: '#dc2626', weight: 3.5, opacity: 0.9, dashArray: '7,6' }).addTo(this.routeLayer);
+ }
+ this._drawDirectionArrow(this.osrmRouteCoords);
+ }
+ const etaTxt = this.formatEtaVN(this.osrmRouteDuration);
+ if (infoBanner) {
+ infoBanner.textContent = `🚗 Đường bộ tới lô ${dest.lotName}: ${this.formatDist(this.osrmRouteDist)}${etaTxt ? ' (' + etaTxt + ')' : ''} — nét đứt đỏ là đoạn cuối vào tâm lô.`;
+ infoBanner.classList.add('show');
+ }
+ if (destSummary) {
+ destSummary.innerHTML =
+ `<div><strong>Đích: Lô ${escapeHtml(dest.lotName)}</strong></div>` +
+ `<div>Theo đường bộ: <strong>${this.formatDist(this.osrmRouteDist)}</strong>${etaTxt ? ' (' + etaTxt + ')' : ''}</div>` +
+ `<div>Hướng chim bay: <strong>${this.formatDist(directDist)} • ${this.compassLabel(brg)}</strong></div>`;
  }
  } else {
  const line = [[this.currentPos.lat, this.currentPos.lng], [dest.lat, dest.lng]];
@@ -6548,11 +7098,11 @@ function switchTab(tab) {
  }, 60000);
  }
 
- // === v2.19 CLEAN FULL-RES SOLID ROADS, CURVES, BOUNDARY & SHADED ZONES (PURE SVG, ZERO IMAGES) ===
+ // === v2.23 CLEAN FULL-RES SOLID ROADS, CURVES, BOUNDARY & SHADED ZONES (PURE SVG, ZERO IMAGES) ===
  const EXCEL_STREAM_FILL_PATH_D = "M640.6,50.0L656.2,50.4L643.6,52.3L640.6,50.0ZM680.0,50.0L695.6,50.4L691.1,51.5L680.0,50.0ZM499.2,50.0L515.9,50.4L512.9,52.7L512.9,72.3L511.3,73.5L509.8,73.1L508.8,65.5L508.8,52.7L499.2,51.5L499.2,50.0ZM604.2,50.0L609.8,50.4L609.8,55.7L616.9,62.5L617.9,67.8L621.9,73.1L629.5,78.1L636.1,79.2L644.1,91.5L643.1,96.2L646.7,96.5L649.7,99.6L657.8,99.6L666.3,94.6L666.3,90.8L671.4,84.6L675.4,72.3L678.5,71.6L676.4,95.4L673.9,98.8L666.9,98.8L664.3,100.7L667.4,104.4L663.3,105.1L665.3,111.0L664.3,121.3L662.3,124.3L664.8,126.1L675.9,123.2L702.7,124.3L702.2,126.1L683.5,126.5L681.5,131.0L685.5,131.7L682.5,134.0L684.5,136.2L684.5,142.2L680.5,144.4L680.5,148.1L683.5,147.4L684.0,144.8L694.6,145.1L694.6,142.2L699.7,135.4L696.6,134.0L696.6,131.7L703.2,130.6L703.7,134.7L700.7,138.4L701.7,143.7L698.7,144.4L697.7,146.6L700.2,148.5L726.9,148.9L716.3,150.7L701.2,150.0L696.6,151.8L694.6,157.7L699.2,158.1L698.7,160.7L703.2,161.0L708.8,165.1L709.8,168.8L722.9,176.1L719.9,177.6L719.9,181.2L724.4,181.6L733.0,189.3L731.0,194.5L745.6,200.0L757.7,199.3L760.3,196.7L759.2,190.1L756.2,188.6L755.2,185.7L756.2,182.0L761.3,180.5L756.2,179.0L759.2,176.8L760.3,172.4L759.2,164.3L766.8,155.9L772.4,156.2L775.4,151.1L747.6,150.7L744.1,148.9L768.8,147.8L778.4,139.9L775.4,126.5L770.9,126.1L769.3,124.3L777.9,123.9L779.4,120.6L784.5,118.4L776.4,117.6L776.4,109.6L771.4,108.8L775.4,105.9L772.9,104.8L766.8,106.2L766.3,103.7L776.9,103.3L778.9,99.6L784.5,100.7L788.5,110.3L787.5,116.2L793.6,128.0L793.6,138.4L789.5,147.4L806.2,147.8L807.7,149.6L789.5,151.8L786.5,168.0L778.4,175.4L780.5,179.0L779.4,184.2L784.5,190.1L784.5,196.0L787.5,198.2L786.5,201.1L789.5,207.0L793.6,207.7L792.6,223.9L797.6,226.8L796.6,230.5L804.7,236.4L806.7,243.0L805.7,246.7L811.8,250.4L805.7,251.8L809.7,253.3L807.7,260.5L809.7,262.0L810.7,272.8L814.3,274.6L822.9,272.1L834.0,259.1L833.5,257.2L828.9,258.3L832.5,251.4L818.8,251.1L819.3,249.3L830.4,249.3L832.0,247.4L830.9,225.4L834.5,223.5L846.6,223.5L847.1,219.5L850.6,216.2L860.7,216.2L866.3,212.9L864.3,205.5L862.2,205.5L861.7,208.1L854.7,208.8L854.2,203.3L862.8,202.2L865.8,203.7L866.3,200.4L870.3,196.7L870.3,184.2L864.8,184.6L863.3,183.5L864.3,179.8L859.2,179.0L863.8,177.2L870.3,178.3L872.3,163.6L870.3,155.5L871.3,149.6L924.9,149.6L914.3,150.7L912.2,155.1L907.7,154.8L909.2,150.7L897.6,151.8L897.6,159.2L892.5,167.3L894.6,169.5L893.6,175.4L896.6,178.3L895.6,184.9L898.6,192.3L892.5,199.6L892.5,218.0L883.5,229.8L874.4,237.1L876.4,241.5L868.3,242.3L866.3,254.0L864.3,254.0L864.8,251.4L852.2,251.8L852.2,268.5L855.2,272.8L846.1,284.6L846.1,293.4L854.2,294.1L853.2,299.3L844.6,301.0L830.4,299.6L817.8,300.7L819.8,310.4L816.8,313.9L816.8,319.4L819.8,326.4L811.8,329.8L810.7,333.2L810.7,340.8L812.8,342.1L814.8,358.7L817.8,360.8L817.3,362.5L813.8,361.5L810.7,357.3L809.7,354.5L811.8,351.0L810.2,350.0L753.7,350.0L751.2,371.2L751.2,374.0L755.2,377.4L753.2,381.5L753.2,389.7L744.6,392.1L732.0,391.8L732.5,390.1L745.1,389.0L745.1,381.5L743.1,378.1L745.1,360.1L742.6,356.9L739.1,356.6L742.1,354.5L741.1,351.0L734.0,350.3L741.6,349.3L743.1,346.2L743.1,335.3L740.1,329.8L741.1,325.7L767.8,324.7L775.4,331.8L782.0,334.9L796.1,334.9L800.7,331.8L802.7,326.4L799.6,324.3L801.7,320.8L799.6,317.4L799.6,311.1L796.6,309.7L797.6,301.4L777.4,300.7L782.5,297.8L783.0,293.8L785.5,294.1L785.0,298.2L809.2,298.9L811.8,297.1L805.7,293.4L805.7,285.3L800.7,281.6L803.7,275.0L783.0,275.4L781.0,276.8L777.4,275.7L781.5,273.6L781.5,252.5L772.4,246.7L768.8,237.5L762.8,240.4L758.7,239.7L756.7,241.9L747.6,241.9L746.1,246.7L742.1,247.4L740.1,234.9L735.0,232.0L740.1,231.2L740.1,224.6L694.1,183.1L682.0,183.1L679.0,180.1L673.9,181.6L671.9,175.0L656.8,173.5L613.3,173.5L610.3,178.7L609.8,173.2L613.8,172.4L613.8,164.3L610.8,159.9L610.3,151.5L603.2,151.5L599.2,148.5L568.9,149.3L565.9,151.5L546.2,150.4L547.7,148.5L557.8,150.0L561.3,148.9L560.3,145.1L556.3,142.9L554.8,135.1L560.3,135.4L562.8,141.0L574.0,141.0L578.0,145.5L581.0,143.3L590.1,143.3L597.2,141.0L612.3,142.5L646.2,141.4L645.1,138.4L648.2,137.7L648.2,127.2L653.7,126.1L654.2,124.3L647.7,121.7L642.1,116.9L638.1,109.6L639.1,100.0L634.5,95.8L613.3,95.0L610.3,97.3L606.8,93.8L613.8,92.3L611.3,90.4L602.2,90.4L602.2,94.2L584.0,98.1L579.5,96.2L579.5,71.6L583.5,67.0L583.5,62.5L595.2,60.6L597.2,56.1L603.7,54.2L604.2,50.0ZM722.4,72.7L725.9,74.6L716.8,104.4L713.8,107.4L712.8,115.4L710.8,116.2L712.8,120.6L708.3,123.9L704.2,123.9L701.7,118.4L704.7,116.9L703.7,114.0L705.7,113.2L705.7,107.4L708.8,101.5L711.8,100.0L711.8,97.7L708.8,95.4L713.8,93.1L715.8,90.0L717.8,86.2L717.8,80.0L720.9,76.2L719.9,73.9L722.4,72.7ZM758.7,73.5L770.9,73.5L776.4,75.4L751.7,76.5L750.7,74.2L758.7,73.5ZM510.3,76.5L512.9,78.5L511.8,133.2L513.9,148.9L510.3,151.5L507.8,150.4L509.8,148.1L509.8,125.7L496.2,125.4L494.7,131.0L496.7,133.2L496.7,138.4L502.8,144.4L503.8,151.8L501.7,153.3L501.7,157.0L506.3,161.0L511.8,162.9L511.8,165.8L507.3,168.4L495.2,169.1L480.5,179.0L482.6,182.7L480.5,184.9L481.6,187.9L488.1,189.0L489.6,193.8L489.6,197.4L484.6,202.6L484.6,206.2L493.7,210.7L493.7,214.3L488.6,218.0L487.6,221.7L496.7,231.2L496.7,233.5L494.7,234.2L495.7,237.9L501.7,243.8L501.7,248.9L503.3,250.0L550.2,251.8L548.2,256.9L544.2,259.1L544.2,272.8L546.2,275.0L545.2,285.3L543.2,287.5L545.2,289.7L545.2,297.8L537.6,298.9L535.6,297.4L531.0,300.0L529.0,304.2L531.0,323.6L544.2,324.3L533.6,325.3L532.0,327.1L538.1,334.6L538.1,338.0L556.8,341.1L589.1,342.5L595.7,349.0L593.6,350.3L596.7,360.8L595.7,364.9L605.3,375.0L612.8,376.0L614.8,382.2L613.8,386.3L619.4,389.4L622.4,387.3L631.0,388.4L629.5,394.9L614.8,393.8L619.4,397.6L629.5,396.9L631.0,397.9L630.0,400.0L592.6,400.0L589.6,397.3L590.6,393.2L586.1,390.1L581.0,390.1L579.0,392.1L575.0,389.4L547.7,388.7L547.2,376.0L545.2,371.2L538.1,364.2L535.1,358.0L528.0,355.9L531.0,353.8L527.5,350.7L477.0,350.0L472.5,348.3L473.0,343.8L475.5,344.2L477.0,348.6L509.8,348.3L509.8,329.8L507.8,326.4L511.8,323.6L511.8,316.0L509.3,308.0L476.0,308.0L474.0,315.6L465.9,312.8L457.8,314.2L453.8,317.0L445.2,311.1L445.2,309.0L442.2,308.3L440.7,304.5L434.6,308.0L417.4,307.3L416.9,309.0L422.0,313.2L423.0,319.4L419.5,319.8L416.4,324.0L407.8,325.7L408.8,333.9L407.3,334.2L404.8,325.7L408.8,319.4L409.9,306.2L406.3,303.8L394.2,305.9L388.7,304.9L390.2,301.0L413.4,302.4L435.6,301.0L436.6,299.6L439.6,301.0L463.9,299.6L471.0,302.4L474.0,301.0L475.5,305.6L478.5,305.6L478.5,286.8L476.5,284.6L476.5,274.3L478.5,271.4L476.5,267.8L478.5,237.1L477.5,233.5L471.5,231.2L471.5,227.6L465.4,221.7L466.4,214.3L463.9,212.5L432.6,208.1L424.5,200.0L411.4,199.3L408.3,190.4L390.2,187.5L375.0,182.4L374.0,180.1L363.9,179.4L362.4,176.8L364.4,176.1L364.4,171.0L373.0,173.5L390.2,172.1L400.3,169.1L411.4,172.8L415.9,171.0L415.9,168.0L421.0,162.9L417.9,155.5L419.5,153.7L425.0,155.5L429.5,161.8L433.1,162.1L434.1,165.8L430.6,168.4L449.7,169.1L452.8,167.6L476.0,166.9L477.5,162.1L484.6,156.2L492.7,154.0L483.6,153.3L483.6,150.4L487.6,146.6L486.6,140.7L484.6,135.4L477.5,128.7L474.5,118.4L470.4,115.4L469.4,109.6L472.5,107.4L472.5,105.1L468.4,102.9L477.0,101.8L481.0,98.8L509.3,99.6L510.3,76.5ZM804.2,81.2L809.7,82.3L810.7,90.0L809.2,92.7L806.7,89.2L807.7,85.4L804.2,81.2ZM540.6,91.9L559.8,97.3L565.9,95.0L575.0,95.8L575.5,98.5L574.0,101.8L561.8,99.6L541.6,100.4L537.1,96.2L540.6,91.9ZM610.3,98.8L611.8,99.2L611.3,112.1L609.8,111.8L610.3,98.8ZM756.7,98.8L768.8,98.8L770.4,100.7L754.7,101.1L756.7,98.8ZM799.1,123.2L809.7,125.0L797.1,126.1L796.6,124.3L799.1,123.2ZM577.0,123.9L590.6,125.7L579.0,126.1L578.5,129.5L576.0,131.3L577.0,123.9ZM801.2,129.1L804.2,129.1L806.7,132.5L799.1,132.8L798.6,131.0L801.2,129.1ZM810.2,137.3L811.8,137.7L812.3,150.0L809.7,149.6L810.7,145.9L808.7,138.4L810.2,137.3ZM436.6,147.8L464.9,147.8L474.0,148.5L474.5,150.4L441.7,150.7L442.2,154.0L439.6,154.4L439.1,151.8L434.1,150.4L436.6,147.8ZM409.4,148.5L412.9,149.6L412.4,161.8L406.8,155.5L409.4,148.5ZM523.5,148.5L542.6,148.5L544.2,150.4L523.5,150.0L523.5,148.5ZM863.8,152.2L869.3,157.0L865.8,159.6L857.2,158.5L857.2,153.3L859.7,152.9L859.2,155.5L862.8,156.6L862.2,153.3L863.8,152.2ZM576.0,152.9L579.5,154.0L579.5,173.9L581.5,176.1L579.5,176.8L579.0,183.1L576.5,182.7L575.5,179.8L577.5,178.3L576.0,152.9ZM808.2,152.9L813.8,155.5L814.8,158.5L812.3,167.6L809.7,165.1L810.7,159.9L806.7,155.5L808.2,152.9ZM834.5,152.9L841.5,152.9L842.6,156.6L846.6,155.1L848.1,159.9L845.6,161.8L843.6,158.8L834.5,159.6L833.0,158.5L834.5,152.9ZM341.7,153.7L350.3,159.9L345.2,163.6L343.2,168.8L343.2,171.0L348.3,174.6L348.3,180.5L345.7,183.8L340.7,185.3L328.6,182.4L329.1,176.8L326.5,175.7L312.4,177.2L310.4,175.0L303.8,173.9L322.5,160.3L325.5,161.0L328.1,159.9L328.6,157.4L338.7,155.9L341.7,153.7ZM815.3,173.5L845.6,173.5L846.1,175.4L814.3,175.7L815.3,173.5ZM352.8,174.3L358.9,175.0L359.4,176.8L352.8,177.9L351.3,176.8L352.8,174.3ZM806.2,177.2L809.7,179.8L801.7,182.7L800.7,178.3L806.2,177.2ZM835.5,177.2L844.1,178.3L843.6,180.1L838.5,180.1L838.5,182.4L845.6,182.4L846.6,179.4L849.1,180.5L848.1,187.1L845.1,186.4L844.6,183.8L833.0,183.5L835.5,177.2ZM913.2,177.2L914.8,177.6L915.8,184.2L914.3,191.2L911.7,188.6L911.7,184.9L902.1,183.8L902.6,181.2L900.6,179.8L903.1,178.7L911.2,181.6L913.2,177.2ZM507.3,180.1L512.9,180.5L512.4,191.9L510.8,191.5L510.8,183.5L507.3,180.1ZM813.3,180.9L815.8,182.7L815.8,188.6L812.3,191.9L810.7,190.1L813.3,180.9ZM287.2,191.9L297.3,191.9L298.3,194.1L308.4,194.9L309.9,197.4L305.3,200.7L302.3,198.5L273.0,200.0L269.5,198.2L277.1,196.3L287.2,197.1L284.6,193.8L287.2,191.9ZM376.0,197.8L384.1,199.3L384.1,201.5L362.4,200.4L376.0,197.8ZM319.5,200.0L323.0,203.3L323.0,207.7L326.0,208.5L328.1,212.1L323.0,212.1L327.1,215.8L320.0,221.7L323.0,226.1L321.0,232.7L324.0,234.9L324.0,240.1L322.0,240.8L323.0,244.5L318.0,248.9L326.0,250.4L307.4,250.7L303.3,253.6L300.3,252.2L296.3,257.2L288.2,256.5L288.2,260.9L271.5,266.3L272.0,268.1L277.6,268.5L276.6,272.8L282.1,272.5L282.6,274.3L279.1,276.1L272.0,275.4L272.5,269.2L269.5,267.0L273.5,256.9L273.5,251.1L296.8,249.6L296.8,246.7L285.7,240.8L284.6,235.7L277.6,227.6L277.6,223.9L283.1,223.5L286.2,221.3L289.7,223.9L287.7,228.3L292.7,234.2L305.3,244.9L309.4,245.6L313.9,240.8L312.9,222.4L318.0,217.3L320.0,211.4L320.0,208.5L315.9,206.2L319.5,200.0ZM391.2,202.2L407.3,202.2L407.8,204.8L404.8,205.5L405.8,210.7L402.3,208.8L391.2,209.6L389.7,207.7L392.7,206.2L389.7,204.8L391.2,202.2ZM807.2,202.2L811.3,206.6L815.8,204.8L816.8,209.9L814.3,217.6L811.8,215.1L812.8,209.2L801.7,208.5L807.7,206.2L805.7,204.0L807.2,202.2ZM836.5,202.2L843.6,202.2L845.6,205.9L848.6,204.4L850.1,205.5L850.1,210.7L846.6,211.8L845.6,208.1L836.5,208.8L836.5,207.4L841.0,207.0L840.5,205.1L835.0,205.5L836.5,202.2ZM914.3,202.9L915.8,203.3L915.3,211.8L912.7,210.7L912.7,204.0L914.3,202.9ZM279.1,208.1L284.6,211.4L283.1,221.3L280.6,220.2L275.6,212.1L279.1,208.1ZM398.2,211.8L399.8,212.1L398.8,217.3L393.2,222.1L391.7,215.8L397.2,214.7L398.2,211.8ZM375.0,219.1L377.5,220.2L377.5,228.3L379.1,229.4L384.1,226.5L394.2,228.7L401.8,227.6L398.2,230.9L387.6,230.5L390.2,235.3L393.7,232.7L393.7,237.1L389.7,240.1L390.7,245.2L386.6,246.7L387.6,250.4L385.1,251.4L381.6,250.4L382.1,244.9L380.1,247.8L376.5,246.7L376.5,240.8L375.0,239.7L359.9,239.7L346.2,225.4L350.8,225.0L357.9,232.4L361.4,232.0L360.9,229.4L365.9,231.6L368.5,230.5L368.0,227.2L374.5,226.1L375.0,219.1ZM292.2,223.5L306.9,224.6L296.3,225.7L292.2,225.0L292.2,223.5ZM915.3,224.3L916.8,224.6L915.8,232.0L911.2,229.4L908.2,233.8L903.7,232.7L904.7,229.0L913.2,227.9L915.3,224.3ZM340.7,225.7L344.2,230.5L342.7,236.8L338.2,232.0L340.7,225.7ZM707.2,227.9L713.8,228.3L713.8,234.2L707.7,231.2L707.2,227.9ZM811.3,230.9L813.3,233.8L816.8,233.5L817.8,238.6L815.3,242.6L812.8,240.1L811.3,230.9ZM424.5,232.4L432.6,232.4L435.1,234.2L424.5,234.6L424.5,232.4ZM442.7,239.7L445.2,243.0L443.7,249.3L441.2,246.7L442.7,239.7ZM372.0,241.9L373.5,242.3L373.5,248.2L375.5,248.9L373.5,253.3L365.4,254.7L366.4,259.1L364.9,260.1L358.4,257.6L363.4,254.0L365.4,247.4L372.0,241.9ZM345.7,247.8L357.9,247.8L358.4,249.6L345.7,250.7L342.2,249.6L345.7,247.8ZM394.2,248.5L409.4,248.5L410.9,250.4L394.2,250.7L394.2,248.5ZM746.6,252.2L749.2,253.3L750.2,256.9L747.6,259.4L746.1,259.1L746.1,256.2L742.1,254.0L746.6,252.2ZM680.0,252.9L692.6,254.7L683.0,255.8L680.0,252.9ZM372.0,256.5L375.5,259.1L376.5,263.4L375.0,264.5L371.5,263.4L372.5,259.1L370.5,257.6L372.0,256.5ZM816.3,258.7L818.8,262.7L815.3,265.9L813.8,261.2L816.3,258.7ZM352.8,270.3L357.3,271.4L356.3,275.0L358.9,277.6L365.4,277.9L363.9,280.5L360.4,280.1L360.4,282.4L364.4,285.3L361.4,286.0L362.4,289.0L359.4,300.0L374.5,301.4L375.5,312.5L373.0,313.5L370.0,310.1L365.9,310.1L353.8,313.5L352.3,316.7L360.9,318.4L364.9,316.3L368.0,320.5L351.8,319.8L347.8,323.3L340.7,323.3L340.2,320.8L336.6,319.8L334.6,323.3L323.5,322.6L323.0,320.8L327.1,318.1L329.1,311.8L336.1,309.7L339.2,301.4L297.8,300.7L311.4,298.9L337.7,299.6L339.7,296.0L345.7,296.0L349.3,290.4L350.3,276.5L352.8,270.3ZM324.5,273.9L339.2,275.0L326.5,276.1L324.5,273.9ZM177.1,280.5L182.1,280.5L183.7,282.4L176.1,287.9L170.5,286.0L177.1,280.5ZM648.7,281.2L653.2,281.6L654.2,292.6L659.3,294.1L656.2,297.8L660.8,296.7L663.3,299.3L657.3,302.1L657.3,304.2L660.8,307.3L664.3,307.6L663.3,310.4L666.3,312.5L668.4,317.4L667.4,323.6L673.4,326.4L673.9,334.2L669.9,332.2L666.9,332.9L664.3,330.5L668.4,327.7L668.4,325.7L659.3,324.3L658.3,320.1L660.3,317.4L648.7,301.7L628.5,301.0L611.8,302.8L609.8,295.6L611.3,289.3L613.8,289.7L614.3,298.2L645.6,298.2L646.2,289.7L643.1,283.1L648.7,281.2ZM267.0,282.7L269.5,283.1L270.5,286.0L267.5,295.6L275.0,296.0L278.1,298.9L283.1,296.7L284.6,297.8L279.6,301.4L276.6,312.5L269.5,318.8L270.5,323.6L265.0,322.6L263.4,326.4L260.9,327.4L261.4,322.9L268.5,316.7L266.0,314.9L259.9,314.9L251.3,309.0L249.3,303.5L253.3,299.3L251.3,297.1L250.3,286.8L252.8,284.2L262.9,284.9L267.0,282.7ZM337.7,286.4L340.2,286.8L340.7,292.3L337.2,291.2L337.7,286.4ZM304.3,287.9L315.9,289.0L302.3,292.3L304.3,287.9ZM683.0,298.9L703.2,298.9L703.7,300.7L684.0,301.0L683.0,298.9ZM749.7,302.4L752.2,306.9L748.6,313.5L747.1,309.7L749.2,307.6L749.7,302.4ZM579.0,312.8L580.5,313.2L581.5,322.9L587.6,324.3L581.0,325.3L579.5,328.4L575.5,329.8L577.0,332.2L580.5,332.5L580.0,339.7L578.5,339.4L577.5,334.6L573.4,333.2L571.9,330.1L568.9,330.1L567.4,333.2L565.4,333.2L566.4,330.5L564.4,329.8L564.9,328.1L576.0,328.1L576.0,326.0L546.2,325.0L554.8,323.3L576.0,323.3L579.0,312.8ZM483.1,314.2L490.6,316.0L490.6,325.0L476.5,325.0L478.5,329.1L477.5,336.0L476.0,336.3L473.5,318.1L483.1,314.2ZM615.4,324.0L640.6,324.0L646.2,325.7L630.5,327.4L629.5,326.0L615.4,326.0L615.4,324.0ZM337.7,325.3L348.3,328.4L349.3,334.6L346.2,336.0L344.2,340.1L344.2,346.2L347.3,349.0L338.2,351.0L338.2,358.7L341.2,359.4L341.2,362.2L333.1,367.7L333.1,371.2L340.2,374.7L337.2,378.1L340.7,377.7L347.8,383.9L354.3,382.2L354.3,387.7L360.9,392.8L368.0,392.1L371.5,388.4L373.5,383.6L372.5,378.1L368.0,375.0L364.4,376.7L366.4,379.5L363.9,380.5L361.9,377.1L348.8,377.1L348.3,375.3L359.4,374.7L359.4,368.4L365.4,360.1L377.5,349.0L374.5,344.2L367.4,340.8L373.5,330.5L379.6,327.7L380.1,325.3L390.7,326.4L390.7,330.5L382.6,340.1L382.6,344.2L387.6,349.7L379.6,357.3L379.6,360.8L385.6,369.8L380.6,374.7L382.6,376.7L381.6,380.1L379.6,380.8L382.6,393.2L377.5,391.8L381.6,396.6L380.6,400.0L357.3,400.0L370.5,400.0L369.0,394.9L366.9,398.3L356.8,396.9L350.8,398.3L351.3,400.0L317.5,399.0L318.0,394.5L312.9,391.8L312.9,381.5L308.9,378.8L308.9,376.7L298.3,377.7L294.7,376.0L299.8,373.3L300.3,366.7L304.8,369.1L303.8,373.3L306.4,374.3L315.4,369.4L322.0,370.5L320.0,369.1L323.0,366.3L320.0,351.7L323.0,349.0L320.0,343.5L323.0,342.1L324.0,339.4L318.0,333.9L328.6,326.7L333.6,326.7L336.6,330.1L337.7,325.3ZM271.0,327.4L272.5,329.1L269.5,330.5L269.0,332.9L255.4,332.5L255.9,330.8L262.9,328.1L271.0,327.4ZM671.9,343.2L674.4,343.5L674.4,346.2L679.0,349.3L696.6,349.7L695.1,351.4L683.5,351.7L683.5,375.3L686.5,378.8L686.5,382.2L691.6,387.7L685.5,400.0L678.5,395.2L678.5,390.4L675.4,388.4L681.5,381.5L679.5,380.1L679.5,377.4L676.4,376.0L677.5,373.3L673.4,369.8L675.4,367.7L672.4,364.2L674.4,356.6L672.4,354.5L672.4,349.0L670.4,348.3L671.9,343.2ZM229.6,346.6L232.6,350.0L240.2,349.7L239.2,353.1L244.3,354.5L242.2,359.4L243.2,362.2L240.2,362.2L239.2,358.7L241.2,356.6L239.7,356.2L232.1,360.8L229.6,367.4L222.5,367.4L221.0,366.3L221.0,353.1L222.5,350.7L229.1,349.0L229.6,346.6ZM354.8,347.9L369.0,347.9L371.5,349.7L355.8,350.0L354.8,347.9ZM304.3,348.6L308.9,350.3L301.8,353.1L301.8,362.8L300.3,364.6L287.2,364.6L282.1,362.5L281.6,365.6L278.6,367.7L279.6,370.5L277.6,371.2L281.6,374.0L278.1,375.7L263.4,372.6L268.5,367.0L267.5,357.3L263.4,351.7L265.0,350.0L279.1,351.4L304.3,348.6ZM148.8,350.0L176.6,351.0L174.6,352.4L175.6,354.5L173.1,354.9L165.0,354.2L158.9,351.4L148.8,351.4L148.8,350.0ZM612.3,351.4L614.8,352.4L614.3,361.8L611.8,359.4L612.3,351.4ZM307.4,353.5L309.9,355.9L309.4,359.7L304.8,356.6L307.4,353.5ZM617.4,353.5L621.9,355.9L623.9,360.8L622.4,362.5L618.9,361.5L617.4,353.5ZM517.4,354.9L520.9,358.0L514.4,361.1L514.9,357.3L517.4,354.9ZM632.5,354.9L637.1,360.1L634.0,360.8L634.0,364.9L631.5,366.7L632.0,360.1L630.0,358.7L630.0,355.9L632.5,354.9ZM505.3,360.4L508.8,363.5L506.8,367.0L509.8,369.8L509.8,375.3L513.9,378.1L511.3,379.1L509.3,376.4L504.8,376.0L504.3,373.6L501.2,373.6L492.7,379.5L492.7,382.2L497.7,386.3L493.7,387.7L489.1,394.9L483.1,395.5L476.0,399.7L473.0,397.6L458.8,397.6L457.3,400.0L405.8,400.0L408.3,395.5L411.4,398.3L413.4,394.9L418.4,395.5L419.5,391.4L426.5,394.2L430.6,385.3L433.6,388.0L437.6,388.0L438.1,389.7L430.1,391.1L437.6,392.1L441.2,394.5L441.2,398.6L442.7,399.0L443.2,393.2L452.3,391.8L447.2,387.7L451.3,384.9L451.8,379.8L459.8,381.2L460.9,377.7L467.9,375.7L473.0,376.4L478.0,379.8L480.0,375.7L485.6,375.3L485.1,373.6L478.5,373.3L479.5,368.4L484.1,367.4L486.1,364.6L503.3,363.9L505.3,360.4ZM647.7,362.5L650.2,362.8L648.7,372.9L646.2,372.6L647.7,362.5ZM518.4,365.3L519.9,365.6L519.9,369.1L514.4,372.9L512.9,369.1L518.4,365.3ZM817.3,366.0L818.8,366.3L818.8,370.5L823.9,375.3L823.4,377.1L819.3,372.9L815.8,372.6L814.8,367.0L817.3,366.0ZM627.5,373.6L657.8,378.4L661.3,382.9L661.3,387.0L644.6,386.6L633.5,380.5L631.0,381.5L634.0,384.9L630.5,385.3L622.9,378.1L622.9,374.7L627.5,373.6ZM783.0,377.7L788.5,379.5L789.5,382.9L785.5,383.6L781.5,379.5L783.0,377.7ZM821.4,378.4L823.9,378.8L821.9,380.8L823.9,386.3L819.8,387.7L821.9,397.9L818.8,400.0L814.8,390.4L818.8,384.9L817.8,380.8L821.4,378.4ZM501.2,379.8L507.8,383.6L504.3,385.3L503.8,382.9L500.7,382.2L501.2,379.8ZM635.5,390.1L639.1,391.1L641.1,395.2L632.0,395.2L635.5,390.1ZM399.3,393.5L400.8,393.8L401.3,399.0L390.7,397.9L399.3,393.5ZM723.4,394.2L732.5,396.9L734.0,400.0L719.9,400.0L719.9,396.6L723.4,394.2ZM752.7,396.2L755.7,399.0L769.9,398.3L770.4,400.0L748.1,400.0L752.7,396.2Z";
  const EXCEL_ROAD_LINE_PATH_D = "M499.2,50.0L758.2,50.0L777.9,74.2L809.2,74.2L810.7,76.2L810.7,107.4L813.3,148.5L944.0,149.6L943.5,158.8L938.0,157.0L937.5,150.7L913.7,151.1L914.8,173.9L944.0,175.4L939.0,176.1L940.0,182.0L938.5,183.8L935.0,182.7L934.4,175.7L915.8,176.1L916.8,198.9L944.0,199.6L940.0,200.4L939.5,208.8L936.0,208.5L935.5,200.0L916.8,200.4L917.8,232.0L925.4,232.4L933.4,226.5L939.5,225.0L943.5,222.1L944.0,223.9L934.4,227.2L910.2,246.3L902.1,250.7L892.0,250.7L875.9,241.9L869.8,241.9L868.3,243.8L867.3,253.3L860.2,264.9L860.2,269.2L853.2,275.0L846.1,286.0L847.1,293.4L853.7,293.8L860.7,289.3L869.8,287.9L887.0,273.9L905.2,271.0L919.3,265.2L923.8,262.0L928.9,253.3L928.9,246.7L940.0,237.1L943.5,236.0L944.0,237.1L938.5,239.7L931.9,246.0L930.9,254.0L927.9,259.8L921.3,265.9L905.2,272.5L888.0,275.4L872.9,287.9L868.8,290.1L861.7,290.8L854.2,294.9L854.7,299.6L901.6,301.4L844.6,301.7L836.5,305.9L823.4,308.0L817.8,313.9L817.8,319.4L820.8,326.4L812.8,329.8L811.8,340.8L812.8,347.6L814.8,350.3L814.8,358.0L819.8,362.8L819.8,370.5L825.9,376.7L823.9,380.1L823.9,386.3L819.8,389.0L819.8,393.2L822.9,396.6L821.9,400.0L824.9,400.0L663.3,400.0L663.3,397.3L659.8,396.2L650.7,396.2L649.7,399.0L630.0,400.0L102.0,400.0L102.9,371.2L147.3,300.7L257.4,208.5L259.4,206.2L259.4,201.1L266.0,200.7L268.5,198.9L268.5,194.5L266.5,191.5L276.1,192.6L309.4,164.0L342.7,152.2L449.7,109.2L478.0,99.6L489.6,66.3L489.6,61.7L484.6,61.0L486.6,57.2L486.6,51.1L453.3,50.0L499.2,50.0ZM660.8,50.0L663.3,50.0L660.8,50.0ZM677.0,50.0L684.5,50.0L677.0,50.0ZM689.1,50.0L686.5,50.0L689.1,50.0ZM693.1,50.0L695.6,50.0L693.1,50.0ZM496.2,50.0L498.7,50.0L496.2,50.0ZM668.9,50.0L670.4,50.0L668.9,50.0ZM750.7,50.0L752.2,50.0L750.7,50.0ZM492.2,50.0L481.6,50.0L487.1,50.0L488.1,53.0L489.1,50.0L492.2,50.0ZM494.2,50.0L490.6,50.4L487.1,60.6L491.7,60.2L493.7,51.9L494.7,50.0L496.7,50.0L494.2,50.0ZM747.6,50.0L726.9,50.4L738.0,58.7L740.1,73.9L738.5,75.8L725.9,76.2L727.9,83.1L722.9,85.4L719.9,99.2L741.6,99.6L742.1,100.7L718.9,100.7L714.8,108.8L712.8,122.1L710.8,124.3L737.5,124.6L738.0,125.7L712.3,126.1L711.3,137.3L709.8,136.9L709.3,126.1L703.7,136.2L701.2,149.3L710.3,149.3L711.3,144.8L712.8,145.1L713.3,149.3L766.8,149.3L767.3,146.6L771.4,145.9L771.4,142.9L777.4,139.9L777.9,128.4L778.4,141.4L772.4,144.4L772.4,146.6L768.3,148.9L781.0,149.3L780.5,146.6L783.5,142.9L783.5,137.7L785.5,134.7L785.5,128.7L783.0,122.4L785.5,122.8L787.5,128.0L787.5,134.7L785.5,136.2L785.5,144.4L787.5,146.6L784.0,147.0L783.5,148.9L789.0,149.3L792.6,136.9L792.6,129.5L791.6,124.3L786.5,116.2L785.0,101.1L788.5,109.6L787.5,114.7L791.6,122.8L799.1,124.6L809.7,124.3L808.7,101.5L785.5,100.0L808.7,99.2L807.7,84.6L805.2,82.7L801.7,83.8L804.2,78.8L807.7,81.5L807.7,76.2L775.9,75.0L756.2,50.4L747.6,50.0ZM691.1,50.0L692.6,50.0L691.1,50.0ZM455.8,50.0L459.3,50.0L455.8,50.0ZM472.0,50.0L479.5,50.0L472.0,50.0ZM692.1,50.0L690.6,50.0L692.1,50.0ZM466.9,50.0L468.4,50.0L466.9,50.0ZM472.0,50.0L473.5,50.0L472.0,50.0ZM612.3,50.8L612.8,57.2L617.9,61.7L619.9,67.0L622.9,69.3L622.9,72.3L626.0,73.9L624.4,75.0L621.9,73.1L621.9,70.1L616.9,64.8L615.9,61.0L611.8,58.0L609.3,51.5L606.3,51.5L602.2,55.3L594.7,57.2L597.2,61.4L594.1,59.8L590.6,61.0L592.1,57.6L589.1,61.4L584.6,62.5L579.5,70.8L578.5,97.7L586.1,98.1L590.1,95.8L595.2,95.8L603.2,89.6L603.2,91.9L605.3,90.4L611.3,91.9L619.4,88.8L621.4,86.5L628.5,88.8L632.5,85.8L645.1,96.9L647.2,104.4L652.2,109.6L654.2,114.7L658.3,117.6L659.3,122.8L666.9,126.1L673.4,131.7L673.4,138.4L682.5,142.9L683.5,148.9L686.5,148.9L676.4,122.8L676.4,77.7L667.4,93.8L660.8,98.8L651.7,100.4L647.2,98.5L639.1,82.3L633.5,78.1L626.0,75.4L634.5,77.3L641.1,82.3L646.2,94.6L649.7,98.8L653.7,99.6L659.8,98.1L667.4,90.8L676.4,73.9L676.4,69.3L695.1,62.1L694.6,57.2L697.1,55.3L699.7,57.2L698.7,58.7L700.2,59.8L700.2,56.1L707.2,56.8L708.8,55.7L708.8,51.1L612.3,50.8ZM710.3,50.8L710.3,55.3L720.9,51.1L710.3,50.8ZM497.2,51.5L488.6,73.9L510.3,74.2L510.8,51.9L497.2,51.5ZM515.4,51.5L516.9,52.7L515.4,51.5ZM518.4,51.5L523.0,58.0L517.4,56.8L512.9,52.7L513.4,74.2L576.5,74.6L576.0,51.5L518.4,51.5ZM579.0,51.5L579.0,68.9L587.1,56.1L590.1,57.6L603.7,52.7L603.2,51.5L579.0,51.5ZM724.4,51.5L678.5,71.6L679.5,123.5L683.0,132.1L682.5,129.5L684.5,128.0L685.0,124.6L685.5,128.0L687.6,129.5L687.6,133.2L685.5,134.7L688.1,144.0L691.6,142.9L694.6,134.7L692.6,133.2L692.6,128.7L698.2,129.1L701.7,125.0L702.7,114.7L705.7,105.9L719.9,76.9L719.4,75.0L709.8,74.6L721.9,74.6L717.8,86.2L711.8,96.2L711.8,100.7L709.8,101.5L706.7,107.4L703.7,116.9L703.7,124.3L698.7,130.2L699.7,131.0L705.2,124.6L706.7,126.5L701.7,130.2L698.7,134.7L698.7,138.4L695.6,140.7L696.1,149.3L699.7,148.9L701.7,137.7L711.8,119.9L713.8,106.6L717.8,100.7L724.9,74.6L738.0,73.9L737.0,60.2L731.5,54.5L724.4,51.5ZM702.2,56.8L702.2,59.1L704.7,58.0L702.2,56.8ZM697.1,59.1L697.1,60.6L697.1,59.1ZM489.1,75.8L482.6,92.3L486.6,96.2L485.6,99.2L510.8,99.2L510.8,76.2L489.1,75.8ZM513.4,75.8L512.9,99.2L515.9,100.7L512.9,101.5L512.9,148.9L560.8,149.3L553.2,139.2L553.2,136.2L560.8,135.8L561.3,130.2L564.9,128.4L565.4,129.5L563.3,130.2L565.9,131.3L569.9,128.4L570.4,129.5L568.4,130.2L570.9,131.3L572.4,131.0L571.9,129.1L577.5,129.5L576.5,96.2L564.9,95.8L563.9,97.3L560.8,97.3L547.7,95.0L545.2,91.5L558.8,95.8L562.8,95.8L563.9,94.2L576.0,95.0L576.5,83.8L572.4,84.6L574.5,83.1L572.4,82.3L572.4,79.2L576.0,79.6L576.5,76.9L513.4,75.8ZM574.0,80.4L573.4,81.5L575.5,81.5L574.0,80.4ZM725.4,81.9L725.4,83.5L725.4,81.9ZM622.4,88.1L607.8,94.6L634.5,95.8L639.1,100.7L639.1,111.8L642.1,117.6L645.6,121.0L650.7,121.7L654.2,124.3L643.1,120.6L640.1,117.6L636.6,107.7L634.5,109.2L630.0,108.8L630.0,103.7L636.6,104.8L636.6,100.4L582.0,102.6L581.5,105.1L584.6,109.6L584.6,111.8L582.5,113.2L582.5,115.4L584.6,116.9L584.6,122.1L579.5,124.3L579.5,148.9L601.2,149.3L612.3,147.8L615.4,149.3L680.0,149.3L681.5,148.1L681.5,144.4L671.4,138.4L671.4,132.5L657.3,123.5L656.2,118.4L652.2,115.4L651.2,111.0L646.2,105.9L641.1,95.4L632.5,88.1L629.5,90.4L624.4,90.4L622.4,88.1ZM606.3,91.2L607.8,91.5L606.3,91.2ZM604.2,93.5L603.7,94.6L605.8,94.6L604.2,93.5ZM483.1,94.2L481.0,99.6L484.1,99.6L485.6,97.7L483.1,94.2ZM599.2,95.8L586.1,99.6L579.0,99.6L579.0,101.1L636.1,99.2L633.5,96.5L611.3,97.3L610.3,95.8L599.2,95.8ZM478.0,100.4L479.5,116.9L488.6,125.7L489.6,134.7L495.7,138.4L495.7,142.2L491.7,148.1L493.7,157.0L488.6,159.9L489.6,164.3L487.6,165.8L487.6,173.2L481.6,179.0L482.1,180.1L488.6,173.2L496.2,168.4L508.3,166.9L508.8,162.9L500.7,157.7L503.8,148.1L497.7,139.2L497.7,134.7L495.7,130.2L493.7,129.5L493.7,124.3L480.5,114.7L480.5,108.8L485.6,104.4L485.6,101.5L478.0,100.4ZM487.1,101.1L486.6,105.1L481.6,109.6L482.6,114.0L496.2,124.6L509.8,125.0L494.7,125.7L494.7,128.0L498.7,133.2L498.7,138.4L501.7,139.9L501.7,143.7L505.8,149.6L502.8,157.7L509.3,161.0L510.8,134.0L508.3,134.3L505.8,131.0L508.3,128.4L509.8,128.7L509.3,130.6L510.8,130.2L510.8,101.5L487.1,101.1ZM475.0,101.8L470.4,103.7L473.5,105.9L472.5,114.7L477.0,123.9L474.5,122.1L473.5,117.6L470.4,114.0L471.5,105.9L469.9,104.8L446.7,112.9L445.2,114.7L445.7,149.3L485.1,149.3L484.6,137.7L477.5,130.2L479.0,129.1L485.6,137.7L488.6,137.7L486.6,139.2L489.6,140.7L487.6,143.7L486.6,151.8L489.6,151.8L489.6,147.4L492.7,143.7L489.6,142.9L490.6,139.2L486.6,133.2L486.6,125.7L477.5,116.9L477.5,110.3L475.0,101.8ZM580.0,104.8L579.5,122.1L581.0,122.4L583.5,118.4L580.5,115.4L580.5,112.5L582.5,110.3L580.0,104.8ZM632.5,104.8L632.5,107.7L636.1,106.6L632.5,104.8ZM442.7,114.3L418.4,123.2L417.4,125.4L412.9,125.7L412.9,148.1L443.2,148.9L443.2,124.3L439.1,125.0L442.2,122.8L439.1,122.1L439.1,119.9L443.2,118.4L442.7,114.3ZM441.7,119.5L441.7,121.7L441.7,119.5ZM793.1,125.4L793.6,139.2L790.6,148.1L810.2,149.3L809.7,125.7L793.1,125.4ZM410.4,126.9L379.1,139.6L378.6,148.9L409.4,149.3L410.9,148.1L410.4,126.9ZM695.1,129.1L694.6,130.2L696.6,130.2L695.1,129.1ZM574.0,129.9L573.4,131.0L575.5,131.0L574.0,129.9ZM508.3,131.3L507.8,132.5L509.8,132.5L508.3,131.3ZM695.1,131.3L695.1,132.8L696.6,131.7L695.1,131.3ZM563.9,132.1L563.9,133.6L563.9,132.1ZM567.9,132.1L569.4,133.2L567.9,132.1ZM571.9,132.1L569.9,134.3L565.9,132.8L563.3,134.7L562.8,141.8L561.3,141.4L560.8,136.6L555.3,136.9L555.3,139.2L562.8,149.3L576.5,148.9L577.5,134.0L571.9,134.3L571.9,132.1ZM574.0,132.1L573.4,133.2L575.5,133.2L574.0,132.1ZM684.0,133.6L684.0,135.1L684.0,133.6ZM697.1,133.6L694.1,139.6L696.6,137.7L697.1,133.6ZM685.0,136.6L685.0,138.1L685.0,136.6ZM375.0,141.0L367.4,144.4L368.0,149.3L366.4,148.9L365.4,145.1L365.4,153.3L360.4,158.5L364.4,167.3L364.4,176.1L373.0,179.4L382.1,176.5L402.3,176.5L408.3,180.1L426.5,184.6L428.0,182.7L423.5,177.2L410.9,178.3L418.4,175.7L424.5,175.7L430.1,182.0L430.1,184.2L425.0,186.4L431.1,191.5L429.0,194.5L435.1,195.2L437.1,201.1L440.7,205.1L450.8,204.4L452.8,206.6L463.9,206.6L466.9,208.1L469.4,204.8L463.4,198.2L463.4,195.2L469.4,191.5L469.4,187.1L479.5,180.5L481.6,176.1L486.6,171.7L485.6,165.1L487.6,163.6L486.6,159.2L488.6,157.7L488.6,153.3L486.6,154.0L487.6,156.2L485.1,156.6L483.1,159.6L478.5,159.9L482.6,158.5L485.1,150.7L445.7,150.7L445.2,168.8L443.7,169.1L442.7,150.7L377.0,150.7L376.5,141.4L375.0,141.0ZM693.1,141.8L692.1,144.8L687.6,145.1L690.1,149.3L694.6,147.4L693.1,141.8ZM360.9,146.3L347.3,151.8L350.3,154.8L350.3,161.4L345.2,170.2L347.8,174.3L360.4,173.9L361.4,167.3L357.3,160.7L357.3,157.7L362.4,150.4L362.4,146.6L360.9,146.3ZM366.9,150.0L367.4,154.8L364.4,158.5L364.4,161.4L367.4,168.0L367.4,172.4L374.0,173.5L376.0,172.1L377.0,173.5L369.0,174.3L365.4,171.0L363.4,157.0L366.4,154.0L366.9,150.0ZM853.7,150.0L847.1,151.1L846.6,160.3L844.6,150.7L813.8,151.1L817.8,273.6L822.9,272.8L833.0,262.0L833.0,259.1L829.9,258.3L830.9,256.9L828.9,254.0L832.5,253.6L833.0,250.4L834.5,250.0L836.0,254.7L834.0,263.4L824.9,272.8L818.8,275.0L828.4,298.9L825.9,298.5L816.8,275.7L810.2,275.4L809.2,271.0L805.7,275.7L805.7,280.9L808.7,284.6L808.7,291.9L816.8,294.1L816.3,299.6L844.1,299.3L844.1,286.0L850.1,275.7L858.2,268.5L859.2,262.7L865.3,253.3L867.3,243.0L866.3,237.1L877.4,223.9L884.5,218.0L887.5,208.5L886.5,197.4L891.5,193.0L891.5,183.5L888.5,175.4L888.5,168.0L893.6,151.1L873.4,151.1L872.3,156.2L875.4,161.4L872.3,168.0L874.4,171.7L871.8,174.3L871.3,165.1L873.4,160.7L871.3,157.7L871.3,151.1L853.7,150.0ZM513.4,150.7L511.8,174.6L512.9,223.9L543.7,224.3L544.2,201.8L540.1,200.4L544.2,199.6L544.2,183.5L539.1,182.7L541.6,178.7L544.2,180.5L544.2,151.8L513.4,150.7ZM619.4,150.7L623.4,154.4L628.5,155.1L629.5,157.4L635.5,157.4L639.1,159.9L639.6,163.2L662.8,167.6L668.9,166.9L673.4,163.6L675.9,156.6L684.0,158.1L687.6,156.2L682.0,150.7L619.4,150.7ZM685.0,150.7L688.1,155.1L691.6,152.6L691.1,150.7L685.0,150.7ZM694.1,150.7L691.6,156.2L699.7,159.2L703.7,166.5L709.3,167.6L715.8,172.4L715.8,175.4L722.9,179.0L722.9,182.0L733.0,193.8L732.0,196.7L738.5,205.1L754.7,203.7L758.2,199.6L746.1,199.6L746.1,188.6L747.1,198.9L756.2,198.2L757.2,184.2L755.2,182.0L757.2,179.0L757.2,175.4L759.2,176.8L759.2,174.6L756.2,173.9L756.2,167.3L757.2,165.1L764.3,160.7L761.3,160.7L760.3,155.5L768.8,155.9L775.4,153.3L774.9,150.7L700.2,150.7L697.7,155.5L702.7,157.0L706.7,162.9L710.8,165.1L709.3,166.2L704.7,162.9L700.7,157.0L696.6,156.2L697.7,151.1L694.1,150.7ZM776.9,150.7L776.9,153.7L780.5,151.1L776.9,150.7ZM783.0,150.7L778.9,154.4L769.9,158.1L762.3,164.3L760.3,169.5L761.3,175.4L762.8,177.2L767.3,176.8L766.3,170.2L768.8,168.4L769.3,178.3L766.3,179.8L766.3,183.5L761.3,184.2L762.3,190.1L759.2,192.3L760.3,200.4L757.2,202.6L770.4,207.0L773.4,211.4L774.4,218.8L777.9,223.5L794.6,229.0L795.6,240.1L799.1,244.1L804.7,246.7L805.7,252.5L807.7,253.3L807.2,250.0L810.7,255.4L808.7,258.3L810.7,272.8L812.3,274.6L815.3,274.6L811.8,162.1L810.7,159.2L806.7,157.7L806.7,154.0L810.7,153.3L810.7,151.1L791.6,151.1L790.6,159.2L786.5,168.8L780.0,174.3L779.4,173.2L785.5,167.3L789.5,157.0L789.5,151.1L783.0,150.7ZM896.1,150.7L889.5,173.2L893.6,182.7L893.6,193.0L888.5,198.2L889.5,209.9L885.5,220.2L869.3,236.4L869.3,240.8L873.4,240.8L873.4,236.4L885.0,225.0L881.4,232.0L875.4,236.4L874.4,239.3L892.0,249.3L900.1,250.0L916.8,239.3L915.8,233.5L908.7,233.5L909.2,228.7L915.8,229.0L912.7,165.1L911.7,159.2L906.7,157.0L906.7,154.8L911.7,152.6L910.2,150.7L898.6,151.1L898.6,155.5L893.6,167.3L893.0,174.3L892.5,165.1L897.6,154.0L897.6,151.1L896.1,150.7ZM939.5,150.7L939.0,153.3L943.0,153.3L942.5,150.7L939.5,150.7ZM546.7,151.5L546.2,199.6L550.2,201.1L546.2,201.8L546.2,223.9L577.5,223.9L577.5,184.2L571.4,184.2L572.9,178.7L579.5,180.5L579.5,223.9L610.8,223.9L609.8,151.8L585.1,151.5L579.5,154.0L579.5,175.4L591.1,175.0L591.6,176.1L580.0,176.5L578.0,179.4L576.5,176.1L577.5,154.0L571.9,151.5L546.7,151.5ZM576.0,151.5L577.5,151.8L576.0,151.5ZM580.0,151.5L582.5,151.8L580.0,151.5ZM613.3,151.5L613.3,174.3L689.1,174.3L747.1,221.0L748.6,239.7L754.7,238.2L759.8,239.0L764.3,235.7L767.3,229.0L776.4,223.9L772.4,219.5L771.4,211.4L766.8,206.6L762.8,205.1L736.0,205.5L730.0,197.4L730.0,193.8L720.9,182.7L720.9,179.8L713.8,176.1L713.8,173.2L709.3,169.1L702.7,168.0L697.1,159.6L690.1,157.4L685.0,159.6L678.0,158.1L675.4,164.3L672.9,166.2L669.9,168.4L662.8,169.1L655.7,168.4L652.7,166.2L643.6,166.2L637.1,162.9L636.6,159.6L628.5,158.8L626.5,155.9L622.4,155.9L616.4,151.5L613.3,151.5ZM416.4,152.2L422.5,153.7L432.1,162.9L433.1,165.8L430.6,168.4L442.7,169.1L442.7,170.6L429.5,169.9L429.0,166.5L431.1,163.6L425.0,159.2L422.0,154.8L418.4,153.7L422.0,159.9L421.0,165.8L424.0,167.3L424.0,170.2L419.5,172.8L410.4,174.3L400.3,171.3L384.1,173.5L377.5,172.4L403.3,170.6L409.4,172.8L415.4,172.8L422.5,169.9L423.0,168.0L420.0,167.3L420.0,158.5L416.4,152.2ZM343.7,152.9L312.4,164.7L300.8,173.9L305.3,175.7L327.6,176.5L328.1,180.5L332.6,181.6L333.6,184.6L342.2,184.9L331.6,185.3L331.1,182.7L327.1,182.0L327.1,178.3L324.5,177.2L311.4,177.2L309.9,182.0L309.9,196.0L315.4,198.5L367.4,199.6L366.9,200.7L344.2,201.1L342.2,248.2L343.7,249.3L375.5,248.9L376.5,240.1L360.9,239.7L356.8,236.8L353.8,236.8L350.3,229.8L350.8,224.3L353.3,224.6L354.3,228.3L358.9,232.4L361.4,232.0L361.4,229.0L358.4,229.0L359.9,227.9L363.4,228.3L362.4,229.8L363.9,232.4L367.4,231.2L364.4,229.0L368.0,227.9L366.4,229.0L368.5,229.8L369.0,232.4L370.5,231.2L370.0,227.9L374.0,227.9L377.0,231.6L379.1,229.4L386.1,227.2L388.7,230.5L383.6,237.1L386.6,238.6L384.6,240.8L384.6,248.2L387.6,255.4L390.2,256.5L395.2,254.3L400.3,254.3L402.3,256.5L405.8,256.2L408.3,260.9L417.9,262.7L418.9,267.0L423.0,269.9L422.0,272.8L426.0,277.2L425.0,280.9L428.5,282.0L429.0,280.9L427.0,280.1L430.1,278.7L431.1,282.4L428.0,285.3L432.1,287.5L431.1,290.4L432.6,291.5L441.2,289.7L441.2,284.6L437.1,283.8L438.1,280.1L436.1,278.7L442.2,277.9L442.7,249.3L445.2,249.6L444.2,289.0L476.0,284.2L476.5,275.7L478.0,275.4L478.5,284.6L467.4,286.8L468.9,292.3L476.5,291.2L476.5,288.2L482.6,283.1L496.7,263.4L492.2,257.2L477.5,253.3L493.2,255.8L498.7,261.2L500.7,258.3L498.7,254.7L498.7,248.9L501.7,246.7L497.7,243.8L496.7,238.6L495.2,237.5L490.1,239.0L486.1,236.0L475.0,232.4L477.5,234.2L475.0,234.6L472.5,233.5L466.9,225.7L459.3,225.4L465.4,224.6L465.4,221.7L459.3,218.8L459.3,215.8L464.4,213.6L460.9,211.8L449.7,211.8L444.2,209.9L459.8,210.3L463.9,211.8L465.4,212.9L465.4,219.5L467.9,225.0L468.4,212.1L464.9,208.8L452.8,208.1L449.7,205.9L439.6,206.6L436.1,203.3L434.1,197.4L422.5,193.4L419.5,193.4L415.4,196.3L410.4,196.3L408.8,194.5L411.4,192.6L411.9,194.5L414.4,194.9L419.5,191.9L426.5,193.4L429.0,192.3L419.5,184.6L401.3,177.9L383.1,177.9L378.0,180.1L369.5,180.5L409.9,190.1L409.4,191.2L398.2,187.5L390.2,187.5L378.0,183.1L377.0,199.3L376.5,190.8L370.5,190.1L370.5,184.9L376.0,185.3L376.0,182.4L362.9,180.1L349.8,180.9L348.3,184.2L344.2,185.7L343.7,189.0L343.2,184.9L346.2,184.2L348.8,179.4L352.3,179.0L342.2,173.9L342.2,166.5L347.3,159.2L346.2,154.8L343.7,152.9ZM491.1,152.9L490.6,154.0L492.7,154.0L491.1,152.9ZM909.2,154.4L908.7,157.0L911.2,158.1L911.7,154.8L909.2,154.4ZM940.5,154.4L940.0,157.0L942.5,158.1L943.0,154.8L940.5,154.4ZM763.8,155.9L763.8,159.6L766.3,157.7L763.8,155.9ZM809.2,156.6L809.2,158.1L809.2,156.6ZM348.8,159.6L348.8,161.0L348.8,159.6ZM510.3,161.8L510.3,164.0L510.3,161.8ZM344.7,166.2L344.7,167.6L344.7,166.2ZM473.0,166.2L477.0,166.2L477.0,167.6L444.2,170.2L454.8,167.6L460.9,168.4L462.9,166.9L468.9,167.6L473.0,166.2ZM758.7,166.2L757.2,168.8L757.7,172.8L758.7,166.2ZM509.3,167.6L496.2,169.9L490.1,175.7L486.6,176.8L482.6,182.0L482.6,187.1L488.6,189.3L488.6,193.0L491.7,193.8L492.7,197.4L491.1,200.7L487.6,201.1L488.6,208.5L494.7,210.7L494.7,216.5L490.6,220.2L492.7,223.9L490.6,224.6L489.6,227.6L492.7,229.0L492.2,225.0L495.2,229.4L501.7,229.0L498.7,229.8L501.7,231.2L501.7,232.7L498.2,233.8L497.7,235.7L500.7,237.9L501.7,243.0L504.8,245.2L504.3,249.3L510.8,240.8L509.8,209.2L503.8,208.5L504.8,204.0L509.8,203.3L509.8,184.2L505.8,183.5L505.8,179.0L509.8,178.3L510.8,168.8L509.3,167.6ZM343.7,169.1L343.7,171.3L343.7,169.1ZM361.9,171.3L360.9,175.0L347.3,175.4L352.8,177.9L362.9,177.2L361.9,171.3ZM344.7,172.1L344.7,173.5L344.7,172.1ZM722.4,174.3L725.9,177.6L727.9,183.5L736.0,192.3L736.0,195.2L745.1,199.6L739.6,199.3L734.0,195.2L734.0,191.5L725.9,183.5L723.9,177.6L720.9,175.4L722.4,174.3ZM300.3,175.0L280.6,191.5L303.3,192.6L308.9,194.5L308.9,177.6L300.3,175.0ZM778.9,175.0L780.5,175.4L780.5,184.2L785.5,192.3L786.0,199.3L784.5,198.9L783.5,191.5L779.4,185.7L778.9,175.0ZM893.0,175.0L897.6,182.7L897.6,193.0L894.6,197.4L891.0,199.3L895.6,193.0L895.6,181.2L893.0,175.0ZM619.4,175.7L612.8,176.8L612.8,225.4L645.6,249.3L645.6,233.8L647.2,234.2L647.7,249.3L712.3,249.3L712.8,239.3L711.3,241.9L705.2,242.6L698.7,240.1L699.2,237.5L703.2,240.4L709.3,241.2L713.3,233.8L713.8,236.4L719.4,237.5L722.4,241.2L733.5,244.9L741.1,240.8L741.6,230.9L742.1,241.5L746.1,239.3L745.1,222.4L689.1,176.5L671.9,176.5L673.9,180.1L678.5,180.5L673.9,181.6L669.9,176.5L661.8,177.9L660.8,175.7L619.4,175.7ZM936.5,175.7L936.5,178.7L938.0,177.6L936.5,175.7ZM662.8,176.5L664.3,176.8L662.8,176.5ZM359.9,177.9L357.9,179.4L368.5,179.8L359.9,177.9ZM760.8,178.7L760.8,181.6L760.8,178.7ZM508.3,179.4L508.3,180.9L509.8,180.5L508.3,179.4ZM763.8,179.4L765.3,179.8L763.8,179.4ZM575.0,180.1L576.5,180.5L575.0,180.1ZM481.0,180.9L471.5,187.9L471.5,193.0L465.4,196.7L471.5,204.0L470.4,207.7L467.4,209.2L470.4,211.4L469.4,223.2L472.5,228.3L478.0,232.4L487.1,234.6L491.1,237.5L493.7,236.4L492.7,234.2L494.7,232.0L489.1,230.1L487.1,226.5L482.6,226.1L483.6,221.7L479.5,218.8L480.0,216.9L485.1,217.6L485.6,218.8L483.6,219.5L486.1,220.6L486.6,218.0L491.7,215.1L490.1,212.5L484.6,212.1L485.6,206.2L483.6,204.8L483.6,201.8L485.1,200.0L490.6,198.9L490.6,195.2L487.6,193.8L487.6,190.8L484.1,190.4L480.5,186.4L481.0,180.9ZM936.5,180.9L937.5,183.1L938.0,181.2L936.5,180.9ZM508.3,181.6L508.3,183.1L509.8,182.7L508.3,181.6ZM575.0,181.6L575.0,183.8L576.5,182.7L575.0,181.6ZM763.8,181.6L763.8,183.1L765.3,182.0L763.8,181.6ZM680.0,183.1L694.1,183.1L742.1,225.4L740.6,225.7L730.5,217.6L727.9,218.8L727.9,221.0L733.0,221.7L728.5,222.8L725.9,221.0L725.9,218.0L730.0,215.8L711.3,200.7L645.6,200.7L645.6,199.3L709.3,199.3L704.2,194.1L697.7,194.5L698.7,188.6L693.1,183.8L680.0,183.1ZM758.7,183.8L758.7,189.7L760.3,188.6L758.7,183.8ZM373.0,186.0L376.5,187.1L373.0,186.0ZM373.0,188.2L373.0,189.7L376.5,188.6L373.0,188.2ZM700.2,190.4L700.2,191.9L701.7,191.5L700.2,190.4ZM279.1,192.6L277.1,194.9L288.2,194.9L311.9,198.2L300.3,193.4L279.1,192.6ZM700.2,192.6L700.2,194.1L701.7,193.8L700.2,192.6ZM271.0,193.4L273.0,194.9L274.5,193.8L271.0,193.4ZM270.0,195.6L270.0,197.8L271.5,196.7L270.0,195.6ZM276.1,195.6L274.0,198.5L301.8,198.2L276.1,195.6ZM869.8,197.8L871.3,198.9L868.3,200.4L867.3,214.3L860.7,217.6L850.6,217.6L849.6,225.7L833.0,225.4L849.1,224.6L848.6,200.7L849.6,216.2L860.7,216.2L866.3,212.9L866.3,200.4L848.1,199.6L867.8,199.3L869.8,197.8ZM270.0,200.0L265.5,204.0L268.0,205.9L282.1,211.0L287.2,216.2L284.1,209.6L272.5,206.2L285.1,208.8L288.7,215.8L294.7,218.0L288.7,218.8L288.2,223.5L312.4,224.3L318.0,214.3L318.0,208.5L309.4,203.7L308.4,208.8L307.9,203.3L302.3,200.0L274.0,200.0L273.0,204.4L272.5,200.4L270.0,200.0ZM306.4,200.0L320.0,208.5L319.0,216.5L314.9,221.0L313.9,224.6L313.9,243.8L307.4,247.1L303.8,245.2L298.8,239.3L289.7,233.5L289.7,229.8L285.7,223.2L286.7,220.2L284.6,221.0L282.6,226.1L287.7,231.2L287.7,234.9L293.2,237.5L295.8,242.3L302.8,246.0L301.8,251.1L305.8,250.4L299.3,255.8L290.2,256.5L278.6,264.9L282.6,267.8L280.6,270.7L282.6,275.0L278.6,274.3L284.6,284.6L283.6,290.4L286.2,291.5L303.3,289.3L304.8,288.2L305.3,278.3L306.4,288.6L312.4,287.1L317.5,282.7L319.0,283.1L319.0,286.8L316.5,290.1L305.8,294.1L304.3,311.5L303.3,294.5L284.6,298.5L278.6,311.8L272.5,317.4L271.5,321.5L273.0,324.0L327.6,315.6L331.1,314.6L331.6,311.5L338.2,309.7L340.2,251.1L319.5,250.7L319.0,249.6L340.2,248.2L340.2,232.7L335.1,233.5L339.7,227.9L341.2,229.8L340.7,200.0L322.0,200.4L331.1,207.7L329.1,209.9L328.1,216.5L323.0,223.9L323.0,246.0L316.5,250.7L314.9,248.9L321.0,246.0L322.0,243.0L323.0,236.4L321.0,223.9L326.0,217.3L328.1,209.2L320.5,200.7L314.9,200.4L325.0,207.7L325.0,214.3L318.0,224.6L320.0,229.8L319.0,244.5L307.9,249.6L306.9,269.2L299.8,269.2L299.8,264.1L305.8,264.1L306.9,256.2L305.3,254.3L298.3,258.7L292.2,258.7L283.6,264.9L285.7,269.9L285.7,274.3L283.6,274.3L283.6,267.8L281.6,264.1L288.7,260.5L290.2,258.0L296.3,258.0L302.3,255.1L306.9,251.1L305.8,248.9L317.0,243.8L317.0,223.2L323.0,213.6L323.0,208.5L315.4,202.2L306.4,200.0ZM786.0,200.0L789.5,204.0L789.5,207.0L793.6,207.7L792.1,224.3L792.6,209.2L788.5,207.7L786.0,200.0ZM891.0,200.0L892.5,200.4L893.6,207.7L892.5,216.5L890.5,221.7L886.0,224.3L889.5,220.2L891.5,213.6L891.0,200.0ZM937.5,200.0L937.0,203.3L938.5,203.7L939.0,200.4L937.5,200.0ZM486.1,200.7L486.1,202.2L486.1,200.7ZM262.9,201.5L264.4,201.8L262.9,201.5ZM260.9,202.9L260.9,205.1L262.4,204.0L260.9,202.9ZM485.1,202.9L486.6,204.0L485.1,202.9ZM507.3,204.4L506.8,207.7L508.3,208.1L509.8,205.5L507.3,204.4ZM263.9,205.1L254.3,213.6L254.3,226.8L252.8,214.7L214.0,248.2L292.2,248.5L292.2,250.7L272.5,251.1L272.5,265.6L277.1,266.7L276.6,263.4L282.6,260.5L287.2,255.8L294.2,255.8L300.8,252.5L300.8,247.4L285.7,235.7L285.7,232.0L281.6,228.3L281.6,221.7L285.7,217.3L284.6,215.8L280.1,211.8L273.5,209.9L280.6,219.5L279.6,229.0L285.7,238.6L297.8,246.7L297.3,249.3L295.2,246.3L284.6,240.1L277.6,225.4L271.5,224.6L278.6,223.9L278.6,218.8L272.5,209.9L263.9,205.1ZM937.5,205.9L937.0,207.7L938.5,208.1L937.5,205.9ZM487.1,207.4L487.1,211.0L493.7,211.4L488.1,210.3L487.1,207.4ZM461.9,215.4L460.3,218.0L463.9,219.1L464.4,215.8L461.9,215.4ZM287.2,216.9L287.2,219.1L287.2,216.9ZM491.1,217.6L488.6,219.5L489.1,221.3L491.1,217.6ZM486.1,221.3L484.1,225.7L488.6,224.6L486.1,221.3ZM793.1,224.3L797.6,226.8L798.6,232.0L804.7,236.4L807.2,249.3L805.7,248.9L803.7,237.9L796.6,232.0L796.6,228.3L791.6,225.4L793.1,224.3ZM289.2,225.0L289.7,228.3L293.7,228.3L293.7,231.2L291.7,232.0L294.7,232.7L292.7,234.2L298.8,237.1L305.3,244.1L307.4,238.2L307.9,245.2L311.9,243.8L313.9,232.7L312.9,225.4L289.2,225.0ZM513.4,225.7L513.4,241.2L525.0,226.1L513.4,225.7ZM528.5,225.7L513.9,243.8L512.9,247.4L508.8,250.4L503.8,259.1L505.8,260.5L508.8,271.4L513.9,272.8L515.9,277.2L515.9,282.4L519.9,283.8L521.9,294.1L526.5,297.4L527.0,292.6L525.0,291.2L525.0,289.0L529.5,285.7L541.6,286.4L546.2,288.2L531.5,287.1L528.0,288.2L527.0,289.7L529.0,292.6L529.0,298.5L527.0,298.5L527.0,300.7L517.9,308.3L515.9,313.2L527.0,319.4L527.0,325.7L531.0,328.4L534.1,333.2L532.0,342.1L541.1,346.9L541.1,355.2L553.8,356.2L555.8,359.0L562.8,361.1L566.9,365.3L569.9,365.3L574.0,369.4L576.0,368.8L582.0,371.5L587.1,379.1L592.1,380.5L594.1,377.7L601.2,378.4L603.7,380.1L601.7,382.9L607.3,383.9L612.3,388.0L611.8,302.1L587.6,300.7L611.8,300.0L610.8,228.3L612.8,228.3L613.3,244.9L616.4,244.9L619.9,248.2L617.9,243.0L613.8,239.3L614.3,234.6L616.9,240.1L621.9,245.2L622.4,249.3L643.1,248.9L612.3,226.5L579.5,226.8L580.5,327.1L579.0,327.4L577.5,325.0L577.5,276.5L547.2,275.7L547.7,274.6L577.5,274.3L577.5,226.8L528.5,225.7ZM775.9,225.7L769.3,229.8L765.3,237.1L761.3,240.1L769.9,235.3L775.4,248.9L773.4,248.2L768.8,236.8L762.8,241.2L748.6,242.6L749.2,262.0L762.8,262.3L764.3,257.6L764.3,271.4L765.8,274.6L782.0,274.6L789.0,269.6L797.1,269.6L805.2,273.2L803.7,250.4L802.7,247.4L796.6,244.5L793.6,240.8L792.6,230.5L787.0,227.2L775.9,225.7ZM372.0,228.7L372.0,230.1L373.5,229.8L372.0,228.7ZM385.1,228.7L379.1,230.9L378.0,233.8L358.9,233.8L354.3,231.2L355.3,234.9L360.9,237.5L381.1,238.2L379.6,235.7L384.6,232.0L385.1,228.7ZM291.2,229.4L291.2,230.9L292.7,229.8L291.2,229.4ZM911.2,229.4L910.7,232.7L913.2,233.1L914.8,231.2L911.2,229.4ZM372.0,230.9L371.5,232.0L373.5,232.0L372.0,230.9ZM498.2,230.9L497.7,232.7L499.2,233.1L498.2,230.9ZM918.3,233.1L919.3,237.5L923.8,233.5L918.3,233.1ZM714.3,238.2L714.3,249.3L746.1,248.9L741.1,247.4L740.6,242.6L732.5,246.3L721.4,242.6L716.3,238.2L714.3,238.2ZM378.0,239.7L376.5,273.6L410.4,273.9L409.9,294.9L430.1,291.9L429.0,288.2L426.0,286.0L426.0,283.1L423.0,280.9L423.0,276.5L420.0,273.6L420.0,269.9L416.9,267.8L415.9,263.4L407.3,262.3L404.8,260.5L404.8,258.3L401.3,258.0L399.3,255.8L390.2,258.0L386.1,257.2L382.6,248.9L382.6,240.8L378.0,239.7ZM755.7,239.7L753.2,240.8L757.7,240.4L755.7,239.7ZM748.6,241.2L751.2,241.5L748.6,241.2ZM745.6,241.9L742.1,243.8L743.6,246.3L746.1,246.0L745.6,241.9ZM613.3,246.3L613.3,249.3L617.9,248.9L613.3,246.3ZM501.2,250.0L500.7,254.0L502.3,255.8L506.8,250.4L501.2,250.0ZM211.4,250.7L201.8,258.3L200.8,272.8L200.3,259.4L175.6,279.4L182.1,279.0L185.7,276.5L182.7,275.7L184.2,273.9L187.7,275.0L185.7,277.9L187.7,278.7L186.7,282.4L183.7,283.8L183.7,285.3L177.1,288.6L171.0,289.3L168.0,286.4L150.3,300.7L102.0,378.1L102.0,400.0L130.1,400.0L130.1,398.6L138.2,393.8L139.2,383.6L136.2,370.5L138.2,362.8L137.2,359.4L140.2,358.7L138.2,356.6L138.7,354.9L141.8,354.2L142.3,355.2L140.2,355.9L141.8,356.2L147.8,353.5L158.9,352.8L159.9,350.7L173.1,352.1L177.6,349.0L181.6,325.7L196.8,316.0L197.3,314.2L200.8,313.2L205.9,306.9L205.9,304.2L203.4,301.7L200.3,301.7L199.8,304.2L197.8,304.2L198.8,280.1L196.3,277.6L196.8,279.4L193.8,279.4L193.8,274.3L196.8,274.3L196.3,276.1L198.3,274.6L234.2,274.3L235.2,251.1L211.4,250.7ZM237.7,250.7L235.2,300.0L249.8,300.3L251.3,299.3L251.3,291.2L246.3,286.0L245.3,281.6L240.2,278.7L237.2,269.9L239.2,266.3L248.8,260.9L249.3,264.1L242.2,269.2L242.2,272.8L244.3,276.5L250.3,280.1L250.3,283.1L260.9,284.9L269.0,282.0L269.0,275.4L244.3,275.0L269.5,274.3L270.5,251.1L237.7,250.7ZM342.7,250.7L342.2,274.3L350.8,274.6L351.3,267.8L352.8,266.7L356.3,270.7L356.8,274.6L373.5,274.3L374.5,251.1L342.7,250.7ZM614.3,250.7L612.8,251.8L613.8,297.8L645.6,298.9L646.2,283.8L640.1,283.8L640.1,278.7L643.1,277.9L643.1,273.6L641.1,274.3L638.1,269.2L630.0,263.4L629.0,259.1L618.9,254.0L618.4,250.7L614.3,250.7ZM623.4,250.7L624.9,254.0L630.5,256.5L632.0,254.7L629.0,254.0L634.0,253.3L632.0,258.3L636.1,259.8L636.1,262.7L645.6,271.7L646.2,258.3L640.1,258.3L640.1,253.3L645.1,253.3L642.1,254.0L642.6,258.0L647.2,254.7L647.2,273.6L644.1,272.8L654.2,280.9L654.2,283.1L658.3,288.2L658.3,291.2L662.3,293.4L662.8,298.9L714.3,298.9L715.3,296.0L717.3,298.9L748.1,298.5L747.1,266.3L743.1,264.9L743.6,263.0L747.1,263.4L747.1,254.0L745.6,250.7L623.4,250.7ZM681.0,253.6L700.2,253.6L700.7,259.1L715.8,275.7L680.0,276.1L680.0,274.6L712.8,274.3L700.7,260.5L696.6,258.3L695.1,255.1L681.0,255.1L681.0,253.6ZM807.2,254.3L807.2,255.8L807.2,254.3ZM832.5,254.3L832.5,255.8L832.5,254.3ZM832.5,256.5L832.5,258.0L832.5,256.5ZM806.2,257.2L807.7,257.6L806.2,257.2ZM631.5,259.4L633.0,260.5L631.5,259.4ZM806.2,259.4L806.7,268.5L808.2,270.3L808.7,264.1L807.7,259.8L806.2,259.4ZM502.3,260.1L498.7,264.1L499.7,269.2L504.8,274.3L508.8,275.7L510.8,282.4L515.4,284.2L512.9,275.0L506.8,271.4L504.8,262.7L502.3,260.1ZM749.7,263.8L749.2,265.6L754.2,268.5L760.8,277.6L772.9,279.0L779.4,276.5L763.8,276.1L763.3,264.1L749.7,263.8ZM245.8,264.5L243.2,266.3L245.8,264.5ZM302.3,265.2L302.3,268.8L305.8,267.0L302.3,265.2ZM273.0,267.4L270.5,275.7L270.5,294.9L276.1,295.2L275.6,291.9L279.6,288.2L279.6,284.6L274.5,277.9L274.5,275.0L276.6,274.3L276.6,268.5L273.0,267.4ZM497.2,267.4L478.5,291.9L477.5,313.9L491.1,314.9L494.2,321.9L498.2,321.2L509.3,323.3L509.8,307.6L511.3,307.3L511.8,324.3L500.7,323.6L502.3,325.3L507.3,324.7L515.9,329.8L518.9,336.0L529.5,343.2L532.0,333.2L525.0,325.7L525.0,320.1L513.9,313.2L515.9,307.6L525.0,299.3L519.9,294.9L517.9,285.3L509.8,284.6L506.8,276.5L497.7,269.9L497.2,267.4ZM279.1,268.1L279.1,269.6L279.1,268.1ZM750.7,268.1L750.2,293.4L751.7,298.9L811.8,299.3L812.8,296.3L808.2,295.2L804.7,291.2L805.7,285.3L803.2,282.7L798.6,283.8L801.7,279.4L801.7,275.7L785.5,275.0L803.2,275.4L799.1,271.7L790.0,271.0L785.5,273.6L784.0,276.8L778.9,279.0L765.8,280.5L758.2,277.9L750.7,268.1ZM352.8,269.6L353.3,276.5L351.3,280.1L352.3,285.3L350.3,287.5L351.3,292.6L349.3,294.9L349.3,297.8L350.8,299.6L357.9,299.6L358.4,295.6L356.3,289.7L358.4,286.0L356.3,283.8L355.3,273.6L352.8,269.6ZM199.3,275.4L197.8,276.5L199.3,277.6L199.3,275.4ZM390.2,275.4L357.3,276.5L359.4,284.6L358.4,292.6L360.4,295.6L359.4,300.0L363.9,300.3L363.9,301.7L348.3,301.4L351.3,276.5L342.2,276.5L340.2,313.2L378.0,307.3L379.1,304.5L386.6,304.2L387.1,300.3L390.7,300.7L388.7,304.2L380.1,305.2L380.1,307.3L406.8,302.8L407.8,276.5L390.2,275.4ZM201.3,276.1L199.8,300.7L202.8,300.7L201.8,296.3L204.4,294.5L204.9,300.7L207.9,300.7L205.9,298.5L209.4,295.2L207.9,298.5L211.9,301.4L204.9,311.8L198.8,317.4L198.8,324.3L196.8,324.3L196.8,320.8L195.3,320.5L188.7,325.0L212.4,326.0L214.0,325.0L212.9,320.8L221.0,315.3L222.0,311.1L224.1,311.8L223.0,316.0L215.0,321.5L216.0,326.4L206.9,333.2L204.9,341.4L202.3,343.8L197.8,344.2L196.8,349.7L228.6,350.0L230.1,348.3L230.1,335.3L225.1,334.6L225.1,329.8L231.1,329.1L231.1,310.4L234.2,276.5L201.3,276.1ZM439.6,279.0L439.6,280.5L441.2,280.1L439.6,279.0ZM649.7,279.0L651.2,280.1L649.7,279.0ZM642.6,279.8L645.1,280.1L642.6,279.8ZM647.7,279.8L648.2,298.5L655.7,298.9L656.2,296.3L653.2,292.6L653.2,287.5L647.7,279.8ZM175.1,280.5L169.5,285.3L171.0,287.9L178.1,287.1L184.7,281.6L175.1,280.5ZM802.2,280.5L802.2,282.0L802.2,280.5ZM439.6,281.2L439.6,282.7L441.2,282.4L439.6,281.2ZM643.6,282.0L643.6,283.5L645.1,282.4L643.6,282.0ZM269.0,282.7L261.9,285.7L250.3,284.6L254.3,289.0L254.3,300.0L249.3,304.2L248.3,306.9L255.9,305.9L256.4,307.6L252.8,306.6L251.3,309.7L260.9,312.8L265.0,316.3L270.5,309.7L272.5,302.1L277.6,297.8L268.5,296.3L269.0,282.7ZM247.8,283.5L247.8,285.7L247.8,283.5ZM283.1,284.9L283.1,288.6L283.1,284.9ZM654.7,286.4L655.2,291.9L658.3,295.6L658.3,298.5L660.8,298.9L660.3,294.1L657.3,291.9L654.7,286.4ZM807.2,286.4L807.2,287.9L807.2,286.4ZM462.9,287.1L445.7,290.1L444.2,291.2L444.2,296.3L465.9,293.0L465.4,287.5L462.9,287.1ZM302.3,290.1L303.8,290.4L302.3,290.1ZM298.3,290.8L288.2,293.0L285.1,292.3L284.6,294.1L296.3,293.0L300.8,291.2L298.3,290.8ZM307.4,290.8L308.9,291.2L307.4,290.8ZM304.3,291.5L296.3,294.5L285.1,295.2L279.6,297.8L274.5,302.8L270.5,313.9L267.5,316.0L266.5,324.3L270.5,324.3L270.5,318.1L276.6,312.5L282.6,298.5L288.2,296.0L300.3,294.5L304.3,293.0L304.3,291.5ZM437.6,291.5L434.1,292.6L434.1,296.3L440.7,297.4L441.2,291.9L437.6,291.5ZM282.1,292.3L277.6,294.1L279.1,296.0L281.1,295.2L282.6,294.1L282.1,292.3ZM429.5,293.0L410.4,296.7L409.9,302.1L432.6,298.9L434.1,297.8L431.1,296.3L432.1,293.4L429.5,293.0ZM475.0,293.0L469.4,294.9L469.4,299.3L471.5,302.1L471.5,308.3L469.4,311.1L475.0,314.2L475.0,293.0ZM811.3,293.8L812.8,294.1L811.3,293.8ZM465.9,294.5L444.7,298.2L443.7,300.3L440.7,298.9L442.2,307.6L450.8,313.5L456.8,313.5L463.9,310.1L466.9,311.5L469.4,306.9L467.4,303.5L469.4,302.1L467.4,300.7L467.4,295.6L465.9,294.5ZM814.3,294.5L814.3,296.0L814.3,294.5ZM847.6,294.5L846.6,298.2L851.1,294.9L847.6,294.5ZM852.7,296.0L848.1,299.3L853.2,299.3L852.7,296.0ZM813.3,298.2L813.3,299.6L813.3,298.2ZM434.6,299.6L413.9,303.5L417.9,305.6L417.9,309.7L419.5,310.8L419.5,307.3L438.6,307.3L438.1,300.0L434.6,299.6ZM544.7,299.6L546.2,300.0L547.2,304.2L545.7,325.3L544.2,325.0L544.7,299.6ZM530.5,300.3L530.0,311.8L532.5,324.7L531.0,324.3L529.0,315.3L529.0,302.1L530.5,300.3ZM615.4,300.3L613.8,301.4L614.8,324.3L626.0,324.3L622.9,320.8L622.9,316.0L625.5,315.6L624.9,319.4L630.5,324.7L648.2,325.0L632.0,326.4L631.0,342.1L626.0,348.3L670.4,348.3L670.4,338.7L664.8,332.2L660.3,333.9L665.3,328.4L664.3,326.4L661.3,325.7L666.3,325.7L666.3,322.2L661.8,322.6L660.3,324.3L659.3,317.4L656.2,311.1L648.2,302.8L645.6,301.0L615.4,300.3ZM648.7,300.3L649.2,302.8L658.3,311.8L660.3,317.4L664.3,316.0L659.3,311.1L660.3,308.3L656.2,304.2L656.2,301.4L648.7,300.3ZM657.8,300.3L659.3,304.9L662.3,307.6L662.3,311.1L666.3,314.6L665.3,317.4L667.9,319.8L668.4,316.0L664.3,311.1L661.3,300.7L657.8,300.3ZM682.0,300.3L662.3,301.4L665.3,309.7L670.4,316.7L669.4,319.4L671.4,323.6L680.5,325.0L673.4,325.7L673.4,331.8L679.5,348.3L750.2,348.3L749.2,329.1L742.6,328.1L741.1,327.1L741.6,325.3L733.5,323.3L730.5,320.5L726.4,320.5L723.9,313.9L719.9,309.7L714.8,307.6L708.3,301.7L704.2,301.7L703.2,300.3L682.0,300.3ZM235.7,301.0L234.2,302.1L232.1,349.7L240.7,350.0L252.3,337.3L251.8,334.9L249.3,336.0L249.8,337.0L247.3,336.6L248.8,334.2L243.7,337.0L242.2,336.0L242.2,332.5L251.8,330.1L255.4,325.0L263.4,320.1L263.4,318.8L256.9,313.5L243.2,310.4L243.2,307.6L247.8,301.0L235.7,301.0ZM745.6,301.0L711.8,302.8L721.9,309.0L725.9,313.9L727.4,319.1L731.5,319.1L734.5,321.9L747.6,327.4L749.2,326.4L749.2,309.7L748.1,301.4L745.6,301.0ZM785.0,301.0L751.2,302.1L751.2,325.0L770.9,325.3L775.4,331.2L785.0,335.6L796.1,334.9L800.7,331.8L801.7,323.6L799.6,310.4L796.6,309.7L796.6,306.2L798.6,305.6L797.6,301.4L785.0,301.0ZM799.1,301.0L798.6,309.0L800.7,309.7L802.7,319.4L802.7,331.8L800.1,334.2L795.1,336.3L783.0,336.3L773.4,331.2L768.8,326.0L752.7,326.0L752.2,329.8L768.8,332.9L772.9,336.3L780.0,337.7L789.0,343.8L808.2,345.2L810.2,346.6L810.7,341.4L808.7,337.3L810.7,331.8L809.7,329.8L818.8,325.0L814.8,318.8L814.8,313.9L817.8,311.8L815.8,308.3L816.8,304.2L814.3,301.0L799.1,301.0ZM817.3,301.0L818.8,302.8L817.8,307.6L819.3,308.7L822.4,306.6L835.5,304.5L841.0,302.1L817.3,301.0ZM206.4,301.7L206.9,303.5L208.9,303.5L208.4,301.7L206.4,301.7ZM410.4,303.8L408.8,308.3L407.3,399.7L412.9,399.3L412.4,393.5L427.5,390.1L432.1,387.0L428.5,381.2L427.5,383.9L423.0,382.2L426.0,379.5L423.0,377.4L422.0,373.3L426.0,369.1L425.0,363.5L427.0,359.4L427.0,352.4L424.0,350.3L425.0,343.5L423.0,341.4L423.0,337.3L420.0,334.6L421.0,329.8L418.9,328.4L420.0,318.8L417.9,316.7L417.9,311.8L415.9,310.4L415.9,306.2L410.4,303.8ZM405.3,304.5L340.7,314.9L340.2,324.3L338.7,326.0L305.3,326.0L303.3,338.4L301.8,338.0L303.3,324.7L336.6,324.7L336.6,315.6L277.1,324.7L275.6,326.4L278.6,328.4L277.6,331.2L280.6,334.6L278.6,338.7L278.6,354.5L281.6,362.8L300.3,364.6L300.8,350.3L302.3,350.0L301.8,364.2L304.3,364.6L306.9,360.8L304.8,359.4L307.9,355.9L304.8,355.2L307.9,353.8L307.9,350.3L309.4,349.3L326.5,349.3L328.6,342.5L330.1,342.8L330.1,349.0L336.1,349.0L336.6,337.0L338.2,337.3L338.2,340.1L342.2,341.4L342.2,344.2L347.8,349.3L371.0,349.3L371.5,344.9L367.4,342.8L367.4,340.8L369.5,338.0L368.5,335.3L372.5,332.5L373.0,324.7L383.6,325.7L371.5,335.3L371.5,338.0L368.5,341.4L375.5,344.2L377.0,348.6L385.1,348.6L382.6,343.5L382.6,339.4L388.7,334.6L387.6,333.2L390.7,331.8L388.7,331.2L390.7,329.8L387.6,329.8L390.7,327.7L388.7,325.0L406.8,324.3L406.8,304.9L405.3,304.5ZM421.5,308.7L423.0,323.6L421.0,325.0L421.0,327.7L423.0,329.1L423.0,335.3L425.0,336.6L425.0,340.8L427.0,342.8L427.0,350.3L428.5,352.8L433.1,354.5L433.1,357.3L429.5,358.3L428.0,360.8L427.0,364.2L429.0,368.4L424.0,374.0L425.0,376.7L430.6,380.5L430.1,378.8L432.1,378.8L432.1,382.9L434.1,384.9L432.6,389.4L464.9,390.8L465.4,392.5L458.8,392.8L453.8,390.8L440.7,392.1L431.6,390.1L415.4,394.2L413.9,395.2L413.9,398.6L473.0,399.0L474.5,385.6L474.5,351.0L452.3,349.7L474.5,349.0L475.5,317.4L465.9,313.5L457.8,316.3L451.8,316.3L443.7,312.8L443.2,316.7L441.7,314.2L438.6,313.5L438.1,316.7L441.2,317.4L436.6,318.4L436.1,313.2L441.7,312.8L442.7,310.8L445.7,312.8L443.7,310.1L439.6,308.7L421.5,308.7ZM337.7,311.5L332.1,313.9L337.7,313.5L337.7,311.5ZM420.5,311.5L420.5,314.2L420.5,311.5ZM462.9,312.2L465.4,312.5L462.9,312.2ZM450.8,314.2L452.3,314.6L450.8,314.2ZM456.8,314.2L458.3,314.6L456.8,314.2ZM478.0,314.9L480.0,318.4L488.1,319.1L493.7,322.9L489.1,315.6L478.0,314.9ZM661.8,318.4L661.8,321.9L666.3,320.8L661.8,318.4ZM478.0,319.1L476.5,374.0L488.6,375.3L476.5,376.0L477.0,399.0L579.0,399.0L580.0,390.1L581.0,399.0L588.6,398.6L587.6,393.8L589.6,393.2L586.6,392.5L587.1,390.1L592.6,394.5L593.1,399.0L612.8,398.6L612.8,389.7L608.8,388.4L606.3,385.3L599.7,383.6L600.2,379.8L596.2,379.1L594.1,381.8L590.1,381.8L583.5,378.1L581.0,372.9L572.9,370.8L559.8,361.1L554.8,360.4L551.7,357.6L540.6,357.6L538.1,352.4L538.1,346.9L524.0,342.1L515.9,335.3L513.4,330.1L506.3,326.0L503.8,326.4L506.8,327.1L508.3,330.8L505.3,327.4L497.2,328.1L486.1,319.8L478.0,319.1ZM668.9,320.5L668.4,327.7L670.4,331.8L669.4,333.9L672.9,335.6L672.4,327.7L668.9,320.5ZM262.9,322.6L254.3,331.2L256.9,331.5L260.4,326.4L264.4,325.0L262.9,322.6ZM495.2,322.6L499.7,322.9L495.2,322.6ZM498.2,324.7L497.7,326.4L499.2,327.4L502.8,327.1L498.2,324.7ZM188.2,326.0L184.7,335.3L183.7,344.9L189.2,347.9L190.7,344.9L195.8,342.8L195.8,333.2L197.8,333.2L197.8,342.8L201.3,342.5L203.9,340.1L204.9,333.2L212.9,327.1L199.3,326.7L198.8,331.8L197.3,332.2L196.3,326.0L188.2,326.0ZM375.0,326.0L375.0,330.8L380.6,326.4L375.0,326.0ZM391.2,326.0L391.7,333.2L383.6,340.1L386.6,349.0L405.3,348.6L406.8,326.4L391.2,326.0ZM614.3,326.0L614.8,342.8L626.5,343.2L629.0,341.4L630.0,326.4L614.3,326.0ZM265.0,326.7L260.4,331.2L266.5,331.2L266.5,327.1L265.0,326.7ZM269.0,326.7L269.0,332.2L273.5,329.8L269.0,326.7ZM274.0,326.7L275.6,329.1L272.5,331.8L276.6,333.9L275.6,336.6L277.1,337.7L278.6,334.6L275.6,331.2L276.6,328.4L274.0,326.7ZM228.6,330.1L228.6,331.5L230.1,331.2L228.6,330.1ZM667.9,330.1L667.9,332.9L667.9,330.1ZM752.7,330.8L752.2,344.9L753.7,348.6L812.8,349.7L808.2,346.6L788.0,345.2L775.9,337.7L772.9,337.7L766.8,334.2L763.8,334.9L759.8,331.5L752.7,330.8ZM228.6,332.2L228.6,333.6L230.1,333.2L228.6,332.2ZM244.8,332.2L243.2,333.2L244.8,336.3L246.3,334.6L244.8,332.2ZM248.8,332.2L250.3,332.5L248.8,332.2ZM254.9,332.2L253.3,333.2L253.8,334.9L256.4,332.5L254.9,332.2ZM258.9,332.2L244.3,349.7L265.5,349.7L266.5,332.5L258.9,332.2ZM271.0,332.9L273.5,336.0L271.0,332.9ZM269.0,333.6L266.5,362.2L275.0,363.2L275.6,359.4L272.5,355.2L272.5,339.4L269.0,333.6ZM668.9,334.9L671.4,336.6L668.9,334.9ZM183.2,337.0L183.2,339.7L183.2,337.0ZM274.0,337.7L274.0,339.0L274.0,337.7ZM671.9,337.7L671.9,339.7L671.9,337.7ZM277.1,338.4L275.6,340.1L276.1,344.5L277.6,344.2L277.1,338.4ZM674.9,338.4L674.4,348.3L678.0,348.6L674.9,338.4ZM181.1,339.0L181.1,340.4L181.1,339.0ZM339.7,341.8L339.2,349.0L346.2,349.0L341.2,345.5L339.7,341.8ZM182.1,343.2L182.1,345.2L182.1,343.2ZM671.9,343.2L671.9,348.6L673.4,347.6L673.4,343.5L671.9,343.2ZM195.3,343.8L192.8,344.9L190.2,349.3L183.2,346.6L182.7,349.7L180.6,350.3L181.6,351.0L176.1,354.9L161.4,355.9L160.4,361.5L163.5,362.8L163.5,365.6L159.4,367.7L159.4,375.3L193.8,375.3L194.8,362.2L190.2,362.5L187.7,358.7L194.8,356.6L194.8,351.7L182.7,350.3L194.3,350.0L195.8,348.3L195.3,343.8ZM620.4,343.8L614.8,344.9L614.8,348.3L622.9,348.3L624.9,344.2L620.4,343.8ZM274.0,345.2L274.0,347.3L275.6,346.2L274.0,345.2ZM374.0,345.2L374.0,349.3L375.5,348.3L374.0,345.2ZM625.5,345.2L625.5,346.6L625.5,345.2ZM179.1,347.3L179.1,349.3L179.1,347.3ZM277.1,347.3L278.1,350.0L278.6,348.3L277.1,347.3ZM275.0,348.6L275.0,350.7L275.0,348.6ZM526.5,349.3L538.1,360.1L545.2,370.5L543.2,370.5L526.5,349.3ZM595.2,349.3L596.7,349.7L597.7,353.1L596.7,364.2L599.7,369.1L603.7,369.8L605.3,375.0L601.7,370.5L597.7,369.8L595.7,365.6L594.7,358.7L592.6,355.9L594.7,353.8L595.2,349.3ZM310.4,350.7L309.9,362.2L306.9,364.9L322.0,365.6L322.0,360.1L317.5,359.7L315.9,355.9L322.5,354.2L323.0,351.0L310.4,350.7ZM324.5,350.7L323.0,365.6L334.6,366.7L335.1,360.8L329.1,359.4L329.1,353.1L324.5,350.7ZM330.6,350.7L330.1,357.3L334.6,359.0L336.1,351.0L330.6,350.7ZM339.7,350.7L338.2,351.7L338.2,360.1L344.2,364.9L342.2,367.0L342.7,374.3L358.4,374.0L361.4,364.2L372.5,351.0L339.7,350.7ZM374.0,350.7L374.0,352.1L375.5,351.0L374.0,350.7ZM379.1,350.7L372.5,354.5L364.4,362.8L361.4,367.7L360.4,374.0L381.1,374.3L383.6,372.6L384.6,369.1L379.6,362.2L379.6,356.6L385.6,353.1L384.1,350.7L379.1,350.7ZM387.1,350.7L385.6,351.7L387.6,353.8L380.6,358.0L381.6,362.8L385.6,367.7L385.6,371.9L383.6,374.0L404.8,374.0L405.8,351.0L387.1,350.7ZM615.4,350.7L615.9,387.7L625.5,390.8L628.0,389.0L626.0,388.4L626.0,383.6L628.0,382.9L620.9,377.4L620.9,374.7L617.9,370.5L617.9,365.6L619.9,364.9L617.9,359.4L617.9,353.1L620.9,351.0L615.4,350.7ZM627.5,350.7L621.9,355.9L621.9,358.7L623.9,360.1L623.9,376.0L627.5,379.1L634.5,379.8L647.7,386.6L660.8,388.7L660.3,379.5L648.2,377.4L648.2,369.1L649.7,374.3L673.4,374.0L672.4,367.7L674.4,365.6L674.4,362.8L672.4,360.1L672.4,353.8L669.9,350.7L663.3,351.0L663.8,366.0L662.3,365.6L662.3,360.8L659.3,360.1L662.3,357.3L659.3,356.6L662.3,354.5L661.8,350.7L634.5,350.7L633.5,366.0L633.0,360.1L630.0,360.1L632.0,356.6L628.0,356.6L632.0,354.5L632.0,351.0L627.5,350.7ZM674.9,350.7L678.5,366.3L676.4,368.4L677.5,375.3L682.5,380.8L680.5,384.9L682.5,388.4L680.5,389.0L680.5,392.5L683.5,400.0L717.3,399.7L718.4,387.3L718.9,395.2L729.5,394.9L733.5,399.0L737.0,398.6L737.0,395.2L738.5,394.2L741.1,395.2L741.1,398.6L742.6,399.0L745.1,395.9L742.1,395.2L744.6,394.2L747.1,395.9L745.1,398.6L747.6,399.7L750.2,395.2L752.2,394.5L751.7,391.4L729.5,391.4L727.9,376.0L716.8,375.3L729.5,375.0L730.0,389.7L741.6,390.8L744.1,390.4L744.6,375.7L746.1,390.4L752.2,390.4L749.7,350.7L701.2,350.7L700.7,355.9L702.7,358.0L700.7,358.7L700.7,361.5L716.8,362.2L708.3,363.2L699.7,362.2L699.7,359.4L697.7,358.0L698.2,350.7L674.9,350.7ZM753.7,350.7L753.2,369.1L755.2,399.3L788.5,399.3L787.5,384.2L781.5,383.6L781.5,379.5L787.0,379.1L788.0,375.7L789.5,399.3L819.8,400.0L817.8,399.3L817.8,395.9L815.8,393.8L815.8,388.4L819.8,384.9L817.8,381.5L820.8,376.0L822.9,375.3L814.8,371.2L815.8,362.8L813.8,360.8L805.7,358.0L805.7,354.5L810.2,353.5L811.8,351.0L753.7,350.7ZM211.4,351.4L196.8,352.4L195.3,377.1L159.9,377.1L158.4,376.0L158.4,367.0L155.4,366.3L156.4,361.5L159.4,360.8L159.4,356.6L146.8,357.6L142.3,361.5L144.3,365.6L141.3,369.1L141.3,374.0L143.3,376.0L142.3,380.8L144.3,382.9L144.3,392.5L142.3,396.6L135.2,400.0L155.4,400.0L156.9,386.0L158.4,386.3L157.4,400.0L199.8,400.0L211.9,386.3L209.9,384.9L209.9,380.1L217.0,380.1L219.0,376.0L226.1,369.1L221.5,368.8L219.0,364.9L219.0,351.7L211.4,351.4ZM221.5,351.4L220.0,364.2L223.0,364.9L223.5,368.1L227.1,367.7L240.2,351.7L221.5,351.4ZM243.7,351.4L242.7,352.8L248.3,353.8L242.7,361.8L264.4,362.2L264.4,360.1L260.9,359.7L258.4,356.6L260.9,354.2L265.5,353.8L265.0,351.4L243.7,351.4ZM275.0,351.4L274.5,355.9L278.1,359.7L278.6,358.0L276.6,356.6L276.6,352.4L275.0,351.4ZM162.0,352.1L163.5,352.4L162.0,352.1ZM168.0,352.8L171.5,353.1L168.0,352.8ZM155.9,353.5L158.4,353.8L155.9,353.5ZM162.0,353.5L164.5,353.8L162.0,353.5ZM149.8,354.2L145.3,355.2L148.8,355.6L149.8,354.2ZM241.7,354.2L236.2,360.8L241.2,360.8L245.3,355.2L241.7,354.2ZM428.5,354.2L429.0,357.3L431.1,357.3L431.1,354.5L428.5,354.2ZM808.2,354.2L806.7,357.3L810.2,358.3L810.7,355.2L808.2,354.2ZM151.9,354.9L150.3,355.9L151.9,354.9ZM153.9,354.9L155.4,355.2L153.9,354.9ZM261.9,354.9L260.4,357.3L263.9,359.0L264.4,355.2L261.9,354.9ZM319.5,354.9L318.0,358.0L320.5,359.0L322.0,355.9L319.5,354.9ZM595.2,355.6L595.2,357.6L595.2,355.6ZM191.2,357.6L189.7,360.8L194.8,360.8L194.8,358.7L191.2,357.6ZM632.5,357.6L632.5,359.0L632.5,357.6ZM673.9,357.6L673.9,359.7L673.9,357.6ZM277.1,361.1L276.6,362.8L279.6,363.5L277.1,361.1ZM235.7,361.8L229.1,369.8L232.6,370.1L235.2,368.4L239.2,362.8L235.7,361.8ZM338.7,361.8L337.7,374.3L340.2,374.0L340.2,365.6L342.2,364.9L338.7,361.8ZM675.9,361.8L675.9,366.7L675.9,361.8ZM158.9,362.5L158.9,364.6L158.9,362.5ZM160.9,362.5L160.9,365.3L160.9,362.5ZM241.7,362.5L235.2,370.5L231.1,371.9L231.6,375.0L262.9,375.0L264.4,373.3L263.9,363.9L241.7,362.5ZM139.7,363.9L138.7,366.7L139.7,363.9ZM267.0,363.9L266.5,374.7L277.6,374.7L276.6,371.9L278.6,369.8L278.6,367.0L276.6,364.9L267.0,363.9ZM283.1,363.9L282.6,374.0L285.1,375.0L299.3,374.3L303.8,367.0L302.3,366.0L301.3,368.8L300.3,365.3L283.1,363.9ZM279.1,364.6L280.1,369.4L281.6,367.0L279.1,364.6ZM307.4,366.0L302.8,373.3L303.3,375.0L335.1,374.0L334.6,368.1L307.4,366.0ZM138.7,370.1L138.7,371.5L138.7,370.1ZM279.1,370.8L278.6,374.7L281.1,375.0L279.1,370.8ZM817.3,370.8L818.8,371.9L817.3,370.8ZM226.6,371.5L223.0,375.3L229.1,374.7L229.1,371.9L226.6,371.5ZM674.9,371.5L674.9,372.9L674.9,371.5ZM683.0,375.0L685.5,376.0L687.6,378.8L687.6,382.2L693.6,389.0L687.0,399.7L685.5,399.3L688.6,395.2L688.6,391.8L691.6,388.4L686.5,382.9L686.5,379.5L683.0,375.0ZM404.3,375.7L383.6,377.4L381.6,393.8L379.6,394.5L382.6,397.3L382.6,399.3L403.8,399.3L404.8,384.9L403.3,382.5L400.8,382.9L401.8,383.6L400.3,384.6L398.8,383.6L402.3,378.4L404.8,380.1L404.3,375.7ZM649.7,375.7L649.7,377.1L661.3,378.8L663.3,387.0L662.8,389.4L650.7,388.0L650.2,392.5L665.8,394.2L667.9,398.3L678.5,397.9L677.5,387.7L674.4,388.4L678.5,380.8L674.4,376.7L649.7,375.7ZM270.0,376.4L266.5,377.4L266.0,397.6L268.5,397.3L273.0,392.1L276.6,391.8L273.5,387.7L276.1,388.7L281.6,386.3L277.6,376.7L270.0,376.4ZM280.1,376.4L281.1,381.2L281.6,376.7L280.1,376.4ZM284.1,376.4L283.6,378.8L287.7,380.1L285.7,383.6L287.7,384.2L286.2,387.3L281.6,388.4L285.7,390.4L285.1,392.1L282.6,392.5L284.6,395.2L283.6,397.9L288.7,400.0L293.2,398.3L294.7,395.9L292.7,389.0L288.7,384.2L291.7,380.8L289.2,381.2L288.7,379.5L294.2,380.5L293.7,379.5L297.3,379.1L298.8,376.7L284.1,376.4ZM302.3,376.4L301.8,383.6L290.7,384.9L294.7,388.4L296.8,393.2L296.8,397.3L293.7,400.0L333.1,400.0L334.1,398.6L334.1,376.7L302.3,376.4ZM337.7,376.4L336.1,399.3L356.3,399.3L341.2,391.1L338.2,383.6L339.2,376.7L337.7,376.4ZM341.7,376.4L340.2,378.1L340.2,382.9L342.2,389.0L344.7,389.4L348.8,393.5L356.8,396.2L358.9,399.7L369.0,399.7L370.0,394.2L371.5,394.5L372.0,399.7L381.6,398.6L378.0,396.9L377.0,398.3L372.5,397.3L373.0,392.8L373.5,396.6L376.5,396.6L379.1,376.4L341.7,376.4ZM675.9,376.4L677.5,377.4L675.9,376.4ZM222.5,377.1L202.8,400.0L228.1,400.0L229.1,377.4L222.5,377.1ZM231.6,377.1L230.1,380.8L229.1,400.0L262.4,400.0L263.4,377.4L231.6,377.1ZM300.3,377.1L300.3,380.5L300.3,377.1ZM823.4,377.1L821.9,378.1L823.4,377.1ZM381.1,377.7L381.1,380.5L381.1,377.7ZM784.0,379.8L784.0,381.2L786.5,380.1L784.0,379.8ZM212.4,380.5L212.4,381.8L215.0,381.5L212.4,380.5ZM284.1,380.5L283.6,382.2L285.1,382.5L285.7,380.8L284.1,380.5ZM632.5,380.5L637.1,384.2L642.1,392.5L648.2,392.5L648.2,387.7L632.5,380.5ZM822.4,380.5L822.4,382.5L822.4,380.5ZM380.1,381.2L380.1,386.0L380.1,381.2ZM297.3,381.8L297.3,383.9L298.8,382.9L297.3,381.8ZM784.0,381.8L784.0,383.2L786.5,382.9L784.0,381.8ZM212.4,382.5L212.4,384.6L214.0,383.6L212.4,382.5ZM282.1,382.5L282.1,383.9L282.1,382.5ZM141.8,384.6L141.8,388.0L141.8,384.6ZM283.1,384.6L282.6,385.6L284.6,385.6L283.1,384.6ZM822.4,384.6L820.8,385.6L822.4,384.6ZM633.5,385.3L633.5,387.3L633.5,385.3ZM629.5,386.0L629.5,388.0L631.0,387.0L629.5,386.0ZM636.6,386.6L636.6,388.0L636.6,386.6ZM279.1,388.7L277.6,389.7L280.1,391.4L282.6,390.4L279.1,388.7ZM631.5,388.7L633.5,392.8L634.0,390.4L631.5,388.7ZM634.5,388.7L636.1,391.8L638.1,391.8L634.5,388.7ZM817.3,389.4L817.3,390.8L817.3,389.4ZM628.5,390.1L630.0,390.4L628.5,390.1ZM141.8,392.1L141.8,393.5L141.8,392.1ZM616.4,392.1L616.4,397.6L648.2,397.3L630.5,396.2L616.4,392.1ZM628.5,392.1L622.9,393.8L630.5,394.9L628.5,392.1ZM275.0,393.5L265.5,400.0L278.6,400.0L276.6,397.3L276.6,393.8L275.0,393.5ZM636.6,393.5L635.5,395.5L636.6,393.5ZM278.1,394.2L279.6,400.0L284.6,400.0L281.6,398.6L281.6,395.2L278.1,394.2ZM643.6,394.2L648.2,394.5L643.6,394.2ZM655.7,394.2L657.3,394.5L655.7,394.2ZM650.7,394.9L653.2,395.2L650.7,394.9ZM591.1,395.5L591.1,399.0L591.1,395.5ZM722.4,395.5L719.4,399.7L731.0,398.6L728.5,395.5L722.4,395.5ZM738.5,395.5L740.1,395.9L738.5,395.5ZM820.3,396.2L820.3,397.6L820.3,396.2ZM665.8,396.9L665.8,398.3L665.8,396.9ZM136.7,397.6L134.2,399.3L136.7,397.6ZM621.4,397.6L615.9,398.6L623.4,399.0L621.4,397.6ZM738.5,398.3L740.1,398.6L738.5,398.3ZM750.7,398.3L749.2,399.3L752.2,399.3L750.7,398.3ZM625.5,399.0L629.0,399.3L625.5,399.0ZM680.0,399.0L665.3,400.0L683.5,400.0L680.0,399.0ZM411.4,400.0L412.9,400.0L411.4,400.0ZM469.9,400.0L473.5,400.0L469.9,400.0ZM359.9,400.0L373.5,400.0L359.9,400.0ZM126.6,400.0L129.1,400.0L126.6,400.0ZM195.3,400.0L197.8,400.0L195.3,400.0Z";
 
- // === v2.19: VECTOR CALIBRATION + SAVE & EXCEL-STYLE DRAG-AND-DROP CELL MOVING ===
+ // === v2.23: VECTOR CALIBRATION + SAVE & EXCEL-STYLE DRAG-AND-DROP CELL MOVING ===
  const EXCEL_VECTOR_KEY = 'tvluu_excel_vector_transform_2026_v2_16';
  const DEFAULT_VECTOR_TRANSFORM = { dx: 0, dy: 0, scaleX: 1, scaleY: 1, rotate: 0, opacity: 0.95, visible: true };
  let excelVectorTransform = { ...DEFAULT_VECTOR_TRANSFORM };
