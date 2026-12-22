@@ -1670,19 +1670,7 @@
     flex-wrap: wrap;
   }
   #rnRoadDrawBar.show { display: flex; }
-  #rnRoadDrawBar .rn-rdb-btns { display: flex; gap: 5px; flex-wrap: wrap; align-items: center; }
-  #rnGridInputs { display: none; align-items: center; gap: 4px; font-size: 11.5px; }
-  #rnGridInputs.show { display: inline-flex; }
-  #rnGridInputs input {
-    width: 38px;
-    padding: 2px 4px;
-    border-radius: 5px;
-    border: 1px solid rgba(255,255,255,0.35);
-    background: rgba(255,255,255,0.16);
-    color: #fff;
-    font-size: 11.5px;
-    text-align: center;
-  }
+  #rnRoadDrawBar .rn-rdb-btns { display: flex; gap: 5px; flex-wrap: wrap; }
   #rnRoadDrawBar button {
     border: 1px solid rgba(255,255,255,0.28);
     background: rgba(255,255,255,0.14);
@@ -2096,14 +2084,10 @@
  <div id="rnLiveHudBar">📍 Đang chờ tín hiệu GPS...</div>
  <div id="rnRoadDrawBar">
    <span id="rnRoadDrawText">✏️ Chạm bản đồ để nối đường nội bộ</span>
-   <span id="rnGridInputs">
-     M:<input type="number" id="rnGridM" min="1" max="20" value="3" oninput="RouteNav._renderRoadDrawPreview()" />
-     ×N:<input type="number" id="rnGridN" min="1" max="20" value="3" oninput="RouteNav._renderRoadDrawPreview()" />
-   </span>
    <div class="rn-rdb-btns">
-     <button type="button" onclick="RouteNav.undoRoadAction()">↶ Hoàn tác</button>
-     <button type="button" class="is-done" id="rnRoadDrawDoneBtn" onclick="RouteNav.finishRoadAction()">✓ Xong</button>
-     <button type="button" class="is-cancel" onclick="RouteNav.cancelAllRoadModes()">Hủy</button>
+     <button type="button" onclick="RouteNav.undoRoadDrawPoint()">↶ Hoàn tác</button>
+     <button type="button" class="is-done" onclick="RouteNav.finishRoadDrawMode()">✓ Xong</button>
+     <button type="button" class="is-cancel" onclick="RouteNav.cancelRoadDrawMode()">Hủy</button>
    </div>
  </div>
  <button type="button" id="rnFloatingOfflineBtn" onclick="RouteNav.toggleOfflineBasemap()" title="Bật/tắt nền tối giản không cần mạng (offline)">🛰️</button>
@@ -2159,8 +2143,6 @@
  <input type="file" id="rnRoadFileInput" accept=".json,.geojson" style="display:none" onchange="RouteNav.importRoadsFile(event)" />
  </label>
  <button type="button" class="btn btn-accent btn-sm admin-only" id="rnRoadDrawBtn" onclick="RouteNav.toggleRoadDrawMode()">✏️ Chấm vẽ đường</button>
- <button type="button" class="btn btn-outline btn-sm admin-only" id="rnRoadGridBtn" onclick="RouteNav.toggleRoadGridMode()">📐 Lưới M×N</button>
- <button type="button" class="btn btn-outline btn-sm admin-only" id="rnRoadEraseBtn" onclick="RouteNav.toggleRoadEraseMode()">🧹 Tẩy đoạn</button>
  <button type="button" class="btn btn-outline btn-sm admin-only" id="rnRoadGpsRecBtn" onclick="RouteNav.toggleRoadGpsRecord()">⏺️ Ghi vệt GPS</button>
  <button type="button" class="btn btn-outline btn-sm" onclick="RouteNav.loadDemoRoadsNearLots()">🧪 Tạo đường mẫu</button>
  <button type="button" class="btn btn-outline btn-sm" onclick="RouteNav.exportRoadsJSON()">💾 Xuất JSON</button>
@@ -2837,7 +2819,7 @@ function readConfig_(ss) {
  const DEFAULT_SYNC_PIN = '5678';
  let _pendingSyncPushScope = null;
  // Dán link Web App Google Apps Script cố định của đơn vị vào giữa dấu nháy đơn bên dưới:
- const DEFAULT_GAS_URL = 'https://script.google.com/macros/s/DIEN_ID_WEB_APP_CAU_HINH_CUA_BAN/exec';
+ const DEFAULT_GAS_URL = 'https://script.google.com/macros/s/AKfycbw8bg6Li3w0TRdpgylD8rHqENH25Fd4luEW2c-cniUETEVGNdIbeQnLYLEpZihvjLf5/exec';
  const GAS_URL_KEY = 'tvluu_sodo_gps_gas_url_2026_v2_7';
  const DEFAULT_ADMIN_PIN = '1234';
 
@@ -6402,12 +6384,7 @@ function switchTab(tab) {
  _streetLayer: null,
  _offlineLayer: null,
  isRoadDrawMode: false,
- isRoadGridMode: false,
- isRoadEraseMode: false,
  roadDrawPoints: [],
- roadGridCorners: [],
- _erasedRoadStack: [],
- _lastSnapHint: '',
  roadDrawLayer: null,
  isRecordingRoadGps: false,
  lastRecordedRoadPt: null,
@@ -6543,15 +6520,8 @@ function switchTab(tab) {
  this.roadDrawLayer = L.layerGroup().addTo(this.map);
 
  this.map.on('click', (ev) => {
- if (this.isRoadGridMode) {
-   this.addGridCorner(ev.latlng.lat, ev.latlng.lng);
-   return;
- }
  if (this.isRoadDrawMode) {
    this.addRoadDrawPoint(ev.latlng.lat, ev.latlng.lng);
-   return;
- }
- if (this.isRoadEraseMode) {
    return;
  }
  if (!this.isSimMode) return;
@@ -6880,142 +6850,6 @@ function switchTab(tab) {
      : 'Đang dùng Vệ tinh — bấm để chuyển nền tối giản (Offline)';
  },
 
- _snapRoadPoint(lat, lng, thresholdMeters = 18) {
-   let bestPt = [Number(lat.toFixed(6)), Number(lng.toFixed(6))];
-   let bestDist = thresholdMeters;
-   let snappedType = '';
-   const checkPt = (pt, type) => {
-     const d = this.haversine(lat, lng, pt[0], pt[1]);
-     if (d < bestDist) {
-       bestDist = d;
-       bestPt = [Number(pt[0].toFixed(6)), Number(pt[1].toFixed(6))];
-       snappedType = type;
-     }
-   };
-   // 1) Prioritize snapping to existing vertices & current draw points
-   this.roads.forEach(s => {
-     checkPt(s.from, 'vertex');
-     checkPt(s.to, 'vertex');
-   });
-   this.roadDrawPoints.forEach(pt => checkPt(pt, 'vertex'));
-   if (snappedType === 'vertex') return { pt: bestPt, snapped: true, type: 'đỉnh', dist: bestDist };
-
-   // 2) Otherwise snap to closest point on an existing road segment (T-junction)
-   this.roads.forEach(s => {
-     const ax = s.from[1], ay = s.from[0];
-     const bx = s.to[1], by = s.to[0];
-     const dx = bx - ax, dy = by - ay;
-     const len2 = dx * dx + dy * dy;
-     if (len2 < 1e-12) return;
-     const t = Math.max(0, Math.min(1, ((lng - ax) * dx + (lat - ay) * dy) / len2));
-     const proj = [ay + t * dy, ax + t * dx];
-     checkPt(proj, 'edge');
-   });
-   if (snappedType === 'edge') return { pt: bestPt, snapped: true, type: 'cạnh đường', dist: bestDist };
-   return { pt: bestPt, snapped: false, type: '', dist: 0 };
- },
-
- _segmentIntersection(s1, s2) {
-   const x1 = s1.from[1], y1 = s1.from[0], x2 = s1.to[1], y2 = s1.to[0];
-   const x3 = s2.from[1], y3 = s2.from[0], x4 = s2.to[1], y4 = s2.to[0];
-   const denom = (x1 - x2) * (y3 - y4) - (y1 - y2) * (x3 - x4);
-   if (Math.abs(denom) < 1e-12) return null;
-   const t = ((x1 - x3) * (y3 - y4) - (y1 - y3) * (x3 - x4)) / denom;
-   const u = ((x1 - x3) * (y1 - y2) - (y1 - y3) * (x1 - x2)) / denom;
-   const eps = 1e-6;
-   if (t >= -eps && t <= 1 + eps && u >= -eps && u <= 1 + eps) {
-     const ix = x1 + Math.max(0, Math.min(1, t)) * (x2 - x1);
-     const iy = y1 + Math.max(0, Math.min(1, t)) * (y2 - y1);
-     return { pt: [Number(iy.toFixed(6)), Number(ix.toFixed(6))], t: Math.max(0, Math.min(1, t)), u: Math.max(0, Math.min(1, u)) };
-   }
-   return null;
- },
-
- _pointOnSegmentParam(pt, seg, tolMeters = 1.8) {
-   const ax = seg.from[1], ay = seg.from[0], bx = seg.to[1], by = seg.to[0];
-   const dx = bx - ax, dy = by - ay;
-   const len2 = dx * dx + dy * dy;
-   if (len2 < 1e-12) return null;
-   const t = ((pt[1] - ax) * dx + (pt[0] - ay) * dy) / len2;
-   if (t <= 0.001 || t >= 0.999) return null;
-   const projLat = ay + t * dy, projLng = ax + t * dx;
-   if (this.haversine(pt[0], pt[1], projLat, projLng) <= tolMeters) return t;
-   return null;
- },
-
- _mergeAndAutoSplitRoads(existingRoads, newSegments) {
-   const all = [
-     ...existingRoads.map(s => ({ from: [Number(s.from[0].toFixed(6)), Number(s.from[1].toFixed(6))], to: [Number(s.to[0].toFixed(6)), Number(s.to[1].toFixed(6))] })),
-     ...newSegments.map(s => ({ from: [Number(s.from[0].toFixed(6)), Number(s.from[1].toFixed(6))], to: [Number(s.to[0].toFixed(6)), Number(s.to[1].toFixed(6))] }))
-   ];
-   const splits = all.map(() => [0, 1]);
-   // Cross intersections
-   let splitCount = 0;
-   for (let i = 0; i < all.length; i++) {
-     for (let j = i + 1; j < all.length; j++) {
-       const hit = this._segmentIntersection(all[i], all[j]);
-       if (hit) {
-         if (hit.t > 0.002 && hit.t < 0.998) { splits[i].push(hit.t); splitCount++; }
-         if (hit.u > 0.002 && hit.u < 0.998) { splits[j].push(hit.u); }
-       }
-     }
-   }
-   // T-junction endpoint touching middle of another segment
-   for (let i = 0; i < all.length; i++) {
-     const endpoints = [all[i].from, all[i].to];
-     for (let j = 0; j < all.length; j++) {
-       if (i === j) continue;
-       endpoints.forEach(ep => {
-         const t = this._pointOnSegmentParam(ep, all[j], 2.0);
-         if (t !== null) { splits[j].push(t); splitCount++; }
-       });
-     }
-   }
-   const out = [];
-   const seen = new Set();
-   for (let i = 0; i < all.length; i++) {
-     const seg = all[i];
-     const ts = Array.from(new Set(splits[i].map(v => Number(v.toFixed(6))))).sort((a, b) => a - b);
-     for (let k = 0; k < ts.length - 1; k++) {
-       const t0 = ts[k], t1 = ts[k + 1];
-       const p0 = [
-         Number((seg.from[0] + t0 * (seg.to[0] - seg.from[0])).toFixed(6)),
-         Number((seg.from[1] + t0 * (seg.to[1] - seg.from[1])).toFixed(6))
-       ];
-       const p1 = [
-         Number((seg.from[0] + t1 * (seg.to[0] - seg.from[0])).toFixed(6)),
-         Number((seg.from[1] + t1 * (seg.to[1] - seg.from[1])).toFixed(6))
-       ];
-       if (this.haversine(p0[0], p0[1], p1[0], p1[1]) < 1.0) continue;
-       const k1 = `${p0[0]},${p0[1]}|${p1[0]},${p1[1]}`;
-       const k2 = `${p1[0]},${p1[1]}|${p0[0]},${p0[1]}`;
-       if (seen.has(k1) || seen.has(k2)) continue;
-       seen.add(k1);
-       out.push({ from: p0, to: p1 });
-     }
-   }
-   return { roads: out, splitCount };
- },
-
- _buildGridSegmentsFromCorners(corners, m, n) {
-   if (!Array.isArray(corners) || corners.length < 3) return [];
-   const A = corners[0], B = corners[1], C = corners[2];
-   const M = Math.max(1, Math.min(20, parseInt(m, 10) || 1));
-   const N = Math.max(1, Math.min(20, parseInt(n, 10) || 1));
-   const pt = (i, j) => [
-     Number((A[0] + (i / M) * (B[0] - A[0]) + (j / N) * (C[0] - A[0])).toFixed(6)),
-     Number((A[1] + (i / M) * (B[1] - A[1]) + (j / N) * (C[1] - A[1])).toFixed(6))
-   ];
-   const segs = [];
-   for (let j = 0; j <= N; j++) {
-     for (let i = 0; i < M; i++) segs.push({ from: pt(i, j), to: pt(i + 1, j) });
-   }
-   for (let i = 0; i <= M; i++) {
-     for (let j = 0; j < N; j++) segs.push({ from: pt(i, j), to: pt(i, j + 1) });
-   }
-   return segs;
- },
-
  toggleRoadDrawMode() {
    if (typeof isAdmin === 'function' && !isAdmin()) {
      if (typeof openRoleModal === 'function') openRoleModal();
@@ -7024,160 +6858,33 @@ function switchTab(tab) {
    if (this.isRoadDrawMode) {
      this.finishRoadDrawMode();
    } else {
-     this.cancelAllRoadModes();
      this.isRoadDrawMode = true;
      this.roadDrawPoints = [];
-     this._lastSnapHint = '';
      this._renderRoadDrawPreview();
      const bar = document.getElementById('rnRoadDrawBar');
      if (bar) bar.classList.add('show');
      const btn = document.getElementById('rnRoadDrawBtn');
      if (btn) btn.textContent = '⏹️ Dừng vẽ đường';
-     const doneBtn = document.getElementById('rnRoadDrawDoneBtn');
-     if (doneBtn) doneBtn.textContent = '✓ Xong';
-     this._updateRoadDrawText();
-   }
- },
-
- toggleRoadGridMode() {
-   if (typeof isAdmin === 'function' && !isAdmin()) {
-     if (typeof openRoleModal === 'function') openRoleModal();
-     return;
-   }
-   if (this.isRoadGridMode) {
-     this.finishRoadGridMode();
-   } else {
-     this.cancelAllRoadModes();
-     this.isRoadGridMode = true;
-     this.roadGridCorners = [];
-     this._renderRoadDrawPreview();
-     const bar = document.getElementById('rnRoadDrawBar');
-     if (bar) bar.classList.add('show');
-     const gridInputs = document.getElementById('rnGridInputs');
-     if (gridInputs) gridInputs.classList.add('show');
-     const btn = document.getElementById('rnRoadGridBtn');
-     if (btn) btn.textContent = '⏹️ Dừng lưới';
-     const doneBtn = document.getElementById('rnRoadDrawDoneBtn');
-     if (doneBtn) doneBtn.textContent = '✓ Tạo lưới';
-     this._updateRoadDrawText();
-   }
- },
-
- toggleRoadEraseMode() {
-   if (typeof isAdmin === 'function' && !isAdmin()) {
-     if (typeof openRoleModal === 'function') openRoleModal();
-     return;
-   }
-   if (this.isRoadEraseMode) {
-     this.cancelAllRoadModes();
-   } else {
-     this.cancelAllRoadModes();
-     this.isRoadEraseMode = true;
-     this._erasedRoadStack = [];
-     this.renderRoadsOnMap();
-     const bar = document.getElementById('rnRoadDrawBar');
-     if (bar) bar.classList.add('show');
-     const btn = document.getElementById('rnRoadEraseBtn');
-     if (btn) {
-       btn.textContent = '⏹️ Dừng tẩy';
-       btn.style.color = '#dc2626';
-       btn.style.borderColor = '#fca5a5';
-     }
-     const doneBtn = document.getElementById('rnRoadDrawDoneBtn');
-     if (doneBtn) doneBtn.textContent = '✓ Xong';
      this._updateRoadDrawText();
    }
  },
 
  addRoadDrawPoint(lat, lng) {
-   const snap = this._snapRoadPoint(lat, lng, 18);
-   this.roadDrawPoints.push(snap.pt);
-   this._lastSnapHint = snap.snapped ? ` (🧲 đã bắt dính ${snap.type})` : '';
+   this.roadDrawPoints.push([Number(lat.toFixed(6)), Number(lng.toFixed(6))]);
    this._renderRoadDrawPreview();
    this._updateRoadDrawText();
- },
-
- addGridCorner(lat, lng) {
-   if (this.roadGridCorners.length >= 3) return;
-   const snap = this._snapRoadPoint(lat, lng, 18);
-   this.roadGridCorners.push(snap.pt);
-   this._lastSnapHint = snap.snapped ? ` (🧲 bắt dính ${snap.type})` : '';
-   this._renderRoadDrawPreview();
-   this._updateRoadDrawText();
- },
-
- eraseRoadAtIndex(idx) {
-   if (!this.isRoadEraseMode || idx < 0 || idx >= this.roads.length) return;
-   const removed = this.roads.splice(idx, 1)[0];
-   if (removed) this._erasedRoadStack.push(removed);
-   this.saveRoads();
-   this._updateRoadDrawText();
- },
-
- undoRoadAction() {
-   if (this.isRoadEraseMode) {
-     if (this._erasedRoadStack.length === 0) return;
-     this.roads.push(this._erasedRoadStack.pop());
-     this.saveRoads();
-     this._updateRoadDrawText();
-     return;
-   }
-   if (this.isRoadGridMode) {
-     if (this.roadGridCorners.length === 0) return;
-     this.roadGridCorners.pop();
-     this._lastSnapHint = '';
-     this._renderRoadDrawPreview();
-     this._updateRoadDrawText();
-     return;
-   }
-   this.undoRoadDrawPoint();
  },
 
  undoRoadDrawPoint() {
    if (this.roadDrawPoints.length === 0) return;
    this.roadDrawPoints.pop();
-   this._lastSnapHint = '';
    this._renderRoadDrawPreview();
    this._updateRoadDrawText();
- },
-
- finishRoadAction() {
-   if (this.isRoadGridMode) {
-     this.finishRoadGridMode();
-     return;
-   }
-   if (this.isRoadEraseMode) {
-     this.cancelAllRoadModes();
-     return;
-   }
-   this.finishRoadDrawMode();
  },
 
  _renderRoadDrawPreview() {
    if (!this.roadDrawLayer || typeof L === 'undefined') return;
    this.roadDrawLayer.clearLayers();
-   if (this.isRoadGridMode) {
-     this.roadGridCorners.forEach((pt, idx) => {
-       L.circleMarker(pt, {
-         radius: 6.5,
-         color: '#0c4a6e',
-         weight: 2,
-         fillColor: idx === 0 ? '#22c55e' : '#38bdf8',
-         fillOpacity: 0.96
-       }).addTo(this.roadDrawLayer);
-     });
-     if (this.roadGridCorners.length === 2) {
-       L.polyline(this.roadGridCorners, { color: '#0ea5e9', weight: 3.5, dashArray: '6,4' }).addTo(this.roadDrawLayer);
-     } else if (this.roadGridCorners.length === 3) {
-       const m = (document.getElementById('rnGridM') || {}).value || 3;
-       const n = (document.getElementById('rnGridN') || {}).value || 3;
-       const previewSegs = this._buildGridSegmentsFromCorners(this.roadGridCorners, m, n);
-       previewSegs.forEach(s => {
-         L.polyline([s.from, s.to], { color: '#0ea5e9', weight: 3, opacity: 0.92, dashArray: '6,4' }).addTo(this.roadDrawLayer);
-       });
-     }
-     return;
-   }
    if (this.roadDrawPoints.length >= 2) {
      L.polyline(this.roadDrawPoints, { color: '#f59e0b', weight: 4, opacity: 0.95, dashArray: '6,4' }).addTo(this.roadDrawLayer);
    }
@@ -7195,90 +6902,35 @@ function switchTab(tab) {
  _updateRoadDrawText() {
    const txt = document.getElementById('rnRoadDrawText');
    if (!txt) return;
-   if (this.isRoadEraseMode) {
-     txt.textContent = `🧹 Chạm đoạn đường đỏ để xóa • đã xóa: ${this._erasedRoadStack.length}`;
-     return;
-   }
-   if (this.isRoadGridMode) {
-     const c = this.roadGridCorners.length;
-     if (c === 0) txt.textContent = '📐 Chấm góc gốc A của lưới lô' + this._lastSnapHint;
-     else if (c === 1) txt.textContent = '📐 Chấm góc ngang B' + this._lastSnapHint;
-     else if (c === 2) txt.textContent = '📐 Chấm góc dọc C' + this._lastSnapHint;
-     else txt.textContent = '📐 Đủ 3 góc — chỉnh M×N rồi bấm "✓ Tạo lưới"' + this._lastSnapHint;
-     return;
-   }
    const n = this.roadDrawPoints.length;
    txt.textContent = n === 0
      ? '✏️ Chạm bản đồ để chấm điểm đầu tuyến đường'
-     : `✏️ Đã chấm ${n} điểm (${Math.max(0, n - 1)} đoạn)${this._lastSnapHint}`;
+     : `✏️ Đã chấm ${n} điểm (${Math.max(0, n - 1)} đoạn)`;
  },
 
  finishRoadDrawMode() {
    let added = 0;
-   let splitCount = 0;
    if (this.roadDrawPoints.length >= 2) {
-     const newSegs = [];
      for (let i = 0; i < this.roadDrawPoints.length - 1; i++) {
-       newSegs.push({ from: this.roadDrawPoints[i], to: this.roadDrawPoints[i + 1] });
+       this.roads.push({ from: this.roadDrawPoints[i], to: this.roadDrawPoints[i + 1] });
+       added++;
      }
-     const merged = this._mergeAndAutoSplitRoads(this.roads, newSegs);
-     this.roads = merged.roads;
-     splitCount = merged.splitCount;
-     added = newSegs.length;
      this.saveRoads();
    }
-   this.cancelAllRoadModes();
+   this.cancelRoadDrawMode();
    if (added > 0 && typeof showAppMessage === 'function') {
-     const cutNote = splitCount > 0 ? ` (tự cắt ${splitCount} ngã tư)` : '';
-     showAppMessage(`Đã thêm ${added} đoạn đường nội bộ${cutNote}! Bấm "☁️ Đẩy đường lên Sheet" để đồng bộ.`, 'ok');
-   }
- },
-
- finishRoadGridMode() {
-   if (this.roadGridCorners.length < 3) {
-     if (typeof showAppMessage === 'function') showAppMessage('Hãy chấm đủ 3 góc (A, B, C) trước khi tạo lưới.', 'err');
-     return;
-   }
-   const m = (document.getElementById('rnGridM') || {}).value || 3;
-   const n = (document.getElementById('rnGridN') || {}).value || 3;
-   const gridSegs = this._buildGridSegmentsFromCorners(this.roadGridCorners, m, n);
-   const merged = this._mergeAndAutoSplitRoads(this.roads, gridSegs);
-   this.roads = merged.roads;
-   this.saveRoads();
-   this.cancelAllRoadModes();
-   if (typeof showAppMessage === 'function') {
-     showAppMessage(`Đã tạo lưới ${m}×${n} (${gridSegs.length} đoạn, tổng ${this.roads.length} đoạn sau tự cắt ngã tư)!`, 'ok');
+     showAppMessage(`Đã thêm ${added} đoạn đường nội bộ! Bấm "☁️ Đẩy đường lên Sheet" để đồng bộ.`, 'ok');
    }
  },
 
  cancelRoadDrawMode() {
-   this.cancelAllRoadModes();
- },
-
- cancelAllRoadModes() {
-   const wasErase = !!this.isRoadEraseMode;
    this.isRoadDrawMode = false;
-   this.isRoadGridMode = false;
-   this.isRoadEraseMode = false;
    this.roadDrawPoints = [];
-   this.roadGridCorners = [];
-   this._lastSnapHint = '';
    if (this.roadDrawLayer) this.roadDrawLayer.clearLayers();
    const bar = document.getElementById('rnRoadDrawBar');
    if (bar) bar.classList.remove('show');
-   const gridInputs = document.getElementById('rnGridInputs');
-   if (gridInputs) gridInputs.classList.remove('show');
-   const drawBtn = document.getElementById('rnRoadDrawBtn');
-   if (drawBtn) drawBtn.textContent = '✏️ Chấm vẽ đường';
-   const gridBtn = document.getElementById('rnRoadGridBtn');
-   if (gridBtn) gridBtn.textContent = '📐 Lưới M×N';
-   const eraseBtn = document.getElementById('rnRoadEraseBtn');
-   if (eraseBtn) {
-     eraseBtn.textContent = '🧹 Tẩy đoạn';
-     eraseBtn.style.color = '';
-     eraseBtn.style.borderColor = '';
-   }
-   if (wasErase) this.renderRoadsOnMap();
+   const btn = document.getElementById('rnRoadDrawBtn');
+   if (btn) btn.textContent = '✏️ Chấm vẽ đường';
  },
 
  toggleRoadGpsRecord() {
@@ -8050,38 +7702,8 @@ function switchTab(tab) {
  renderRoadsOnMap() {
  if (!this.roadsLayer) return;
  this.roadsLayer.clearLayers();
- const erasing = !!this.isRoadEraseMode;
- this.roads.forEach((s, idx) => {
-   const line = L.polyline([s.from, s.to], {
-     color: erasing ? '#ef4444' : '#d97706',
-     weight: erasing ? 4.5 : 3,
-     opacity: erasing ? 0.9 : 0.78,
-     dashArray: erasing ? '6,5' : null
-   }).addTo(this.roadsLayer);
-   if (erasing && typeof L !== 'undefined') {
-     const hit = L.polyline([s.from, s.to], {
-       color: '#ef4444',
-       weight: 20,
-       opacity: 0.01,
-       interactive: true
-     }).addTo(this.roadsLayer);
-     if (hit && typeof hit.on === 'function') {
-       hit.on('click', (ev) => {
-         if (ev && ev.originalEvent && typeof ev.originalEvent.stopPropagation === 'function') {
-           ev.originalEvent.stopPropagation();
-         }
-         this.eraseRoadAtIndex(idx);
-       });
-     }
-     if (line && typeof line.on === 'function') {
-       line.on('click', (ev) => {
-         if (ev && ev.originalEvent && typeof ev.originalEvent.stopPropagation === 'function') {
-           ev.originalEvent.stopPropagation();
-         }
-         this.eraseRoadAtIndex(idx);
-       });
-     }
-   }
+ this.roads.forEach(s => {
+ L.polyline([s.from, s.to], { color: '#d97706', weight: 3, opacity: 0.75 }).addTo(this.roadsLayer);
  });
  },
 
