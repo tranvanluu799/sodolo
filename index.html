@@ -1872,6 +1872,8 @@
     border-color: #166534;
     color: #ffffff;
   }
+    /* v2.59: Ẩn #rnDisplayPrefsBar khi toàn màn hình, thêm nút Xe máy/Ô tô & Bắt đầu vào #rnFsToolbar, đổi nhãn thành Điểm đến */
+    /* v2.58: Gọn thanh tác vụ tối (#rnFsToolbar bỏ nút GPS/Xe máy trùng lặp), khôi phục thanh HUD nổi #rnLiveHudBar */
     /* v2.56: Heading-Up xoay bản đồ + giữ tâm mũi tên tự di chuyển — giữ cố định thanh 4 tab trên cùng */
   #rnFsToolbar {
     display: none;
@@ -1894,6 +1896,35 @@
   }
   body.rn-map-fullscreen #routeMap .leaflet-top {
     top: 52px !important;
+  }
+  /* v2.58: Thanh HUD nổi trực tiếp trên bản đồ (Gần nhất / Sắp tới) */
+  #rnLiveHudBar {
+    display: none;
+    position: absolute;
+    top: 10px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 640;
+    max-width: calc(100% - 108px);
+    padding: 6px 12px;
+    border-radius: 999px;
+    background: rgba(15, 23, 42, 0.88);
+    color: #f8fafc;
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.3;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    box-shadow: 0 3px 12px rgba(15, 23, 42, 0.28);
+    pointer-events: none;
+  }
+  #rnLiveHudBar.show {
+    display: block;
+  }
+  #rnLiveHudBar strong {
+    color: #86efac;
+    font-weight: 800;
   }
   body.rn-map-fullscreen #rnLiveHudBar {
     top: 54px !important;
@@ -1961,6 +1992,7 @@
   body.rn-map-fullscreen #mobileToolsDrawerBtn,
   body.rn-map-fullscreen .toolbar,
   body.rn-map-fullscreen #deviceRoleHint,
+  body.rn-map-fullscreen #rnDisplayPrefsBar,
   body.rn-map-fullscreen #routePanel .rn-topbar,
   body.rn-map-fullscreen #routePanel .rn-kpi-grid,
   body.rn-map-fullscreen #routePanel .rn-side-box,
@@ -1973,23 +2005,9 @@
     padding: 0 !important;
     margin: 0 !important;
   }
+  /* v2.58: Ẩn gọn thanh sáng (.view-tabs) khi vào chế độ Toàn màn hình */
   body.rn-map-fullscreen .view-tabs {
-    position: fixed !important;
-    top: 0 !important;
-    bottom: auto !important;
-    left: 0 !important;
-    right: 0 !important;
-    height: auto !important;
-    z-index: 1500 !important;
-    margin: 0 !important;
-    border-radius: 0 !important;
-    padding: 6px 8px !important;
-    background: rgba(255, 255, 255, 0.98) !important;
-    border-bottom: 1px solid #cbd5e1 !important;
-    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.1) !important;
-    display: flex !important;
-    flex-wrap: nowrap !important;
-    gap: 4px !important;
+    display: none !important;
   }
   body.rn-map-fullscreen .view-tabs .tab-btn {
     flex: 1 1 0 !important;
@@ -2001,7 +2019,7 @@
   }
   body.rn-map-fullscreen #routePanel {
     position: fixed !important;
-    top: 48px !important;
+    top: 0 !important;
     left: 0 !important;
     right: 0 !important;
     bottom: 0 !important;
@@ -2022,8 +2040,8 @@
     border-radius: 0 !important;
   }
   body.rn-map-fullscreen #routeMap {
-    height: calc(100vh - 48px) !important;
-    height: calc(100dvh - 48px) !important;
+    height: 100vh !important;
+    height: 100dvh !important;
     min-height: 360px !important;
     border-radius: 0 !important;
     border: none !important;
@@ -2339,24 +2357,9 @@
       text-overflow: ellipsis !important;
     }
 
-    /* Fullscreen map sits flush from top edge down to Bottom Nav (fix top:0 + bottom:0 stretch bug) */
+    /* v2.58: Ẩn gọn thanh sáng (.view-tabs) cả trên mobile khi vào chế độ Toàn màn hình */
     body.rn-map-fullscreen .view-tabs {
-      display: flex !important;
-      top: auto !important;
-      bottom: 0 !important;
-      left: 0 !important;
-      right: 0 !important;
-      width: 100% !important;
-      max-width: 100% !important;
-      height: auto !important;
-      z-index: 1600 !important;
-      margin: 0 !important;
-      border-top: 1px solid #cbd5e1 !important;
-      border-bottom: none !important;
-      border-radius: 0 !important;
-      box-shadow: 0 -4px 16px rgba(15, 23, 42, 0.1) !important;
-      padding: 5px 6px calc(5px + env(safe-area-inset-bottom, 0px)) 6px !important;
-      box-sizing: border-box !important;
+      display: none !important;
     }
     body.rn-map-fullscreen .view-tabs .tab-btn {
       flex: 1 1 0 !important;
@@ -2375,7 +2378,7 @@
     }
     body.rn-map-fullscreen #routePanel {
       top: 0 !important;
-      bottom: calc(var(--bnav-h) + env(safe-area-inset-bottom, 0px)) !important;
+      bottom: 0 !important;
       height: auto !important;
     }
     body.rn-map-fullscreen #routeMap {
@@ -2818,13 +2821,14 @@
  <div>
  <div class="rn-map-wrap">
  <div id="routeMap"></div>
+ <div id="rnLiveHudBar" role="status" aria-live="polite">📍 Đang chờ tín hiệu GPS...</div>
  <div id="rnFsToolbar" role="toolbar" aria-label="Thanh tác vụ chế độ toàn màn hình">
    <button type="button" class="rn-fs-btn is-exit" id="rnFsExitBtn" onclick="RouteNav.setFullscreenMap(false)" title="Thu nhỏ bản đồ, quay lại đầy đủ giao diện">⤡ Thu nhỏ</button>
-   <button type="button" class="rn-fs-btn" id="rnFsGpsBtn" onclick="RouteNav.toggleTracking()" title="Bật / Tạm dừng theo dõi GPS">▶️ GPS</button>
-   <button type="button" class="rn-fs-btn" id="rnFsModeBtn" onclick="RouteNav.toggleTravelMode()" title="Đổi phương tiện Xe máy / Ô tô">🏍️ Xe máy</button>
    <button type="button" class="rn-fs-btn" id="rnFsOfflineBtn" onclick="RouteNav.toggleOfflineBasemap()" title="Bật / Tắt nền tối giản không cần mạng">🛰️ Offline</button>
    <button type="button" class="rn-fs-btn" id="rnFsLabelsBtn" onclick="RouteNav.toggleLotLabels()" title="Hiện / Ẩn nhãn lô trên bản đồ">🏷️ Nhãn</button>
    <button type="button" class="rn-fs-btn is-heading-on" id="rnFsHeadingBtn" onclick="RouteNav.toggleHeadingUp()" title="Bật / Tắt xoay bản đồ theo hướng di chuyển (Heading-Up)">🧭 Xoay</button>
+   <button type="button" class="rn-fs-btn" id="rnFsModeBtn" onclick="RouteNav.setTravelMode(RouteNav.travelMode === 'car' ? 'bike' : 'car')" title="Chuyển nhanh chế độ Xe máy / Ô tô">🏍️ Xe máy</button>
+   <button type="button" class="rn-fs-btn is-active" id="rnFsStartNavBtn" onclick="RouteNav.isGmNavigating ? RouteNav.stopGmNavigation() : RouteNav.startGmNavigation()" title="Bắt đầu / Dừng dẫn đường trong ứng dụng">🧭 Bắt đầu</button>
    <button type="button" class="rn-fs-btn" id="rnFsLocateBtn" onclick="RouteNav.locateMeAndFocus()" title="Đưa bản đồ về chấm xanh vị trí của tôi">🎯</button>
    <button type="button" class="rn-fs-btn" id="rnFsGmBtn" onclick="RouteNav.openGoogleMaps()" title="Mở Google Maps">🗺️ Maps</button>
  </div>
@@ -2851,7 +2855,7 @@
      <button type="button" class="is-cancel" onclick="RouteNav.cancelAllRoadTools()">Hủy</button>
    </div>
  </div>
- <button type="button" id="rnFloatingExpandBtn" onclick="RouteNav.toggleFullscreenMap()" title="Mở rộng / Thu nhỏ bản đồ toàn màn hình (giữ 4 tab)">⤢</button>
+ <button type="button" id="rnFloatingExpandBtn" onclick="RouteNav.toggleFullscreenMap()" title="Mở rộng / Thu nhỏ bản đồ toàn màn hình">⤢</button>
  <button type="button" id="rnFloatingOfflineBtn" onclick="RouteNav.toggleOfflineBasemap()" title="Bật/tắt nền tối giản không cần mạng (offline)">🛰️</button>
  <button type="button" id="rnFloatingLocateBtn" onclick="RouteNav.locateMeAndFocus()" title="Đưa bản đồ về chấm xanh vị trí của tôi">🎯</button>
  </div>
@@ -2863,7 +2867,7 @@
 
  <div class="rn-side-box">
  <div class="rn-card">
- <div class="rn-card-title">🎯 Chọn điểm đi / lô đích &amp; Chỉ đường</div>
+ <div class="rn-card-title">🎯 Chọn điểm đi / Điểm đến &amp; Chỉ đường</div>
  <div class="rn-field" style="margin-bottom:6px;">
  <label for="rnOriginSearchInput">Điểm đi (mặc định: Vị trí của tôi)</label>
  <input type="text" id="rnOriginSearchInput" style="margin-bottom:4px;" placeholder="Tìm nhanh lô xuất phát (VD: 73A, 61...)" oninput="RouteNav.populateOriginSelect()" />
@@ -2876,12 +2880,12 @@
  </div>
  </div>
  <div class="rn-field" style="margin-bottom:6px;">
- <label for="rnDestSearchInput">Tìm nhanh lô đích (chỉ lô đã có GPS)</label>
+ <label for="rnDestSearchInput">Điểm đến (chỉ lô đã có GPS)</label>
  <input type="text" id="rnDestSearchInput" placeholder="Gõ mã lô (VD: 73A, 61, TL183...)" oninput="RouteNav.populateDestinationSelect()" />
  </div>
  <div class="rn-field">
  <select id="rnDestSelect" onchange="RouteNav.selectDestination(this.value)">
- <option value="">-- Chọn lô đích có GPS --</option>
+ <option value="">-- Chọn Điểm đến có GPS --</option>
  </select>
  </div>
  <div class="rn-dest-summary" id="rnDestSummary">Chưa chọn lô đích.</div>
@@ -8668,7 +8672,7 @@ function switchTab(tab) {
  return `${l.lotName} ${l.lotCode} ${l.id} ${l.group} ${l.note}`.toLowerCase().includes(q);
  });
 
- const opts = ['<option value="">-- Chọn lô đích có GPS (' + gpsLots.length + ' lô) --</option>'];
+ const opts = ['<option value="">-- Chọn Điểm đến có GPS (' + gpsLots.length + ' lô) --</option>'];
  gpsLots.forEach(l => {
  let distTag = '';
  if (this.currentPos) {
@@ -8808,6 +8812,13 @@ function switchTab(tab) {
  const infoBanner = document.getElementById('rnRouteInfoBanner');
 
  if (gmBtn) gmBtn.disabled = !this.targetLotId;
+ const fsStartBtn = document.getElementById('rnFsStartNavBtn');
+ if (fsStartBtn) {
+   fsStartBtn.disabled = !this.targetLotId && !this.isGmNavigating;
+   fsStartBtn.textContent = this.isGmNavigating ? '⏹️ Dừng' : '🧭 Bắt đầu';
+   fsStartBtn.classList.toggle('is-exit', !!this.isGmNavigating);
+   fsStartBtn.classList.toggle('is-active', !this.isGmNavigating);
+ }
  const shareBtn = document.getElementById('rnShareLotBtn');
  if (shareBtn) shareBtn.disabled = !this.targetLotId;
  const inlineBtn = document.getElementById('rnDestInlineRouteBtn');
@@ -9544,7 +9555,7 @@ function switchTab(tab) {
      btn.textContent = this.isMapFullscreen ? '⤡' : '⤢';
      btn.title = this.isMapFullscreen
        ? 'Thu nhỏ bản đồ (hiện lại bảng điều khiển)'
-       : 'Mở rộng bản đồ toàn màn hình (giữ 4 tab)';
+       : 'Mở rộng bản đồ toàn màn hình';
    }
    const topBtn = document.getElementById('rnTopExpandBtn');
    if (topBtn) {
