@@ -800,6 +800,43 @@
  padding: 16px;
  }
  .modal-backdrop.open { display: flex; }
+ .dl-choice-btn {
+ display: flex;
+ align-items: center;
+ justify-content: center;
+ gap: 8px;
+ width: 100%;
+ padding: 14px 16px;
+ border-radius: 12px;
+ font-size: 15px;
+ font-weight: 800;
+ cursor: pointer;
+ border: none;
+ text-decoration: none;
+ box-sizing: border-box;
+ transition: transform 0.12s ease, opacity 0.12s ease;
+ }
+ .dl-choice-btn:active { transform: scale(0.98); opacity: 0.92; }
+ .dl-choice-internal {
+ background: #0284c7;
+ color: #ffffff;
+ box-shadow: 0 4px 12px rgba(2, 132, 199, 0.28);
+ }
+ .dl-choice-gmaps {
+ background: #15803d;
+ color: #ffffff;
+ box-shadow: 0 4px 12px rgba(21, 128, 61, 0.28);
+ }
+ .dl-lot-meta {
+ background: #f8fafc;
+ border: 1px solid #e2e8f0;
+ border-radius: 10px;
+ padding: 10px 12px;
+ margin-bottom: 14px;
+ font-size: 13px;
+ color: #334155;
+ line-height: 1.45;
+ }
 
  .modal {
  background: #fff;
@@ -1872,7 +1909,7 @@
     border-color: #166534;
     color: #ffffff;
   }
-    /* v2.59: Ẩn #rnDisplayPrefsBar khi toàn màn hình, thêm nút Xe máy/Ô tô & Bắt đầu vào #rnFsToolbar, đổi nhãn thành Điểm đến */
+    /* v2.60: Ẩn #rnDisplayPrefsBar khi toàn màn hình, thêm nút Xe máy/Ô tô & Bắt đầu vào #rnFsToolbar, đổi nhãn thành Điểm đến */
     /* v2.58: Gọn thanh tác vụ tối (#rnFsToolbar bỏ nút GPS/Xe máy trùng lặp), khôi phục thanh HUD nổi #rnLiveHudBar */
     /* v2.56: Heading-Up xoay bản đồ + giữ tâm mũi tên tự di chuyển — giữ cố định thanh 4 tab trên cùng */
   #rnFsToolbar {
@@ -3431,6 +3468,24 @@ function readConfig_(ss) {
  <div class="modal-footer">
  <button type="button" class="btn btn-outline" onclick="closeSyncPinModal()">Hủy</button>
  <button type="button" class="btn btn-primary" onclick="submitSyncPinPush()">⬆️ Xác nhận đẩy lên Sheet</button>
+ </div>
+ </div>
+</div>
+
+<div class="modal-backdrop" id="lotDeepLinkModal" onclick="if(event.target===this) closeLotDeepLinkModal();">
+ <div class="modal" style="max-width:400px;">
+ <h2>
+ <span id="lotDeepLinkTitle">📍 Chọn cách dẫn đường</span>
+ <button type="button" class="btn btn-sm btn-outline" onclick="closeLotDeepLinkModal()">✕</button>
+ </h2>
+ <p class="sub" style="margin-bottom:10px;">Bạn muốn dùng chế độ nào để dẫn đường từ vị trí của bạn tới lô này?</p>
+ <div class="dl-lot-meta" id="lotDeepLinkMeta"></div>
+ <div style="display:flex;flex-direction:column;gap:10px;margin-bottom:12px;">
+ <button type="button" class="dl-choice-btn dl-choice-internal" id="lotDeepLinkInternalBtn" onclick="chooseDeepLinkInternal()">🧭 Dùng bản đồ nội bộ</button>
+ <a href="#" target="_blank" rel="noopener" class="dl-choice-btn dl-choice-gmaps" id="lotDeepLinkGmapsBtn" onclick="closeLotDeepLinkModal()">🗺️ Mở Google Maps</a>
+ </div>
+ <div class="modal-footer" style="margin-top:4px;">
+ <button type="button" class="btn btn-outline btn-sm" onclick="closeLotDeepLinkModal()">Đóng</button>
  </div>
  </div>
 </div>
@@ -6444,35 +6499,20 @@ function toggleMobileToolsDrawer() {
  let _lotDeepLinkHandled = false;
  let _pendingSwWorker = null;
 
+ const DEFAULT_PUBLIC_WEB_URL = 'https://tranvanluu799.github.io/sodolo/';
+
  function buildLotShareUrl(lotId) {
  const item = lots.find(x => x.id === lotId);
  const key = item ? (item.lotName || item.id) : String(lotId || '').trim();
- let base = '';
+ let base = DEFAULT_PUBLIC_WEB_URL;
  try {
  const cfgUrl = (window.APP_CONFIG && window.APP_CONFIG.PUBLIC_WEB_URL) ? String(window.APP_CONFIG.PUBLIC_WEB_URL).trim() : '';
  if (cfgUrl && /^https?:\/\//i.test(cfgUrl) && !cfgUrl.includes('DIEN_TEN_TAI_KHOAN')) {
  base = cfgUrl.split('?')[0].split('#')[0];
  }
  } catch (_) {}
- if (!base) {
- let rawHref = String(location.href || '').split('?')[0].split('#')[0];
- const protoMatches = rawHref.match(/https?:\/\//gi);
- if (protoMatches && protoMatches.length > 1) {
- const lastIdx = rawHref.lastIndexOf(protoMatches[protoMatches.length - 1]);
- if (lastIdx > 0) rawHref = rawHref.slice(lastIdx);
- }
- if (/^https?:\/\//i.test(rawHref)) {
- base = rawHref;
- } else if (location.origin && location.origin !== 'null') {
- let p = String(location.pathname || '/');
- const pMatches = p.match(/https?:\/\//gi);
- if (pMatches && pMatches.length > 0) {
- const lastP = p.lastIndexOf(pMatches[pMatches.length - 1]);
- base = p.slice(lastP);
- } else {
- base = location.origin + p;
- }
- }
+ if (base && !base.endsWith('/') && !/\.[a-z0-9]+$/i.test(base)) {
+ base += '/';
  }
  return key ? `${base}?lo=${encodeURIComponent(key)}` : base;
  }
@@ -6493,6 +6533,66 @@ function toggleMobileToolsDrawer() {
  }
  }
 
+ let _activeDeepLinkLotId = '';
+
+ function openLotDeepLinkModal(item, gps) {
+ _activeDeepLinkLotId = item.id;
+ const modal = document.getElementById('lotDeepLinkModal');
+ const titleEl = document.getElementById('lotDeepLinkTitle');
+ const metaEl = document.getElementById('lotDeepLinkMeta');
+ const gmapsEl = document.getElementById('lotDeepLinkGmapsBtn');
+ const label = item.lotName || item.id;
+ if (titleEl) titleEl.textContent = `📍 Dẫn đường tới Lô ${label}`;
+ if (metaEl) {
+ const parts = [];
+ if (item.lotCode) parts.push(`<div><strong>Mã lô:</strong> ${escapeHtml(item.lotCode)}</div>`);
+ if (item.group) parts.push(`<div><strong>Cụm/Đội:</strong> ${escapeHtml(item.group)}</div>`);
+ if (item.note) parts.push(`<div><strong>Ghi chú:</strong> ${escapeHtml(item.note)}</div>`);
+ parts.push(`<div><strong>GPS:</strong> <code>${gps.lat.toFixed(6)}, ${gps.lng.toFixed(6)}</code></div>`);
+ metaEl.innerHTML = parts.join('');
+ }
+ if (gmapsEl) {
+ gmapsEl.href = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(gps.lat + ',' + gps.lng)}&travelmode=driving`;
+ }
+ if (modal) {
+ modal.style.display = '';
+ modal.classList.add('open');
+ }
+ }
+
+ function closeLotDeepLinkModal() {
+ const modal = document.getElementById('lotDeepLinkModal');
+ if (modal) modal.classList.remove('open');
+ }
+
+ function chooseDeepLinkInternal() {
+ const lotId = _activeDeepLinkLotId;
+ closeLotDeepLinkModal();
+ if (!lotId) return;
+ const item = lots.find(x => x.id === lotId);
+ const label = item ? (item.lotName || item.id) : lotId;
+ switchTab('route');
+ setTimeout(() => {
+ try {
+ if (typeof RouteNav !== 'undefined') {
+ if (typeof RouteNav.resetOriginToMyLocation === 'function') {
+ RouteNav.originLotId = '';
+ const qIn = document.getElementById('rnOriginSearchInput');
+ if (qIn) qIn.value = '';
+ if (typeof RouteNav.populateOriginSelect === 'function') RouteNav.populateOriginSelect();
+ } else {
+ RouteNav.originLotId = '';
+ }
+ RouteNav.selectDestination(lotId);
+ if (!RouteNav.isTracking && !RouteNav.isSimMode && navigator.geolocation && typeof RouteNav.startTracking === 'function') {
+ RouteNav.startTracking(true);
+ }
+ }
+ showAppMessage(`🧭 Đang dẫn đường nội bộ từ vị trí của bạn → Lô ${label}.`, 'ok');
+ } catch (_) {}
+ }, 200);
+ }
+
  function handleLotDeepLinkIfNeeded() {
  if (_lotDeepLinkHandled) return false;
  let targetQuery = '';
@@ -6510,14 +6610,8 @@ function toggleMobileToolsDrawer() {
  if (!found) return false; // chờ dữ liệu từ Sheet tải về nếu chưa có
  _lotDeepLinkHandled = true;
  const gps = parseValidLatLng(found.lat, found.lng);
- if (gps && typeof RouteNav !== 'undefined') {
- switchTab('route');
- setTimeout(() => {
- try {
- RouteNav.selectDestination(found.id);
- showAppMessage(`📍 Đã mở thẳng lô ${found.lotName || found.id} — bấm "▶️ Bật GPS" hoặc "🗺️ GG Maps" để di chuyển.`, 'ok');
- } catch (_) {}
- }, 220);
+ if (gps) {
+ openLotDeepLinkModal(found, gps);
  } else {
  switchTab('grid');
  const searchEl = document.getElementById('searchInput');
@@ -6664,7 +6758,10 @@ function switchTab(tab) {
  `<div style="font-size:12px;color:#475569;margin-bottom:4px;">${escapeHtml(item.id)}</div>` +
  `<div style="font-size:11.5px;color:#0f172a;margin-bottom:6px;">GPS: <code>${lat.toFixed(6)}, ${lng.toFixed(6)}</code></div>` +
  `<div style="font-size:12px;color:#334155;margin-bottom:8px;">${escapeHtml(item.note || item.station || item.clone || '')}</div>` +
- `<a href="${mapsUrl}" target="_blank" rel="noopener" style="display:inline-block;background:#15803d;color:#fff;padding:6px 10px;border-radius:8px;text-decoration:none;font-weight:700;font-size:12px;">🧭 Chỉ đường Google Maps</a>` +
+ `<div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">` +
+ `<button type="button" onclick="if(leafletMap)leafletMap.closePopup();openInternalRouteToLot('${jsAttr(item.id)}')" style="display:inline-block;background:#0284c7;color:#fff;padding:6px 10px;border-radius:8px;border:none;cursor:pointer;font-weight:700;font-size:12px;">🧭 Bản đồ nội bộ</button>` +
+ `<a href="${mapsUrl}" target="_blank" rel="noopener" style="display:inline-block;background:#15803d;color:#fff;padding:6px 10px;border-radius:8px;text-decoration:none;font-weight:700;font-size:12px;">🗺️ Google Maps</a>` +
+ `</div>` +
  `</div>`
  );
  });
