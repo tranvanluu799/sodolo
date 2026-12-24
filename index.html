@@ -1775,19 +1775,90 @@
   .rn-map-wrap {
     position: relative;
     overflow: hidden;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    min-height: 360px;
+    height: min(60vh, 480px);
+    height: min(60dvh, 480px);
     --rn-map-rot: 0deg;
     --rn-map-scale: 1;
     --rn-label-rot: 0deg;
+    --rn-sq-size: 100%;
+  }
+  body.rn-map-fullscreen .rn-map-wrap {
+    border-radius: 0 !important;
+    border: none !important;
+    height: 100% !important;
+    min-height: 0 !important;
   }
   #routeMap {
-    transform: scale(var(--rn-map-scale, 1)) rotate(var(--rn-map-rot, 0deg));
+    transform: rotate(var(--rn-map-rot, 0deg));
     transform-origin: center center;
-    transition: transform 0.35s linear;
+    transition: transform 0.3s linear;
     will-change: transform;
+    border: none !important;
+    border-radius: 0 !important;
+  }
+  #routeMap.is-heading-up-square {
+    position: absolute !important;
+    top: 50% !important;
+    left: 50% !important;
+    width: var(--rn-sq-size) !important;
+    height: var(--rn-sq-size) !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    transform: translate(-50%, -50%) rotate(var(--rn-map-rot, 0deg)) !important;
+    border: none !important;
+    border-radius: 0 !important;
   }
   #routeMap.is-heading-up-off {
-    transform: scale(1) rotate(0deg);
+    position: relative !important;
+    top: auto !important;
+    left: auto !important;
+    width: 100% !important;
+    height: 100% !important;
+    transform: rotate(0deg) !important;
     transition: transform 0.25s ease-out;
+  }
+  #rnFixedZoomCtrl {
+    position: absolute;
+    left: 10px;
+    top: 10px;
+    z-index: 1060;
+    display: flex;
+    flex-direction: column;
+    border-radius: 6px;
+    overflow: hidden;
+    border: 2px solid rgba(0, 0, 0, 0.22);
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.18);
+    background: rgba(255, 255, 255, 0.96);
+  }
+  #rnFixedZoomCtrl button {
+    width: 34px;
+    height: 34px;
+    border: none;
+    background: transparent;
+    color: #0f172a;
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    padding: 0;
+  }
+  #rnFixedZoomCtrl button:first-child {
+    border-bottom: 1px solid #cbd5e1;
+  }
+  #rnFixedZoomCtrl button:active {
+    background: #e2e8f0;
+  }
+  body.rn-map-fullscreen #rnFixedZoomCtrl {
+    top: 52px;
+  }
+  body.rn-map-fullscreen #rnFloatingLocateBtn {
+    top: 128px;
   }
   .rn-lot-label {
     transform: rotate(var(--rn-label-rot, 0deg));
@@ -1800,6 +1871,94 @@
       linear-gradient(90deg, rgba(148, 163, 184, 0.22) 1px, transparent 1px) !important;
     background-size: 28px 28px !important;
   }
+  #rnGmNavBanner {
+    display: none;
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    right: 10px;
+    z-index: 685;
+    background: #0f766e;
+    color: #ffffff;
+    border-radius: 14px;
+    padding: 10px 14px;
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.32);
+    align-items: center;
+    gap: 12px;
+  }
+  #rnGmNavBanner.show { display: flex !important; }
+  body.rn-map-fullscreen #rnGmNavBanner.show {
+    top: 52px;
+  }
+  #rnGmNavIcon {
+    font-size: 30px;
+    line-height: 1;
+    min-width: 36px;
+    text-align: center;
+  }
+  #rnGmNavTextWrap { flex: 1 1 auto; min-width: 0; }
+  #rnGmNavDist { font-size: 19px; font-weight: 800; line-height: 1.1; }
+  #rnGmNavInstruct {
+    font-size: 13px;
+    font-weight: 600;
+    opacity: 0.96;
+    margin-top: 2px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  #rnGmVoiceBtn {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    border: 1px solid rgba(255,255,255,0.35);
+    background: rgba(255,255,255,0.16);
+    color: #ffffff;
+    font-size: 17px;
+    cursor: pointer;
+    flex: 0 0 auto;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+  #rnGmHideBannerBtn {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    border: 1px solid rgba(255,255,255,0.35);
+    background: rgba(255,255,255,0.14);
+    color: #ffffff;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    flex: 0 0 auto;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+  #rnGmRestoreBannerBtn {
+    display: none;
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    z-index: 684;
+    border: 1px solid rgba(255,255,255,0.32);
+    border-radius: 999px;
+    background: rgba(15, 118, 110, 0.94);
+    color: #ffffff;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 7px 12px;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.28);
+    cursor: pointer;
+    align-items: center;
+    gap: 5px;
+  }
+  #rnGmRestoreBannerBtn.show { display: inline-flex !important; }
+  body.rn-map-fullscreen #rnGmRestoreBannerBtn.show {
+    top: 52px;
+  }
+  #routeMap.is-nav-active ~ #rnLiveHudBar { display: none !important; }
   #rnGmBottomBar {
     display: none;
     position: absolute;
@@ -2094,7 +2253,7 @@
   }
   #rnGmBottomBar.show { display: inline-flex !important; }
   #rnGmEtaSub {
-    display: block;
+    display: block !important;
     font-size: 11px;
     color: rgba(255, 255, 255, 0.92);
     line-height: 1.2;
@@ -2482,6 +2641,101 @@
     }
   }
 
+
+  /* v2.66 (from v2.63): Bỏ nút Thu nhỏ trùng trên #rnFsToolbar, làm nổi bật #rnFloatingExpandBtn & fix khoảng đen đáy bản đồ toàn màn hình */
+  #rnFsExitBtn {
+    display: none !important;
+  }
+  body.rn-map-fullscreen #rnFsToolbar {
+    justify-content: flex-start !important;
+    gap: 6px !important;
+    padding: 6px 10px !important;
+  }
+  #rnFloatingExpandBtn {
+    background: linear-gradient(135deg, #0d9488, #0f766e) !important;
+    color: #ffffff !important;
+    border: 2px solid #ffffff !important;
+    box-shadow: 0 4px 14px rgba(15, 118, 110, 0.45) !important;
+  }
+  #rnFloatingExpandBtn.is-active {
+    background: linear-gradient(135deg, #ef4444, #dc2626) !important;
+    color: #ffffff !important;
+    border: 2.5px solid #ffffff !important;
+    width: 50px !important;
+    height: 50px !important;
+    font-size: 22px !important;
+    box-shadow: 0 6px 20px rgba(220, 38, 38, 0.55) !important;
+  }
+  body.rn-map-fullscreen #rnFloatingExpandBtn {
+    right: 14px !important;
+    bottom: max(18px, calc(env(safe-area-inset-bottom, 0px) + 14px)) !important;
+  }
+  body.rn-map-fullscreen #routePanel {
+    display: flex !important;
+    flex-direction: column !important;
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    bottom: 0 !important;
+    width: 100% !important;
+    height: 100vh !important;
+    height: 100dvh !important;
+    overflow: hidden !important;
+    background: #0f172a !important;
+  }
+  body.rn-map-fullscreen #routePanel > .rn-status-bar,
+  body.rn-map-fullscreen #routePanel > .rn-alert,
+  body.rn-map-fullscreen #routePanel > #rnRestoreNearbyWrap,
+  body.rn-map-fullscreen #routePanel > #rnNearbyCard {
+    flex: 0 0 auto !important;
+  }
+  body.rn-map-fullscreen #routePanel > .rn-controls-grid {
+    flex: 1 1 auto !important;
+    min-height: 0 !important;
+    height: auto !important;
+    display: flex !important;
+    flex-direction: column !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+  body.rn-map-fullscreen #routePanel > .rn-controls-grid > div:first-child {
+    flex: 1 1 auto !important;
+    min-height: 0 !important;
+    height: 100% !important;
+    display: flex !important;
+    flex-direction: column !important;
+  }
+  body.rn-map-fullscreen #routePanel .rn-map-wrap {
+    flex: 1 1 auto !important;
+    min-height: 0 !important;
+    height: 100% !important;
+    width: 100% !important;
+    position: relative !important;
+    border-radius: 0 !important;
+    border: none !important;
+    margin: 0 !important;
+  }
+  /* Beat #routePanel #routeMap (0,2,0) specificity rule on mobile & force-mobile-view */
+  body.rn-map-fullscreen #routePanel #routeMap,
+  body.force-mobile-view.rn-map-fullscreen #routePanel #routeMap {
+    flex: 1 1 auto !important;
+    width: 100% !important;
+    height: 100% !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    border-radius: 0 !important;
+    border: none !important;
+    margin: 0 !important;
+  }
+  @media (max-width: 768px) {
+    body.rn-map-fullscreen #routePanel #routeMap {
+      height: 100% !important;
+      min-height: 0 !important;
+      max-height: none !important;
+    }
+  }
+
 </style>
 </head>
 <body>
@@ -2858,6 +3112,7 @@
  </div>
  <button type="button" class="btn btn-outline btn-sm rn-toggle-on" id="rnToggleOffRouteBtn" onclick="RouteNav.toggleOffRouteWarn()" title="Hiện hoặc ẩn cảnh báo khi đi lệch khỏi tuyến đường nội bộ">🚧 Cảnh báo lệch làn: BẬT</button>
  <button type="button" class="btn btn-outline btn-sm rn-toggle-on" id="rnToggleNearbyBtn" onclick="RouteNav.toggleNearbyLotsPanel()" title="Hiện hoặc ẩn mục Đang gần lô nào & hướng đang di chuyển">📍 Đang gần lô nào: HIỆN</button>
+ <button type="button" class="btn btn-outline btn-sm rn-toggle-on" id="rnToggleNavBarBtn" onclick="RouteNav.toggleNavBanner()" title="Hiện hoặc ẩn thanh chỉ dẫn đường khi đang dẫn đường">🧭 Thanh chỉ dẫn: HIỆN</button>
  <button type="button" class="btn btn-outline btn-sm rn-toggle-on" id="rnToggleHeadingUpBtn" onclick="RouteNav.toggleHeadingUp()" title="Tự xoay bản đồ theo hướng di chuyển giống Google Maps">🧭 Xoay: BẬT</button>
  <button type="button" class="btn btn-outline btn-sm" id="rnTopExpandBtn" onclick="RouteNav.toggleFullscreenMap()" title="Mở rộng / Thu nhỏ bản đồ toàn màn hình">⤢ Toàn màn hình</button>
  </div>
@@ -2885,8 +3140,17 @@
  <div class="rn-map-wrap">
  <div id="routeMap"></div>
  <div id="rnLiveHudBar" role="status" aria-live="polite">📍 Đang chờ tín hiệu GPS...</div>
+ <div id="rnGmNavBanner" role="status" aria-live="polite">
+   <div id="rnGmNavIcon">⬆️</div>
+   <div id="rnGmNavTextWrap">
+     <div id="rnGmNavDist">-- m</div>
+     <div id="rnGmNavInstruct">Sẵn sàng dẫn đường</div>
+   </div>
+   <button type="button" id="rnGmVoiceBtn" onclick="RouteNav.toggleNavVoice()" title="Bật/tắt giọng nói chỉ đường">🔊</button>
+   <button type="button" id="rnGmHideBannerBtn" onclick="RouteNav.toggleNavBanner()" title="Ẩn thanh chỉ dẫn đường">✕</button>
+ </div>
+ <button type="button" id="rnGmRestoreBannerBtn" onclick="RouteNav.toggleNavBanner()" title="Hiện lại thanh chỉ dẫn đường">🧭 Hiện chỉ dẫn</button>
  <div id="rnFsToolbar" role="toolbar" aria-label="Thanh tác vụ chế độ toàn màn hình">
-   <button type="button" class="rn-fs-btn is-exit" id="rnFsExitBtn" onclick="RouteNav.setFullscreenMap(false)" title="Thu nhỏ bản đồ, quay lại đầy đủ giao diện">⤡ Thu nhỏ</button>
    <button type="button" class="rn-fs-btn" id="rnFsLabelsBtn" onclick="RouteNav.toggleLotLabels()" title="Hiện / Ẩn nhãn lô trên bản đồ">🏷️ Nhãn</button>
    <button type="button" class="rn-fs-btn is-heading-on" id="rnFsHeadingBtn" onclick="RouteNav.toggleHeadingUp()" title="Bật / Tắt xoay bản đồ theo hướng di chuyển (Heading-Up)">🧭 Xoay</button>
    <button type="button" class="rn-fs-btn" id="rnFsModeBtn" onclick="RouteNav.setTravelMode(RouteNav.travelMode === 'car' ? 'bike' : 'car')" title="Chuyển nhanh chế độ Xe máy / Ô tô">🏍️ Xe máy</button>
@@ -2914,6 +3178,10 @@
      <button type="button" class="is-done" id="rnRoadDoneBtn" onclick="RouteNav.finishActiveRoadTool()">✓ Xong</button>
      <button type="button" class="is-cancel" onclick="RouteNav.cancelAllRoadTools()">Hủy</button>
    </div>
+ </div>
+ <div id="rnFixedZoomCtrl" aria-label="Phóng to thu nhỏ bản đồ">
+   <button type="button" id="rnZoomInBtn" onclick="RouteNav.zoomMapBy(1)" title="Phóng to bản đồ">+</button>
+   <button type="button" id="rnZoomOutBtn" onclick="RouteNav.zoomMapBy(-1)" title="Thu nhỏ bản đồ">−</button>
  </div>
  <button type="button" id="rnFloatingExpandBtn" onclick="RouteNav.toggleFullscreenMap()" title="Mở rộng / Thu nhỏ bản đồ toàn màn hình">⤢</button>
  <button type="button" id="rnFloatingOfflineBtn" onclick="RouteNav.toggleOfflineBasemap()" title="Bật/tắt nền tối giản không cần mạng (offline)">🛰️</button>
@@ -7571,6 +7839,7 @@ function switchTab(tab) {
  STORAGE_LABELS_KEY: 'tvluu_route_show_labels_v1',
  STORAGE_OFFROUTE_KEY: 'tvluu_route_show_offroute_v1',
  STORAGE_NEARBY_KEY: 'tvluu_route_show_nearby_v1',
+ STORAGE_NAV_BAR_KEY: 'tvluu_route_show_nav_bar_v1',
  STORAGE_TRAVEL_MODE_KEY: 'tvluu_route_travel_mode_v1',
  STORAGE_HEADING_UP_KEY: 'tvluu_route_heading_up_v1',
  isHeadingUp: true,
@@ -7579,6 +7848,7 @@ function switchTab(tab) {
  showLotLabels: true,
  showOffRouteWarn: true,
  showNearbyPanel: true,
+ showNavBanner: true,
  travelMode: 'bike',
  isFollowUser: true,
  originLotId: '',
@@ -7715,7 +7985,7 @@ function switchTab(tab) {
  if (!el || typeof L === 'undefined') return;
  const gpsLots = this.getGpsLotsReadOnly();
  const center = gpsLots.length > 0 ? [gpsLots[0].lat, gpsLots[0].lng] : [11.285, 106.36];
- this.map = L.map('routeMap').setView(center, 14);
+ this.map = L.map('routeMap', { zoomControl: false }).setView(center, 14);
  const satellite = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', { maxZoom: 19, attribution: 'Tiles &copy; Esri' });
  const street = L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, attribution: '&copy; OpenStreetMap' });
  const offlineBlank = L.layerGroup();
@@ -7877,6 +8147,11 @@ function switchTab(tab) {
  nb.classList.toggle('rn-toggle-on', !!this.showNearbyPanel);
  nb.textContent = this.showNearbyPanel ? '📍 Đang gần lô nào: HIỆN' : '📍 Đang gần lô nào: ẨN';
  }
+ const nbb = document.getElementById('rnToggleNavBarBtn');
+ if (nbb) {
+ nbb.classList.toggle('rn-toggle-on', !!this.showNavBanner);
+ nbb.textContent = this.showNavBanner ? '🧭 Thanh chỉ dẫn: HIỆN' : '🧭 Thanh chỉ dẫn: ẨN';
+ }
  this._updateTravelModeUI();
  },
 
@@ -7921,6 +8196,8 @@ function switchTab(tab) {
  if (savedOff !== null) this.showOffRouteWarn = savedOff === '1';
  const savedNear = localStorage.getItem(this.STORAGE_NEARBY_KEY);
  if (savedNear !== null) this.showNearbyPanel = savedNear === '1';
+ const savedNavBar = localStorage.getItem(this.STORAGE_NAV_BAR_KEY);
+ if (savedNavBar !== null) this.showNavBanner = savedNavBar === '1';
  const savedMode = localStorage.getItem(this.STORAGE_TRAVEL_MODE_KEY);
  if (savedMode === 'car' || savedMode === 'bike') this.travelMode = savedMode;
  } catch (_) {}
@@ -7938,6 +8215,18 @@ function switchTab(tab) {
  if (!this.showNearbyPanel) {
  const hud = document.getElementById('rnLiveHudBar');
  if (hud) hud.classList.remove('show');
+ }
+ const navBannerEl = document.getElementById('rnGmNavBanner');
+ const restoreNavBtn = document.getElementById('rnGmRestoreBannerBtn');
+ if (!this.isGmNavigating) {
+ if (navBannerEl) navBannerEl.classList.remove('show');
+ if (restoreNavBtn) restoreNavBtn.classList.remove('show');
+ } else if (this.showNavBanner) {
+ if (navBannerEl) navBannerEl.classList.add('show');
+ if (restoreNavBtn) restoreNavBtn.classList.remove('show');
+ } else {
+ if (navBannerEl) navBannerEl.classList.remove('show');
+ if (restoreNavBtn) restoreNavBtn.classList.add('show');
  }
  },
 
@@ -7958,6 +8247,13 @@ function switchTab(tab) {
  if (this.map) setTimeout(() => this.map.invalidateSize(), 60);
  },
 
+ toggleNavBanner() {
+ this.showNavBanner = !this.showNavBanner;
+ try { localStorage.setItem(this.STORAGE_NAV_BAR_KEY, this.showNavBanner ? '1' : '0'); } catch (_) {}
+ this._applyDisplayPrefsUI();
+ this._updateToggleButtons();
+ },
+
  _isAnyRoadEditMode() {
  return !!(this.isRoadDrawMode || this.isRoadGridMode || this.isRoadEraseMode || this.isRoadMotoOnlyMode);
  },
@@ -7966,15 +8262,15 @@ function switchTab(tab) {
  return !!(this.isHeadingUp && this.isFollowUser && !this._isAnyRoadEditMode() && Number.isFinite(this.currentHeading));
  },
 
+ zoomMapBy(delta) {
+ if (!this.map) return;
+ if (delta > 0 && typeof this.map.zoomIn === 'function') this.map.zoomIn();
+ else if (delta < 0 && typeof this.map.zoomOut === 'function') this.map.zoomOut();
+ },
+
  _computeOverscanScale(w, h, deg) {
- const safeW = Math.max(120, Number(w) || 360);
- const safeH = Math.max(120, Number(h) || 520);
- const rad = Math.abs((Number(deg) || 0) * Math.PI / 180);
- const c = Math.abs(Math.cos(rad));
- const s = Math.abs(Math.sin(rad));
- const scaleX = (safeW * c + safeH * s) / safeW;
- const scaleY = (safeW * s + safeH * c) / safeH;
- return Number((Math.max(1, scaleX, scaleY) + 0.04).toFixed(3));
+ // Pure rotation at scale(1) using diagonal square sizing — zero jump-zoom & zero blur
+ return 1;
  },
 
  _applyMapRotation(headingDeg) {
@@ -7991,15 +8287,28 @@ function switchTab(tab) {
 
  const mapEl = (typeof document !== 'undefined') ? document.getElementById('routeMap') : null;
  const wrapEl = mapEl ? mapEl.parentElement : null;
+ let sizeChanged = false;
  if (wrapEl && wrapEl.style && typeof wrapEl.style.setProperty === 'function') {
- const w = wrapEl.clientWidth || (this.map && this.map.getSize ? this.map.getSize().x : 360);
- const h = wrapEl.clientHeight || (this.map && this.map.getSize ? this.map.getSize().y : 520);
- const scale = this._computeOverscanScale(w, h, raw);
+ const w = Math.max(240, wrapEl.clientWidth || (this.map && this.map.getSize ? this.map.getSize().x : 360));
+ const h = Math.max(240, wrapEl.clientHeight || (this.map && this.map.getSize ? this.map.getSize().y : 520));
+ const sq = Math.ceil(Math.hypot(w, h)) + 8;
+ if (this._lastRotSquareSize !== sq) {
+ this._lastRotSquareSize = sq;
+ wrapEl.style.setProperty('--rn-sq-size', `${sq}px`);
+ sizeChanged = true;
+ }
  wrapEl.style.setProperty('--rn-map-rot', `${(-nextWrapped).toFixed(1)}deg`);
- wrapEl.style.setProperty('--rn-map-scale', String(scale));
+ wrapEl.style.setProperty('--rn-map-scale', '1');
  wrapEl.style.setProperty('--rn-label-rot', `${nextWrapped.toFixed(1)}deg`);
  }
- if (mapEl && mapEl.classList) mapEl.classList.remove('is-heading-up-off');
+ if (mapEl && mapEl.classList) {
+ const wasOff = !mapEl.classList.contains('is-heading-up-square');
+ mapEl.classList.remove('is-heading-up-off');
+ mapEl.classList.add('is-heading-up-square');
+ if ((wasOff || sizeChanged) && this.map && typeof this.map.invalidateSize === 'function') {
+ this.map.invalidateSize(false);
+ }
+ }
  return raw;
  },
 
@@ -8013,7 +8322,15 @@ function switchTab(tab) {
  wrapEl.style.setProperty('--rn-map-scale', '1');
  wrapEl.style.setProperty('--rn-label-rot', '0deg');
  }
- if (mapEl && mapEl.classList) mapEl.classList.add('is-heading-up-off');
+ if (mapEl && mapEl.classList) {
+ const wasSquare = mapEl.classList.contains('is-heading-up-square');
+ mapEl.classList.remove('is-heading-up-square');
+ mapEl.classList.add('is-heading-up-off');
+ if (wasSquare) {
+ this._lastRotSquareSize = 0;
+ if (this.map && typeof this.map.invalidateSize === 'function') this.map.invalidateSize(false);
+ }
+ }
  },
 
  _updateHeadingUpButtons() {
@@ -9811,7 +10128,7 @@ function switchTab(tab) {
    this.setFullscreenMap(false);
    const mapEl = document.getElementById('routeMap');
    if (mapEl) mapEl.classList.remove('is-nav-active');
-   ['rnGmNavBanner', 'rnGmBottomBar', 'rnGmSpeedBadge'].forEach(id => {
+   ['rnGmNavBanner', 'rnGmRestoreBannerBtn', 'rnGmBottomBar', 'rnGmSpeedBadge'].forEach(id => {
      const el = document.getElementById(id);
      if (el) el.classList.remove('show');
    });
@@ -9871,9 +10188,13 @@ function switchTab(tab) {
  },
 
  _updateGmNavigationUI() {
+   const banner = document.getElementById('rnGmNavBanner');
    const bottom = document.getElementById('rnGmBottomBar');
    const spdBadge = document.getElementById('rnGmSpeedBadge');
+   const restoreBanner = document.getElementById('rnGmRestoreBannerBtn');
    if (!this.isGmNavigating) {
+     if (banner) banner.classList.remove('show');
+     if (restoreBanner) restoreBanner.classList.remove('show');
      if (bottom) bottom.classList.remove('show');
      if (spdBadge) spdBadge.classList.remove('show');
      return;
@@ -9896,15 +10217,34 @@ function switchTab(tab) {
    const etaDate = new Date(Date.now() + etaSec * 1000);
    const etaClock = `${String(etaDate.getHours()).padStart(2, '0')}:${String(etaDate.getMinutes()).padStart(2, '0')}`;
 
+   const step = typeof this._computeTurnInstruction === 'function'
+     ? this._computeTurnInstruction(coords, dest.lotName)
+     : { icon: totalDist < 25 ? '🏁' : '⬆️', dist: totalDist, text: totalDist < 25 ? `Đã tới lô ${dest.lotName}` : `Đi thẳng tới lô ${dest.lotName}`, key: 'straight' };
+   const iconEl = document.getElementById('rnGmNavIcon');
+   const distEl = document.getElementById('rnGmNavDist');
+   const instEl = document.getElementById('rnGmNavInstruct');
    const etaMinEl = document.getElementById('rnGmEtaMin');
    const etaSubEl = document.getElementById('rnGmEtaSub');
    const spdValEl = document.getElementById('rnGmSpeedVal');
+   if (iconEl) iconEl.textContent = step.icon;
+   if (distEl) distEl.textContent = this.formatDist(step.dist);
+   if (instEl) instEl.textContent = step.text;
    if (etaMinEl) etaMinEl.textContent = totalDist < 25 ? 'Đã tới đích' : `${etaMin} phút`;
    if (etaSubEl) etaSubEl.textContent = `${this.formatDist(totalDist)} • Dự kiến ${etaClock}`;
    if (spdValEl) spdValEl.textContent = String(Math.round(Number.isFinite(this.currentSpeedKmh) ? this.currentSpeedKmh : 0));
 
+   if (this.showNavBanner) {
+     if (banner) banner.classList.add('show');
+     if (restoreBanner) restoreBanner.classList.remove('show');
+   } else {
+     if (banner) banner.classList.remove('show');
+     if (restoreBanner) restoreBanner.classList.add('show');
+   }
    if (bottom) bottom.classList.add('show');
    if (spdBadge) spdBadge.classList.add('show');
+   if (typeof this._speakVN === 'function') {
+     this._speakVN(`${this.formatDist(step.dist)}. ${step.text}`, step.key);
+   }
  },
 
  _drawDirectionArrow(coords) {
