@@ -1684,6 +1684,8 @@
   body.role-viewer #viewerQuickGuide {
     display: block;
   }
+  body.role-viewer .admin-only,
+  body.role-viewer .rn-road-details,
   body.role-viewer #deviceRoleHint,
   body.role-viewer #diagramSyncMetaBadge {
     display: none !important;
@@ -2717,7 +2719,7 @@
   }
 
 
-  /* v2.80 (from v2.63): Bỏ nút Thu nhỏ trùng trên #rnFsToolbar, làm nổi bật #rnFloatingExpandBtn & fix khoảng đen đáy bản đồ toàn màn hình */
+  /* v2.82 (from v2.63): Bỏ nút Thu nhỏ trùng trên #rnFsToolbar, làm nổi bật #rnFloatingExpandBtn & fix khoảng đen đáy bản đồ toàn màn hình */
   #rnFsExitBtn {
     display: none !important;
   }
@@ -2812,7 +2814,7 @@
   }
 
 
-  /* v2.80: Khắc phục góc đen & hụt nền vệ tinh khi xoay toàn màn hình */
+  /* v2.82: Khắc phục góc đen & hụt nền vệ tinh khi xoay toàn màn hình */
   body.rn-map-fullscreen #routePanel #routeMap.is-heading-up-square,
   body.force-mobile-view.rn-map-fullscreen #routePanel #routeMap.is-heading-up-square,
   body.rn-map-fullscreen #routePanel .rn-map-wrap > #routeMap.is-heading-up-square,
@@ -2844,7 +2846,7 @@
       max-height: none !important;
     }
   }
-  /* v2.80: Mở rộng bản đồ Chỉ đường lấp đầy khoảng trắng bên dưới trên giao diện máy tính */
+  /* v2.82: Mở rộng bản đồ Chỉ đường lấp đầy khoảng trắng bên dưới trên giao diện máy tính */
   @media (min-width: 961px) {
     body:not(.rn-map-fullscreen) #routePanel .rn-controls-grid {
       align-items: stretch;
@@ -2874,7 +2876,7 @@
     -webkit-backface-visibility: hidden;
   }
 
-  /* === v2.80: Outdoor High-Contrast 1-line HUD & Thumb-Zone Bottom Bar === */
+  /* === v2.82: Outdoor High-Contrast 1-line HUD & Thumb-Zone Bottom Bar === */
   #rnLiveHudBar {
     top: 8px !important;
     left: 8px !important;
@@ -3669,13 +3671,13 @@
  </div>
  </div>
 
- <details class="rn-road-details">
+ <details class="rn-road-details admin-only" data-admin-display="block" id="rnRoadDetailsBox">
  <summary>🛣️ Tùy chọn nâng cao: Mạng lưới đường nội bộ (không bắt buộc)</summary>
  <div class="rn-road-box">
  <div class="rn-card-title" style="color:#92400e;">🛣️ Mạng lưới đường lô nội bộ (Dijkstra)</div>
  <div id="rnRoadStats" style="font-size:12px;color:#78350f;margin-bottom:6px;">Chưa có dữ liệu đường nội bộ — mặc định kẻ đường thẳng.</div>
  <div class="rn-btn-row">
- <label class="btn btn-outline btn-sm" style="cursor:pointer;">
+ <label class="btn btn-outline btn-sm admin-only" style="cursor:pointer;">
  📂 Nạp GeoJSON/JSON
  <input type="file" id="rnRoadFileInput" accept=".json,.geojson" style="display:none" onchange="RouteNav.importRoadsFile(event)" />
  </label>
@@ -3684,12 +3686,12 @@
  <button type="button" class="btn btn-outline btn-sm admin-only" id="rnRoadEraseBtn" onclick="RouteNav.toggleRoadEraseMode()">🧹 Tẩy đoạn</button>
  <button type="button" class="btn btn-outline btn-sm admin-only" id="rnRoadMotoBtn" onclick="RouteNav.toggleRoadMotoOnlyMode()" title="Chạm vào đoạn đường để đánh dấu đỏ chỉ xe máy đi được">🏍️ Chỉ xe máy</button>
  <button type="button" class="btn btn-outline btn-sm admin-only" id="rnRoadGpsRecBtn" onclick="RouteNav.toggleRoadGpsRecord()">⏺️ Ghi vệt GPS</button>
- <button type="button" class="btn btn-outline btn-sm" onclick="RouteNav.loadDemoRoadsNearLots()">🧪 Tạo đường mẫu</button>
- <button type="button" class="btn btn-outline btn-sm" onclick="RouteNav.exportRoadsJSON()">💾 Xuất JSON</button>
- <button type="button" class="btn btn-outline btn-sm" onclick="RouteNav.analyzeRoadNetwork()">🔍 Kiểm tra nối đường</button>
- <button type="button" class="btn btn-outline btn-sm" style="color:#dc2626;border-color:#fca5a5;" onclick="RouteNav.clearRoads()">🗑️ Xóa</button>
- <button type="button" class="btn btn-primary btn-sm" onclick="RouteNav.pushRoadsToSheet()">☁️ Đẩy đường lên Sheet</button>
- <button type="button" class="btn btn-outline btn-sm" onclick="RouteNav.pullRoadsFromSheet()">⬇️ Tải đường từ Sheet</button>
+ <button type="button" class="btn btn-outline btn-sm admin-only" onclick="RouteNav.loadDemoRoadsNearLots()">🧪 Tạo đường mẫu</button>
+ <button type="button" class="btn btn-outline btn-sm admin-only" onclick="RouteNav.exportRoadsJSON()">💾 Xuất JSON</button>
+ <button type="button" class="btn btn-outline btn-sm admin-only" onclick="RouteNav.analyzeRoadNetwork()">🔍 Kiểm tra nối đường</button>
+ <button type="button" class="btn btn-outline btn-sm admin-only" style="color:#dc2626;border-color:#fca5a5;" onclick="RouteNav.clearRoads()">🗑️ Xóa</button>
+ <button type="button" class="btn btn-primary btn-sm admin-only" onclick="RouteNav.pushRoadsToSheet()">☁️ Đẩy đường lên Sheet</button>
+ <button type="button" class="btn btn-outline btn-sm admin-only" onclick="RouteNav.pullRoadsFromSheet()">⬇️ Tải đường từ Sheet</button>
  </div>
  <details style="margin-top:6px;font-size:11.5px;color:#78350f;">
  <summary style="cursor:pointer;font-weight:600;">Dán nhanh GeoJSON / mảng đoạn thẳng</summary>
@@ -4136,6 +4138,23 @@ function readConfig_(ss) {
  </div>
 </div>
 
+<div class="modal-backdrop" id="appPromptModal">
+ <div class="modal">
+ <h2>
+ <span id="appPromptModalTitle">✏️ Nhập nội dung</span>
+ <button type="button" class="btn btn-sm btn-outline" onclick="closeAppPromptModal()">✕</button>
+ </h2>
+ <p class="sub" id="appPromptModalMsg" style="white-space:pre-line;"></p>
+ <div class="form-group" style="margin-bottom:8px;">
+ <input type="text" id="appPromptModalInput" placeholder="Nhập nội dung..." onkeydown="if(event.key==='Enter') executeAppPromptModal();" />
+ </div>
+ <div class="modal-footer">
+ <button type="button" class="btn btn-outline" id="appPromptModalCancelBtn" onclick="closeAppPromptModal()">Hủy</button>
+ <button type="button" class="btn btn-primary" id="appPromptModalOkBtn" onclick="executeAppPromptModal()">Lưu</button>
+ </div>
+ </div>
+</div>
+
 <div class="modal-backdrop" id="appConfirmModal">
  <div class="modal">
  <h2>
@@ -4190,18 +4209,18 @@ function readConfig_(ss) {
 <div class="modal-backdrop" id="syncPinModal">
  <div class="modal">
  <h2>
- <span>🔐 Xác nhận Đẩy lên Google Sheet</span>
+ <span id="syncPinModalTitle">🔐 Xác nhận Đẩy lên Google Sheet</span>
  <button type="button" class="btn btn-sm btn-outline" onclick="closeSyncPinModal()">✕</button>
  </h2>
  <p class="sub" id="syncPinModalSummary"></p>
  <div class="form-group">
- <label for="syncPinInput">Mã PIN Đồng bộ (khác mã PIN Admin)</label>
+ <label for="syncPinInput" id="syncPinModalLabel">Mã PIN Đồng bộ (khác mã PIN Admin)</label>
  <input type="password" id="syncPinInput" placeholder="Nhập mã PIN Đồng bộ" onkeydown="if(event.key==='Enter') submitSyncPinPush();" />
  </div>
  <div id="syncPinModalMsg" style="color:#dc2626;font-size:12.5px;font-weight:600;margin-bottom:10px;"></div>
  <div class="modal-footer">
  <button type="button" class="btn btn-outline" onclick="closeSyncPinModal()">Hủy</button>
- <button type="button" class="btn btn-primary" onclick="submitSyncPinPush()">⬆️ Xác nhận đẩy lên Sheet</button>
+ <button type="button" class="btn btn-primary" id="syncPinModalSubmitBtn" onclick="submitSyncPinPush()">⬆️ Xác nhận đẩy lên Sheet</button>
  </div>
  </div>
 </div>
@@ -4769,10 +4788,35 @@ function readConfig_(ss) {
  const lotCount = Array.isArray(lots) ? lots.length : 0;
  const shapeCount = Array.isArray(excelShapes) ? excelShapes.length : 0;
  const roadCount = (typeof RouteNav !== 'undefined' && Array.isArray(RouteNav.roads)) ? RouteNav.roads.length : 0;
+ const titleEl = document.getElementById('syncPinModalTitle');
+ const labelEl = document.getElementById('syncPinModalLabel');
+ const submitBtn = document.getElementById('syncPinModalSubmitBtn');
+ if (scope === 'clearRoads') {
+ if (titleEl) titleEl.textContent = '🗑️ Xác nhận Xóa đường nội bộ';
+ if (labelEl) labelEl.textContent = 'Mã PIN bảo vệ (khác mã PIN Admin)';
+ if (input) input.placeholder = 'Nhập mã PIN xác nhận xóa';
+ if (submitBtn) {
+ submitBtn.textContent = '🗑️ Xác nhận xóa toàn bộ';
+ submitBtn.style.background = '#dc2626';
+ submitBtn.style.borderColor = '#b91c1c';
+ }
+ if (summary) {
+ summary.textContent = `⚠️ Bạn chuẩn bị XÓA TOÀN BỘ ${roadCount} đoạn đường nội bộ đã lưu trên máy. Nhập mã PIN bảo vệ để xác nhận tránh xóa nhầm.`;
+ }
+ } else {
+ if (titleEl) titleEl.textContent = '🔐 Xác nhận Đẩy lên Google Sheet';
+ if (labelEl) labelEl.textContent = 'Mã PIN Đồng bộ (khác mã PIN Admin)';
+ if (input) input.placeholder = 'Nhập mã PIN Đồng bộ';
+ if (submitBtn) {
+ submitBtn.textContent = '⬆️ Xác nhận đẩy lên Sheet';
+ submitBtn.style.background = '';
+ submitBtn.style.borderColor = '';
+ }
  if (summary) {
  summary.textContent = scope === 'roads'
  ? `Bạn chuẩn bị GHI ĐÈ sheet DuongNoiBo_GPS (${roadCount} đoạn đường) lên Google Sheet. Nhập mã PIN Đồng bộ để xác nhận.`
  : `Bạn chuẩn bị GHI ĐÈ toàn bộ dữ liệu (${lotCount} lô, ${shapeCount} hình vẽ, ${roadCount} đoạn đường) lên Google Sheet. Nhập mã PIN Đồng bộ để xác nhận.`;
+ }
  }
  if (modal) {
  modal.style.display = '';
@@ -4800,6 +4844,18 @@ function readConfig_(ss) {
  }
  const scope = _pendingSyncPushScope || 'all';
  closeSyncPinModal();
+ if (scope === 'clearRoads') {
+ if (!isAdmin()) {
+ showAppMessage('Chỉ tài khoản Admin mới có quyền xóa đường nội bộ.', 'err');
+ return;
+ }
+ if (typeof RouteNav !== 'undefined') {
+ RouteNav.roads = [];
+ RouteNav.saveRoads();
+ showAppMessage('Đã xóa toàn bộ dữ liệu đường nội bộ.', 'info');
+ }
+ return;
+ }
  _gasPushConfirmedForUrl = getGasUrl();
  pushToSheet(true, scope);
  }
@@ -5041,7 +5097,7 @@ function readConfig_(ss) {
  navigator.clipboard.writeText(text).then(() => {
  showAppMessage(`Đã sao chép tọa độ: ${text}`, 'ok');
  }).catch(() => {
- prompt('Sao chép tọa độ dưới đây:', text);
+ openAppCopyModal('📋 Sao chép tọa độ', 'Nhấn nút Sao chép hoặc nhấn giữ ô bên dưới:', text);
  });
  }
 
@@ -5054,7 +5110,7 @@ function readConfig_(ss) {
  navigator.clipboard.writeText(shareText).then(() => {
  showAppMessage('Đã sao chép nội dung kèm link Google Maps — sẵn sàng dán vào Zalo!', 'ok');
  }).catch(() => {
- prompt('Sao chép link vị trí dưới đây:', shareText);
+ openAppCopyModal('📋 Sao chép link vị trí', 'Nhấn nút Sao chép hoặc nhấn giữ ô bên dưới để dán vào Zalo:', shareText);
  });
  }
 
@@ -5887,6 +5943,14 @@ function readConfig_(ss) {
  el.style.display = admin ? displayType : 'none';
  });
 
+ const roadDetails = document.getElementById('rnRoadDetailsBox');
+ if (roadDetails) roadDetails.open = false;
+ if (typeof RouteNav !== 'undefined') {
+ if (RouteNav.isRoadDrawMode && typeof RouteNav.cancelRoadDrawMode === 'function') RouteNav.cancelRoadDrawMode();
+ if (RouteNav.isRoadEraseMode && typeof RouteNav.toggleRoadEraseMode === 'function') RouteNav.toggleRoadEraseMode();
+ if (RouteNav.isRoadMotoOnlyMode && typeof RouteNav.toggleRoadMotoOnlyMode === 'function') RouteNav.toggleRoadMotoOnlyMode();
+ if (RouteNav.isRecordingRoadGps && typeof RouteNav.toggleRoadGpsRecord === 'function') RouteNav.toggleRoadGpsRecord();
+ }
  if (!admin) {
  excelEditMode = false;
  activeShapeTool = null;
@@ -5994,6 +6058,70 @@ function readConfig_(ss) {
  _appConfirmCb = null;
  const modal = document.getElementById('appConfirmModal');
  if (modal) modal.classList.remove('open');
+ }
+
+ let _appPromptCb = null;
+ let _appPromptIsCopyMode = false;
+
+ function openAppPromptModal(title, message, defaultValue, onOk, okLabel = 'Lưu', opts = {}) {
+ _appPromptCb = (typeof onOk === 'function') ? onOk : null;
+ _appPromptIsCopyMode = !!opts.readOnlyCopy;
+ const modal = document.getElementById('appPromptModal');
+ const tEl = document.getElementById('appPromptModalTitle');
+ const mEl = document.getElementById('appPromptModalMsg');
+ const input = document.getElementById('appPromptModalInput');
+ const okBtn = document.getElementById('appPromptModalOkBtn');
+ const cancelBtn = document.getElementById('appPromptModalCancelBtn');
+ if (tEl) tEl.textContent = title || '✏️ Nhập nội dung';
+ if (mEl) mEl.textContent = message || '';
+ if (input) {
+ input.value = (defaultValue !== undefined && defaultValue !== null) ? String(defaultValue) : '';
+ input.readOnly = _appPromptIsCopyMode;
+ input.placeholder = opts.placeholder || 'Nhập nội dung...';
+ }
+ if (okBtn) okBtn.textContent = okLabel || (_appPromptIsCopyMode ? '📋 Sao chép' : 'Lưu');
+ if (cancelBtn) cancelBtn.textContent = opts.cancelLabel || (_appPromptIsCopyMode ? 'Đóng' : 'Hủy');
+ if (modal) {
+ modal.style.display = '';
+ modal.classList.add('open');
+ }
+ setTimeout(() => {
+ if (input) {
+ input.focus();
+ if (typeof input.select === 'function') input.select();
+ }
+ }, 60);
+ }
+
+ function openAppCopyModal(title, message, textToCopy) {
+ openAppPromptModal(title, message, textToCopy, () => {
+ try {
+ const input = document.getElementById('appPromptModalInput');
+ if (input) {
+ input.focus();
+ if (typeof input.select === 'function') input.select();
+ if (typeof document.execCommand === 'function') document.execCommand('copy');
+ }
+ showAppMessage('Đã chọn và sao chép nội dung!', 'ok');
+ } catch (_) {
+ showAppMessage('Hãy nhấn giữ ô chữ để sao chép thủ công.', 'info');
+ }
+ }, '📋 Sao chép', { readOnlyCopy: true, cancelLabel: 'Đóng' });
+ }
+
+ function closeAppPromptModal() {
+ _appPromptCb = null;
+ _appPromptIsCopyMode = false;
+ const modal = document.getElementById('appPromptModal');
+ if (modal) modal.classList.remove('open');
+ }
+
+ function executeAppPromptModal() {
+ const input = document.getElementById('appPromptModalInput');
+ const val = input ? input.value : '';
+ const cb = _appPromptCb;
+ closeAppPromptModal();
+ if (typeof cb === 'function') cb(val);
  }
 
  function executeAppConfirmModal() {
@@ -6133,7 +6261,16 @@ function readConfig_(ss) {
  if (!key) return;
  const currentName = (excelLotMap[key] || '').trim();
  if (!currentName) return;
- if (!skipConfirm && !confirm(`Xóa tên lô "${currentName}" tại ô (${key}) trên sơ đồ?\n(Dữ liệu lô trong Danh sách Sơ đồ Lô vẫn được giữ nguyên)`)) return;
+ if (!skipConfirm) {
+ openAppConfirmModal(
+ '🗑️ Xóa tên lô trên sơ đồ',
+ `Xóa tên lô "${currentName}" tại ô (${key}) trên sơ đồ?\n(Dữ liệu lô trong Danh sách Sơ đồ Lô vẫn được giữ nguyên.)`,
+ () => deleteExcelCellName(key, true),
+ 'Xóa tên lô',
+ true
+ );
+ return;
+ }
  delete excelLotMap[key];
  saveExcelLotMap(true);
  if (selectedExcelKey === key) selectedExcelKey = null;
@@ -6629,8 +6766,23 @@ function readConfig_(ss) {
  }
  }
  if (createdShape.type === 'label') {
- const entered = prompt('Nhập nội dung chữ cho khung chữ:', createdShape.text || 'Ghi chú');
- if (entered !== null) createdShape.text = entered.trim();
+ const targetShapeId = createdShape.id;
+ const initText = createdShape.text || 'Ghi chú';
+ setTimeout(() => {
+ openAppPromptModal(
+ '📝 Nhập nội dung khung chữ',
+ 'Gõ nội dung chữ hiển thị trên khung ghi chú:',
+ initText,
+ (entered) => {
+ const s = excelShapes.find(x => x.id === targetShapeId);
+ if (!s) return;
+ s.text = String(entered || '').trim();
+ saveExcelShapes(true);
+ renderExcelShapesOverlay();
+ },
+ 'Lưu chữ'
+ );
+ }, 20);
  }
  // v2.43: giữ nguyên công cụ vẽ để vẽ liên tục nhiều đường/nét (bấm ESC hoặc bấm lại nút công cụ để thoát)
  updateShapeToolButtons();
@@ -6655,11 +6807,19 @@ function readConfig_(ss) {
  if (!isAdmin()) return;
  const shp = excelShapes.find(s => s.id === shapeId);
  if (!shp) return;
- const nextTxt = prompt('Nhập nội dung chữ hiển thị trên Shape:', shp.text || '');
- if (nextTxt === null) return;
- shp.text = nextTxt.trim();
+ openAppPromptModal(
+ '📝 Sửa nội dung trên hình',
+ 'Nhập nội dung chữ hiển thị trên hình vẽ:',
+ shp.text || '',
+ (nextTxt) => {
+ const cur = excelShapes.find(s => s.id === shapeId);
+ if (!cur) return;
+ cur.text = String(nextTxt || '').trim();
  saveExcelShapes(true);
  renderExcelShapesOverlay();
+ },
+ 'Lưu chữ'
+ );
  }
 
  function getDashArray(dashType, strokeWidth) {
@@ -7317,10 +7477,10 @@ function toggleMobileToolsDrawer() {
  navigator.clipboard.writeText(url).then(() => {
  showAppMessage(`📤 Đã copy link mở thẳng lô ${label} — dán gửi qua Zalo được ngay!`, 'ok');
  }).catch(() => {
- try { prompt(`Copy đường link lô ${label}:`, url); } catch (_) {}
+ openAppCopyModal(`📤 Link chia sẻ lô ${label}`, 'Nhấn nút Sao chép hoặc nhấn giữ ô bên dưới để gửi qua Zalo:', url);
  });
  } else {
- try { prompt(`Copy đường link lô ${label}:`, url); } catch (_) {}
+ openAppCopyModal(`📤 Link chia sẻ lô ${label}`, 'Nhấn nút Sao chép hoặc nhấn giữ ô bên dưới để gửi qua Zalo:', url);
  }
  }
 
@@ -11129,6 +11289,10 @@ function switchTab(tab) {
  },
 
  pullRoadsFromSheet() {
+ if (!isAdmin()) {
+ showAppMessage('Chỉ tài khoản Admin mới có quyền tải đường nội bộ từ Google Sheet.', 'err');
+ return;
+ }
  const activeUrl = getGasUrl();
  if (!activeUrl) {
  highlightMissingGasUrl('tải đường nội bộ');
@@ -11214,6 +11378,10 @@ function switchTab(tab) {
  },
 
  importRoadsFile(event) {
+ if (!isAdmin()) {
+ showAppMessage('Chỉ tài khoản Admin mới có quyền nạp đường nội bộ.', 'err');
+ return;
+ }
  const file = event.target.files[0];
  if (!file) return;
  const reader = new FileReader();
@@ -11237,6 +11405,10 @@ function switchTab(tab) {
  },
 
  importRoadsFromTextarea() {
+ if (!isAdmin()) {
+ showAppMessage('Chỉ tài khoản Admin mới có quyền nạp đường nội bộ.', 'err');
+ return;
+ }
  const el = document.getElementById('rnRoadPasteInput');
  if (!el || !el.value.trim()) {
  showAppMessage('Vui lòng dán GeoJSON hoặc mảng đoạn đường trước.', 'err');
@@ -11258,6 +11430,10 @@ function switchTab(tab) {
  },
 
  exportRoadsJSON() {
+ if (!isAdmin()) {
+ showAppMessage('Chỉ tài khoản Admin mới có quyền xuất dữ liệu đường nội bộ.', 'err');
+ return;
+ }
  if (this.roads.length === 0) {
  showAppMessage('Chưa có dữ liệu đường nội bộ để xuất.', 'info');
  return;
@@ -11278,21 +11454,22 @@ function switchTab(tab) {
  },
 
  clearRoads() {
- if (!this.roads.length) return;
- openAppConfirmModal(
- '🗑️ Xóa đường nội bộ',
- `Xóa toàn bộ ${this.roads.length} đoạn đường nội bộ đã lưu trên máy?`,
- () => {
- this.roads = [];
- this.saveRoads();
- showAppMessage('Đã xóa dữ liệu đường nội bộ.', 'info');
- },
- 'Xóa toàn bộ',
- true
- );
+ if (!isAdmin()) {
+ showAppMessage('Chỉ tài khoản Admin mới có quyền xóa đường nội bộ.', 'err');
+ return;
+ }
+ if (!this.roads.length) {
+ showAppMessage('Chưa có dữ liệu đường nội bộ để xóa.', 'info');
+ return;
+ }
+ openSyncPinModal('clearRoads');
  },
 
  loadDemoRoadsNearLots() {
+ if (!isAdmin()) {
+ showAppMessage('Chỉ tài khoản Admin mới có quyền tạo đường mẫu.', 'err');
+ return;
+ }
  const gpsLots = this.getGpsLotsReadOnly();
  const baseLat = gpsLots.length > 0 ? gpsLots[0].lat : 11.285;
  const baseLng = gpsLots.length > 0 ? gpsLots[0].lng : 106.360;
@@ -11519,6 +11696,10 @@ function switchTab(tab) {
  },
 
  analyzeRoadNetwork() {
+ if (!isAdmin()) {
+ showAppMessage('Chỉ tài khoản Admin mới có quyền kiểm tra mạng đường nội bộ.', 'err');
+ return;
+ }
  if (!this.roads.length) {
  showAppMessage('Chưa có đoạn đường nội bộ nào để kiểm tra.', 'info');
  return { segments: 0, nodes: 0, components: 0, autoStitchedCount: 0, connected: false };
@@ -12097,8 +12278,15 @@ function switchTab(tab) {
  }
 
  if (overwriteCount > 0 && !skipConfirm) {
- const ok = confirm(`Vùng đích đang có ${overwriteCount} ô chứa dữ liệu lô. Bạn có muốn ghi đè không?`);
- if (!ok) return false;
+ const srcCopy = { r1, c1, r2, c2 };
+ openAppConfirmModal(
+ '⚠️ Ghi đè ô dữ liệu',
+ `Vùng đích đang có ${overwriteCount} ô chứa dữ liệu lô. Bạn có muốn ghi đè không?`,
+ () => { moveExcelCellBlock(srcCopy, dr, dc, true); },
+ 'Ghi đè',
+ true
+ );
+ return false;
  }
 
  pushMoveUndoSnapshot();
@@ -12268,7 +12456,7 @@ function switchTab(tab) {
 </script>
 
 <script>
-// ===== v2.80: CHIA SẺ VỊ TRÍ CỦA TÔI (SƠ ĐỒ NỘI BỘ & GOOGLE MAPS) + MỞ LINK ?pos= =====
+// ===== v2.82: CHIA SẺ VỊ TRÍ CỦA TÔI (SƠ ĐỒ NỘI BỘ & GOOGLE MAPS) + MỞ LINK ?pos= =====
 var _shareLocCurrent = null; // { lat, lng, acc, nearLabel }
 var _incomingSharedPos = null; // { lat, lng, label }
 var _sharedPosDeepLinkHandled = false;
@@ -12403,10 +12591,10 @@ function copySharedMyLocation(kind) {
     navigator.clipboard.writeText(url).then(() => {
       showAppMessage(`📋 Đã copy link ${label} — dán gửi qua Zalo được ngay!`, 'ok');
     }).catch(() => {
-      try { prompt(`Copy link ${label}:`, url); } catch (_) {}
+      openAppCopyModal(`📋 Copy link ${label}`, 'Nhấn nút Sao chép hoặc nhấn giữ ô bên dưới để gửi qua Zalo:', url);
     });
   } else {
-    try { prompt(`Copy link ${label}:`, url); } catch (_) {}
+    openAppCopyModal(`📋 Copy link ${label}`, 'Nhấn nút Sao chép hoặc nhấn giữ ô bên dưới để gửi qua Zalo:', url);
   }
 }
 
