@@ -2561,12 +2561,12 @@
   }
 
 
-  /* v2.77 (from v2.63): Bỏ nút Thu nhỏ trùng trên #rnFsToolbar, làm nổi bật #rnFloatingExpandBtn & fix khoảng đen đáy bản đồ toàn màn hình */
+  /* v2.78 (from v2.63): Bỏ nút Thu nhỏ trùng trên #rnFsToolbar, làm nổi bật #rnFloatingExpandBtn & fix khoảng đen đáy bản đồ toàn màn hình */
   #rnFsExitBtn {
     display: none !important;
   }
   body.rn-map-fullscreen #rnFsToolbar {
-    justify-content: flex-start !important;
+    justify-content: center !important;
     gap: 6px !important;
     padding: 6px 10px !important;
   }
@@ -2656,7 +2656,7 @@
   }
 
 
-  /* v2.77: Khắc phục góc đen & hụt nền vệ tinh khi xoay toàn màn hình */
+  /* v2.78: Khắc phục góc đen & hụt nền vệ tinh khi xoay toàn màn hình */
   body.rn-map-fullscreen #routePanel #routeMap.is-heading-up-square,
   body.force-mobile-view.rn-map-fullscreen #routePanel #routeMap.is-heading-up-square,
   body.rn-map-fullscreen #routePanel .rn-map-wrap > #routeMap.is-heading-up-square,
@@ -2688,7 +2688,7 @@
       max-height: none !important;
     }
   }
-  /* v2.77: Mở rộng bản đồ Chỉ đường lấp đầy khoảng trắng bên dưới trên giao diện máy tính */
+  /* v2.78: Mở rộng bản đồ Chỉ đường lấp đầy khoảng trắng bên dưới trên giao diện máy tính */
   @media (min-width: 961px) {
     body:not(.rn-map-fullscreen) #routePanel .rn-controls-grid {
       align-items: stretch;
@@ -2718,7 +2718,7 @@
     -webkit-backface-visibility: hidden;
   }
 
-  /* === v2.77: Outdoor High-Contrast 1-line HUD & Thumb-Zone Bottom Bar === */
+  /* === v2.78: Outdoor High-Contrast 1-line HUD & Thumb-Zone Bottom Bar === */
   #rnLiveHudBar {
     top: 8px !important;
     left: 8px !important;
@@ -2769,20 +2769,25 @@
   }
   #rnFloatingExpandBtn {
     right: 10px !important;
-    top: 62px !important;
+    top: 112px !important;
     bottom: auto !important;
     width: 38px !important;
     height: 38px !important;
     font-size: 17px !important;
   }
+  #rnFloatingExpandBtn.is-active {
+    width: 42px !important;
+    height: 42px !important;
+    font-size: 19px !important;
+  }
   body.rn-map-fullscreen #rnFloatingExpandBtn {
     right: 10px !important;
-    top: 106px !important;
+    top: 114px !important;
     bottom: auto !important;
   }
   #rnFloatingOfflineBtn {
     right: 10px !important;
-    top: 108px !important;
+    top: 158px !important;
     bottom: auto !important;
     width: 38px !important;
     height: 38px !important;
@@ -2790,11 +2795,17 @@
   }
   body.rn-map-fullscreen #rnFloatingOfflineBtn {
     right: 10px !important;
-    top: 152px !important;
+    top: 164px !important;
+    bottom: auto !important;
+  }
+  body.rn-map-fullscreen #routeMap.is-nav-active ~ #rnFloatingOfflineBtn {
+    right: 10px !important;
+    top: 164px !important;
     bottom: auto !important;
   }
   #routeMap.is-nav-active ~ #rnFloatingOfflineBtn {
-    top: 108px !important;
+    right: 10px !important;
+    top: 158px !important;
     bottom: auto !important;
   }
   /* Old small top-left locate button replaced by big thumb-zone button */
@@ -3401,7 +3412,6 @@
    <button type="button" class="rn-fs-btn" id="rnFsLabelsBtn" onclick="RouteNav.toggleLotLabels()" title="Hiện / Ẩn nhãn lô trên bản đồ">🏷️ Nhãn</button>
    <button type="button" class="rn-fs-btn is-heading-on" id="rnFsHeadingBtn" onclick="RouteNav.toggleHeadingUp()" title="Bật / Tắt xoay bản đồ theo hướng di chuyển (Heading-Up)">🧭 Xoay</button>
    <button type="button" class="rn-fs-btn" id="rnFsModeBtn" onclick="RouteNav.setTravelMode(RouteNav.travelMode === 'car' ? 'bike' : 'car')" title="Chuyển nhanh chế độ Xe máy / Ô tô">🏍️ Xe máy</button>
-   <button type="button" class="rn-fs-btn is-active" id="rnFsStartNavBtn" onclick="RouteNav.isGmNavigating ? RouteNav.stopGmNavigation() : RouteNav.startGmNavigation()" title="Bắt đầu / Dừng dẫn đường trong ứng dụng">🧭 Bắt đầu</button>
  </div>
  <div id="rnGmSpeedBadge">
    <div id="rnGmSpeedVal">0</div>
@@ -8520,12 +8530,12 @@ function switchTab(tab) {
  // Nút 1: Tìm lô / Đổi lô
  findBtn.textContent = (hasTarget || isNav) ? '🔍 Đổi lô' : '🔍 Tìm lô';
 
- // Nút 2: Vị trí tôi / Đang bám / Về tôi
+ // Nút 2: Vị trí của tôi / Về tôi
  if (isNav) {
- locBtn.textContent = this.isFollowUser ? '🔒 Đang bám' : '🎯 Về tôi';
+ locBtn.textContent = this.isFollowUser ? '📍 Vị trí của tôi' : '🎯 Về tôi';
  locBtn.classList.toggle('is-locate-following', !!this.isFollowUser);
  } else {
- locBtn.textContent = this.isFollowUser && this.currentPos ? '🔒 Đang bám' : '🎯 Vị trí tôi';
+ locBtn.textContent = '📍 Vị trí của tôi';
  locBtn.classList.toggle('is-locate-following', !!(this.isFollowUser && this.currentPos));
  }
 
