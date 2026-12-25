@@ -2561,7 +2561,7 @@
   }
 
 
-  /* v2.74 (from v2.63): Bỏ nút Thu nhỏ trùng trên #rnFsToolbar, làm nổi bật #rnFloatingExpandBtn & fix khoảng đen đáy bản đồ toàn màn hình */
+  /* v2.75 (from v2.63): Bỏ nút Thu nhỏ trùng trên #rnFsToolbar, làm nổi bật #rnFloatingExpandBtn & fix khoảng đen đáy bản đồ toàn màn hình */
   #rnFsExitBtn {
     display: none !important;
   }
@@ -2656,7 +2656,7 @@
   }
 
 
-  /* v2.74: Khắc phục góc đen & hụt nền vệ tinh khi xoay toàn màn hình */
+  /* v2.75: Khắc phục góc đen & hụt nền vệ tinh khi xoay toàn màn hình */
   body.rn-map-fullscreen #routePanel #routeMap.is-heading-up-square,
   body.force-mobile-view.rn-map-fullscreen #routePanel #routeMap.is-heading-up-square,
   body.rn-map-fullscreen #routePanel .rn-map-wrap > #routeMap.is-heading-up-square,
@@ -2688,7 +2688,7 @@
       max-height: none !important;
     }
   }
-  /* v2.74: Mở rộng bản đồ Chỉ đường lấp đầy khoảng trắng bên dưới trên giao diện máy tính */
+  /* v2.75: Mở rộng bản đồ Chỉ đường lấp đầy khoảng trắng bên dưới trên giao diện máy tính */
   @media (min-width: 961px) {
     body:not(.rn-map-fullscreen) #routePanel .rn-controls-grid {
       align-items: stretch;
@@ -3860,9 +3860,20 @@ function readConfig_(ss) {
  </div>
  </div>
 
+ <div style="display:grid; grid-template-columns:1.35fr 1fr; gap:8px;">
  <div class="form-group">
  <label>Trạm giao nhận mủ / Tổ phụ trách</label>
  <input type="text" id="stationInput" placeholder="VD: Trạm 61, Trạm 87a, Tổ 2..." />
+ </div>
+ <div class="form-group">
+ <label for="labelPosInput">Hướng nhãn tên lô</label>
+ <select id="labelPosInput">
+ <option value="bottom">⬇️ Dưới chấm (mặc định)</option>
+ <option value="top">⬆️ Trên chấm</option>
+ <option value="left">⬅️ Bên trái</option>
+ <option value="right">➡️ Bên phải</option>
+ </select>
+ </div>
  </div>
 
  <div class="form-group">
@@ -7021,10 +7032,12 @@ function switchTab(tab) {
  const labelText = item.lotName || item.id;
  const mapsUrl = `https://www.google.com/maps/dir/?api=1&destination=${lat},${lng}&travelmode=driving`;
  const marker = L.marker([lat, lng]).addTo(markersLayer);
+ const lp = normalizeLotLabelPos(item.labelPos);
+ const lpOffset = lp === 'bottom' ? [0, 6] : (lp === 'top' ? [0, -24] : (lp === 'left' ? [-14, -12] : [14, -12]));
  marker.bindTooltip(escapeHtml(labelText), {
  permanent: true,
- direction: 'top',
- offset: [0, -24],
+ direction: lp,
+ offset: lpOffset,
  className: 'lot-map-label'
  });
  marker.bindPopup(
@@ -7225,6 +7238,11 @@ function switchTab(tab) {
  }, { enableHighAccuracy: true, timeout: 10000 });
  }
 
+ function normalizeLotLabelPos(pos) {
+ const v = String(pos || '').trim().toLowerCase();
+ return (v === 'top' || v === 'left' || v === 'right' || v === 'bottom') ? v : 'bottom';
+ }
+
  function openEditModal(id) {
  if (!isAdmin()) { showAppMessage('Chỉ tài khoản Admin mới có quyền chỉnh sửa thông tin lô.', 'err'); return; }
  const item = lots.find(x => x.id === id);
@@ -7244,6 +7262,8 @@ function switchTab(tab) {
  document.getElementById('shInput').value = item.SH || '';
  document.getElementById('pcInput').value = item.PC || '';
  document.getElementById('stationInput').value = item.station || '';
+ const _lpEl = document.getElementById('labelPosInput');
+ if (_lpEl) _lpEl.value = normalizeLotLabelPos(item.labelPos);
  document.getElementById('noteInput').value = item.note || '';
  document.getElementById('gpsStatus').textContent = item.updatedAt ? `Cập nhật lần cuối: ${item.updatedAt}` : 'Sẵn sàng bắt tín hiệu vệ tinh GPS từ thiết bị';
  updateModalPreview();
@@ -7320,6 +7340,8 @@ function switchTab(tab) {
  const newSH = document.getElementById('shInput').value.trim();
  const newPC = document.getElementById('pcInput').value.trim();
  const newStation = document.getElementById('stationInput').value.trim();
+ const _lpSaveEl = document.getElementById('labelPosInput');
+ const newLabelPos = normalizeLotLabelPos(_lpSaveEl ? _lpSaveEl.value : lots[idx].labelPos);
  const newNote = document.getElementById('noteInput').value.trim();
 
  let nextId = lots[idx].id;
@@ -7328,7 +7350,7 @@ function switchTab(tab) {
  if (!lots.some((other, i) => i !== idx && other.id === candidateId)) nextId = candidateId;
  }
 
- lots[idx] = { ...lots[idx], id: nextId, lotName: newLotName, lotCode: newLotCode, group: newGroup, lat: finalLat, lng: finalLng, plantYear: newPlantYear, area: newArea, clone: newClone, SC: newSC, SH: newSH, PC: newPC, station: newStation, note: newNote, updatedAt: new Date().toLocaleString('vi-VN') };
+ lots[idx] = { ...lots[idx], id: nextId, lotName: newLotName, lotCode: newLotCode, group: newGroup, lat: finalLat, lng: finalLng, plantYear: newPlantYear, area: newArea, clone: newClone, SC: newSC, SH: newSH, PC: newPC, station: newStation, labelPos: newLabelPos, note: newNote, updatedAt: new Date().toLocaleString('vi-VN') };
  saveLots(true);
  renderLots();
  if (document.getElementById('mapPanel').style.display === 'block') renderMapMarkers();
@@ -7956,6 +7978,7 @@ function switchTab(tab) {
  lotCode: String(item.lotCode || ''),
  group: String(item.group || ''),
  note: String(item.note || ''),
+ labelPos: normalizeLotLabelPos(item.labelPos),
  lat: gps.lat,
  lng: gps.lng
  });
@@ -9335,6 +9358,20 @@ function switchTab(tab) {
  ? '🎯 ' + escapeHtml(rawName)
  : (isOrigin ? '🚀 ' + escapeHtml(rawName) : (isNearest ? '📍 ' + escapeHtml(rawName) : (isApproach ? '➡️ ' + escapeHtml(rawName) : escapeHtml(rawName))));
 
+ const lp = normalizeLotLabelPos(l.labelPos);
+ const lpDist = Math.abs(baseOffsetY);
+ const lpOffset = lp === 'bottom' ? [0, lpDist] : (lp === 'top' ? [0, -lpDist] : (lp === 'left' ? [-lpDist, 0] : [lpDist, 0]));
+ const makeLabelBox = (pt, estW, estH, pad) => {
+ if (lp === 'bottom') {
+ return { left: pt.x - estW / 2 - pad, right: pt.x + estW / 2 + pad, top: pt.y + lpDist - pad, bottom: pt.y + lpDist + estH + pad };
+ } else if (lp === 'left') {
+ return { left: pt.x - lpDist - estW - pad, right: pt.x - lpDist + pad, top: pt.y - estH / 2 - pad, bottom: pt.y + estH / 2 + pad };
+ } else if (lp === 'right') {
+ return { left: pt.x + lpDist - pad, right: pt.x + lpDist + estW + pad, top: pt.y - estH / 2 - pad, bottom: pt.y + estH / 2 + pad };
+ }
+ return { left: pt.x - estW / 2 - pad, right: pt.x + estW / 2 + pad, top: pt.y - lpDist - estH - pad, bottom: pt.y - lpDist + pad };
+ };
+
  let showPermanent = isSpecial;
  if (!showPermanent && allowNormalPermanent) {
  if (!canProject) {
@@ -9344,12 +9381,7 @@ function switchTab(tab) {
  const charW = (lblFontPx * 0.68);
  const estW = Math.max(24, rawName.length * charW + 10);
  const estH = lblFontPx + 8;
- const box = {
- left: pt.x - estW / 2 - 2,
- right: pt.x + estW / 2 + 2,
- top: pt.y + baseOffsetY - estH - 2,
- bottom: pt.y + baseOffsetY + 2
- };
+ const box = makeLabelBox(pt, estW, estH, 2);
  if (!overlapsPlaced(box)) {
  placedBoxes.push(box);
  showPermanent = true;
@@ -9360,23 +9392,18 @@ function switchTab(tab) {
  const charW = (specialFontPx * 0.7);
  const estW = Math.max(40, (rawName.length + 2) * charW + 14);
  const estH = specialFontPx + 10;
- placedBoxes.push({
- left: pt.x - estW / 2 - 3,
- right: pt.x + estW / 2 + 3,
- top: pt.y + baseOffsetY - estH - 3,
- bottom: pt.y + baseOffsetY + 3
- });
+ placedBoxes.push(makeLabelBox(pt, estW, estH, 3));
  }
 
  if (showPermanent) {
  marker.bindTooltip(labelText, {
  permanent: true,
- direction: 'top',
- offset: [0, baseOffsetY],
+ direction: lp,
+ offset: lpOffset,
  className: 'rn-lot-label' + (isTarget ? ' is-target' : (isOrigin ? ' is-origin' : (isNearest ? ' is-nearest' : (isApproach ? ' is-approach' : ''))))
  });
  } else {
- marker.bindTooltip(escapeHtml(rawName), { direction: 'top', offset: [0, baseOffsetY] });
+ marker.bindTooltip(escapeHtml(rawName), { direction: lp, offset: lpOffset });
  }
  marker.on('click', () => {
  if (this.isSimMode) return;
