@@ -2245,6 +2245,92 @@
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.22);
     cursor: pointer;
   }
+  #rnFloatingShareBtn {
+    position: absolute;
+    right: 10px;
+    top: 204px;
+    bottom: auto;
+    z-index: 1350;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    border: 1.5px solid #93c5fd;
+    background: rgba(255, 255, 255, 0.96);
+    color: #1d4ed8;
+    font-size: 16px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.22);
+    cursor: pointer;
+    padding: 0;
+  }
+  #rnFloatingShareBtn:active { transform: scale(0.94); background: #eff6ff; }
+  body.rn-map-fullscreen #rnFloatingShareBtn,
+  body.rn-map-fullscreen #routeMap.is-nav-active ~ #rnFloatingShareBtn {
+    right: 10px !important;
+    top: 210px !important;
+    bottom: auto !important;
+  }
+  #routeMap.is-nav-active ~ #rnFloatingShareBtn {
+    right: 10px !important;
+    top: 204px !important;
+    bottom: auto !important;
+  }
+  .rn-share-card {
+    border: 1px solid #cbd5e1;
+    border-radius: 10px;
+    padding: 10px 12px;
+    margin-bottom: 10px;
+    background: #f8fafc;
+  }
+  .rn-share-card.is-internal {
+    border-color: #86efac;
+    background: #f0fdf4;
+  }
+  .rn-share-card.is-gmaps {
+    border-color: #93c5fd;
+    background: #eff6ff;
+  }
+  .rn-share-card-title {
+    font-weight: 700;
+    font-size: 13.5px;
+    color: #0f172a;
+    margin-bottom: 3px;
+  }
+  .rn-share-card-desc {
+    font-size: 12px;
+    color: #475569;
+    margin-bottom: 8px;
+    line-height: 1.4;
+  }
+  .rn-share-link-box {
+    font-size: 11px;
+    color: #334155;
+    background: #ffffff;
+    border: 1px dashed #cbd5e1;
+    border-radius: 6px;
+    padding: 5px 8px;
+    word-break: break-all;
+    margin-bottom: 8px;
+  }
+  .rn-share-actions {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .rn-share-actions .btn {
+    flex: 1 1 110px;
+    justify-content: center;
+  }
+  .rn-shared-pos-pin {
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: #7c3aed;
+    border: 3px solid #ffffff;
+    box-shadow: 0 2px 10px rgba(124, 58, 237, 0.6);
+  }
   #rnFloatingOfflineBtn.is-active {
     background: #0f172a;
     color: #ffffff;
@@ -2561,7 +2647,7 @@
   }
 
 
-  /* v2.78 (from v2.63): Bỏ nút Thu nhỏ trùng trên #rnFsToolbar, làm nổi bật #rnFloatingExpandBtn & fix khoảng đen đáy bản đồ toàn màn hình */
+  /* v2.79 (from v2.63): Bỏ nút Thu nhỏ trùng trên #rnFsToolbar, làm nổi bật #rnFloatingExpandBtn & fix khoảng đen đáy bản đồ toàn màn hình */
   #rnFsExitBtn {
     display: none !important;
   }
@@ -2656,7 +2742,7 @@
   }
 
 
-  /* v2.78: Khắc phục góc đen & hụt nền vệ tinh khi xoay toàn màn hình */
+  /* v2.79: Khắc phục góc đen & hụt nền vệ tinh khi xoay toàn màn hình */
   body.rn-map-fullscreen #routePanel #routeMap.is-heading-up-square,
   body.force-mobile-view.rn-map-fullscreen #routePanel #routeMap.is-heading-up-square,
   body.rn-map-fullscreen #routePanel .rn-map-wrap > #routeMap.is-heading-up-square,
@@ -2688,7 +2774,7 @@
       max-height: none !important;
     }
   }
-  /* v2.78: Mở rộng bản đồ Chỉ đường lấp đầy khoảng trắng bên dưới trên giao diện máy tính */
+  /* v2.79: Mở rộng bản đồ Chỉ đường lấp đầy khoảng trắng bên dưới trên giao diện máy tính */
   @media (min-width: 961px) {
     body:not(.rn-map-fullscreen) #routePanel .rn-controls-grid {
       align-items: stretch;
@@ -2718,7 +2804,7 @@
     -webkit-backface-visibility: hidden;
   }
 
-  /* === v2.78: Outdoor High-Contrast 1-line HUD & Thumb-Zone Bottom Bar === */
+  /* === v2.79: Outdoor High-Contrast 1-line HUD & Thumb-Zone Bottom Bar === */
   #rnLiveHudBar {
     top: 8px !important;
     left: 8px !important;
@@ -3442,6 +3528,7 @@
  </div>
  <button type="button" id="rnFloatingExpandBtn" onclick="RouteNav.toggleFullscreenMap()" title="Mở rộng / Thu nhỏ bản đồ toàn màn hình">⤢</button>
  <button type="button" id="rnFloatingOfflineBtn" onclick="RouteNav.toggleOfflineBasemap()" title="Bật/tắt nền tối giản không cần mạng (offline)">🛰️</button>
+ <button type="button" id="rnFloatingShareBtn" onclick="openShareMyLocationModal()" title="Chia sẻ vị trí của tôi (Sơ đồ nội bộ hoặc Google Maps)">📤</button>
  <button type="button" id="rnFloatingLocateBtn" onclick="RouteNav.locateMeAndFocus()" title="Đưa bản đồ về chấm xanh vị trí của tôi">🎯</button>
  <div id="rnQuickFindSheet" role="dialog" aria-label="Tìm nhanh lô trên bản đồ">
    <div class="rn-qf-head">
@@ -3492,6 +3579,7 @@
  <button type="button" class="btn btn-outline btn-sm" id="rnGoogleMapsBtn" onclick="RouteNav.openGoogleMaps()" disabled>🗺️ App GG Maps</button>
  <button type="button" class="btn btn-accent btn-sm" id="rnJumpExcelBtn" onclick="RouteNav.jumpToExcelLot()" disabled>📊 Xem trên Sơ đồ Excel</button>
  <button type="button" class="btn btn-outline btn-sm" id="rnShareLotBtn" onclick="copyLotShareLink(RouteNav.targetLotId)" disabled title="Copy link mở thẳng tới lô đích gửi qua Zalo">📤 Link lô</button>
+ <button type="button" class="btn btn-outline btn-sm" id="rnShareMyPosBtn" onclick="openShareMyLocationModal()" title="Chia sẻ vị trí GPS hiện tại của tôi (Sơ đồ nội bộ hoặc Google Maps)">📍 Chia sẻ vị trí tôi</button>
  <button type="button" class="btn btn-outline btn-sm" onclick="RouteNav.clearDestination()">✕ Bỏ chọn</button>
  </div>
  </div>
@@ -4245,6 +4333,40 @@ function readConfig_(ss) {
  <div class="modal-footer">
  <button type="button" class="btn btn-outline" onclick="closeAddModal()">Hủy</button>
  <button type="button" class="btn btn-primary" onclick="confirmAddLot()">Thêm vào sơ đồ</button>
+ </div>
+ </div>
+</div>
+
+<div class="modal-backdrop" id="shareLocationModal" role="dialog" aria-modal="true" aria-label="Chia sẻ vị trí của tôi">
+ <div class="modal">
+ <h2>
+ <span>📤 Chia sẻ vị trí của tôi</span>
+ <button type="button" class="btn btn-sm btn-outline" onclick="closeShareMyLocationModal()">✕</button>
+ </h2>
+ <p class="sub" id="shareLocCoordsText">Đang lấy tọa độ GPS hiện tại...</p>
+ <div id="shareLocErrorBox" style="display:none;color:#b91c1c;background:#fef2f2;border:1px solid #fecaca;border-radius:8px;padding:8px 10px;font-size:12.5px;margin-bottom:10px;"></div>
+ <div id="shareLocOptionsBox" style="display:none;">
+ <div class="rn-share-card is-internal">
+ <div class="rn-share-card-title">🗺️ Chia sẻ trên Sơ đồ nội bộ</div>
+ <div class="rn-share-card-desc">Người nhận bấm vào sẽ mở thẳng ứng dụng Sơ đồ lô, thấy ghim tím vị trí của bạn và lô gần nhất.</div>
+ <div class="rn-share-link-box" id="shareLocInternalUrl"></div>
+ <div class="rn-share-actions">
+ <button type="button" class="btn btn-accent btn-sm" onclick="copySharedMyLocation('internal')">📋 Copy link</button>
+ <button type="button" class="btn btn-primary btn-sm" onclick="nativeShareMyLocation('internal')">📤 Gửi ngay</button>
+ </div>
+ </div>
+ <div class="rn-share-card is-gmaps">
+ <div class="rn-share-card-title">🌍 Chia sẻ bằng Google Maps</div>
+ <div class="rn-share-card-desc">Người nhận mở trực tiếp trên Google Maps để xem ghim và dẫn đường từ xa tới chỗ bạn.</div>
+ <div class="rn-share-link-box" id="shareLocGmapsUrl"></div>
+ <div class="rn-share-actions">
+ <button type="button" class="btn btn-outline btn-sm" onclick="copySharedMyLocation('gmaps')">📋 Copy link</button>
+ <button type="button" class="btn btn-primary btn-sm" onclick="nativeShareMyLocation('gmaps')">📤 Gửi ngay</button>
+ </div>
+ </div>
+ </div>
+ <div class="modal-footer">
+ <button type="button" class="btn btn-outline" onclick="closeShareMyLocationModal()">Đóng</button>
  </div>
  </div>
 </div>
@@ -8312,6 +8434,7 @@ function switchTab(tab) {
  this.lotsLayer = L.layerGroup().addTo(this.map);
  this.simLayer = L.layerGroup().addTo(this.map);
  this.userLayer = L.layerGroup().addTo(this.map);
+ this.sharedPosLayer = L.layerGroup().addTo(this.map);
  this.roadDrawLayer = L.layerGroup().addTo(this.map);
 
  this.map.on('click', (ev) => {
@@ -8384,6 +8507,7 @@ function switchTab(tab) {
  this._loadDisplayPrefs();
  this._applyDisplayPrefsUI();
  this._updateToggleButtons();
+ if (typeof renderSharedPosPinOnMap === 'function') renderSharedPosPinOnMap();
  this.recomputeAndRender();
  if (!this.isTracking && !this.isSimMode && !this._autoGpsFailedOnce && navigator.geolocation) {
  this.startTracking(true);
@@ -12038,6 +12162,234 @@ function switchTab(tab) {
     bindRouteMapResizeObserver();
   }
 })();
+</script>
+
+<script>
+// ===== v2.79: CHIA SẺ VỊ TRÍ CỦA TÔI (SƠ ĐỒ NỘI BỘ & GOOGLE MAPS) + MỞ LINK ?pos= =====
+var _shareLocCurrent = null; // { lat, lng, acc, nearLabel }
+var _incomingSharedPos = null; // { lat, lng, label }
+var _sharedPosDeepLinkHandled = false;
+
+function getPublicAppBaseUrl() {
+  let base = (typeof DEFAULT_PUBLIC_WEB_URL !== 'undefined' && DEFAULT_PUBLIC_WEB_URL)
+    ? String(DEFAULT_PUBLIC_WEB_URL).trim()
+    : 'https://tranvanluu799.github.io/sodolo/';
+  try {
+    const cfgUrl = (window.APP_CONFIG && window.APP_CONFIG.PUBLIC_WEB_URL)
+      ? String(window.APP_CONFIG.PUBLIC_WEB_URL).trim()
+      : '';
+    if (cfgUrl && /^https?:\/\//i.test(cfgUrl) && !cfgUrl.includes('DIEN_TEN_TAI_KHOAN')) {
+      base = cfgUrl.split('?')[0].split('#')[0];
+    }
+  } catch (_) {}
+  if (base && !base.endsWith('/') && !/\.[a-z0-9]+$/i.test(base)) {
+    base += '/';
+  }
+  return base;
+}
+
+function findNearestLotForCoords(lat, lng) {
+  if (typeof RouteNav === 'undefined' || typeof RouteNav.getGpsLotsReadOnly !== 'function') return null;
+  const gpsLots = RouteNav.getGpsLotsReadOnly();
+  if (!Array.isArray(gpsLots) || gpsLots.length === 0) return null;
+  let best = null;
+  gpsLots.forEach((l) => {
+    const d = RouteNav.haversine(lat, lng, l.lat, l.lng);
+    if (!best || d < best.dist) best = { lot: l, dist: d };
+  });
+  return best;
+}
+
+function buildMyLocationShareUrls(lat, lng, label) {
+  const latStr = Number(lat).toFixed(6);
+  const lngStr = Number(lng).toFixed(6);
+  const base = getPublicAppBaseUrl();
+  const labelPart = label ? `&label=${encodeURIComponent(label)}` : '';
+  const internalUrl = `${base}?pos=${encodeURIComponent(latStr + ',' + lngStr)}${labelPart}`;
+  const gmapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(latStr + ',' + lngStr)}`;
+  return { internalUrl, gmapsUrl, latStr, lngStr };
+}
+
+function populateShareLocationModal(lat, lng, acc) {
+  const coordsEl = document.getElementById('shareLocCoordsText');
+  const errBox = document.getElementById('shareLocErrorBox');
+  const optBox = document.getElementById('shareLocOptionsBox');
+  const intEl = document.getElementById('shareLocInternalUrl');
+  const gmEl = document.getElementById('shareLocGmapsUrl');
+
+  const nearest = findNearestLotForCoords(lat, lng);
+  const nearLabel = nearest
+    ? `Gần Lô ${nearest.lot.lotName} (~${RouteNav.formatDist(nearest.dist)})`
+    : '';
+  const urls = buildMyLocationShareUrls(lat, lng, nearLabel);
+  _shareLocCurrent = { lat: Number(lat), lng: Number(lng), acc: acc || null, nearLabel, ...urls };
+
+  const accTxt = Number.isFinite(acc) && acc > 0 ? ` • sai số ±${Math.round(acc)}m` : '';
+  if (coordsEl) {
+    coordsEl.innerHTML =
+      `Tọa độ: <strong>${urls.latStr}, ${urls.lngStr}</strong>${accTxt}` +
+      (nearLabel ? `<br>${escapeHtml(nearLabel)}` : '');
+  }
+  if (intEl) intEl.textContent = urls.internalUrl;
+  if (gmEl) gmEl.textContent = urls.gmapsUrl;
+  if (errBox) { errBox.style.display = 'none'; errBox.textContent = ''; }
+  if (optBox) optBox.style.display = 'block';
+}
+
+function showShareLocationError(msg) {
+  const coordsEl = document.getElementById('shareLocCoordsText');
+  const errBox = document.getElementById('shareLocErrorBox');
+  const optBox = document.getElementById('shareLocOptionsBox');
+  if (coordsEl) coordsEl.textContent = 'Chưa lấy được tọa độ GPS hiện tại.';
+  if (errBox) { errBox.textContent = msg; errBox.style.display = 'block'; }
+  if (optBox) optBox.style.display = 'none';
+}
+
+function openShareMyLocationModal() {
+  const modal = document.getElementById('shareLocationModal');
+  const errBox = document.getElementById('shareLocErrorBox');
+  const optBox = document.getElementById('shareLocOptionsBox');
+  const coordsEl = document.getElementById('shareLocCoordsText');
+  if (modal) {
+    modal.style.display = '';
+    modal.classList.add('open');
+  }
+  if (typeof RouteNav !== 'undefined' && RouteNav.currentPos && Number.isFinite(RouteNav.currentPos.lat) && Number.isFinite(RouteNav.currentPos.lng)) {
+    populateShareLocationModal(RouteNav.currentPos.lat, RouteNav.currentPos.lng, RouteNav.currentAcc);
+    return;
+  }
+  if (errBox) { errBox.style.display = 'none'; }
+  if (optBox) { optBox.style.display = 'none'; }
+  if (coordsEl) coordsEl.textContent = 'Đang lấy vị trí GPS hiện tại...';
+
+  if (!navigator.geolocation || typeof navigator.geolocation.getCurrentPosition !== 'function') {
+    showShareLocationError('Trình duyệt này chưa hỗ trợ định vị GPS. Hãy mở ứng dụng trên Safari/Chrome điện thoại (HTTPS).');
+    return;
+  }
+  navigator.geolocation.getCurrentPosition(
+    (pos) => {
+      if (pos && pos.coords) {
+        populateShareLocationModal(pos.coords.latitude, pos.coords.longitude, pos.coords.accuracy);
+      } else {
+        showShareLocationError('Chưa nhận được tọa độ GPS. Hãy thử lại sau vài giây.');
+      }
+    },
+    (err) => {
+      const hint = (typeof RouteNav !== 'undefined' && typeof RouteNav.formatGeoErrorVN === 'function')
+        ? RouteNav.formatGeoErrorVN(err)
+        : 'Không thể lấy vị trí GPS — hãy kiểm tra quyền Vị trí của trình duyệt.';
+      showShareLocationError(hint);
+    },
+    { enableHighAccuracy: true, timeout: 10000, maximumAge: 15000 }
+  );
+}
+
+function closeShareMyLocationModal() {
+  const modal = document.getElementById('shareLocationModal');
+  if (modal) modal.classList.remove('open');
+}
+
+function copySharedMyLocation(kind) {
+  if (!_shareLocCurrent) {
+    showAppMessage('Chưa có tọa độ vị trí để chia sẻ.', 'err');
+    return;
+  }
+  const url = kind === 'gmaps' ? _shareLocCurrent.gmapsUrl : _shareLocCurrent.internalUrl;
+  const label = kind === 'gmaps' ? 'Google Maps' : 'Sơ đồ nội bộ';
+  if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+    navigator.clipboard.writeText(url).then(() => {
+      showAppMessage(`📋 Đã copy link ${label} — dán gửi qua Zalo được ngay!`, 'ok');
+    }).catch(() => {
+      try { prompt(`Copy link ${label}:`, url); } catch (_) {}
+    });
+  } else {
+    try { prompt(`Copy link ${label}:`, url); } catch (_) {}
+  }
+}
+
+function nativeShareMyLocation(kind) {
+  if (!_shareLocCurrent) {
+    showAppMessage('Chưa có tọa độ vị trí để chia sẻ.', 'err');
+    return;
+  }
+  const url = kind === 'gmaps' ? _shareLocCurrent.gmapsUrl : _shareLocCurrent.internalUrl;
+  const label = kind === 'gmaps' ? 'Google Maps' : 'Sơ đồ nội bộ';
+  const title = 'Vị trí hiện tại của tôi';
+  const text = _shareLocCurrent.nearLabel
+    ? `Vị trí của tôi (${_shareLocCurrent.nearLabel}) — mở bằng ${label}:`
+    : `Vị trí của tôi (${_shareLocCurrent.latStr}, ${_shareLocCurrent.lngStr}) — mở bằng ${label}:`;
+  if (navigator.share && typeof navigator.share === 'function') {
+    navigator.share({ title, text, url }).catch(() => {});
+  } else {
+    copySharedMyLocation(kind);
+  }
+}
+
+function renderSharedPosPinOnMap() {
+  if (!_incomingSharedPos || typeof RouteNav === 'undefined' || !RouteNav.map || typeof L === 'undefined') return;
+  if (!RouteNav.sharedPosLayer) RouteNav.sharedPosLayer = L.layerGroup().addTo(RouteNav.map);
+  RouteNav.sharedPosLayer.clearLayers();
+  const { lat, lng, label } = _incomingSharedPos;
+  L.circle([lat, lng], {
+    radius: 22,
+    color: '#7c3aed',
+    fillColor: '#a78bfa',
+    fillOpacity: 0.22,
+    weight: 2
+  }).addTo(RouteNav.sharedPosLayer);
+  const icon = L.divIcon({
+    className: '',
+    html: '<div class="rn-shared-pos-pin"></div>',
+    iconSize: [18, 18],
+    iconAnchor: [9, 9]
+  });
+  const gmUrl = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(lat + ',' + lng)}&travelmode=driving`;
+  const popupHtml =
+    `<div style="font-size:12.5px;line-height:1.4;">` +
+    `<strong>📍 Vị trí được chia sẻ</strong><br>` +
+    `${label ? escapeHtml(label) + '<br>' : ''}` +
+    `<span style="color:#475569;">${lat.toFixed(6)}, ${lng.toFixed(6)}</span><br>` +
+    `<a href="${gmUrl}" target="_blank" rel="noopener" style="display:inline-block;margin-top:6px;color:#1d4ed8;font-weight:700;">🌍 Mở dẫn đường Google Maps</a>` +
+    `</div>`;
+  const m = L.marker([lat, lng], { icon }).addTo(RouteNav.sharedPosLayer);
+  if (m && typeof m.bindPopup === 'function') m.bindPopup(popupHtml);
+}
+
+function handleSharedPosDeepLinkIfNeeded() {
+  if (_sharedPosDeepLinkHandled) return false;
+  let posRaw = '';
+  let label = '';
+  try {
+    const params = new URLSearchParams(location.search || '');
+    posRaw = String(params.get('pos') || '').trim();
+    label = String(params.get('label') || '').trim();
+  } catch (_) {}
+  if (!posRaw) { _sharedPosDeepLinkHandled = true; return false; }
+  const parts = posRaw.split(',').map((s) => parseFloat(s.trim()));
+  if (parts.length !== 2 || !Number.isFinite(parts[0]) || !Number.isFinite(parts[1])) {
+    _sharedPosDeepLinkHandled = true;
+    return false;
+  }
+  _sharedPosDeepLinkHandled = true;
+  _incomingSharedPos = { lat: parts[0], lng: parts[1], label };
+  if (typeof switchTab === 'function') switchTab('route');
+  setTimeout(() => {
+    renderSharedPosPinOnMap();
+    if (typeof RouteNav !== 'undefined' && RouteNav.map && typeof RouteNav.map.setView === 'function') {
+      RouteNav.map.setView([parts[0], parts[1]], 17);
+    }
+    if (typeof showAppMessage === 'function') {
+      showAppMessage(`📍 Đã mở vị trí được chia sẻ${label ? ': ' + label : ''}`, 'ok');
+    }
+  }, 240);
+  return true;
+}
+
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', handleSharedPosDeepLinkIfNeeded);
+} else {
+  setTimeout(handleSharedPosDeepLinkIfNeeded, 120);
+}
 </script>
 </body>
 </html>
