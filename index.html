@@ -2561,7 +2561,7 @@
   }
 
 
-  /* v2.75 (from v2.63): Bỏ nút Thu nhỏ trùng trên #rnFsToolbar, làm nổi bật #rnFloatingExpandBtn & fix khoảng đen đáy bản đồ toàn màn hình */
+  /* v2.77 (from v2.63): Bỏ nút Thu nhỏ trùng trên #rnFsToolbar, làm nổi bật #rnFloatingExpandBtn & fix khoảng đen đáy bản đồ toàn màn hình */
   #rnFsExitBtn {
     display: none !important;
   }
@@ -2656,7 +2656,7 @@
   }
 
 
-  /* v2.75: Khắc phục góc đen & hụt nền vệ tinh khi xoay toàn màn hình */
+  /* v2.77: Khắc phục góc đen & hụt nền vệ tinh khi xoay toàn màn hình */
   body.rn-map-fullscreen #routePanel #routeMap.is-heading-up-square,
   body.force-mobile-view.rn-map-fullscreen #routePanel #routeMap.is-heading-up-square,
   body.rn-map-fullscreen #routePanel .rn-map-wrap > #routeMap.is-heading-up-square,
@@ -2688,7 +2688,7 @@
       max-height: none !important;
     }
   }
-  /* v2.75: Mở rộng bản đồ Chỉ đường lấp đầy khoảng trắng bên dưới trên giao diện máy tính */
+  /* v2.77: Mở rộng bản đồ Chỉ đường lấp đầy khoảng trắng bên dưới trên giao diện máy tính */
   @media (min-width: 961px) {
     body:not(.rn-map-fullscreen) #routePanel .rn-controls-grid {
       align-items: stretch;
@@ -2717,6 +2717,282 @@
     backface-visibility: hidden;
     -webkit-backface-visibility: hidden;
   }
+
+  /* === v2.77: Outdoor High-Contrast 1-line HUD & Thumb-Zone Bottom Bar === */
+  #rnLiveHudBar {
+    top: 8px !important;
+    left: 8px !important;
+    right: 8px !important;
+    transform: none !important;
+    max-width: none !important;
+    width: auto !important;
+    padding: 8px 12px !important;
+    border-radius: 12px !important;
+    background: #020617 !important;
+    color: #ffffff !important;
+    border: 2px solid #facc15 !important;
+    font-size: 16px !important;
+    font-weight: 900 !important;
+    line-height: 1.2 !important;
+    letter-spacing: -0.01em !important;
+    text-align: center !important;
+    white-space: nowrap !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.42) !important;
+    z-index: 1200 !important;
+  }
+  #rnLiveHudBar .hud-near {
+    color: #fde047 !important;
+    font-weight: 900 !important;
+  }
+  #rnLiveHudBar .hud-next {
+    color: #4ade80 !important;
+    font-weight: 900 !important;
+  }
+  #rnLiveHudBar .hud-sep {
+    color: #cbd5e1 !important;
+    margin: 0 5px !important;
+    font-weight: 800 !important;
+  }
+  body.rn-map-fullscreen #rnLiveHudBar {
+    top: 50px !important;
+  }
+
+  /* Move less-used buttons cleanly to top corners below HUD bar */
+  #rnFixedZoomCtrl {
+    left: 10px !important;
+    top: 62px !important;
+  }
+  body.rn-map-fullscreen #rnFixedZoomCtrl {
+    top: 106px !important;
+  }
+  #rnFloatingExpandBtn {
+    right: 10px !important;
+    top: 62px !important;
+    bottom: auto !important;
+    width: 38px !important;
+    height: 38px !important;
+    font-size: 17px !important;
+  }
+  body.rn-map-fullscreen #rnFloatingExpandBtn {
+    right: 10px !important;
+    top: 106px !important;
+    bottom: auto !important;
+  }
+  #rnFloatingOfflineBtn {
+    right: 10px !important;
+    top: 108px !important;
+    bottom: auto !important;
+    width: 38px !important;
+    height: 38px !important;
+    font-size: 16px !important;
+  }
+  body.rn-map-fullscreen #rnFloatingOfflineBtn {
+    right: 10px !important;
+    top: 152px !important;
+    bottom: auto !important;
+  }
+  #routeMap.is-nav-active ~ #rnFloatingOfflineBtn {
+    top: 108px !important;
+    bottom: auto !important;
+  }
+  /* Old small top-left locate button replaced by big thumb-zone button */
+  #rnFloatingLocateBtn {
+    display: none !important;
+  }
+
+  /* Thumb-zone bottom action bar (bottom half, easy 1-hand reach) */
+  #rnThumbBar {
+    position: absolute;
+    left: 10px;
+    right: 10px;
+    bottom: max(12px, calc(env(safe-area-inset-bottom, 0px) + 10px));
+    z-index: 1400;
+    display: grid;
+    grid-template-columns: 1fr 1fr 1.2fr;
+    gap: 8px;
+    padding: 6px;
+    background: rgba(15, 23, 42, 0.92);
+    border: 1.5px solid rgba(255, 255, 255, 0.22);
+    border-radius: 16px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.36);
+    backdrop-filter: blur(6px);
+  }
+  #rnThumbBar button {
+    min-height: 52px;
+    border: none;
+    border-radius: 13px;
+    padding: 8px 6px;
+    font-size: 14px;
+    font-weight: 800;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    cursor: pointer;
+    white-space: nowrap;
+    line-height: 1.1;
+    transition: transform 0.08s ease;
+  }
+  #rnThumbBar button:active {
+    transform: scale(0.96);
+  }
+  #rnThumbFindBtn {
+    background: #f8fafc;
+    color: #0f172a;
+  }
+  #rnThumbLocateBtn {
+    background: #dbeafe;
+    color: #1e3a8a;
+  }
+  #rnThumbNavBtn {
+    background: #16a34a;
+    color: #ffffff;
+  }
+  #rnThumbNavBtn.is-nav-stop {
+    background: #dc2626;
+    color: #ffffff;
+  }
+  #rnRoadDrawBar.show ~ #rnThumbBar {
+    display: none !important;
+  }
+  #rnThumbBar button {
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  #rnThumbBar button.is-locate-following {
+    background: #1d4ed8;
+    color: #ffffff;
+  }
+  #rnThumbBar button.is-nav-ready {
+    background: #16a34a;
+    color: #ffffff;
+  }
+  #rnThumbBar button.is-nav-idle {
+    background: #0284c7;
+    color: #ffffff;
+  }
+  #rnThumbBar button.is-nav-stop {
+    background: #dc2626;
+    color: #ffffff;
+  }
+  /* Cách 1: Khi đang dẫn đường, thanh ETA nằm gọn phía trên 3 nút to */
+  #routeMap.is-nav-active ~ #rnGmBottomBar {
+    left: 10px !important;
+    right: 10px !important;
+    bottom: max(84px, calc(env(safe-area-inset-bottom, 0px) + 82px)) !important;
+    width: auto !important;
+    max-width: none !important;
+    justify-content: space-between !important;
+    border-radius: 14px !important;
+    padding: 8px 14px !important;
+    background: rgba(15, 23, 42, 0.94) !important;
+    border: 1.5px solid rgba(250, 204, 21, 0.55) !important;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35) !important;
+  }
+  #routeMap.is-nav-active ~ #rnGmBottomBar #rnGmEtaMin {
+    font-size: 16px !important;
+    font-weight: 900 !important;
+    color: #fde047 !important;
+  }
+  #routeMap.is-nav-active ~ #rnGmBottomBar #rnGmEtaSub {
+    font-size: 12.5px !important;
+    color: #f1f5f9 !important;
+  }
+  #routeMap.is-nav-active ~ #rnGmBottomBar #rnGmExitBtn {
+    display: none !important;
+  }
+  #routeMap.is-nav-active ~ #rnGmSpeedBadge {
+    bottom: max(142px, calc(env(safe-area-inset-bottom, 0px) + 140px)) !important;
+  }
+
+  /* Quick-find floating sheet right above thumb bar */
+  #rnQuickFindSheet {
+    display: none;
+    position: absolute;
+    left: 10px;
+    right: 10px;
+    bottom: max(84px, calc(env(safe-area-inset-bottom, 0px) + 82px));
+    z-index: 1450;
+    background: #ffffff;
+    border: 2px solid #0f172a;
+    border-radius: 14px;
+    padding: 10px;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.34);
+    max-height: 48%;
+    overflow-y: auto;
+  }
+  #rnQuickFindSheet.show {
+    display: block;
+  }
+  #rnQuickFindSheet .rn-qf-head {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+  }
+  #rnQuickFindInput {
+    flex: 1 1 auto;
+    min-height: 42px;
+    padding: 8px 10px;
+    border: 1.5px solid #94a3b8;
+    border-radius: 10px;
+    font-size: 15px;
+    font-weight: 700;
+    color: #0f172a;
+  }
+  #rnQuickFindInput:focus {
+    outline: none;
+    border-color: #16a34a;
+  }
+  #rnQuickFindCloseBtn {
+    min-width: 40px;
+    min-height: 42px;
+    border-radius: 10px;
+    border: 1.5px solid #cbd5e1;
+    background: #f1f5f9;
+    color: #0f172a;
+    font-size: 16px;
+    font-weight: 800;
+    cursor: pointer;
+  }
+  #rnQuickFindResults {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 8px;
+  }
+  .rn-qf-chip {
+    border: 1.5px solid #bbf7d0;
+    background: #f0fdf4;
+    color: #14532d;
+    border-radius: 999px;
+    padding: 7px 11px;
+    font-size: 13.5px;
+    font-weight: 800;
+    cursor: pointer;
+  }
+  .rn-qf-chip:active {
+    background: #bbf7d0;
+  }
+  .rn-qf-empty {
+    font-size: 12.5px;
+    color: #64748b;
+    padding: 4px 2px;
+  }
+
+  @media (max-width: 480px) {
+    #rnLiveHudBar {
+      font-size: 15px !important;
+      padding: 7px 10px !important;
+    }
+    #rnThumbBar button {
+      font-size: 12.5px;
+      min-height: 44px;
+      padding: 7px 4px;
+    }
+  }
+
 </style>
 </head>
 <body>
@@ -3157,6 +3433,18 @@
  <button type="button" id="rnFloatingExpandBtn" onclick="RouteNav.toggleFullscreenMap()" title="Mở rộng / Thu nhỏ bản đồ toàn màn hình">⤢</button>
  <button type="button" id="rnFloatingOfflineBtn" onclick="RouteNav.toggleOfflineBasemap()" title="Bật/tắt nền tối giản không cần mạng (offline)">🛰️</button>
  <button type="button" id="rnFloatingLocateBtn" onclick="RouteNav.locateMeAndFocus()" title="Đưa bản đồ về chấm xanh vị trí của tôi">🎯</button>
+ <div id="rnQuickFindSheet" role="dialog" aria-label="Tìm nhanh lô trên bản đồ">
+   <div class="rn-qf-head">
+     <input type="text" id="rnQuickFindInput" placeholder="Gõ mã lô (VD: 73A, 61...)" oninput="RouteNav.renderQuickFindResults()" />
+     <button type="button" id="rnQuickFindCloseBtn" onclick="RouteNav.closeQuickFindSheet()" aria-label="Đóng tìm nhanh">✕</button>
+   </div>
+   <div id="rnQuickFindResults"></div>
+ </div>
+ <div id="rnThumbBar" role="toolbar" aria-label="Thao tác nhanh trong tầm ngón cái">
+   <button type="button" id="rnThumbFindBtn" onclick="RouteNav.toggleQuickFindSheet()">🔍 Tìm lô</button>
+   <button type="button" id="rnThumbLocateBtn" onclick="RouteNav.locateMeAndFocus()">🎯 Vị trí tôi</button>
+   <button type="button" id="rnThumbNavBtn" class="is-nav-idle" onclick="RouteNav.onThumbNavAction()">🧭 Chọn đích</button>
+ </div>
  </div>
  <div style="font-size:11.5px;color:#64748b;margin-top:6px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;">
  <span id="rnMapHintText">💡 <strong>Tím đứt</strong> = đường chim bay • <strong style="color:#dc2626;">Đỏ đứt</strong> = chỉ xe máy • <strong style="color:#d97706;">Vàng</strong> = đường chung • <strong style="color:#2563eb;">Xanh</strong> = tuyến đang đi.</span>
@@ -8112,7 +8400,7 @@ function switchTab(tab) {
  }
  if (!this.currentPos) {
  if (this.isTracking) {
- hud.textContent = '📍 Đang dò tín hiệu GPS...';
+ hud.textContent = '📍 Đang dò GPS...';
  hud.classList.add('show');
  } else if (!this._autoGpsFailedOnce) {
  hud.classList.remove('show');
@@ -8120,23 +8408,141 @@ function switchTab(tab) {
  return;
  }
  const list = Array.isArray(gpsLots) ? gpsLots : this.getGpsLotsReadOnly();
- const parts = [];
- if (this._lastNearestHud) {
- parts.push(`📍 Gần nhất: <strong>Lô ${escapeHtml(this._lastNearestHud.lotName)}</strong> (~${this.formatDist(this._lastNearestHud.dist)})`);
- }
+ const near = this._lastNearestHud;
+ let appLot = null;
  if (this.approachingLotId) {
- const appLot = list.find(l => l.id === this.approachingLotId);
- if (appLot && (!this._lastNearestHud || appLot.id !== this._lastNearestHud.id)) {
- const dTxt = Number.isFinite(this.approachingDist) ? ` (~${this.formatDist(this.approachingDist)})` : '';
- parts.push(`➡️ Sắp tới: <strong>Lô ${escapeHtml(appLot.lotName)}</strong>${dTxt}`);
+ const cand = list.find(l => l.id === this.approachingLotId);
+ if (cand && (!near || cand.id !== near.id)) appLot = cand;
  }
- }
- if (parts.length > 0) {
- hud.innerHTML = parts.join(' &nbsp;•&nbsp; ');
+ if (near && appLot) {
+ const dApp = Number.isFinite(this.approachingDist) ? ` (${this.formatDist(this.approachingDist)})` : '';
+ hud.innerHTML = `📍 <span class="hud-near">${escapeHtml(near.lotName)} (${this.formatDist(near.dist)})</span><span class="hud-sep">→</span><span class="hud-next">${escapeHtml(appLot.lotName)}${dApp}</span>`;
+ hud.classList.add('show');
+ } else if (near) {
+ hud.innerHTML = `📍 Gần: <span class="hud-near">${escapeHtml(near.lotName)} (${this.formatDist(near.dist)})</span>`;
+ hud.classList.add('show');
+ } else if (appLot) {
+ const dApp = Number.isFinite(this.approachingDist) ? ` (${this.formatDist(this.approachingDist)})` : '';
+ hud.innerHTML = `→ Tới: <span class="hud-next">${escapeHtml(appLot.lotName)}${dApp}</span>`;
  hud.classList.add('show');
  } else {
- hud.textContent = '📍 Đã nhận GPS (chưa có lô nào có tọa độ).';
+ hud.textContent = '📍 Đã nhận GPS (chưa có tọa độ lô)';
  hud.classList.add('show');
+ }
+ },
+
+ toggleQuickFindSheet() {
+ const sheet = document.getElementById('rnQuickFindSheet');
+ if (!sheet) return;
+ if (sheet.classList.contains('show')) {
+ this.closeQuickFindSheet();
+ return;
+ }
+ sheet.classList.add('show');
+ this.renderQuickFindResults();
+ const inp = document.getElementById('rnQuickFindInput');
+ if (inp) {
+ setTimeout(() => { try { inp.focus(); } catch (e) {} }, 60);
+ }
+ },
+
+ closeQuickFindSheet() {
+ const sheet = document.getElementById('rnQuickFindSheet');
+ if (sheet) sheet.classList.remove('show');
+ },
+
+ renderQuickFindResults() {
+ const box = document.getElementById('rnQuickFindResults');
+ const inp = document.getElementById('rnQuickFindInput');
+ if (!box) return;
+ const q = (inp ? inp.value : '').trim().toLowerCase();
+ const gpsLots = this.getGpsLotsReadOnly();
+ let matched = gpsLots.filter(l => {
+ if (!q) return true;
+ return `${l.lotName} ${l.lotCode} ${l.id} ${l.group} ${l.note}`.toLowerCase().includes(q);
+ });
+ if (this.currentPos) {
+ matched = matched
+ .map(l => ({ ...l, _d: this.haversine(this.currentPos.lat, this.currentPos.lng, l.lat, l.lng) }))
+ .sort((a, b) => a._d - b._d);
+ }
+ const shown = matched.slice(0, 12);
+ if (shown.length === 0) {
+ box.innerHTML = '<div class="rn-qf-empty">Không tìm thấy lô có GPS phù hợp.</div>';
+ return;
+ }
+ box.innerHTML = shown.map(l => {
+ const dTxt = Number.isFinite(l._d) ? ` (${this.formatDist(l._d)})` : '';
+ return `<button type="button" class="rn-qf-chip" onclick="RouteNav.pickQuickFindLot('${jsAttr(l.id)}')">${escapeHtml(l.lotName)}${escapeHtml(dTxt)}</button>`;
+ }).join('');
+ },
+
+ pickQuickFindLot(lotId) {
+ this.closeQuickFindSheet();
+ const inp = document.getElementById('rnQuickFindInput');
+ if (inp) inp.value = '';
+ this.selectDestination(lotId);
+ const dest = this.getGpsLotsReadOnly().find(l => l.id === lotId);
+ if (dest && this.map) {
+ this.isFollowUser = false;
+ this._updateToggleButtons();
+ this.map.setView([dest.lat, dest.lng], Math.max(this.map.getZoom() || 15, 16), { animate: true });
+ }
+ },
+
+ onThumbNavAction() {
+ if (this.isGmNavigating) {
+ this.stopGmNavigation();
+ return;
+ }
+ if (!this.targetLotId) {
+ this.toggleQuickFindSheet();
+ return;
+ }
+ this.startGmNavigation();
+ },
+
+ _updateThumbBarUI() {
+ const findBtn = document.getElementById('rnThumbFindBtn');
+ const locBtn = document.getElementById('rnThumbLocateBtn');
+ const navBtn = document.getElementById('rnThumbNavBtn');
+ if (!findBtn || !locBtn || !navBtn) return;
+
+ const hasTarget = !!this.targetLotId;
+ const isNav = !!this.isGmNavigating;
+ const dest = hasTarget
+ ? this.getGpsLotsReadOnly().find(l => l.id === this.targetLotId)
+ : null;
+ const shortLotName = dest && dest.lotName
+ ? String(dest.lotName).trim().slice(0, 8)
+ : '';
+
+ // Nút 1: Tìm lô / Đổi lô
+ findBtn.textContent = (hasTarget || isNav) ? '🔍 Đổi lô' : '🔍 Tìm lô';
+
+ // Nút 2: Vị trí tôi / Đang bám / Về tôi
+ if (isNav) {
+ locBtn.textContent = this.isFollowUser ? '🔒 Đang bám' : '🎯 Về tôi';
+ locBtn.classList.toggle('is-locate-following', !!this.isFollowUser);
+ } else {
+ locBtn.textContent = this.isFollowUser && this.currentPos ? '🔒 Đang bám' : '🎯 Vị trí tôi';
+ locBtn.classList.toggle('is-locate-following', !!(this.isFollowUser && this.currentPos));
+ }
+
+ // Nút 3: Tự đổi theo 3 trạng thái
+ navBtn.classList.remove('is-nav-idle', 'is-nav-ready', 'is-nav-stop');
+ if (isNav) {
+ navBtn.textContent = '⏹ Dừng';
+ navBtn.classList.add('is-nav-stop');
+ navBtn.setAttribute('aria-label', 'Dừng dẫn đường');
+ } else if (hasTarget) {
+ navBtn.textContent = shortLotName ? ('🧭 Đi ' + shortLotName) : '🧭 Bắt đầu';
+ navBtn.classList.add('is-nav-ready');
+ navBtn.setAttribute('aria-label', shortLotName ? ('Bắt đầu dẫn đường tới lô ' + shortLotName) : 'Bắt đầu dẫn đường');
+ } else {
+ navBtn.textContent = '🧭 Chọn đích';
+ navBtn.classList.add('is-nav-idle');
+ navBtn.setAttribute('aria-label', 'Chọn lô đích để dẫn đường');
  }
  },
 
@@ -8164,6 +8570,7 @@ function switchTab(tab) {
  }
 
  this._updateTravelModeUI();
+ if (typeof this._updateThumbBarUI === 'function') this._updateThumbBarUI();
  },
 
  _updateTravelModeUI() {
@@ -9231,6 +9638,7 @@ function switchTab(tab) {
  if (sel && sel.value !== this.targetLotId) sel.value = this.targetLotId;
  this.renderLotsOnMap();
  this.recomputeAndRender();
+ if (typeof this._updateThumbBarUI === 'function') this._updateThumbBarUI();
  const dest = this.getGpsLotsReadOnly().find(l => l.id === this.targetLotId);
  if (dest && this.map) {
  const pts = [[dest.lat, dest.lng]];
@@ -9430,6 +9838,11 @@ function switchTab(tab) {
    fsStartBtn.textContent = this.isGmNavigating ? '⏹️ Dừng' : '🧭 Bắt đầu';
    fsStartBtn.classList.toggle('is-exit', !!this.isGmNavigating);
    fsStartBtn.classList.toggle('is-active', !this.isGmNavigating);
+ }
+ const thumbNavBtn = document.getElementById('rnThumbNavBtn');
+ if (thumbNavBtn) {
+   thumbNavBtn.textContent = this.isGmNavigating ? '⏹️ Dừng' : '🧭 Chỉ đường';
+   thumbNavBtn.classList.toggle('is-nav-stop', !!this.isGmNavigating);
  }
  const shareBtn = document.getElementById('rnShareLotBtn');
  if (shareBtn) shareBtn.disabled = !this.targetLotId;
@@ -10244,6 +10657,7 @@ function switchTab(tab) {
    this.setFullscreenMap(false);
    const mapEl = document.getElementById('routeMap');
    if (mapEl) mapEl.classList.remove('is-nav-active');
+ if (typeof this._updateThumbBarUI === 'function') this._updateThumbBarUI();
    ['rnGmBottomBar', 'rnGmSpeedBadge'].forEach(id => {
      const el = document.getElementById(id);
      if (el) el.classList.remove('show');
@@ -10344,6 +10758,7 @@ function switchTab(tab) {
  _updateGmNavigationUI() {
    const bottom = document.getElementById('rnGmBottomBar');
    const spdBadge = document.getElementById('rnGmSpeedBadge');
+   if (typeof this._updateThumbBarUI === 'function') this._updateThumbBarUI();
    if (!this.isGmNavigating) {
      if (bottom) bottom.classList.remove('show');
      if (spdBadge) spdBadge.classList.remove('show');
