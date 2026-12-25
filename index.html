@@ -2642,7 +2642,7 @@
   }
 
 
-  /* v2.66 (from v2.63): Bỏ nút Thu nhỏ trùng trên #rnFsToolbar, làm nổi bật #rnFloatingExpandBtn & fix khoảng đen đáy bản đồ toàn màn hình */
+  /* v2.70 (from v2.63): Bỏ nút Thu nhỏ trùng trên #rnFsToolbar, làm nổi bật #rnFloatingExpandBtn & fix khoảng đen đáy bản đồ toàn màn hình */
   #rnFsExitBtn {
     display: none !important;
   }
@@ -3981,7 +3981,7 @@ function readConfig_(ss) {
  const DEFAULT_SYNC_PIN = '5678';
  let _pendingSyncPushScope = null;
  // Dán link Web App Google Apps Script cố định của đơn vị vào giữa dấu nháy đơn bên dưới:
- const DEFAULT_GAS_URL = 'https://script.google.com/macros/s/AKfycbw8bg6Li3w0TRdpgylD8rHqENH25Fd4luEW2c-cniUETEVGNdIbeQnLYLEpZihvjLf5/exec';
+ const DEFAULT_GAS_URL = 'https://script.google.com/macros/s/DIEN_ID_WEB_APP_CAU_HINH_CUA_BAN/exec';
  const GAS_URL_KEY = 'tvluu_sodo_gps_gas_url_2026_v2_7';
  const DEFAULT_ADMIN_PIN = '1234';
 
@@ -4824,6 +4824,7 @@ function readConfig_(ss) {
  const lng = parseCoordinateNumber(rawLng);
  if (!Number.isFinite(lat) || !Number.isFinite(lng)) return null;
  if (lat < -90 || lat > 90 || lng < -180 || lng > 180) return null;
+ if (Math.abs(lat) < 0.0001 && Math.abs(lng) < 0.0001) return null;
  return {
  lat,
  lng,
@@ -5462,6 +5463,17 @@ function readConfig_(ss) {
  }
 
  function switchToViewerRole() {
+ if (typeof RouteNav !== 'undefined') {
+ if (RouteNav.isRoadDrawMode && typeof RouteNav.cancelRoadDrawMode === 'function') {
+ RouteNav.cancelRoadDrawMode();
+ }
+ if (RouteNav.isRecordingRoadGps && typeof RouteNav.toggleRoadGpsRecord === 'function') {
+ RouteNav.toggleRoadGpsRecord();
+ }
+ }
+ if (typeof exitMapPinPicker === 'function') {
+ try { exitMapPinPicker(); } catch (_) {}
+ }
  localStorage.setItem(ROLE_STORAGE_KEY, 'viewer');
  applyRolePermissions();
  closeRoleModal();
@@ -7912,6 +7924,7 @@ function switchTab(tab) {
  currentSpeedKmh: null,
  currentHeading: null,
  lastAcceptedPos: null,
+ lastAcceptedTs: null,
  droppedNoiseCount: 0,
  targetLotId: '',
  roads: [],
@@ -7954,6 +7967,7 @@ function switchTab(tab) {
 
  formatDist(m) {
  if (!Number.isFinite(m)) return '--';
+ if (m < 0) m = 0;
  if (m >= 1000) return `${(m / 1000).toFixed(2)} km`;
  return `${Math.round(m)}m`;
  },
@@ -8047,6 +8061,14 @@ function switchTab(tab) {
  const savedHeading = localStorage.getItem(this.STORAGE_HEADING_UP_KEY);
  if (savedHeading !== null) this.isHeadingUp = savedHeading === '1';
  } catch (_) {}
+ if (typeof document !== 'undefined' && !this._rnVisBound) {
+ this._rnVisBound = true;
+ document.addEventListener('visibilitychange', () => {
+ if (document.visibilityState === 'visible' && this.isGmNavigating && !this.isWakeLockOn && navigator.wakeLock) {
+ try { this.toggleWakeLock(); } catch (_) {}
+ }
+ });
+ }
  if (typeof window !== 'undefined' && !this._rnResizeBound) {
  this._rnResizeBound = true;
  window.addEventListener('resize', () => {
@@ -8264,8 +8286,15 @@ function switchTab(tab) {
 
  zoomMapBy(delta) {
  if (!this.map) return;
- if (delta > 0 && typeof this.map.zoomIn === 'function') this.map.zoomIn();
- else if (delta < 0 && typeof this.map.zoomOut === 'function') this.map.zoomOut();
+ const step = Number(delta);
+ if (!Number.isFinite(step) || step === 0) return;
+ if (typeof this.map.getZoom === 'function' && typeof this.map.setZoom === 'function') {
+ this.map.setZoom(this.map.getZoom() + step);
+ } else if (step > 0 && typeof this.map.zoomIn === 'function') {
+ this.map.zoomIn(step);
+ } else if (step < 0 && typeof this.map.zoomOut === 'function') {
+ this.map.zoomOut(Math.abs(step));
+ }
  },
 
  _computeOverscanScale(w, h, deg) {
@@ -8609,6 +8638,14 @@ function switchTab(tab) {
 
  selectOrigin(lotId) {
  this.originLotId = String(lotId || '');
+ if (this.originLotId && this.targetLotId && this.originLotId === this.targetLotId) {
+ this.targetLotId = '';
+ const dSel = document.getElementById('rnDestSelect');
+ if (dSel) dSel.value = '';
+ if (typeof showAppMessage === 'function') {
+ showAppMessage('Điểm đi trùng Lô đích — hãy chọn một Lô đích khác.', 'info');
+ }
+ }
  this.osrmRouteCoords = [];
  this.osrmRouteDist = 0;
  this.osrmRouteDuration = 0;
@@ -9005,10 +9042,39 @@ function switchTab(tab) {
  },
 
  handlePositionSample(pos, isSimulated = false) {
+ if (!pos || !pos.coords) return;
  const rawLat = Number(pos.coords.latitude);
  const rawLng = Number(pos.coords.longitude);
  const acc = Number.isFinite(pos.coords.accuracy) ? pos.coords.accuracy : 999;
  const ts = Number(pos.timestamp) || Date.now();
+
+ // Chặn tọa độ NaN / undefined / ngoài phạm vi địa lý hợp lệ (#10)
+ if (!Number.isFinite(rawLat) || !Number.isFinite(rawLng) || Math.abs(rawLat) > 90 || Math.abs(rawLng) > 180) {
+ this.droppedNoiseCount += 1;
+ this._updateStatusPills(acc, null, null, true);
+ this._updateFilterStats();
+ return;
+ }
+
+ // Chặn tọa độ (0, 0) ngoài biển (#11)
+ if (!isSimulated && Math.abs(rawLat) < 0.001 && Math.abs(rawLng) < 0.001) {
+ this.droppedNoiseCount += 1;
+ this._updateStatusPills(acc, null, null, true);
+ this._updateFilterStats();
+ return;
+ }
+
+ // Chặn mẫu GPS nhảy cóc bất thường (> 45 m/s ~ 162 km/h) (#9)
+ if (!isSimulated && this.lastAcceptedPos && this.lastAcceptedTs) {
+ const jumpDist = this.haversine(this.lastAcceptedPos.lat, this.lastAcceptedPos.lng, rawLat, rawLng);
+ const dtSec = Math.max(0.5, (ts - this.lastAcceptedTs) / 1000);
+ if (jumpDist > 150 && (jumpDist / dtSec) > 45) {
+ this.droppedNoiseCount += 1;
+ this._updateStatusPills(acc, null, null, true);
+ this._updateFilterStats();
+ return;
+ }
+ }
  const rawSpeed = Number.isFinite(pos.coords.speed) && pos.coords.speed !== null && pos.coords.speed >= 0
  ? pos.coords.speed : null;
  const rawHeading = Number.isFinite(pos.coords.heading) && pos.coords.heading !== null && pos.coords.heading >= 0
@@ -9060,15 +9126,32 @@ function switchTab(tab) {
  if (prev) {
  const d = this.haversine(prev.lat, prev.lng, smoothedLat, smoothedLng);
  const dtSec = Math.max(0.2, (ts - prev.ts) / 1000);
- if (speedKmh === null && d >= 1) speedKmh = (d / dtSec) * 3.6;
- if (heading === null && d >= 2) heading = this.bearingDeg(prev.lat, prev.lng, smoothedLat, smoothedLng);
+ if (speedKmh === null && d >= 1.5) speedKmh = (d / dtSec) * 3.6;
+ // Anti-jitter: only derive heading from position delta when moved >= 5m (or simulated)
+ const minHdgMove = isSimulated ? 2 : 5;
+ if (heading === null && d >= minHdgMove) heading = this.bearingDeg(prev.lat, prev.lng, smoothedLat, smoothedLng);
+ }
+
+ const nextSpeedKmh = Number.isFinite(speedKmh) ? speedKmh : 0;
+ // Keep previous heading when nearly stationary to stop map spinning under rubber trees
+ let smoothHeading = this.currentHeading;
+ if (Number.isFinite(heading)) {
+ if (!isSimulated && nextSpeedKmh > 0 && nextSpeedKmh < 3.5 && Number.isFinite(this.currentHeading)) {
+ smoothHeading = this.currentHeading;
+ } else if (!Number.isFinite(this.currentHeading) || isSimulated) {
+ smoothHeading = ((heading % 360) + 360) % 360;
+ } else {
+ const diff = ((heading - this.currentHeading + 540) % 360) - 180;
+ smoothHeading = ((this.currentHeading + diff * 0.42) % 360 + 360) % 360;
+ }
  }
 
  this.currentPos = { lat: smoothedLat, lng: smoothedLng, ts, isSimulated };
  this.lastAcceptedPos = { lat: smoothedLat, lng: smoothedLng };
+ this.lastAcceptedTs = ts;
  this.currentAcc = acc;
- this.currentSpeedKmh = Number.isFinite(speedKmh) ? speedKmh : 0;
- this.currentHeading = Number.isFinite(heading) ? heading : null;
+ this.currentSpeedKmh = nextSpeedKmh;
+ this.currentHeading = Number.isFinite(smoothHeading) ? smoothHeading : null;
 
  this.history.push({ lat: smoothedLat, lng: smoothedLng, ts });
  if (this.history.length > this.config.historyLimit) {
@@ -9106,7 +9189,7 @@ function switchTab(tab) {
  accPill.className = accRound <= 25 ? 'rn-pill ok' : (accRound <= this.config.poorAccuracyWarn ? 'rn-pill warn' : 'rn-pill err');
  }
  if (spdPill && speedKmh !== null && Number.isFinite(speedKmh)) {
- spdPill.textContent = `Tốc độ: ${speedKmh.toFixed(1)} km/h`;
+ spdPill.textContent = `Tốc độ: ${Math.max(0, speedKmh).toFixed(1)} km/h`;
  }
  if (hdgPill) {
  hdgPill.textContent = `Hướng: ${this.compassLabel(heading)}`;
@@ -9165,6 +9248,14 @@ function switchTab(tab) {
 
  selectDestination(lotId) {
  this.targetLotId = String(lotId || '');
+ if (this.targetLotId && this.originLotId && this.originLotId === this.targetLotId) {
+ this.originLotId = '';
+ const oSel = document.getElementById('rnOriginSelect');
+ if (oSel) oSel.value = '';
+ if (typeof showAppMessage === 'function') {
+ showAppMessage('Điểm đi trùng Lô đích — đã tự chuyển Điểm đi về Vị trí của tôi.', 'info');
+ }
+ }
  const sel = document.getElementById('rnDestSelect');
  if (sel && sel.value !== this.targetLotId) sel.value = this.targetLotId;
  this.renderLotsOnMap();
@@ -9183,6 +9274,9 @@ function switchTab(tab) {
  },
 
  clearDestination() {
+ if (this.isGmNavigating && typeof this.stopGmNavigation === 'function') {
+ this.stopGmNavigation();
+ }
  this.targetLotId = '';
  const sel = document.getElementById('rnDestSelect');
  if (sel) sel.value = '';
@@ -9382,13 +9476,13 @@ function switchTab(tab) {
  const mapRotActive = this._shouldApplyHeadingUp();
  const mapRotApplied = mapRotActive ? this._applyMapRotation(this.currentHeading) : (this._clearMapRotation(), 0);
  const headingDeg = Number.isFinite(this.currentHeading) ? Math.round(this.currentHeading) : null;
- const visualArrowDeg = headingDeg !== null ? Math.round(headingDeg - mapRotApplied) : 0;
+ const arrowScreenUpDeg = headingDeg !== null ? headingDeg : 0;
  const arrowColor = this.currentPos.isSimulated ? '#7e22ce' : '#1d4ed8';
  const arrowHtml = headingDeg !== null
- ? `<div class="rn-heading-arrow-wrap" style="transform:rotate(${mapRotActive ? 0 : headingDeg}deg);"><div class="rn-heading-arrow" style="border-bottom-color:${arrowColor};"></div></div>`
+ ? `<div class="rn-heading-arrow-wrap" style="transform:rotate(${arrowScreenUpDeg}deg);"><div class="rn-heading-arrow" style="border-bottom-color:${arrowColor};"></div></div>`
  : '';
  const useGmArrow = (this.isGmNavigating || mapRotActive) && Number.isFinite(this.currentHeading);
- const gmArrowHtml = `<div class="rn-nav-arrow-wrap" style="transform:rotate(${mapRotActive ? visualArrowDeg : Math.round(this.currentHeading || 0)}deg);"><svg width="32" height="32" viewBox="0 0 32 32"><circle cx="16" cy="16" r="13" fill="rgba(26,115,232,0.22)"/><polygon points="16,4 25,25 16,20.5 7,25" fill="${this.currentPos.isSimulated ? '#7e22ce' : '#1a73e8'}" stroke="#ffffff" stroke-width="2.2" stroke-linejoin="round"/></svg></div>`;
+ const gmArrowHtml = `<div class="rn-nav-arrow-wrap" style="transform:rotate(${arrowScreenUpDeg}deg);"><svg width="32" height="32" viewBox="0 0 32 32"><circle cx="16" cy="16" r="13" fill="rgba(26,115,232,0.22)"/><polygon points="16,4 25,25 16,20.5 7,25" fill="${this.currentPos.isSimulated ? '#7e22ce' : '#1a73e8'}" stroke="#ffffff" stroke-width="2.2" stroke-linejoin="round"/></svg></div>`;
  const icon = L.divIcon({
  className: '',
  html: useGmArrow ? gmArrowHtml : `<div class="rn-user-marker">${arrowHtml}<div class="rn-user-dot" style="${this.currentPos.isSimulated ? 'background:#9333ea;' : ''}"></div></div>`,
@@ -9499,6 +9593,11 @@ function switchTab(tab) {
  if (destSummary) destSummary.textContent = 'Chưa chọn lô đích.';
  return;
  }
+ if (this.originLotId && this.originLotId === this.targetLotId) {
+ if (destSummary) destSummary.innerHTML = `<div><strong>Điểm đi và Lô đích trùng nhau (Lô ${escapeHtml(dest.lotName)})</strong></div><div>Hãy chọn 1 lô khác hoặc bấm <strong>↩ GPS tôi</strong>.</div>`;
+ this._updateGmNavigationUI();
+ return;
+ }
 
  const origin = this.getEffectiveOrigin();
  if (!origin) {
@@ -9525,7 +9624,7 @@ function switchTab(tab) {
  this._drawDirectionArrow(pathResult.coords);
  }
  const roadCheckCoords = (Array.isArray(pathResult.roadCoords) && pathResult.roadCoords.length >= 2) ? pathResult.roadCoords : pathResult.coords;
- const offDist = this.minDistToPolyline(this.currentPos.lat, this.currentPos.lng, roadCheckCoords);
+ const offDist = (!origin.isLot && this.currentPos) ? this.minDistToPolyline(this.currentPos.lat, this.currentPos.lng, roadCheckCoords) : 0;
  if (offBanner && this.showOffRouteWarn && !origin.isLot && offDist > this.config.offRouteWarnMeters) {
  offBanner.textContent = `🚨 Bạn đang đi lệch khỏi tuyến đường nội bộ khoảng ${Math.round(offDist)}m (> ${this.config.offRouteWarnMeters}m)!`;
  offBanner.classList.add('show');
@@ -9547,6 +9646,20 @@ function switchTab(tab) {
  L.polyline([lastPt, [dest.lat, dest.lng]], { color: '#7c3aed', weight: 3.5, opacity: 0.9, dashArray: '7,6' }).addTo(this.routeLayer);
  }
  this._drawDirectionArrow(this.osrmRouteCoords);
+ }
+ if (!origin.isLot && this.currentPos) {
+ const osrmOff = this.minDistToPolyline(this.currentPos.lat, this.currentPos.lng, this.osrmRouteCoords);
+ if (osrmOff > Math.max(45, this.config.offRouteWarnMeters)) {
+ if (offBanner && this.showOffRouteWarn) {
+ offBanner.textContent = `🚨 Lệch tuyến đường bộ ${Math.round(osrmOff)}m — đang tự tính lại tuyến...`;
+ offBanner.classList.add('show');
+ }
+ const nowMs = Date.now();
+ if (!this._lastOsrmRerouteAt || (nowMs - this._lastOsrmRerouteAt) > 12000) {
+ this._lastOsrmRerouteAt = nowMs;
+ if (typeof this.routeToTargetOnMap === 'function') this.routeToTargetOnMap(false);
+ }
+ }
  }
  const etaTxt = this.formatEtaVN(this.osrmRouteDuration);
  if (infoBanner) {
@@ -10072,14 +10185,32 @@ function switchTab(tab) {
    this.isGmNavigating = true;
    this.isFollowUser = true;
    this._lastSpokenStepKey = '';
-   // v2.55: Không tự ép toàn màn hình khi bấm dẫn đường để các chức năng bên dưới vẫn nhìn thấy & cuộn được
+   this._spokenStages = {};
+   this._hasArrivedTarget = false;
+   this._lastOsrmRerouteAt = 0;
+   // Unlock speech synthesis on user tap (required on iOS Safari / Chrome)
+   try {
+     if (typeof window !== 'undefined' && window.speechSynthesis && typeof SpeechSynthesisUtterance !== 'undefined') {
+       const u = new SpeechSynthesisUtterance('');
+       u.volume = 0;
+       window.speechSynthesis.speak(u);
+     }
+   } catch (_) {}
+   // Auto-start GPS tracking if not already running and not simulating
+   if (!this.isTracking && !this.isSimMode && navigator.geolocation) {
+     this.startTracking(false);
+   }
+   // Auto-request Wake Lock to keep screen awake during navigation
+   if (!this.isWakeLockOn && navigator.wakeLock && typeof this.toggleWakeLock === 'function') {
+     try { this.toggleWakeLock(); } catch (_) {}
+   }
    const mapEl = document.getElementById('routeMap');
    if (mapEl) mapEl.classList.add('is-nav-active');
    this.recomputeAndRender();
    this._updateGmNavigationUI();
    this._updateHeadingUpButtons();
    if (this.currentPos && this.map) {
-     this.map.setView([this.currentPos.lat, this.currentPos.lng], 17, { animate: false });
+     this._ensureUserMarkerInView(true);
      if (this._shouldApplyHeadingUp()) this._applyMapRotation(this.currentHeading);
    }
    if (typeof this.routeToTargetOnMap === 'function') {
@@ -10142,8 +10273,9 @@ function switchTab(tab) {
  },
 
  _speakVN(text, key) {
-   if (!this.isNavVoiceOn || !key || key === this._lastSpokenStepKey) return;
-   this._lastSpokenStepKey = key;
+   const dedupeKey = key || String(text || '').trim();
+   if (!this.isNavVoiceOn || !dedupeKey || dedupeKey === this._lastSpokenStepKey) return;
+   this._lastSpokenStepKey = dedupeKey;
    try {
      if (typeof window !== 'undefined' && window.speechSynthesis && typeof SpeechSynthesisUtterance !== 'undefined') {
        window.speechSynthesis.cancel();
@@ -10155,36 +10287,90 @@ function switchTab(tab) {
    } catch (e) {}
  },
 
- _computeTurnInstruction(coords, destName) {
+ _projectPosOnRoute(coords) {
    if (!Array.isArray(coords) || coords.length < 2) {
-     return { icon: '🏁', dist: 0, text: `Đã tới gần Lô ${destName}`, key: 'arrived' };
+     return { segIdx: 0, projLat: 0, projLng: 0, remCoords: coords || [], remDist: 0 };
    }
-   const p0 = coords[0], p1 = coords[1];
-   const dFirst = this.haversine(p0[0], p0[1], p1[0], p1[1]);
-   if (coords.length === 2) {
-     const brg = this.bearingDeg(p0[0], p0[1], p1[0], p1[1]);
-     if (dFirst < 25) {
-       return { icon: '🏁', dist: dFirst, text: `Đã tới Lô ${destName}`, key: `arr-${destName}` };
+   if (!this.currentPos) {
+     let tot = 0;
+     for (let i = 0; i < coords.length - 1; i++) {
+       tot += this.haversine(coords[i][0], coords[i][1], coords[i + 1][0], coords[i + 1][1]);
      }
-     return {
-       icon: '⬆️',
-       dist: dFirst,
-       text: `Đi theo hướng ${this.compassLabel(brg)} tới Lô ${destName}`,
-       key: `straight-${destName}`
-     };
+     return { segIdx: 0, projLat: coords[0][0], projLng: coords[0][1], remCoords: coords.slice(), remDist: tot };
    }
-   const p2 = coords[2];
-   const b1 = this.bearingDeg(p0[0], p0[1], p1[0], p1[1]);
-   const b2 = this.bearingDeg(p1[0], p1[1], p2[0], p2[1]);
-   let turn = (b2 - b1 + 540) % 360 - 180;
-   if (Math.abs(turn) < 25) {
-     return { icon: '⬆️', dist: dFirst, text: `Đi thẳng tới giao điểm tiếp theo`, key: `go-${Math.round(p1[0]*1e4)}` };
-   } else if (turn >= 25 && turn < 120) {
-     return { icon: '↱', dist: dFirst, text: `Rẽ phải vào nhánh đường lô`, key: `r-${Math.round(p1[0]*1e4)}` };
-   } else if (turn <= -25 && turn > -120) {
-     return { icon: '↰', dist: dFirst, text: `Rẽ trái vào nhánh đường lô`, key: `l-${Math.round(p1[0]*1e4)}` };
+   let best = null;
+   for (let i = 0; i < coords.length - 1; i++) {
+     const a = coords[i], b = coords[i + 1];
+     const proj = this._projectPointToSegmentLatLng(this.currentPos.lat, this.currentPos.lng, a[0], a[1], b[0], b[1]);
+     if (!best || proj.dist < best.dist) {
+       best = { segIdx: i, lat: proj.lat, lng: proj.lng, dist: proj.dist };
+     }
    }
-   return { icon: '↩', dist: dFirst, text: `Quay đầu theo đường lô`, key: `u-${Math.round(p1[0]*1e4)}` };
+   const remCoords = [[best.lat, best.lng]];
+   for (let i = best.segIdx + 1; i < coords.length; i++) {
+     const last = remCoords[remCoords.length - 1];
+     if (this.haversine(last[0], last[1], coords[i][0], coords[i][1]) >= 1) {
+       remCoords.push(coords[i]);
+     }
+   }
+   if (remCoords.length < 2) remCoords.push(coords[coords.length - 1]);
+   let remDist = 0;
+   for (let i = 0; i < remCoords.length - 1; i++) {
+     remDist += this.haversine(remCoords[i][0], remCoords[i][1], remCoords[i + 1][0], remCoords[i + 1][1]);
+   }
+   return { segIdx: best.segIdx, projLat: best.lat, projLng: best.lng, remCoords, remDist };
+ },
+
+ _classifyTurn(turnDeg) {
+   const abs = Math.abs(turnDeg);
+   if (abs < 22) return null;
+   if (turnDeg >= 22 && turnDeg < 55) return { icon: '↗', text: 'Chếch phải theo đường lô', code: 'sr' };
+   if (turnDeg <= -22 && turnDeg > -55) return { icon: '↖', text: 'Chếch trái theo đường lô', code: 'sl' };
+   if (turnDeg >= 55 && turnDeg < 125) return { icon: '↱', text: 'Rẽ phải vào nhánh đường lô', code: 'r' };
+   if (turnDeg <= -55 && turnDeg > -125) return { icon: '↰', text: 'Rẽ trái vào nhánh đường lô', code: 'l' };
+   if (turnDeg >= 125 && turnDeg <= 155) return { icon: '⤵', text: 'Rẽ gắt sang phải', code: 'hr' };
+   if (turnDeg <= -125 && turnDeg >= -155) return { icon: '⤶', text: 'Rẽ gắt sang trái', code: 'hl' };
+   return { icon: '↩', text: 'Quay đầu theo đường lô', code: 'u' };
+ },
+
+ _computeTurnInstruction(coords, destName) {
+   const proj = this._projectPosOnRoute(coords);
+   const rem = proj.remCoords;
+   const remDist = proj.remDist;
+   if (!Array.isArray(rem) || rem.length < 2 || remDist < 25) {
+     return { icon: '🏁', dist: Math.max(0, remDist), remDist: Math.max(0, remDist), text: `Đã tới Lô ${destName}`, key: `arr-${destName}`, isArrived: true };
+   }
+   // Scan ahead across minor bends (< 22 deg) to accumulate exact distance to the NEXT REAL TURN
+   let cumDist = 0;
+   for (let i = 0; i < rem.length - 2; i++) {
+     const p0 = rem[i], p1 = rem[i + 1], p2 = rem[i + 2];
+     cumDist += this.haversine(p0[0], p0[1], p1[0], p1[1]);
+     const b1 = this.bearingDeg(p0[0], p0[1], p1[0], p1[1]);
+     const b2 = this.bearingDeg(p1[0], p1[1], p2[0], p2[1]);
+     const turn = ((b2 - b1 + 540) % 360) - 180;
+     const info = this._classifyTurn(turn);
+     if (info) {
+       const distTxt = cumDist < 30 ? 'Ngay bây giờ: ' : '';
+       return {
+         icon: info.icon,
+         dist: cumDist,
+         remDist,
+         text: `${distTxt}${info.text}`,
+         key: `${info.code}-${Math.round(p1[0] * 1e4)}-${Math.round(p1[1] * 1e4)}`,
+         isArrived: false
+       };
+     }
+   }
+   // No significant turn ahead — straight to destination
+   const brg = this.bearingDeg(rem[0][0], rem[0][1], rem[rem.length - 1][0], rem[rem.length - 1][1]);
+   return {
+     icon: '⬆️',
+     dist: remDist,
+     remDist,
+     text: `Đi thẳng theo hướng ${this.compassLabel(brg)} tới Lô ${destName}`,
+     key: `straight-${destName}`,
+     isArrived: false
+   };
  },
 
  _updateGmNavigationUI() {
@@ -10207,19 +10393,15 @@ function switchTab(tab) {
    const coords = Array.isArray(this.activeRouteCoords) && this.activeRouteCoords.length >= 2
      ? this.activeRouteCoords
      : (this.currentPos ? [[this.currentPos.lat, this.currentPos.lng], [dest.lat, dest.lng]] : []);
-   let totalDist = 0;
-   for (let i = 0; i < coords.length - 1; i++) {
-     totalDist += this.haversine(coords[i][0], coords[i][1], coords[i + 1][0], coords[i + 1][1]);
-   }
+   const step = typeof this._computeTurnInstruction === 'function'
+     ? this._computeTurnInstruction(coords, dest.lotName)
+     : { icon: '⬆️', dist: 0, remDist: 0, text: `Đi thẳng tới lô ${dest.lotName}`, key: 'straight', isArrived: false };
+   const totalDist = Number.isFinite(step.remDist) ? step.remDist : step.dist;
    const speedMs = Math.max(4.5, (Number.isFinite(this.currentSpeedKmh) && this.currentSpeedKmh > 3 ? this.currentSpeedKmh : 18) / 3.6);
    const etaSec = Math.round(totalDist / speedMs);
    const etaMin = Math.max(1, Math.round(etaSec / 60));
    const etaDate = new Date(Date.now() + etaSec * 1000);
    const etaClock = `${String(etaDate.getHours()).padStart(2, '0')}:${String(etaDate.getMinutes()).padStart(2, '0')}`;
-
-   const step = typeof this._computeTurnInstruction === 'function'
-     ? this._computeTurnInstruction(coords, dest.lotName)
-     : { icon: totalDist < 25 ? '🏁' : '⬆️', dist: totalDist, text: totalDist < 25 ? `Đã tới lô ${dest.lotName}` : `Đi thẳng tới lô ${dest.lotName}`, key: 'straight' };
    const iconEl = document.getElementById('rnGmNavIcon');
    const distEl = document.getElementById('rnGmNavDist');
    const instEl = document.getElementById('rnGmNavInstruct');
@@ -10243,7 +10425,24 @@ function switchTab(tab) {
    if (bottom) bottom.classList.add('show');
    if (spdBadge) spdBadge.classList.add('show');
    if (typeof this._speakVN === 'function') {
-     this._speakVN(`${this.formatDist(step.dist)}. ${step.text}`, step.key);
+     let stage = 'far';
+     if (step.isArrived) stage = 'arrived';
+     else if (step.dist <= 35) stage = 'now';
+     else if (step.dist <= 115) stage = '100m';
+     else if (step.dist <= 320) stage = '300m';
+     const speakKey = `${step.key}-${stage}`;
+     if (!this._spokenStages) this._spokenStages = {};
+     if (!this._spokenStages[speakKey]) {
+       this._spokenStages[speakKey] = true;
+       const phrase = step.isArrived
+         ? `Bạn đã tới Lô ${dest.lotName}`
+         : (stage === 'now' ? step.text : `Còn ${this.formatDist(step.dist)}, ${step.text}`);
+       this._speakVN(phrase, speakKey);
+     }
+   }
+   if (step.isArrived && !this._hasArrivedTarget) {
+     this._hasArrivedTarget = true;
+     if (typeof showAppMessage === 'function') showAppMessage(`🏁 Bạn đã tới Lô ${dest.lotName}!`, 'ok');
    }
  },
 
@@ -10352,7 +10551,7 @@ function switchTab(tab) {
  // GeoJSON order is [lng, lat]
  const aLat = Number(a[1]), aLng = Number(a[0]);
  const bLat = Number(b[1]), bLng = Number(b[0]);
- if (Number.isFinite(aLat) && Number.isFinite(aLng) && Number.isFinite(bLat) && Number.isFinite(bLng)) {
+ if (Number.isFinite(aLat) && Number.isFinite(aLng) && Number.isFinite(bLat) && Number.isFinite(bLng) && this.haversine(aLat, aLng, bLat, bLng) >= 0.5) {
  const item = { from: [aLat, aLng], to: [bLat, bLng] };
  if (motoOnly) item.motoOnly = true;
  segments.push(item);
@@ -10380,7 +10579,7 @@ function switchTab(tab) {
  if (seg && Array.isArray(seg.from) && Array.isArray(seg.to)) {
  const aLat = Number(seg.from[0]), aLng = Number(seg.from[1]);
  const bLat = Number(seg.to[0]), bLng = Number(seg.to[1]);
- if (Number.isFinite(aLat) && Number.isFinite(aLng) && Number.isFinite(bLat) && Number.isFinite(bLng)) {
+ if (Number.isFinite(aLat) && Number.isFinite(aLng) && Number.isFinite(bLat) && Number.isFinite(bLng) && this.haversine(aLat, aLng, bLat, bLng) >= 0.5) {
  const item = { from: [aLat, aLng], to: [bLat, bLng] };
  if (seg.motoOnly) item.motoOnly = true;
  segments.push(item);
@@ -10727,7 +10926,7 @@ function switchTab(tab) {
  analyzeRoadNetwork() {
  if (!this.roads.length) {
  showAppMessage('Chưa có đoạn đường nội bộ nào để kiểm tra.', 'info');
- return;
+ return { segments: 0, nodes: 0, components: 0, autoStitchedCount: 0, connected: false };
  }
  const g = this._buildConnectedRoadGraph();
  const msg = g.compCount === 1
@@ -10736,6 +10935,13 @@ function switchTab(tab) {
  showAppMessage(msg, g.compCount === 1 ? 'ok' : 'err');
  const stats = document.getElementById('rnRoadStats');
  if (stats) stats.textContent = msg;
+ return {
+ segments: this.roads.length,
+ nodes: g.nodes.length,
+ components: g.compCount,
+ autoStitchedCount: g.autoStitchedCount,
+ connected: g.compCount === 1
+ };
  },
 
  findShortestPathDijkstra(startLat, startLng, endLat, endLng, modeOverride) {
@@ -10752,11 +10958,7 @@ function switchTab(tab) {
  const endSnapD = endSnap.snapDist;
  const effectiveMode = modeOverride || this.travelMode || 'bike';
  const maxSnap = this.config.snapToRoadMaxMeters;
- if (effectiveMode === 'car') {
  if (startSnapD > maxSnap || endSnapD > maxSnap) {
- return null;
- }
- } else if (startSnapD > maxSnap && endSnapD > maxSnap) {
  return null;
  }
 
@@ -10971,6 +11173,7 @@ function switchTab(tab) {
  this.history = [];
  this.rawBuffer = [];
  this.lastAcceptedPos = null;
+ this.lastAcceptedTs = null;
  this.droppedNoiseCount = 0;
  this._updateFilterStats();
  this.recomputeAndRender();
