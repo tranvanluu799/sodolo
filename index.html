@@ -2198,6 +2198,12 @@
   body.rn-map-fullscreen .toolbar,
   body.rn-map-fullscreen #deviceRoleHint,
   body.rn-map-fullscreen #rnDisplayPrefsBar,
+  body.rn-map-fullscreen #routePanel .rn-status-bar,
+  body.rn-map-fullscreen #routePanel .rn-primary-actions,
+  body.rn-map-fullscreen #routePanel #rnMoreControlsBtn,
+  body.rn-map-fullscreen #routePanel .rn-secondary-bar,
+  body.rn-map-fullscreen #routePanel .rn-metrics,
+  body.rn-map-fullscreen #routePanel .rn-alert,
   body.rn-map-fullscreen #routePanel .rn-topbar,
   body.rn-map-fullscreen #routePanel .rn-kpi-grid,
   body.rn-map-fullscreen #routePanel .rn-side-box,
@@ -2642,7 +2648,7 @@
   }
 
 
-  /* v2.70 (from v2.63): Bỏ nút Thu nhỏ trùng trên #rnFsToolbar, làm nổi bật #rnFloatingExpandBtn & fix khoảng đen đáy bản đồ toàn màn hình */
+  /* v2.72 (from v2.63): Bỏ nút Thu nhỏ trùng trên #rnFsToolbar, làm nổi bật #rnFloatingExpandBtn & fix khoảng đen đáy bản đồ toàn màn hình */
   #rnFsExitBtn {
     display: none !important;
   }
@@ -2736,6 +2742,49 @@
     }
   }
 
+
+  /* v2.72: Khắc phục góc đen & hụt nền vệ tinh khi xoay toàn màn hình */
+  body.rn-map-fullscreen #routePanel #routeMap.is-heading-up-square,
+  body.force-mobile-view.rn-map-fullscreen #routePanel #routeMap.is-heading-up-square,
+  body.rn-map-fullscreen #routePanel .rn-map-wrap > #routeMap.is-heading-up-square,
+  body.force-mobile-view.rn-map-fullscreen #routePanel .rn-map-wrap > #routeMap.is-heading-up-square {
+    position: absolute !important;
+    top: 50% !important;
+    left: 50% !important;
+    flex: none !important;
+    width: var(--rn-sq-size, 160vmax) !important;
+    height: var(--rn-sq-size, 160vmax) !important;
+    min-width: var(--rn-sq-size, 160vmax) !important;
+    min-height: var(--rn-sq-size, 160vmax) !important;
+    max-width: none !important;
+    max-height: none !important;
+    margin: 0 !important;
+    border: none !important;
+    border-radius: 0 !important;
+    transform: translate(-50%, -50%) rotate(var(--rn-map-rot, 0deg)) !important;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+  }
+  @media (max-width: 768px) {
+    body.rn-map-fullscreen #routePanel #routeMap.is-heading-up-square {
+      width: var(--rn-sq-size, 160vmax) !important;
+      height: var(--rn-sq-size, 160vmax) !important;
+      min-width: var(--rn-sq-size, 160vmax) !important;
+      min-height: var(--rn-sq-size, 160vmax) !important;
+      max-width: none !important;
+      max-height: none !important;
+    }
+  }
+  /* Giảm đường kẻ mảnh trắng giữa các mảnh ảnh vệ tinh khi xoay */
+  #routeMap .leaflet-tile {
+    outline: 1px solid transparent;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+  }
+  /* Dịch nút "Hiện chỉ dẫn" sang phải nút phóng to/thu nhỏ (+ / -) */
+  #rnGmRestoreBannerBtn {
+    left: 60px !important;
+  }
 </style>
 </head>
 <body>
@@ -2855,10 +2904,10 @@
  </div>
  </div>
  <div class="view-tabs" style="margin-bottom:10px;">
- <button type="button" class="tab-btn active" id="tabExcelBtn" onclick="switchTab('excel')">🗺️ Sơ đồ lô</button>
+ <button type="button" class="tab-btn active" id="tabRouteBtn" onclick="switchTab('route')">🧭 Chỉ đường</button>
+ <button type="button" class="tab-btn" id="tabExcelBtn" onclick="switchTab('excel')">🗺️ Sơ đồ lô</button>
  <button type="button" class="tab-btn" id="tabGridBtn" onclick="switchTab('grid')">📋 Tra cứu lô</button>
  <button type="button" class="tab-btn" id="tabMapBtn" onclick="switchTab('map')">🛰️ Bản đồ</button>
- <button type="button" class="tab-btn" id="tabRouteBtn" onclick="switchTab('route')">🧭 Chỉ đường</button>
  </div>
 
  <div id="excelPanel">
@@ -3112,7 +3161,6 @@
  </div>
  <button type="button" class="btn btn-outline btn-sm rn-toggle-on" id="rnToggleOffRouteBtn" onclick="RouteNav.toggleOffRouteWarn()" title="Hiện hoặc ẩn cảnh báo khi đi lệch khỏi tuyến đường nội bộ">🚧 Cảnh báo lệch làn: BẬT</button>
  <button type="button" class="btn btn-outline btn-sm rn-toggle-on" id="rnToggleNearbyBtn" onclick="RouteNav.toggleNearbyLotsPanel()" title="Hiện hoặc ẩn mục Đang gần lô nào & hướng đang di chuyển">📍 Đang gần lô nào: HIỆN</button>
- <button type="button" class="btn btn-outline btn-sm rn-toggle-on" id="rnToggleNavBarBtn" onclick="RouteNav.toggleNavBanner()" title="Hiện hoặc ẩn thanh chỉ dẫn đường khi đang dẫn đường">🧭 Thanh chỉ dẫn: HIỆN</button>
  <button type="button" class="btn btn-outline btn-sm rn-toggle-on" id="rnToggleHeadingUpBtn" onclick="RouteNav.toggleHeadingUp()" title="Tự xoay bản đồ theo hướng di chuyển giống Google Maps">🧭 Xoay: BẬT</button>
  <button type="button" class="btn btn-outline btn-sm" id="rnTopExpandBtn" onclick="RouteNav.toggleFullscreenMap()" title="Mở rộng / Thu nhỏ bản đồ toàn màn hình">⤢ Toàn màn hình</button>
  </div>
@@ -3140,16 +3188,7 @@
  <div class="rn-map-wrap">
  <div id="routeMap"></div>
  <div id="rnLiveHudBar" role="status" aria-live="polite">📍 Đang chờ tín hiệu GPS...</div>
- <div id="rnGmNavBanner" role="status" aria-live="polite">
-   <div id="rnGmNavIcon">⬆️</div>
-   <div id="rnGmNavTextWrap">
-     <div id="rnGmNavDist">-- m</div>
-     <div id="rnGmNavInstruct">Sẵn sàng dẫn đường</div>
-   </div>
-   <button type="button" id="rnGmVoiceBtn" onclick="RouteNav.toggleNavVoice()" title="Bật/tắt giọng nói chỉ đường">🔊</button>
-   <button type="button" id="rnGmHideBannerBtn" onclick="RouteNav.toggleNavBanner()" title="Ẩn thanh chỉ dẫn đường">✕</button>
- </div>
- <button type="button" id="rnGmRestoreBannerBtn" onclick="RouteNav.toggleNavBanner()" title="Hiện lại thanh chỉ dẫn đường">🧭 Hiện chỉ dẫn</button>
+
  <div id="rnFsToolbar" role="toolbar" aria-label="Thanh tác vụ chế độ toàn màn hình">
    <button type="button" class="rn-fs-btn" id="rnFsLabelsBtn" onclick="RouteNav.toggleLotLabels()" title="Hiện / Ẩn nhãn lô trên bản đồ">🏷️ Nhãn</button>
    <button type="button" class="rn-fs-btn is-heading-on" id="rnFsHeadingBtn" onclick="RouteNav.toggleHeadingUp()" title="Bật / Tắt xoay bản đồ theo hướng di chuyển (Heading-Up)">🧭 Xoay</button>
@@ -3211,10 +3250,11 @@
  <label for="rnDestSearchInput">Điểm đến (chỉ lô đã có GPS)</label>
  <input type="text" id="rnDestSearchInput" placeholder="Gõ mã lô (VD: 73A, 61, TL183...)" oninput="RouteNav.populateDestinationSelect()" />
  </div>
- <div class="rn-field">
- <select id="rnDestSelect" onchange="RouteNav.selectDestination(this.value)">
+ <div class="rn-field" style="display:flex;gap:6px;align-items:center;">
+ <select id="rnDestSelect" style="flex:1 1 auto;" onchange="RouteNav.selectDestination(this.value)">
  <option value="">-- Chọn Điểm đến có GPS --</option>
  </select>
+ <button type="button" class="btn btn-outline btn-sm" id="rnClearDestBtn" onclick="RouteNav.clearDestination()" title="Xóa lô đích đã chọn">✕ Xóa</button>
  </div>
  <div class="rn-dest-summary" id="rnDestSummary">Chưa chọn lô đích.</div>
  <div class="rn-btn-row">
@@ -3981,7 +4021,7 @@ function readConfig_(ss) {
  const DEFAULT_SYNC_PIN = '5678';
  let _pendingSyncPushScope = null;
  // Dán link Web App Google Apps Script cố định của đơn vị vào giữa dấu nháy đơn bên dưới:
- const DEFAULT_GAS_URL = 'https://script.google.com/macros/s/DIEN_ID_WEB_APP_CAU_HINH_CUA_BAN/exec';
+ const DEFAULT_GAS_URL = 'https://script.google.com/macros/s/AKfycbw8bg6Li3w0TRdpgylD8rHqENH25Fd4luEW2c-cniUETEVGNdIbeQnLYLEpZihvjLf5/exec';
  const GAS_URL_KEY = 'tvluu_sodo_gps_gas_url_2026_v2_7';
  const DEFAULT_ADMIN_PIN = '1234';
 
@@ -7860,7 +7900,6 @@ function switchTab(tab) {
  showLotLabels: true,
  showOffRouteWarn: true,
  showNearbyPanel: true,
- showNavBanner: true,
  travelMode: 'bike',
  isFollowUser: true,
  originLotId: '',
@@ -7880,7 +7919,6 @@ function switchTab(tab) {
  _roadUndoStack: [],
  isGmNavigating: false,
  isMapFullscreen: false,
- isNavVoiceOn: true,
  _lastSpokenStepKey: '',
  _navManeuvers: [],
  roadDrawPoints: [],
@@ -8000,8 +8038,8 @@ function switchTab(tab) {
  const gpsLots = this.getGpsLotsReadOnly();
  const center = gpsLots.length > 0 ? [gpsLots[0].lat, gpsLots[0].lng] : [11.285, 106.36];
  this.map = L.map('routeMap', { zoomControl: false }).setView(center, 14);
- const satellite = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', { maxZoom: 19, attribution: 'Tiles &copy; Esri' });
- const street = L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, attribution: '&copy; OpenStreetMap' });
+ const satellite = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', { maxZoom: 19, keepBuffer: 6, updateWhenIdle: false, updateWhenZooming: false, attribution: 'Tiles &copy; Esri' });
+ const street = L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, keepBuffer: 6, updateWhenIdle: false, updateWhenZooming: false, attribution: '&copy; OpenStreetMap' });
  const offlineBlank = L.layerGroup();
  this._satelliteLayer = satellite;
  this._streetLayer = street;
@@ -8169,11 +8207,7 @@ function switchTab(tab) {
  nb.classList.toggle('rn-toggle-on', !!this.showNearbyPanel);
  nb.textContent = this.showNearbyPanel ? '📍 Đang gần lô nào: HIỆN' : '📍 Đang gần lô nào: ẨN';
  }
- const nbb = document.getElementById('rnToggleNavBarBtn');
- if (nbb) {
- nbb.classList.toggle('rn-toggle-on', !!this.showNavBanner);
- nbb.textContent = this.showNavBanner ? '🧭 Thanh chỉ dẫn: HIỆN' : '🧭 Thanh chỉ dẫn: ẨN';
- }
+
  this._updateTravelModeUI();
  },
 
@@ -8238,18 +8272,7 @@ function switchTab(tab) {
  const hud = document.getElementById('rnLiveHudBar');
  if (hud) hud.classList.remove('show');
  }
- const navBannerEl = document.getElementById('rnGmNavBanner');
- const restoreNavBtn = document.getElementById('rnGmRestoreBannerBtn');
- if (!this.isGmNavigating) {
- if (navBannerEl) navBannerEl.classList.remove('show');
- if (restoreNavBtn) restoreNavBtn.classList.remove('show');
- } else if (this.showNavBanner) {
- if (navBannerEl) navBannerEl.classList.add('show');
- if (restoreNavBtn) restoreNavBtn.classList.remove('show');
- } else {
- if (navBannerEl) navBannerEl.classList.remove('show');
- if (restoreNavBtn) restoreNavBtn.classList.add('show');
- }
+
  },
 
  toggleOffRouteWarn() {
@@ -8267,13 +8290,6 @@ function switchTab(tab) {
  this._updateToggleButtons();
  if (this.showNearbyPanel) this.recomputeAndRender();
  if (this.map) setTimeout(() => this.map.invalidateSize(), 60);
- },
-
- toggleNavBanner() {
- this.showNavBanner = !this.showNavBanner;
- try { localStorage.setItem(this.STORAGE_NAV_BAR_KEY, this.showNavBanner ? '1' : '0'); } catch (_) {}
- this._applyDisplayPrefsUI();
- this._updateToggleButtons();
  },
 
  _isAnyRoadEditMode() {
@@ -8320,7 +8336,7 @@ function switchTab(tab) {
  if (wrapEl && wrapEl.style && typeof wrapEl.style.setProperty === 'function') {
  const w = Math.max(240, wrapEl.clientWidth || (this.map && this.map.getSize ? this.map.getSize().x : 360));
  const h = Math.max(240, wrapEl.clientHeight || (this.map && this.map.getSize ? this.map.getSize().y : 520));
- const sq = Math.ceil(Math.hypot(w, h)) + 8;
+ const sq = Math.ceil(Math.hypot(w, h)) + 48;
  if (this._lastRotSquareSize !== sq) {
  this._lastRotSquareSize = sq;
  wrapEl.style.setProperty('--rn-sq-size', `${sq}px`);
@@ -10188,14 +10204,6 @@ function switchTab(tab) {
    this._spokenStages = {};
    this._hasArrivedTarget = false;
    this._lastOsrmRerouteAt = 0;
-   // Unlock speech synthesis on user tap (required on iOS Safari / Chrome)
-   try {
-     if (typeof window !== 'undefined' && window.speechSynthesis && typeof SpeechSynthesisUtterance !== 'undefined') {
-       const u = new SpeechSynthesisUtterance('');
-       u.volume = 0;
-       window.speechSynthesis.speak(u);
-     }
-   } catch (_) {}
    // Auto-start GPS tracking if not already running and not simulating
    if (!this.isTracking && !this.isSimMode && navigator.geolocation) {
      this.startTracking(false);
@@ -10252,39 +10260,40 @@ function switchTab(tab) {
    this.setFullscreenMap(!this.isMapFullscreen);
  },
 
- stopGmNavigation() {
+ clearDestination() {
+   this.targetLotId = '';
+   this.activeRouteCoords = [];
+   this.activeRouteUsesGraph = false;
+   this.osrmRouteCoords = null;
+   this.osrmLastKey = '';
+   const dSearch = document.getElementById('rnDestSearchInput');
+   if (dSearch) dSearch.value = '';
+   const dSel = document.getElementById('rnDestSelect');
+   if (dSel) dSel.value = '';
+   if (this.routeLayer) this.routeLayer.clearLayers();
+   if (typeof this.populateDestinationSelect === 'function') this.populateDestinationSelect();
+   this.renderLotsOnMap();
+   this.recomputeAndRender();
+ },
+
+ stopGmNavigation(clearTarget = true) {
    this.isGmNavigating = false;
    this._lastSpokenStepKey = '';
+   this._spokenStages = {};
+   this._hasArrivedTarget = false;
    this._clearMapRotation();
    this.setFullscreenMap(false);
    const mapEl = document.getElementById('routeMap');
    if (mapEl) mapEl.classList.remove('is-nav-active');
-   ['rnGmNavBanner', 'rnGmRestoreBannerBtn', 'rnGmBottomBar', 'rnGmSpeedBadge'].forEach(id => {
+   ['rnGmBottomBar', 'rnGmSpeedBadge'].forEach(id => {
      const el = document.getElementById(id);
      if (el) el.classList.remove('show');
    });
-   this.recomputeAndRender();
- },
-
- toggleNavVoice() {
-   this.isNavVoiceOn = !this.isNavVoiceOn;
-   const btn = document.getElementById('rnGmVoiceBtn');
-   if (btn) btn.textContent = this.isNavVoiceOn ? '🔊' : '🔇';
- },
-
- _speakVN(text, key) {
-   const dedupeKey = key || String(text || '').trim();
-   if (!this.isNavVoiceOn || !dedupeKey || dedupeKey === this._lastSpokenStepKey) return;
-   this._lastSpokenStepKey = dedupeKey;
-   try {
-     if (typeof window !== 'undefined' && window.speechSynthesis && typeof SpeechSynthesisUtterance !== 'undefined') {
-       window.speechSynthesis.cancel();
-       const u = new SpeechSynthesisUtterance(text);
-       u.lang = 'vi-VN';
-       u.rate = 1.02;
-       window.speechSynthesis.speak(u);
-     }
-   } catch (e) {}
+   if (clearTarget) {
+     this.clearDestination();
+   } else {
+     this.recomputeAndRender();
+   }
  },
 
  _projectPosOnRoute(coords) {
@@ -10374,20 +10383,16 @@ function switchTab(tab) {
  },
 
  _updateGmNavigationUI() {
-   const banner = document.getElementById('rnGmNavBanner');
    const bottom = document.getElementById('rnGmBottomBar');
    const spdBadge = document.getElementById('rnGmSpeedBadge');
-   const restoreBanner = document.getElementById('rnGmRestoreBannerBtn');
    if (!this.isGmNavigating) {
-     if (banner) banner.classList.remove('show');
-     if (restoreBanner) restoreBanner.classList.remove('show');
      if (bottom) bottom.classList.remove('show');
      if (spdBadge) spdBadge.classList.remove('show');
      return;
    }
    const dest = this.getGpsLotsReadOnly().find(l => l.id === this.targetLotId);
    if (!dest) {
-     this.stopGmNavigation();
+     this.stopGmNavigation(true);
      return;
    }
    const coords = Array.isArray(this.activeRouteCoords) && this.activeRouteCoords.length >= 2
@@ -10397,53 +10402,32 @@ function switchTab(tab) {
      ? this._computeTurnInstruction(coords, dest.lotName)
      : { icon: '⬆️', dist: 0, remDist: 0, text: `Đi thẳng tới lô ${dest.lotName}`, key: 'straight', isArrived: false };
    const totalDist = Number.isFinite(step.remDist) ? step.remDist : step.dist;
+   const directDistToDest = this.currentPos
+     ? this.haversine(this.currentPos.lat, this.currentPos.lng, dest.lat, dest.lng)
+     : totalDist;
+   const isArrivedNow = !!(this.currentPos && (step.isArrived || directDistToDest <= 25));
+   if (isArrivedNow && !this._hasArrivedTarget) {
+     this._hasArrivedTarget = true;
+     const lotName = dest.lotName;
+     this.stopGmNavigation(true);
+     if (typeof showAppMessage === 'function') {
+       showAppMessage(`🏁 Bạn đã tới Lô ${lotName}! Đã tự kết thúc dẫn đường.`, 'ok');
+     }
+     return;
+   }
    const speedMs = Math.max(4.5, (Number.isFinite(this.currentSpeedKmh) && this.currentSpeedKmh > 3 ? this.currentSpeedKmh : 18) / 3.6);
    const etaSec = Math.round(totalDist / speedMs);
    const etaMin = Math.max(1, Math.round(etaSec / 60));
    const etaDate = new Date(Date.now() + etaSec * 1000);
    const etaClock = `${String(etaDate.getHours()).padStart(2, '0')}:${String(etaDate.getMinutes()).padStart(2, '0')}`;
-   const iconEl = document.getElementById('rnGmNavIcon');
-   const distEl = document.getElementById('rnGmNavDist');
-   const instEl = document.getElementById('rnGmNavInstruct');
    const etaMinEl = document.getElementById('rnGmEtaMin');
    const etaSubEl = document.getElementById('rnGmEtaSub');
    const spdValEl = document.getElementById('rnGmSpeedVal');
-   if (iconEl) iconEl.textContent = step.icon;
-   if (distEl) distEl.textContent = this.formatDist(step.dist);
-   if (instEl) instEl.textContent = step.text;
-   if (etaMinEl) etaMinEl.textContent = totalDist < 25 ? 'Đã tới đích' : `${etaMin} phút`;
+   if (etaMinEl) etaMinEl.textContent = `${etaMin} phút`;
    if (etaSubEl) etaSubEl.textContent = `${this.formatDist(totalDist)} • Dự kiến ${etaClock}`;
    if (spdValEl) spdValEl.textContent = String(Math.round(Number.isFinite(this.currentSpeedKmh) ? this.currentSpeedKmh : 0));
-
-   if (this.showNavBanner) {
-     if (banner) banner.classList.add('show');
-     if (restoreBanner) restoreBanner.classList.remove('show');
-   } else {
-     if (banner) banner.classList.remove('show');
-     if (restoreBanner) restoreBanner.classList.add('show');
-   }
    if (bottom) bottom.classList.add('show');
    if (spdBadge) spdBadge.classList.add('show');
-   if (typeof this._speakVN === 'function') {
-     let stage = 'far';
-     if (step.isArrived) stage = 'arrived';
-     else if (step.dist <= 35) stage = 'now';
-     else if (step.dist <= 115) stage = '100m';
-     else if (step.dist <= 320) stage = '300m';
-     const speakKey = `${step.key}-${stage}`;
-     if (!this._spokenStages) this._spokenStages = {};
-     if (!this._spokenStages[speakKey]) {
-       this._spokenStages[speakKey] = true;
-       const phrase = step.isArrived
-         ? `Bạn đã tới Lô ${dest.lotName}`
-         : (stage === 'now' ? step.text : `Còn ${this.formatDist(step.dist)}, ${step.text}`);
-       this._speakVN(phrase, speakKey);
-     }
-   }
-   if (step.isArrived && !this._hasArrivedTarget) {
-     this._hasArrivedTarget = true;
-     if (typeof showAppMessage === 'function') showAppMessage(`🏁 Bạn đã tới Lô ${dest.lotName}!`, 'ok');
-   }
  },
 
  _drawDirectionArrow(coords) {
@@ -11224,7 +11208,7 @@ function switchTab(tab) {
  applyRolePermissions();
  const savedViewMode = localStorage.getItem(VIEW_MODE_KEY) || 'auto';
  applyViewMode(savedViewMode, false);
- switchTab(getEffectiveMobileMode() ? 'grid' : 'excel');
+ switchTab('route');
  refreshUnsyncIndicator();
 
  if (savedGas) {
