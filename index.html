@@ -1871,93 +1871,6 @@
       linear-gradient(90deg, rgba(148, 163, 184, 0.22) 1px, transparent 1px) !important;
     background-size: 28px 28px !important;
   }
-  #rnGmNavBanner {
-    display: none;
-    position: absolute;
-    top: 10px;
-    left: 10px;
-    right: 10px;
-    z-index: 685;
-    background: #0f766e;
-    color: #ffffff;
-    border-radius: 14px;
-    padding: 10px 14px;
-    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.32);
-    align-items: center;
-    gap: 12px;
-  }
-  #rnGmNavBanner.show { display: flex !important; }
-  body.rn-map-fullscreen #rnGmNavBanner.show {
-    top: 52px;
-  }
-  #rnGmNavIcon {
-    font-size: 30px;
-    line-height: 1;
-    min-width: 36px;
-    text-align: center;
-  }
-  #rnGmNavTextWrap { flex: 1 1 auto; min-width: 0; }
-  #rnGmNavDist { font-size: 19px; font-weight: 800; line-height: 1.1; }
-  #rnGmNavInstruct {
-    font-size: 13px;
-    font-weight: 600;
-    opacity: 0.96;
-    margin-top: 2px;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-  }
-  #rnGmVoiceBtn {
-    width: 38px;
-    height: 38px;
-    border-radius: 50%;
-    border: 1px solid rgba(255,255,255,0.35);
-    background: rgba(255,255,255,0.16);
-    color: #ffffff;
-    font-size: 17px;
-    cursor: pointer;
-    flex: 0 0 auto;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-  }
-  #rnGmHideBannerBtn {
-    width: 34px;
-    height: 34px;
-    border-radius: 50%;
-    border: 1px solid rgba(255,255,255,0.35);
-    background: rgba(255,255,255,0.14);
-    color: #ffffff;
-    font-size: 15px;
-    font-weight: 700;
-    cursor: pointer;
-    flex: 0 0 auto;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-  }
-  #rnGmRestoreBannerBtn {
-    display: none;
-    position: absolute;
-    top: 10px;
-    left: 10px;
-    z-index: 684;
-    border: 1px solid rgba(255,255,255,0.32);
-    border-radius: 999px;
-    background: rgba(15, 118, 110, 0.94);
-    color: #ffffff;
-    font-size: 12px;
-    font-weight: 700;
-    padding: 7px 12px;
-    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.28);
-    cursor: pointer;
-    align-items: center;
-    gap: 5px;
-  }
-  #rnGmRestoreBannerBtn.show { display: inline-flex !important; }
-  body.rn-map-fullscreen #rnGmRestoreBannerBtn.show {
-    top: 52px;
-  }
   #routeMap.is-nav-active ~ #rnLiveHudBar { display: none !important; }
   #rnGmBottomBar {
     display: none;
@@ -2648,7 +2561,7 @@
   }
 
 
-  /* v2.72 (from v2.63): Bỏ nút Thu nhỏ trùng trên #rnFsToolbar, làm nổi bật #rnFloatingExpandBtn & fix khoảng đen đáy bản đồ toàn màn hình */
+  /* v2.74 (from v2.63): Bỏ nút Thu nhỏ trùng trên #rnFsToolbar, làm nổi bật #rnFloatingExpandBtn & fix khoảng đen đáy bản đồ toàn màn hình */
   #rnFsExitBtn {
     display: none !important;
   }
@@ -2743,7 +2656,7 @@
   }
 
 
-  /* v2.72: Khắc phục góc đen & hụt nền vệ tinh khi xoay toàn màn hình */
+  /* v2.74: Khắc phục góc đen & hụt nền vệ tinh khi xoay toàn màn hình */
   body.rn-map-fullscreen #routePanel #routeMap.is-heading-up-square,
   body.force-mobile-view.rn-map-fullscreen #routePanel #routeMap.is-heading-up-square,
   body.rn-map-fullscreen #routePanel .rn-map-wrap > #routeMap.is-heading-up-square,
@@ -2775,15 +2688,34 @@
       max-height: none !important;
     }
   }
+  /* v2.74: Mở rộng bản đồ Chỉ đường lấp đầy khoảng trắng bên dưới trên giao diện máy tính */
+  @media (min-width: 961px) {
+    body:not(.rn-map-fullscreen) #routePanel .rn-controls-grid {
+      align-items: stretch;
+    }
+    body:not(.rn-map-fullscreen) #routePanel .rn-controls-grid > div:first-child {
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+    }
+    body:not(.rn-map-fullscreen) #routePanel .rn-map-wrap {
+      flex: 1 1 auto;
+      height: auto;
+      min-height: 620px;
+      display: flex;
+      flex-direction: column;
+    }
+    body:not(.rn-map-fullscreen) #routePanel #routeMap {
+      flex: 1 1 auto;
+      height: 100% !important;
+      min-height: 620px !important;
+    }
+  }
   /* Giảm đường kẻ mảnh trắng giữa các mảnh ảnh vệ tinh khi xoay */
   #routeMap .leaflet-tile {
     outline: 1px solid transparent;
     backface-visibility: hidden;
     -webkit-backface-visibility: hidden;
-  }
-  /* Dịch nút "Hiện chỉ dẫn" sang phải nút phóng to/thu nhỏ (+ / -) */
-  #rnGmRestoreBannerBtn {
-    left: 60px !important;
   }
 </style>
 </head>
@@ -11628,6 +11560,32 @@ function switchTab(tab) {
  initViewerQuickGuideState();
  }
 
+</script>
+
+<script>
+(function() {
+  if (typeof ResizeObserver === 'undefined') return;
+  let resizeTimer = null;
+  function bindRouteMapResizeObserver() {
+    const wrap = document.querySelector('#routePanel .rn-map-wrap');
+    if (!wrap || wrap.dataset.rnRoBound === '1') return;
+    wrap.dataset.rnRoBound = '1';
+    const ro = new ResizeObserver(() => {
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(() => {
+        if (typeof RouteNav !== 'undefined' && RouteNav.map && typeof RouteNav.map.invalidateSize === 'function') {
+          RouteNav.map.invalidateSize({ pan: false });
+        }
+      }, 80);
+    });
+    ro.observe(wrap);
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', bindRouteMapResizeObserver);
+  } else {
+    bindRouteMapResizeObserver();
+  }
+})();
 </script>
 </body>
 </html>
