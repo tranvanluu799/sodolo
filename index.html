@@ -2719,7 +2719,7 @@
   }
 
 
-  /* v2.89 (from v2.63): Bỏ nút Thu nhỏ trùng trên #rnFsToolbar, làm nổi bật #rnFloatingExpandBtn & fix khoảng đen đáy bản đồ toàn màn hình */
+  /* v2.90 (from v2.63): Bỏ nút Thu nhỏ trùng trên #rnFsToolbar, làm nổi bật #rnFloatingExpandBtn & fix khoảng đen đáy bản đồ toàn màn hình */
   #rnFsExitBtn {
     display: none !important;
   }
@@ -2814,7 +2814,7 @@
   }
 
 
-  /* v2.89: Khắc phục góc đen & hụt nền vệ tinh khi xoay toàn màn hình */
+  /* v2.90: Khắc phục góc đen & hụt nền vệ tinh khi xoay toàn màn hình */
   body.rn-map-fullscreen #routePanel #routeMap.is-heading-up-square,
   body.force-mobile-view.rn-map-fullscreen #routePanel #routeMap.is-heading-up-square,
   body.rn-map-fullscreen #routePanel .rn-map-wrap > #routeMap.is-heading-up-square,
@@ -2846,7 +2846,7 @@
       max-height: none !important;
     }
   }
-  /* v2.89: Mở rộng bản đồ Chỉ đường lấp đầy khoảng trắng bên dưới trên giao diện máy tính */
+  /* v2.90: Mở rộng bản đồ Chỉ đường lấp đầy khoảng trắng bên dưới trên giao diện máy tính */
   @media (min-width: 961px) {
     body:not(.rn-map-fullscreen) #routePanel .rn-controls-grid {
       align-items: stretch;
@@ -2876,7 +2876,7 @@
     -webkit-backface-visibility: hidden;
   }
 
-  /* === v2.89: Outdoor High-Contrast 1-line HUD & Thumb-Zone Bottom Bar === */
+  /* === v2.90: Outdoor High-Contrast 1-line HUD & Thumb-Zone Bottom Bar === */
   #rnLiveHudBar {
     top: 8px !important;
     left: 8px !important;
@@ -3170,7 +3170,7 @@
  .lot-type-badge.is-structure { background: #ffedd5; color: #9a3412; }
  .lot-type-badge.is-landmark { background: #f3e8ff; color: #6b21a8; }
 
-  /* ===== v2.89: Tối giản tab Chỉ đường 3 bước + Chú giải ký hiệu + Lọc nhanh ===== */
+  /* ===== v2.90: Tối giản tab Chỉ đường 3 bước + Chú giải ký hiệu + Lọc nhanh ===== */
   #routePanel #rnMoreControlsBtn {
     display: inline-flex !important;
     width: auto;
@@ -3397,7 +3397,7 @@
   body.rn-map-fullscreen #routePanel .rn-filter-legend-wrap { display: none !important; }
 
 
-  /* === v2.89: Compact labeled pills on #routeMap + clean guide === */
+  /* === v2.90: Compact labeled pills on #routeMap + clean guide === */
   #rnFloatingExpandBtn,
   #rnFloatingOfflineBtn {
     width: auto !important;
@@ -3427,7 +3427,7 @@
     margin-bottom: 8px;
   }
 
-/* === v2.89: Sửa lỗi tràn ngang & cắt nút ở màn hình điện thoại đứng === */
+/* === v2.90: Sửa lỗi tràn ngang & cắt nút ở màn hình điện thoại đứng === */
 @media (max-width: 768px) {
   html, body {
     overflow-x: hidden !important;
@@ -3567,6 +3567,101 @@ body.force-mobile-view #rnTypeFilterBar {
   gap: 5px !important;
 }
 
+
+  /* v2.90: (1) 4 tab lớn & phân màu riêng, (2) Ẩn nút Tìm & Lọc lô ở tab Chỉ đường, (3) Đổi màu nhãn Công trình */
+  .view-tabs .tab-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 10px 14px;
+    min-height: 44px;
+    font-size: 14px;
+    font-weight: 700;
+    border-radius: 10px;
+    border: 1.5px solid transparent;
+    transition: background-color 0.16s ease, color 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+  }
+  .view-tabs .tab-btn .tab-ico {
+    font-size: 17px;
+    line-height: 1;
+  }
+  .view-tabs .tab-btn .tab-lbl {
+    line-height: 1.15;
+  }
+  /* Màu nhận diện nhẹ khi chưa chọn */
+  #tabRouteBtn:not(.active) { background: #e0f2fe; color: #0369a1; border-color: #bae6fd; }
+  #tabExcelBtn:not(.active) { background: #dcfce7; color: #166534; border-color: #bbf7d0; }
+  #tabGridBtn:not(.active)  { background: #e0e7ff; color: #3730a3; border-color: #c7d2fe; }
+  #tabMapBtn:not(.active)   { background: #fef3c7; color: #92400e; border-color: #fde68a; }
+  /* Màu đậm nổi bật khi đang chọn */
+  #tabRouteBtn.active {
+    background: #0284c7 !important;
+    color: #ffffff !important;
+    border-color: #0369a1 !important;
+    box-shadow: 0 3px 10px rgba(2, 132, 199, 0.35) !important;
+  }
+  #tabExcelBtn.active {
+    background: #15803d !important;
+    color: #ffffff !important;
+    border-color: #166534 !important;
+    box-shadow: 0 3px 10px rgba(21, 128, 61, 0.35) !important;
+  }
+  #tabGridBtn.active {
+    background: #4f46e5 !important;
+    color: #ffffff !important;
+    border-color: #4338ca !important;
+    box-shadow: 0 3px 10px rgba(79, 70, 229, 0.35) !important;
+  }
+  #tabMapBtn.active {
+    background: #d97706 !important;
+    color: #ffffff !important;
+    border-color: #b45309 !important;
+    box-shadow: 0 3px 10px rgba(217, 119, 6, 0.35) !important;
+  }
+  @media (max-width: 768px) {
+    .view-tabs {
+      padding: 6px 6px calc(6px + env(safe-area-inset-bottom, 0px)) 6px !important;
+      gap: 6px !important;
+    }
+    .view-tabs .tab-btn {
+      flex-direction: column !important;
+      min-height: 54px !important;
+      padding: 7px 3px !important;
+      gap: 3px !important;
+      border-radius: 12px !important;
+    }
+    .view-tabs .tab-btn .tab-ico {
+      font-size: 19px !important;
+    }
+    .view-tabs .tab-btn .tab-lbl {
+      font-size: 12.2px !important;
+      font-weight: 800 !important;
+      letter-spacing: -0.01em;
+    }
+    /* Ẩn nút Tìm & Lọc lô thừa khi đang ở tab Chỉ đường */
+    body.is-tab-route #mobileToolsDrawerBtn {
+      display: none !important;
+    }
+  }
+  /* Đổi màu nhãn riêng cho Công trình (đồng bộ biểu tượng tam giác cam) */
+  .rn-lot-label.is-structure {
+    background: #ffedd5 !important;
+    color: #7c2d12 !important;
+    border: 1.5px solid #ea580c !important;
+  }
+  .rn-lot-label.is-structure::before {
+    border-top-color: #ea580c !important;
+  }
+  .lot-map-label.is-structure {
+    background: #ea580c !important;
+    color: #ffffff !important;
+    border: 1.5px solid #ffedd5 !important;
+  }
+  .lot-map-label.is-structure::before {
+    border-top-color: #ea580c !important;
+  }
+
 </style>
 </head>
 <body>
@@ -3686,10 +3781,10 @@ body.force-mobile-view #rnTypeFilterBar {
  </div>
  </div>
  <div class="view-tabs" style="margin-bottom:10px;">
- <button type="button" class="tab-btn active" id="tabRouteBtn" onclick="switchTab('route')">🧭 Chỉ đường</button>
- <button type="button" class="tab-btn" id="tabExcelBtn" onclick="switchTab('excel')">🗺️ Sơ đồ lô</button>
- <button type="button" class="tab-btn" id="tabGridBtn" onclick="switchTab('grid')">📋 Tra cứu lô</button>
- <button type="button" class="tab-btn" id="tabMapBtn" onclick="switchTab('map')">🛰️ Bản đồ</button>
+ <button type="button" class="tab-btn active" id="tabRouteBtn" onclick="switchTab('route')"><span class="tab-ico" aria-hidden="true">🧭</span><span class="tab-lbl">Chỉ đường</span></button>
+ <button type="button" class="tab-btn" id="tabExcelBtn" onclick="switchTab('excel')"><span class="tab-ico" aria-hidden="true">🗺️</span><span class="tab-lbl">Sơ đồ lô</span></button>
+ <button type="button" class="tab-btn" id="tabGridBtn" onclick="switchTab('grid')"><span class="tab-ico" aria-hidden="true">📋</span><span class="tab-lbl">Tra cứu lô</span></button>
+ <button type="button" class="tab-btn" id="tabMapBtn" onclick="switchTab('map')"><span class="tab-ico" aria-hidden="true">🛰️</span><span class="tab-lbl">Bản đồ</span></button>
  </div>
 
  <div id="excelPanel">
@@ -8103,6 +8198,9 @@ function switchTab(tab) {
  const mapPanel = document.getElementById('mapPanel');
  const excelPanel = document.getElementById('excelPanel');
  const routePanel = document.getElementById('routePanel');
+ if (document.body && document.body.classList) {
+ document.body.classList.toggle('is-tab-route', tab === 'route');
+ }
 
  if (tab !== 'excel') {
  const sheet = document.getElementById('excelInspectorCard');
@@ -8191,7 +8289,7 @@ function switchTab(tab) {
  permanent: true,
  direction: lp,
  offset: lpOffset,
- className: 'lot-map-label'
+ className: 'lot-map-label' + (mt === 'structure' ? ' is-structure' : '')
  });
  marker.bindPopup(
  `<div style="min-width:185px">` +
@@ -10879,7 +10977,7 @@ function switchTab(tab) {
  permanent: true,
  direction: lp,
  offset: lpOffset,
- className: 'rn-lot-label' + (isTarget ? ' is-target' : (isOrigin ? ' is-origin' : (isNearest ? ' is-nearest' : (isApproach ? ' is-approach' : ''))))
+ className: 'rn-lot-label' + (isTarget ? ' is-target' : (isOrigin ? ' is-origin' : (isNearest ? ' is-nearest' : (isApproach ? ' is-approach' : (mt === 'structure' ? ' is-structure' : '')))))
  });
  } else {
  marker.bindTooltip(escapeHtml(rawName), { direction: lp, offset: lpOffset });
@@ -13137,7 +13235,7 @@ function switchTab(tab) {
 </script>
 
 <script>
-// ===== v2.89: CHIA SẺ VỊ TRÍ CỦA TÔI (SƠ ĐỒ NỘI BỘ & GOOGLE MAPS) + MỞ LINK ?pos= =====
+// ===== v2.90: CHIA SẺ VỊ TRÍ CỦA TÔI (SƠ ĐỒ NỘI BỘ & GOOGLE MAPS) + MỞ LINK ?pos= =====
 var _shareLocCurrent = null; // { lat, lng, acc, nearLabel }
 var _incomingSharedPos = null; // { lat, lng, label }
 var _sharedPosDeepLinkHandled = false;
