@@ -2719,7 +2719,7 @@
   }
 
 
-  /* v2.83 (from v2.63): Bỏ nút Thu nhỏ trùng trên #rnFsToolbar, làm nổi bật #rnFloatingExpandBtn & fix khoảng đen đáy bản đồ toàn màn hình */
+  /* v2.85 (from v2.63): Bỏ nút Thu nhỏ trùng trên #rnFsToolbar, làm nổi bật #rnFloatingExpandBtn & fix khoảng đen đáy bản đồ toàn màn hình */
   #rnFsExitBtn {
     display: none !important;
   }
@@ -2814,7 +2814,7 @@
   }
 
 
-  /* v2.83: Khắc phục góc đen & hụt nền vệ tinh khi xoay toàn màn hình */
+  /* v2.85: Khắc phục góc đen & hụt nền vệ tinh khi xoay toàn màn hình */
   body.rn-map-fullscreen #routePanel #routeMap.is-heading-up-square,
   body.force-mobile-view.rn-map-fullscreen #routePanel #routeMap.is-heading-up-square,
   body.rn-map-fullscreen #routePanel .rn-map-wrap > #routeMap.is-heading-up-square,
@@ -2846,7 +2846,7 @@
       max-height: none !important;
     }
   }
-  /* v2.83: Mở rộng bản đồ Chỉ đường lấp đầy khoảng trắng bên dưới trên giao diện máy tính */
+  /* v2.85: Mở rộng bản đồ Chỉ đường lấp đầy khoảng trắng bên dưới trên giao diện máy tính */
   @media (min-width: 961px) {
     body:not(.rn-map-fullscreen) #routePanel .rn-controls-grid {
       align-items: stretch;
@@ -2876,7 +2876,7 @@
     -webkit-backface-visibility: hidden;
   }
 
-  /* === v2.83: Outdoor High-Contrast 1-line HUD & Thumb-Zone Bottom Bar === */
+  /* === v2.85: Outdoor High-Contrast 1-line HUD & Thumb-Zone Bottom Bar === */
   #rnLiveHudBar {
     top: 8px !important;
     left: 8px !important;
@@ -3162,6 +3162,13 @@
     }
   }
 
+
+ .tvl-marker-icon { background: transparent !important; border: none !important; display: flex; align-items: center; justify-content: center; }
+ .tvl-marker-icon svg { display: block; filter: drop-shadow(0 1px 2px rgba(0,0,0,0.45)); }
+ .lot-type-badge { display: inline-flex; align-items: center; gap: 4px; font-size: 11px; font-weight: 700; padding: 2px 7px; border-radius: 999px; margin-left: 6px; vertical-align: middle; }
+ .lot-type-badge.is-lot { background: #dcfce7; color: #166534; }
+ .lot-type-badge.is-structure { background: #ffedd5; color: #9a3412; }
+ .lot-type-badge.is-landmark { background: #f3e8ff; color: #6b21a8; }
 </style>
 </head>
 <body>
@@ -3872,7 +3879,7 @@ function readLots_(ss) {
 function writeLots_(ss, lots) {
  let sh = ss.getSheetByName(SHEET_LOTS);
  if (!sh) sh = ss.insertSheet(SHEET_LOTS);
- const headers = [&#x27;id&#x27;, &#x27;lotName&#x27;, &#x27;lotCode&#x27;, &#x27;group&#x27;, &#x27;plantYear&#x27;, &#x27;area&#x27;, &#x27;clone&#x27;, &#x27;SC&#x27;, &#x27;SH&#x27;, &#x27;PC&#x27;, &#x27;station&#x27;, &#x27;lat&#x27;, &#x27;lng&#x27;, &#x27;note&#x27;, &#x27;updatedAt&#x27;];
+ const headers = [&#x27;id&#x27;, &#x27;lotName&#x27;, &#x27;lotCode&#x27;, &#x27;group&#x27;, &#x27;plantYear&#x27;, &#x27;area&#x27;, &#x27;clone&#x27;, &#x27;SC&#x27;, &#x27;SH&#x27;, &#x27;PC&#x27;, &#x27;station&#x27;, &#x27;labelPos&#x27;, &#x27;markerType&#x27;, &#x27;lat&#x27;, &#x27;lng&#x27;, &#x27;note&#x27;, &#x27;updatedAt&#x27;];
  const rows = [headers];
  lots.forEach(item =&gt; {
  rows.push(headers.map(h =&gt; item[h] !== undefined &amp;&amp; item[h] !== null ? String(item[h]) : &#x27;&#x27;));
@@ -3882,8 +3889,8 @@ function writeLots_(ss, lots) {
  sh.getRange(2, 3, Math.max(1, rows.length - 1), 1).setNumberFormat(&#x27;@&#x27;);
  sh.getRange(2, 6, Math.max(1, rows.length - 1), 1).setNumberFormat(&#x27;@&#x27;);
  sh.getRange(2, 8, Math.max(1, rows.length - 1), 3).setNumberFormat(&#x27;@&#x27;);
- sh.getRange(2, 12, Math.max(1, rows.length - 1), 2).setNumberFormat(&#x27;@&#x27;);
- sh.getRange(2, 15, Math.max(1, rows.length - 1), 1).setNumberFormat(&#x27;@&#x27;);
+ sh.getRange(2, 12, Math.max(1, rows.length - 1), 4).setNumberFormat(&#x27;@&#x27;);
+ sh.getRange(2, 16, Math.max(1, rows.length - 1), 1).setNumberFormat(&#x27;@&#x27;);
 }
 
 function colToLetter_(c) {
@@ -4133,7 +4140,7 @@ function readConfig_(ss) {
 </pre>
  <div class="modal-footer">
  <button type="button" class="btn btn-outline" onclick="closeGasScriptModal()">Đóng</button>
- <button type="button" class="btn btn-primary" onclick="copyGasScriptCode()">📋 Sao chép mã Apps Script</button>
+ <button type="button" class="btn btn-primary" onclick="copyGasScriptCode()">📋 Sao chép mã Apps Script</button><div style="width:100%;margin-top:8px;padding:8px 10px;background:#fef3c7;border:1px solid #f59e0b;border-radius:8px;font-size:12px;color:#92400e;line-height:1.45;"><strong>Lưu ý khi cập nhật:</strong> Sau khi dán mã và bấm <b>Lưu</b>, nhớ bấm <b>Triển khai → Quản lý triển khai → ✏️ Chỉnh sửa → Phiên bản mới → Triển khai</b> (nếu chỉ bấm Lưu thì Web App vẫn chạy bản cũ).</div>
  </div>
  </div>
 </div>
@@ -4350,10 +4357,18 @@ function readConfig_(ss) {
  </div>
  </div>
 
- <div style="display:grid; grid-template-columns:1.35fr 1fr; gap:8px;">
  <div class="form-group">
  <label>Trạm giao nhận mủ / Tổ phụ trách</label>
  <input type="text" id="stationInput" placeholder="VD: Trạm 61, Trạm 87a, Tổ 2..." />
+ </div>
+ <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+ <div class="form-group">
+ <label for="markerTypeInput">Ký hiệu trên bản đồ</label>
+ <select id="markerTypeInput">
+ <option value="lot">🟢 Chấm tròn xanh lá – Lô</option>
+ <option value="structure">▲ Tam giác cam – Công trình</option>
+ <option value="landmark">■ Vuông tím – Điểm mốc / Kho</option>
+ </select>
  </div>
  <div class="form-group">
  <label for="labelPosInput">Hướng nhãn tên lô</label>
@@ -5392,7 +5407,8 @@ function readConfig_(ss) {
  PC: item.PC !== undefined && item.PC !== null ? String(item.PC).trim() : (item.pc !== undefined && item.pc !== null ? String(item.pc).trim() : ''),
  lat: parsedGps ? parsedGps.latStr : '',
  lng: parsedGps ? parsedGps.lngStr : '',
- labelPos: normalizeLotLabelPos(item.labelPos || resolveLocalLabelPos(item))
+ labelPos: normalizeLotLabelPos(item.labelPos || resolveLocalLabelPos(item)),
+ markerType: normalizeLotMarkerType(item.markerType || resolveLocalMarkerType(item))
  };
  });
  }
@@ -5731,24 +5747,41 @@ function readConfig_(ss) {
  let remoteLotsEmptyBlocked = false;
  if (Array.isArray(remoteLots)) {
  const _prevLocalLpMap = getLocalLabelPosMap();
+ const _prevLocalMtMap = getLocalMarkerTypeMap();
  const _prevLotsLp = {};
+ const _prevLotsMt = {};
  if (Array.isArray(lots)) {
  lots.forEach(cur => {
- if (!cur || !hasExplicitLabelPos(cur.labelPos)) return;
+ if (!cur) return;
+ if (hasExplicitLabelPos(cur.labelPos)) {
  if (cur.id) _prevLotsLp['id:' + String(cur.id).trim()] = cur.labelPos;
  if (cur.lotName) _prevLotsLp['name:' + String(cur.lotName).trim().toUpperCase()] = cur.labelPos;
+ }
+ if (hasExplicitMarkerType(cur.markerType)) {
+ if (cur.id) _prevLotsMt['id:' + String(cur.id).trim()] = cur.markerType;
+ if (cur.lotName) _prevLotsMt['name:' + String(cur.lotName).trim().toUpperCase()] = cur.markerType;
+ }
  });
  }
  const _mergedRemoteRaw = remoteLots.map(r => {
  if (!r) return r;
- if (hasExplicitLabelPos(r.labelPos)) {
- saveLocalLabelPosForLot(r);
- return { ...r, labelPos: normalizeLotLabelPos(r.labelPos) };
- }
  const idK = 'id:' + String(r.id || '').trim();
  const nmK = 'name:' + String(r.lotName || '').trim().toUpperCase();
- const kept = _prevLocalLpMap[idK] || _prevLocalLpMap[nmK] || _prevLotsLp[idK] || _prevLotsLp[nmK] || 'bottom';
- return { ...r, labelPos: normalizeLotLabelPos(kept) };
+ let nextLp = 'bottom';
+ if (hasExplicitLabelPos(r.labelPos)) {
+ saveLocalLabelPosForLot(r);
+ nextLp = normalizeLotLabelPos(r.labelPos);
+ } else {
+ nextLp = normalizeLotLabelPos(_prevLocalLpMap[idK] || _prevLocalLpMap[nmK] || _prevLotsLp[idK] || _prevLotsLp[nmK] || 'bottom');
+ }
+ let nextMt = 'lot';
+ if (hasExplicitMarkerType(r.markerType)) {
+ saveLocalMarkerTypeForLot(r);
+ nextMt = normalizeLotMarkerType(r.markerType);
+ } else {
+ nextMt = normalizeLotMarkerType(_prevLocalMtMap[idK] || _prevLocalMtMap[nmK] || _prevLotsMt[idK] || _prevLotsMt[nmK] || 'lot');
+ }
+ return { ...r, labelPos: nextLp, markerType: nextMt };
  });
  const normalizedRemote = normalizeLotsArray(_mergedRemoteRaw);
  if (normalizedRemote.length > 0) {
@@ -7718,9 +7751,17 @@ function switchTab(tab) {
  bounds.push([lat, lng]);
  const labelText = item.lotName || item.id;
  const mapsUrl = `https://www.google.com/maps/dir/?api=1&destination=${lat},${lng}&travelmode=driving`;
- const marker = L.marker([lat, lng]).addTo(markersLayer);
+ const mt = normalizeLotMarkerType(item.markerType);
+ const mtIconSize = mt === 'lot' ? 18 : 22;
+ const markerIcon = L.divIcon({
+ className: 'tvl-marker-icon',
+ html: buildLotMarkerSvgHtml(mt, mtIconSize),
+ iconSize: [mtIconSize, mtIconSize],
+ iconAnchor: [mtIconSize / 2, mtIconSize / 2]
+ });
+ const marker = L.marker([lat, lng], { icon: markerIcon }).addTo(markersLayer);
  const lp = normalizeLotLabelPos(item.labelPos);
- const lpOffset = lp === 'bottom' ? [0, 6] : (lp === 'top' ? [0, -24] : (lp === 'left' ? [-14, -12] : [14, -12]));
+ const lpOffset = lp === 'bottom' ? [0, Math.round(mtIconSize / 2) + 4] : (lp === 'top' ? [0, -(Math.round(mtIconSize / 2) + 4)] : (lp === 'left' ? [-(Math.round(mtIconSize / 2) + 4), 0] : [Math.round(mtIconSize / 2) + 4, 0]));
  marker.bindTooltip(escapeHtml(labelText), {
  permanent: true,
  direction: lp,
@@ -7729,7 +7770,7 @@ function switchTab(tab) {
  });
  marker.bindPopup(
  `<div style="min-width:185px">` +
- `<div style="font-size:15px;font-weight:800;color:#14532d;margin-bottom:4px;">Lô ${escapeHtml(labelText)}</div>` +
+ `<div style="font-size:15px;font-weight:800;color:#14532d;margin-bottom:4px;">${escapeHtml(labelText)}<span class="lot-type-badge is-${mt}">${getMarkerTypeLabelVN(mt)}</span></div>` +
  `<div style="font-size:12px;color:#475569;margin-bottom:4px;">${escapeHtml(item.id)}</div>` +
  `<div style="font-size:11.5px;color:#0f172a;margin-bottom:6px;">GPS: <code>${lat.toFixed(6)}, ${lng.toFixed(6)}</code></div>` +
  `<div style="font-size:12px;color:#334155;margin-bottom:8px;">${escapeHtml(item.note || item.station || item.clone || '')}</div>` +
@@ -7925,6 +7966,74 @@ function switchTab(tab) {
  }, { enableHighAccuracy: true, timeout: 10000 });
  }
 
+ const LOT_MARKER_TYPE_KEY = 'tvluu_lot_marker_type_map_v1';
+
+ function normalizeLotMarkerType(val) {
+ const v = String(val || '').trim().toLowerCase();
+ if (v === 'structure' || v === 'congtrinh' || v === 'công trình' || v === 'triangle' || v === 'tamgiac') return 'structure';
+ if (v === 'landmark' || v === 'kho' || v === 'diemmoc' || v === 'điểm mốc' || v === 'square' || v === 'vuong') return 'landmark';
+ return 'lot';
+ }
+
+ function hasExplicitMarkerType(val) {
+ const v = String(val || '').trim().toLowerCase();
+ return ['lot', 'structure', 'landmark', 'congtrinh', 'công trình', 'triangle', 'tamgiac', 'kho', 'diemmoc', 'điểm mốc', 'square', 'vuong'].includes(v);
+ }
+
+ function getMarkerTypeLabelVN(val) {
+ const t = normalizeLotMarkerType(val);
+ if (t === 'structure') return 'Công trình';
+ if (t === 'landmark') return 'Điểm mốc / Kho';
+ return 'Lô';
+ }
+
+ function getLocalMarkerTypeMap() {
+ try {
+ const raw = localStorage.getItem(LOT_MARKER_TYPE_KEY);
+ const parsed = raw ? JSON.parse(raw) : {};
+ return (parsed && typeof parsed === 'object') ? parsed : {};
+ } catch (e) {
+ return {};
+ }
+ }
+
+ function saveLocalMarkerTypeForLot(item) {
+ if (!item) return;
+ const mt = normalizeLotMarkerType(item.markerType);
+ const map = getLocalMarkerTypeMap();
+ const idKey = String(item.id || '').trim();
+ const nameKey = String(item.lotName || '').trim().toUpperCase();
+ if (idKey) map['id:' + idKey] = mt;
+ if (nameKey) map['name:' + nameKey] = mt;
+ try { localStorage.setItem(LOT_MARKER_TYPE_KEY, JSON.stringify(map)); } catch (e) {}
+ }
+
+ function resolveLocalMarkerType(item) {
+ if (!item) return 'lot';
+ const map = getLocalMarkerTypeMap();
+ const idKey = 'id:' + String(item.id || '').trim();
+ const nameKey = 'name:' + String(item.lotName || '').trim().toUpperCase();
+ return normalizeLotMarkerType(map[idKey] || map[nameKey] || 'lot');
+ }
+
+ function buildLotMarkerSvgHtml(markerType, size = 18, strokeColor = '', fillColor = '') {
+ const t = normalizeLotMarkerType(markerType);
+ const s = Math.max(12, Number(size) || 18);
+ if (t === 'structure') {
+ const fill = fillColor || '#f97316';
+ const stroke = strokeColor || '#9a3412';
+ return `<svg width="${s}" height="${s}" viewBox="0 0 24 24" aria-hidden="true"><polygon points="12,3 22,20 2,20" fill="${fill}" stroke="${stroke}" stroke-width="2.5" stroke-linejoin="round"/></svg>`;
+ }
+ if (t === 'landmark') {
+ const fill = fillColor || '#9333ea';
+ const stroke = strokeColor || '#581c87';
+ return `<svg width="${s}" height="${s}" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2.5" fill="${fill}" stroke="${stroke}" stroke-width="2.5"/></svg>`;
+ }
+ const fill = fillColor || '#22c55e';
+ const stroke = strokeColor || '#14532d';
+ return `<svg width="${s}" height="${s}" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8" fill="${fill}" stroke="${stroke}" stroke-width="2.5"/></svg>`;
+ }
+
  const LOT_LABEL_POS_KEY = 'tvluu_lot_label_pos_map_v1';
 
  function normalizeLotLabelPos(pos) {
@@ -7987,6 +8096,8 @@ function switchTab(tab) {
  document.getElementById('shInput').value = item.SH || '';
  document.getElementById('pcInput').value = item.PC || '';
  document.getElementById('stationInput').value = item.station || '';
+ const _mtEl = document.getElementById('markerTypeInput');
+ if (_mtEl) _mtEl.value = normalizeLotMarkerType(item.markerType);
  const _lpEl = document.getElementById('labelPosInput');
  if (_lpEl) _lpEl.value = normalizeLotLabelPos(item.labelPos);
  document.getElementById('noteInput').value = item.note || '';
@@ -8065,6 +8176,8 @@ function switchTab(tab) {
  const newSH = document.getElementById('shInput').value.trim();
  const newPC = document.getElementById('pcInput').value.trim();
  const newStation = document.getElementById('stationInput').value.trim();
+ const _mtSaveEl = document.getElementById('markerTypeInput');
+ const newMarkerType = normalizeLotMarkerType(_mtSaveEl ? _mtSaveEl.value : lots[idx].markerType);
  const _lpSaveEl = document.getElementById('labelPosInput');
  const newLabelPos = normalizeLotLabelPos(_lpSaveEl ? _lpSaveEl.value : lots[idx].labelPos);
  const newNote = document.getElementById('noteInput').value.trim();
@@ -8075,8 +8188,9 @@ function switchTab(tab) {
  if (!lots.some((other, i) => i !== idx && other.id === candidateId)) nextId = candidateId;
  }
 
- lots[idx] = { ...lots[idx], id: nextId, lotName: newLotName, lotCode: newLotCode, group: newGroup, lat: finalLat, lng: finalLng, plantYear: newPlantYear, area: newArea, clone: newClone, SC: newSC, SH: newSH, PC: newPC, station: newStation, labelPos: newLabelPos, note: newNote, updatedAt: new Date().toLocaleString('vi-VN') };
+ lots[idx] = { ...lots[idx], id: nextId, lotName: newLotName, lotCode: newLotCode, group: newGroup, lat: finalLat, lng: finalLng, plantYear: newPlantYear, area: newArea, clone: newClone, SC: newSC, SH: newSH, PC: newPC, station: newStation, labelPos: newLabelPos, markerType: newMarkerType, note: newNote, updatedAt: new Date().toLocaleString('vi-VN') };
  saveLocalLabelPosForLot(lots[idx]);
+ saveLocalMarkerTypeForLot(lots[idx]);
  if (typeof RouteNav !== 'undefined' && RouteNav.map) RouteNav.renderLotsOnMap();
  saveLots(true);
  renderLots();
@@ -8162,7 +8276,7 @@ function switchTab(tab) {
 
  function exportCSV() {
  if (!isAdmin()) return;
- const headers = ['id', 'lotName', 'lotCode', 'group', 'plantYear', 'area', 'clone', 'SC', 'SH', 'PC', 'station', 'labelPos', 'lat', 'lng', 'note', 'updatedAt'];
+ const headers = ['id', 'lotName', 'lotCode', 'group', 'plantYear', 'area', 'clone', 'SC', 'SH', 'PC', 'station', 'labelPos', 'markerType', 'lat', 'lng', 'note', 'updatedAt'];
  const lines = [headers.join(',')];
  lots.forEach(r => {
  const row = headers.map(h => `"${String(r[h] || '').replace(/"/g, '""')}"`);
@@ -8322,6 +8436,7 @@ function switchTab(tab) {
  PC: String(item.PC || '').trim(),
  station: cleanStation,
  labelPos: normalizeLotLabelPos(item.labelPos || resolveLocalLabelPos(item)),
+ markerType: normalizeLotMarkerType(item.markerType || resolveLocalMarkerType(item)),
  lat: String(item.lat || '').trim(),
  lng: String(item.lng || '').trim(),
  note: String(item.note || '').trim(),
@@ -8707,6 +8822,7 @@ function switchTab(tab) {
  group: String(item.group || ''),
  note: String(item.note || ''),
  labelPos: normalizeLotLabelPos(item.labelPos),
+ markerType: normalizeLotMarkerType(item.markerType),
  lat: gps.lat,
  lng: gps.lng
  });
@@ -10210,12 +10326,24 @@ function switchTab(tab) {
  const r = isTarget ? Math.max(8, baseRadius + 2.5)
  : (isOrigin ? Math.max(7.5, baseRadius + 2)
  : (isNearest ? Math.max(7, baseRadius + 1.5) : baseRadius));
- const marker = L.circleMarker([l.lat, l.lng], {
+ const mt = normalizeLotMarkerType(l.markerType);
+ const strokeCol = isTarget ? '#991b1b' : (isOrigin ? '#1e40af' : (isNearest ? '#b45309' : (mt === 'structure' ? '#9a3412' : (mt === 'landmark' ? '#581c87' : '#14532d'))));
+ const fillCol = isTarget ? '#ef4444' : (isOrigin ? '#2563eb' : (isNearest ? '#f59e0b' : (mt === 'structure' ? '#f97316' : (mt === 'landmark' ? '#9333ea' : '#22c55e'))));
+ const marker = mt === 'lot'
+ ? L.circleMarker([l.lat, l.lng], {
  radius: r,
- color: isTarget ? '#991b1b' : (isOrigin ? '#1e40af' : (isNearest ? '#b45309' : '#14532d')),
+ color: strokeCol,
  weight: isSpecial ? 2.5 : 1.5,
- fillColor: isTarget ? '#ef4444' : (isOrigin ? '#2563eb' : (isNearest ? '#f59e0b' : '#22c55e')),
+ fillColor: fillCol,
  fillOpacity: 0.94
+ }).addTo(this.lotsLayer)
+ : L.marker([l.lat, l.lng], {
+ icon: L.divIcon({
+ className: 'tvl-marker-icon',
+ html: buildLotMarkerSvgHtml(mt, Math.max(18, Math.round(r * 2.5)), strokeCol, fillCol),
+ iconSize: [Math.max(18, Math.round(r * 2.5)), Math.max(18, Math.round(r * 2.5))],
+ iconAnchor: [Math.max(18, Math.round(r * 2.5)) / 2, Math.max(18, Math.round(r * 2.5)) / 2]
+ })
  }).addTo(this.lotsLayer);
 
  const rawName = String(l.lotName || '').trim();
@@ -12519,7 +12647,7 @@ function switchTab(tab) {
 </script>
 
 <script>
-// ===== v2.83: CHIA SẺ VỊ TRÍ CỦA TÔI (SƠ ĐỒ NỘI BỘ & GOOGLE MAPS) + MỞ LINK ?pos= =====
+// ===== v2.85: CHIA SẺ VỊ TRÍ CỦA TÔI (SƠ ĐỒ NỘI BỘ & GOOGLE MAPS) + MỞ LINK ?pos= =====
 var _shareLocCurrent = null; // { lat, lng, acc, nearLabel }
 var _incomingSharedPos = null; // { lat, lng, label }
 var _sharedPosDeepLinkHandled = false;
