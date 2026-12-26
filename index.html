@@ -2719,7 +2719,7 @@
   }
 
 
-  /* v2.82 (from v2.63): Bỏ nút Thu nhỏ trùng trên #rnFsToolbar, làm nổi bật #rnFloatingExpandBtn & fix khoảng đen đáy bản đồ toàn màn hình */
+  /* v2.83 (from v2.63): Bỏ nút Thu nhỏ trùng trên #rnFsToolbar, làm nổi bật #rnFloatingExpandBtn & fix khoảng đen đáy bản đồ toàn màn hình */
   #rnFsExitBtn {
     display: none !important;
   }
@@ -2814,7 +2814,7 @@
   }
 
 
-  /* v2.82: Khắc phục góc đen & hụt nền vệ tinh khi xoay toàn màn hình */
+  /* v2.83: Khắc phục góc đen & hụt nền vệ tinh khi xoay toàn màn hình */
   body.rn-map-fullscreen #routePanel #routeMap.is-heading-up-square,
   body.force-mobile-view.rn-map-fullscreen #routePanel #routeMap.is-heading-up-square,
   body.rn-map-fullscreen #routePanel .rn-map-wrap > #routeMap.is-heading-up-square,
@@ -2846,7 +2846,7 @@
       max-height: none !important;
     }
   }
-  /* v2.82: Mở rộng bản đồ Chỉ đường lấp đầy khoảng trắng bên dưới trên giao diện máy tính */
+  /* v2.83: Mở rộng bản đồ Chỉ đường lấp đầy khoảng trắng bên dưới trên giao diện máy tính */
   @media (min-width: 961px) {
     body:not(.rn-map-fullscreen) #routePanel .rn-controls-grid {
       align-items: stretch;
@@ -2876,7 +2876,7 @@
     -webkit-backface-visibility: hidden;
   }
 
-  /* === v2.82: Outdoor High-Contrast 1-line HUD & Thumb-Zone Bottom Bar === */
+  /* === v2.83: Outdoor High-Contrast 1-line HUD & Thumb-Zone Bottom Bar === */
   #rnLiveHudBar {
     top: 8px !important;
     left: 8px !important;
@@ -5391,7 +5391,8 @@ function readConfig_(ss) {
  SH: item.SH !== undefined && item.SH !== null ? String(item.SH).trim() : (item.sh !== undefined && item.sh !== null ? String(item.sh).trim() : ''),
  PC: item.PC !== undefined && item.PC !== null ? String(item.PC).trim() : (item.pc !== undefined && item.pc !== null ? String(item.pc).trim() : ''),
  lat: parsedGps ? parsedGps.latStr : '',
- lng: parsedGps ? parsedGps.lngStr : ''
+ lng: parsedGps ? parsedGps.lngStr : '',
+ labelPos: normalizeLotLabelPos(item.labelPos || resolveLocalLabelPos(item))
  };
  });
  }
@@ -5729,10 +5730,31 @@ function readConfig_(ss) {
 
  let remoteLotsEmptyBlocked = false;
  if (Array.isArray(remoteLots)) {
- const normalizedRemote = normalizeLotsArray(remoteLots);
+ const _prevLocalLpMap = getLocalLabelPosMap();
+ const _prevLotsLp = {};
+ if (Array.isArray(lots)) {
+ lots.forEach(cur => {
+ if (!cur || !hasExplicitLabelPos(cur.labelPos)) return;
+ if (cur.id) _prevLotsLp['id:' + String(cur.id).trim()] = cur.labelPos;
+ if (cur.lotName) _prevLotsLp['name:' + String(cur.lotName).trim().toUpperCase()] = cur.labelPos;
+ });
+ }
+ const _mergedRemoteRaw = remoteLots.map(r => {
+ if (!r) return r;
+ if (hasExplicitLabelPos(r.labelPos)) {
+ saveLocalLabelPosForLot(r);
+ return { ...r, labelPos: normalizeLotLabelPos(r.labelPos) };
+ }
+ const idK = 'id:' + String(r.id || '').trim();
+ const nmK = 'name:' + String(r.lotName || '').trim().toUpperCase();
+ const kept = _prevLocalLpMap[idK] || _prevLocalLpMap[nmK] || _prevLotsLp[idK] || _prevLotsLp[nmK] || 'bottom';
+ return { ...r, labelPos: normalizeLotLabelPos(kept) };
+ });
+ const normalizedRemote = normalizeLotsArray(_mergedRemoteRaw);
  if (normalizedRemote.length > 0) {
  lots = normalizedRemote;
  localStorage.setItem(STORAGE_KEY, JSON.stringify(lots));
+ if (typeof RouteNav !== 'undefined' && RouteNav.map) RouteNav.renderLotsOnMap();
  refreshMapLabelsIfNeeded(false);
  } else if (lots.length > 0) {
  remoteLotsEmptyBlocked = true;
@@ -7903,9 +7925,47 @@ function switchTab(tab) {
  }, { enableHighAccuracy: true, timeout: 10000 });
  }
 
+ const LOT_LABEL_POS_KEY = 'tvluu_lot_label_pos_map_v1';
+
  function normalizeLotLabelPos(pos) {
  const v = String(pos || '').trim().toLowerCase();
  return (v === 'top' || v === 'left' || v === 'right' || v === 'bottom') ? v : 'bottom';
+ }
+
+ function hasExplicitLabelPos(pos) {
+ const v = String(pos || '').trim().toLowerCase();
+ return v === 'top' || v === 'left' || v === 'right' || v === 'bottom';
+ }
+
+ function getLocalLabelPosMap() {
+ try {
+ const raw = localStorage.getItem(LOT_LABEL_POS_KEY);
+ const parsed = raw ? JSON.parse(raw) : {};
+ return (parsed && typeof parsed === 'object') ? parsed : {};
+ } catch (e) {
+ return {};
+ }
+ }
+
+ function saveLocalLabelPosForLot(item) {
+ if (!item) return;
+ const lp = normalizeLotLabelPos(item.labelPos);
+ const map = getLocalLabelPosMap();
+ const idKey = String(item.id || '').trim();
+ const nameKey = String(item.lotName || '').trim().toUpperCase();
+ if (idKey) map['id:' + idKey] = lp;
+ if (nameKey) map['name:' + nameKey] = lp;
+ try { localStorage.setItem(LOT_LABEL_POS_KEY, JSON.stringify(map)); } catch (e) {}
+ }
+
+ function resolveLocalLabelPos(item, map) {
+ if (!item) return '';
+ const m = map || getLocalLabelPosMap();
+ const idKey = String(item.id || '').trim();
+ const nameKey = String(item.lotName || '').trim().toUpperCase();
+ if (idKey && hasExplicitLabelPos(m['id:' + idKey])) return m['id:' + idKey];
+ if (nameKey && hasExplicitLabelPos(m['name:' + nameKey])) return m['name:' + nameKey];
+ return '';
  }
 
  function openEditModal(id) {
@@ -8016,6 +8076,8 @@ function switchTab(tab) {
  }
 
  lots[idx] = { ...lots[idx], id: nextId, lotName: newLotName, lotCode: newLotCode, group: newGroup, lat: finalLat, lng: finalLng, plantYear: newPlantYear, area: newArea, clone: newClone, SC: newSC, SH: newSH, PC: newPC, station: newStation, labelPos: newLabelPos, note: newNote, updatedAt: new Date().toLocaleString('vi-VN') };
+ saveLocalLabelPosForLot(lots[idx]);
+ if (typeof RouteNav !== 'undefined' && RouteNav.map) RouteNav.renderLotsOnMap();
  saveLots(true);
  renderLots();
  if (document.getElementById('mapPanel').style.display === 'block') renderMapMarkers();
@@ -8100,7 +8162,7 @@ function switchTab(tab) {
 
  function exportCSV() {
  if (!isAdmin()) return;
- const headers = ['id', 'lotName', 'lotCode', 'group', 'plantYear', 'area', 'clone', 'SC', 'SH', 'PC', 'station', 'lat', 'lng', 'note', 'updatedAt'];
+ const headers = ['id', 'lotName', 'lotCode', 'group', 'plantYear', 'area', 'clone', 'SC', 'SH', 'PC', 'station', 'labelPos', 'lat', 'lng', 'note', 'updatedAt'];
  const lines = [headers.join(',')];
  lots.forEach(r => {
  const row = headers.map(h => `"${String(r[h] || '').replace(/"/g, '""')}"`);
@@ -8259,6 +8321,7 @@ function switchTab(tab) {
  SH: String(item.SH || '').trim(),
  PC: String(item.PC || '').trim(),
  station: cleanStation,
+ labelPos: normalizeLotLabelPos(item.labelPos || resolveLocalLabelPos(item)),
  lat: String(item.lat || '').trim(),
  lng: String(item.lng || '').trim(),
  note: String(item.note || '').trim(),
@@ -12456,7 +12519,7 @@ function switchTab(tab) {
 </script>
 
 <script>
-// ===== v2.82: CHIA SẺ VỊ TRÍ CỦA TÔI (SƠ ĐỒ NỘI BỘ & GOOGLE MAPS) + MỞ LINK ?pos= =====
+// ===== v2.83: CHIA SẺ VỊ TRÍ CỦA TÔI (SƠ ĐỒ NỘI BỘ & GOOGLE MAPS) + MỞ LINK ?pos= =====
 var _shareLocCurrent = null; // { lat, lng, acc, nearLabel }
 var _incomingSharedPos = null; // { lat, lng, label }
 var _sharedPosDeepLinkHandled = false;
