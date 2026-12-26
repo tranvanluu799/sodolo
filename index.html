@@ -2719,7 +2719,7 @@
   }
 
 
-  /* v2.88 (from v2.63): Bỏ nút Thu nhỏ trùng trên #rnFsToolbar, làm nổi bật #rnFloatingExpandBtn & fix khoảng đen đáy bản đồ toàn màn hình */
+  /* v2.89 (from v2.63): Bỏ nút Thu nhỏ trùng trên #rnFsToolbar, làm nổi bật #rnFloatingExpandBtn & fix khoảng đen đáy bản đồ toàn màn hình */
   #rnFsExitBtn {
     display: none !important;
   }
@@ -2814,7 +2814,7 @@
   }
 
 
-  /* v2.88: Khắc phục góc đen & hụt nền vệ tinh khi xoay toàn màn hình */
+  /* v2.89: Khắc phục góc đen & hụt nền vệ tinh khi xoay toàn màn hình */
   body.rn-map-fullscreen #routePanel #routeMap.is-heading-up-square,
   body.force-mobile-view.rn-map-fullscreen #routePanel #routeMap.is-heading-up-square,
   body.rn-map-fullscreen #routePanel .rn-map-wrap > #routeMap.is-heading-up-square,
@@ -2846,7 +2846,7 @@
       max-height: none !important;
     }
   }
-  /* v2.88: Mở rộng bản đồ Chỉ đường lấp đầy khoảng trắng bên dưới trên giao diện máy tính */
+  /* v2.89: Mở rộng bản đồ Chỉ đường lấp đầy khoảng trắng bên dưới trên giao diện máy tính */
   @media (min-width: 961px) {
     body:not(.rn-map-fullscreen) #routePanel .rn-controls-grid {
       align-items: stretch;
@@ -2876,7 +2876,7 @@
     -webkit-backface-visibility: hidden;
   }
 
-  /* === v2.88: Outdoor High-Contrast 1-line HUD & Thumb-Zone Bottom Bar === */
+  /* === v2.89: Outdoor High-Contrast 1-line HUD & Thumb-Zone Bottom Bar === */
   #rnLiveHudBar {
     top: 8px !important;
     left: 8px !important;
@@ -3170,7 +3170,7 @@
  .lot-type-badge.is-structure { background: #ffedd5; color: #9a3412; }
  .lot-type-badge.is-landmark { background: #f3e8ff; color: #6b21a8; }
 
-  /* ===== v2.88: Tối giản tab Chỉ đường 3 bước + Chú giải ký hiệu + Lọc nhanh ===== */
+  /* ===== v2.89: Tối giản tab Chỉ đường 3 bước + Chú giải ký hiệu + Lọc nhanh ===== */
   #routePanel #rnMoreControlsBtn {
     display: inline-flex !important;
     width: auto;
@@ -3397,7 +3397,7 @@
   body.rn-map-fullscreen #routePanel .rn-filter-legend-wrap { display: none !important; }
 
 
-  /* === v2.88: Compact labeled pills on #routeMap + clean guide === */
+  /* === v2.89: Compact labeled pills on #routeMap + clean guide === */
   #rnFloatingExpandBtn,
   #rnFloatingOfflineBtn {
     width: auto !important;
@@ -3426,6 +3426,147 @@
     padding: 6px 10px;
     margin-bottom: 8px;
   }
+
+/* === v2.89: Sửa lỗi tràn ngang & cắt nút ở màn hình điện thoại đứng === */
+@media (max-width: 768px) {
+  html, body {
+    overflow-x: hidden !important;
+    max-width: 100vw !important;
+  }
+  #routePanel {
+    overflow-x: hidden !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+  }
+  #routePanel .rn-controls-grid {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+  }
+  #routePanel .rn-controls-grid > div {
+    min-width: 0 !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+  }
+  #routePanel .rn-map-wrap {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    box-sizing: border-box !important;
+  }
+  #rnThumbBar {
+    left: 8px !important;
+    right: 8px !important;
+    width: auto !important;
+    max-width: calc(100% - 16px) !important;
+    box-sizing: border-box !important;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.05fr) !important;
+    gap: 6px !important;
+    padding: 5px !important;
+  }
+  #rnThumbBar button {
+    min-width: 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+    min-height: 46px !important;
+    padding: 6px 4px !important;
+    font-size: 12.5px !important;
+    gap: 3px !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+    white-space: nowrap !important;
+  }
+  #routeMap.is-nav-active ~ #rnGmBottomBar {
+    left: 8px !important;
+    right: 8px !important;
+    max-width: calc(100% - 16px) !important;
+    box-sizing: border-box !important;
+    bottom: max(76px, calc(env(safe-area-inset-bottom, 0px) + 74px)) !important;
+  }
+  #rnFloatingExpandBtn,
+  #rnFloatingOfflineBtn {
+    right: 8px !important;
+    min-width: 0 !important;
+    padding: 0 9px !important;
+    font-size: 11.5px !important;
+    height: 33px !important;
+    box-sizing: border-box !important;
+  }
+  #rnTypeFilterBar {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    overflow-x: visible !important;
+    gap: 5px !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+  }
+  .rn-type-chip {
+    flex: 0 1 auto !important;
+    padding: 5px 8px !important;
+    font-size: 11.5px !important;
+  }
+  #rnMarkerLegend {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    gap: 6px 10px !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+  }
+  #routePanel .rn-v286-toprow {
+    width: 100% !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+  }
+  #routePanel .rn-v286-toprow #rnToggleTrackBtn,
+  #routePanel .rn-v286-toprow #rnMoreControlsBtn {
+    min-width: 0 !important;
+    box-sizing: border-box !important;
+  }
+}
+@media (max-width: 390px) {
+  #rnThumbBar button {
+    font-size: 11.5px !important;
+    padding: 6px 3px !important;
+    min-height: 44px !important;
+  }
+  .rn-type-chip {
+    padding: 4px 7px !important;
+    font-size: 11px !important;
+  }
+}
+body.force-mobile-view #routePanel .rn-controls-grid {
+  grid-template-columns: minmax(0, 1fr) !important;
+}
+body.force-mobile-view #routePanel .rn-controls-grid > div {
+  min-width: 0 !important;
+  max-width: 100% !important;
+}
+body.force-mobile-view #rnThumbBar {
+  left: 8px !important;
+  right: 8px !important;
+  max-width: calc(100% - 16px) !important;
+  box-sizing: border-box !important;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.05fr) !important;
+  gap: 6px !important;
+  padding: 5px !important;
+}
+body.force-mobile-view #rnThumbBar button {
+  min-width: 0 !important;
+  width: 100% !important;
+  box-sizing: border-box !important;
+  font-size: 12px !important;
+  min-height: 44px !important;
+  padding: 6px 3px !important;
+}
+body.force-mobile-view #rnTypeFilterBar {
+  flex-wrap: wrap !important;
+  overflow-x: visible !important;
+  gap: 5px !important;
+}
+
 </style>
 </head>
 <body>
@@ -9370,10 +9511,10 @@ function switchTab(tab) {
 
  // Nút 2: Vị trí của tôi / Về tôi
  if (isNav) {
- locBtn.textContent = this.isFollowUser ? '📍 Vị trí của tôi' : '🎯 Về tôi';
+ locBtn.textContent = this.isFollowUser ? '📍 Vị trí tôi' : '🎯 Về tôi';
  locBtn.classList.toggle('is-locate-following', !!this.isFollowUser);
  } else {
- locBtn.textContent = '📍 Vị trí của tôi';
+ locBtn.textContent = '📍 Vị trí tôi';
  locBtn.classList.toggle('is-locate-following', !!(this.isFollowUser && this.currentPos));
  }
 
@@ -12996,7 +13137,7 @@ function switchTab(tab) {
 </script>
 
 <script>
-// ===== v2.88: CHIA SẺ VỊ TRÍ CỦA TÔI (SƠ ĐỒ NỘI BỘ & GOOGLE MAPS) + MỞ LINK ?pos= =====
+// ===== v2.89: CHIA SẺ VỊ TRÍ CỦA TÔI (SƠ ĐỒ NỘI BỘ & GOOGLE MAPS) + MỞ LINK ?pos= =====
 var _shareLocCurrent = null; // { lat, lng, acc, nearLabel }
 var _incomingSharedPos = null; // { lat, lng, label }
 var _sharedPosDeepLinkHandled = false;
