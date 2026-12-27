@@ -2719,7 +2719,7 @@
   }
 
 
-  /* v2.90 (from v2.63): Bỏ nút Thu nhỏ trùng trên #rnFsToolbar, làm nổi bật #rnFloatingExpandBtn & fix khoảng đen đáy bản đồ toàn màn hình */
+  /* v2.92 (from v2.63): Bỏ nút Thu nhỏ trùng trên #rnFsToolbar, làm nổi bật #rnFloatingExpandBtn & fix khoảng đen đáy bản đồ toàn màn hình */
   #rnFsExitBtn {
     display: none !important;
   }
@@ -2814,7 +2814,7 @@
   }
 
 
-  /* v2.90: Khắc phục góc đen & hụt nền vệ tinh khi xoay toàn màn hình */
+  /* v2.92: Khắc phục góc đen & hụt nền vệ tinh khi xoay toàn màn hình */
   body.rn-map-fullscreen #routePanel #routeMap.is-heading-up-square,
   body.force-mobile-view.rn-map-fullscreen #routePanel #routeMap.is-heading-up-square,
   body.rn-map-fullscreen #routePanel .rn-map-wrap > #routeMap.is-heading-up-square,
@@ -2846,7 +2846,7 @@
       max-height: none !important;
     }
   }
-  /* v2.90: Mở rộng bản đồ Chỉ đường lấp đầy khoảng trắng bên dưới trên giao diện máy tính */
+  /* v2.92: Mở rộng bản đồ Chỉ đường lấp đầy khoảng trắng bên dưới trên giao diện máy tính */
   @media (min-width: 961px) {
     body:not(.rn-map-fullscreen) #routePanel .rn-controls-grid {
       align-items: stretch;
@@ -2876,7 +2876,7 @@
     -webkit-backface-visibility: hidden;
   }
 
-  /* === v2.90: Outdoor High-Contrast 1-line HUD & Thumb-Zone Bottom Bar === */
+  /* === v2.92: Outdoor High-Contrast 1-line HUD & Thumb-Zone Bottom Bar === */
   #rnLiveHudBar {
     top: 8px !important;
     left: 8px !important;
@@ -3170,7 +3170,7 @@
  .lot-type-badge.is-structure { background: #ffedd5; color: #9a3412; }
  .lot-type-badge.is-landmark { background: #f3e8ff; color: #6b21a8; }
 
-  /* ===== v2.90: Tối giản tab Chỉ đường 3 bước + Chú giải ký hiệu + Lọc nhanh ===== */
+  /* ===== v2.92: Tối giản tab Chỉ đường 3 bước + Chú giải ký hiệu + Lọc nhanh ===== */
   #routePanel #rnMoreControlsBtn {
     display: inline-flex !important;
     width: auto;
@@ -3397,7 +3397,7 @@
   body.rn-map-fullscreen #routePanel .rn-filter-legend-wrap { display: none !important; }
 
 
-  /* === v2.90: Compact labeled pills on #routeMap + clean guide === */
+  /* === v2.92: Compact labeled pills on #routeMap + clean guide === */
   #rnFloatingExpandBtn,
   #rnFloatingOfflineBtn {
     width: auto !important;
@@ -3427,7 +3427,7 @@
     margin-bottom: 8px;
   }
 
-/* === v2.90: Sửa lỗi tràn ngang & cắt nút ở màn hình điện thoại đứng === */
+/* === v2.92: Sửa lỗi tràn ngang & cắt nút ở màn hình điện thoại đứng === */
 @media (max-width: 768px) {
   html, body {
     overflow-x: hidden !important;
@@ -3568,7 +3568,7 @@ body.force-mobile-view #rnTypeFilterBar {
 }
 
 
-  /* v2.90: (1) 4 tab lớn & phân màu riêng, (2) Ẩn nút Tìm & Lọc lô ở tab Chỉ đường, (3) Đổi màu nhãn Công trình */
+  /* v2.92: (1) 4 tab lớn & phân màu riêng, (2) Ẩn nút Tìm & Lọc lô ở tab Chỉ đường, (3) Đổi màu nhãn Công trình */
   .view-tabs .tab-btn {
     display: inline-flex;
     align-items: center;
@@ -3660,6 +3660,75 @@ body.force-mobile-view #rnTypeFilterBar {
   }
   .lot-map-label.is-structure::before {
     border-top-color: #ea580c !important;
+  }
+
+
+  /* v2.92: Thanh 4 nút nhanh gọn ngay trên bản đồ (3 lô gần • Giữ sáng • Xoay • Xe máy/Ô tô) */
+  #rnQuickPillBar {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 6px;
+    margin: 8px 0 8px;
+  }
+  .rn-qpill {
+    appearance: none;
+    -webkit-appearance: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    min-height: 36px;
+    padding: 5px 6px;
+    border-radius: 999px;
+    border: 1.5px solid #cbd5e1;
+    background: #ffffff;
+    color: #334155;
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 1.15;
+    white-space: nowrap;
+    cursor: pointer;
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.06);
+    transition: background 0.16s ease, border-color 0.16s ease, color 0.16s ease, transform 0.08s ease;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .rn-qpill:active {
+    transform: scale(0.96);
+  }
+  #rnQuickNearbyBtn.is-active {
+    background: #fef2f2;
+    border-color: #ef4444;
+    color: #991b1b;
+    box-shadow: 0 1px 4px rgba(239, 68, 68, 0.16);
+  }
+  #rnQuickWakeBtn.is-active {
+    background: linear-gradient(135deg, #fef9c3 0%, #dcfce7 100%);
+    border-color: #84cc16;
+    color: #365314;
+    box-shadow: 0 1px 5px rgba(132, 204, 22, 0.28);
+  }
+  #rnQuickHeadingUpBtn.is-active {
+    background: #0284c7;
+    border-color: #0369a1;
+    color: #ffffff;
+    box-shadow: 0 2px 6px rgba(2, 132, 199, 0.3);
+  }
+  #rnQuickTravelModeBtn {
+    background: #e0f2fe;
+    border-color: #7dd3fc;
+    color: #0c4a6e;
+  }
+  #rnQuickTravelModeBtn.is-car {
+    background: #fff7ed;
+    border-color: #fb923c;
+    color: #9a3412;
+  }
+  #rnRestoreNearbyWrap {
+    display: none !important;
+  }
+  @media (max-width: 390px) {
+    #rnQuickPillBar { gap: 4px; }
+    .rn-qpill { font-size: 11px; padding: 5px 4px; min-height: 34px; }
   }
 
 </style>
@@ -4070,6 +4139,13 @@ body.force-mobile-view #rnTypeFilterBar {
      <button type="button" class="rn-spb-btn is-gmaps" id="rnSharedPosGmapsBtn" onclick="openSharedPosInGoogleMaps()">🌍 Google Maps</button>
      <button type="button" class="rn-spb-btn is-focus" onclick="focusSharedPosPin()">📍 Xem ghim</button>
    </div>
+ </div>
+
+ <div id="rnQuickPillBar" role="toolbar" aria-label="Điều khiển nhanh">
+   <button type="button" class="rn-qpill" id="rnQuickNearbyBtn" onclick="RouteNav.toggleNearbyLotsPanel()" title="Bật/tắt danh sách 3 lô gần nhất">📍 3 lô gần</button>
+   <button type="button" class="rn-qpill" id="rnQuickWakeBtn" onclick="RouteNav.toggleWakeLock()" title="Bật/tắt giữ màn hình luôn sáng khi đi ngoài vườn">☀️ Giữ sáng</button>
+   <button type="button" class="rn-qpill" id="rnQuickHeadingUpBtn" onclick="RouteNav.toggleHeadingUp()" title="Bật/tắt tự xoay bản đồ theo hướng di chuyển">🧭 Xoay</button>
+   <button type="button" class="rn-qpill" id="rnQuickTravelModeBtn" onclick="RouteNav.setTravelMode(RouteNav.travelMode === 'car' ? 'bike' : 'car')" title="Chạm để đổi nhanh giữa Xe máy và Ô tô">🛵 Xe máy</button>
  </div>
 
  <div class="rn-controls-grid">
@@ -9460,6 +9536,10 @@ function switchTab(tab) {
  this._applyDisplayPrefsUI();
  this._updateToggleButtons();
  if (typeof renderSharedPosPinOnMap === 'function') renderSharedPosPinOnMap();
+ this._updateWakeLockUI();
+ this._updateHeadingUpButtons();
+ this._updateTravelModeUI();
+ this._applyDisplayPrefsUI();
  this.recomputeAndRender();
  if (!this.isTracking && !this.isSimMode && !this._autoGpsFailedOnce && navigator.geolocation) {
  this.startTracking(true);
@@ -9666,6 +9746,12 @@ function switchTab(tab) {
  const bCar = document.getElementById('rnModeCarBtn');
  if (bBike) bBike.classList.toggle('is-active', !isCar);
  if (bCar) bCar.classList.toggle('is-active', isCar);
+ const qMode = document.getElementById('rnQuickTravelModeBtn');
+ if (qMode) {
+   qMode.textContent = isCar ? '🚗 Ô tô' : '🛵 Xe máy';
+   qMode.classList.toggle('is-car', isCar);
+   qMode.setAttribute('aria-pressed', isCar ? 'true' : 'false');
+ }
  const fsMode = document.getElementById('rnFsModeBtn');
  if (fsMode) {
    fsMode.textContent = isCar ? '🚗 Ô tô' : '🏍️ Xe máy';
@@ -9712,7 +9798,12 @@ function switchTab(tab) {
  const strip = document.getElementById('rnInfoStrip');
  if (strip) strip.classList.toggle('is-hidden', !this.showNearbyPanel);
  const restoreWrap = document.getElementById('rnRestoreNearbyWrap');
- if (restoreWrap) restoreWrap.style.display = this.showNearbyPanel ? 'none' : 'block';
+ if (restoreWrap) restoreWrap.style.display = 'none';
+ const qNearby = document.getElementById('rnQuickNearbyBtn');
+ if (qNearby) {
+ qNearby.classList.toggle('is-active', !!this.showNearbyPanel);
+ qNearby.setAttribute('aria-pressed', this.showNearbyPanel ? 'true' : 'false');
+ }
  if (!this.showOffRouteWarn) {
  const offBanner = document.getElementById('rnOffRouteBanner');
  if (offBanner) offBanner.classList.remove('show');
@@ -9833,10 +9924,29 @@ function switchTab(tab) {
  topBtn.classList.toggle('rn-toggle-on', !!this.isHeadingUp);
  topBtn.textContent = this.isHeadingUp ? '🧭 Xoay: BẬT' : '🧭 Xoay: TẮT';
  }
+ const qBtn = (typeof document !== 'undefined') ? document.getElementById('rnQuickHeadingUpBtn') : null;
+ if (qBtn) {
+ qBtn.classList.toggle('is-active', !!this.isHeadingUp);
+ qBtn.setAttribute('aria-pressed', this.isHeadingUp ? 'true' : 'false');
+ }
  const fsBtn = (typeof document !== 'undefined') ? document.getElementById('rnFsHeadingBtn') : null;
  if (fsBtn) {
  fsBtn.classList.toggle('is-heading-on', !!this.isHeadingUp);
  fsBtn.textContent = this.isHeadingUp ? '🧭 Xoay' : '🧭 Bắc';
+ }
+ },
+
+ _updateWakeLockUI() {
+ const on = !!this.isWakeLockOn;
+ const btn = (typeof document !== 'undefined') ? document.getElementById('rnWakeBtn') : null;
+ if (btn) {
+ btn.classList.toggle('rn-toggle-on', on);
+ btn.textContent = on ? '🔦 Giữ sáng: BẬT' : '🔦 Giữ sáng: TẮT';
+ }
+ const qBtn = (typeof document !== 'undefined') ? document.getElementById('rnQuickWakeBtn') : null;
+ if (qBtn) {
+ qBtn.classList.toggle('is-active', on);
+ qBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
  }
  },
 
@@ -10046,7 +10156,7 @@ function switchTab(tab) {
  try { await this.wakeLock.release(); } catch (_) {}
  this.wakeLock = null;
  this.isWakeLockOn = false;
- if (btn) { btn.classList.remove('rn-toggle-on'); btn.textContent = '🔦 Giữ sáng: TẮT'; }
+ this._updateWakeLockUI();
  return;
  }
  if (!('wakeLock' in navigator) || !navigator.wakeLock) {
@@ -10056,11 +10166,11 @@ function switchTab(tab) {
  try {
  this.wakeLock = await navigator.wakeLock.request('screen');
  this.isWakeLockOn = true;
- if (btn) { btn.classList.add('rn-toggle-on'); btn.textContent = '🔦 Giữ sáng: BẬT'; }
+ this._updateWakeLockUI();
  this.wakeLock.addEventListener('release', () => {
  this.isWakeLockOn = false;
  this.wakeLock = null;
- if (btn) { btn.classList.remove('rn-toggle-on'); btn.textContent = '🔦 Giữ sáng: TẮT'; }
+ this._updateWakeLockUI();
  });
  } catch (err) {
  showAppMessage('Không bật được giữ sáng màn hình: ' + ((err && err.message) || 'bị chặn'), 'err');
@@ -13235,7 +13345,7 @@ function switchTab(tab) {
 </script>
 
 <script>
-// ===== v2.90: CHIA SẺ VỊ TRÍ CỦA TÔI (SƠ ĐỒ NỘI BỘ & GOOGLE MAPS) + MỞ LINK ?pos= =====
+// ===== v2.92: CHIA SẺ VỊ TRÍ CỦA TÔI (SƠ ĐỒ NỘI BỘ & GOOGLE MAPS) + MỞ LINK ?pos= =====
 var _shareLocCurrent = null; // { lat, lng, acc, nearLabel }
 var _incomingSharedPos = null; // { lat, lng, label }
 var _sharedPosDeepLinkHandled = false;
