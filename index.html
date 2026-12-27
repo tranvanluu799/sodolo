@@ -2065,6 +2065,15 @@
     cursor: pointer;
     line-height: 1.2;
   }
+  .rn-fs-btn.is-share-pos {
+    background: rgba(245, 158, 11, 0.92);
+    border-color: #fbbf24;
+    color: #0f172a;
+  }
+  .rn-fs-btn.is-share-pos:active {
+    background: #d97706;
+    color: #ffffff;
+  }
   .rn-fs-btn.is-exit {
     background: #ef4444;
     border-color: #dc2626;
@@ -2719,7 +2728,7 @@
   }
 
 
-  /* v2.94 (from v2.63): Bỏ nút Thu nhỏ trùng trên #rnFsToolbar, làm nổi bật #rnFloatingExpandBtn & fix khoảng đen đáy bản đồ toàn màn hình */
+  /* v2.95 (from v2.63): Bỏ nút Thu nhỏ trùng trên #rnFsToolbar, làm nổi bật #rnFloatingExpandBtn & fix khoảng đen đáy bản đồ toàn màn hình */
   #rnFsExitBtn {
     display: none !important;
   }
@@ -2814,7 +2823,7 @@
   }
 
 
-  /* v2.94: Khắc phục góc đen & hụt nền vệ tinh khi xoay toàn màn hình */
+  /* v2.95: Khắc phục góc đen & hụt nền vệ tinh khi xoay toàn màn hình */
   body.rn-map-fullscreen #routePanel #routeMap.is-heading-up-square,
   body.force-mobile-view.rn-map-fullscreen #routePanel #routeMap.is-heading-up-square,
   body.rn-map-fullscreen #routePanel .rn-map-wrap > #routeMap.is-heading-up-square,
@@ -2846,7 +2855,7 @@
       max-height: none !important;
     }
   }
-  /* v2.94: Mở rộng bản đồ Chỉ đường lấp đầy khoảng trắng bên dưới trên giao diện máy tính */
+  /* v2.95: Mở rộng bản đồ Chỉ đường lấp đầy khoảng trắng bên dưới trên giao diện máy tính */
   @media (min-width: 961px) {
     body:not(.rn-map-fullscreen) #routePanel .rn-controls-grid {
       align-items: stretch;
@@ -2876,7 +2885,7 @@
     -webkit-backface-visibility: hidden;
   }
 
-  /* === v2.94: Outdoor High-Contrast 1-line HUD & Thumb-Zone Bottom Bar === */
+  /* === v2.95: Outdoor High-Contrast 1-line HUD & Thumb-Zone Bottom Bar === */
   #rnLiveHudBar {
     top: 8px !important;
     left: 8px !important;
@@ -3170,7 +3179,7 @@
  .lot-type-badge.is-structure { background: #ffedd5; color: #9a3412; }
  .lot-type-badge.is-landmark { background: #f3e8ff; color: #6b21a8; }
 
-  /* ===== v2.94: Tối giản tab Chỉ đường 3 bước + Chú giải ký hiệu + Lọc nhanh ===== */
+  /* ===== v2.95: Tối giản tab Chỉ đường 3 bước + Chú giải ký hiệu + Lọc nhanh ===== */
   #routePanel #rnMoreControlsBtn {
     display: inline-flex !important;
     width: auto;
@@ -3205,9 +3214,31 @@
     min-width: 112px;
     font-weight: 700;
   }
+  #routePanel .rn-v286-toprow .rn-gps-status-row {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex: 1 1 auto;
+    min-width: 0;
+  }
   #routePanel .rn-v286-toprow #rnTrackStatePill {
     font-size: 11.5px;
     white-space: nowrap;
+    flex: 1 1 auto;
+    text-align: center;
+  }
+  #routePanel #rnShareMyPosBtn {
+    flex: 0 0 auto;
+    white-space: nowrap;
+    background: #fef3c7;
+    border-color: #f59e0b;
+    color: #92400e;
+    font-weight: 700;
+    padding: 5px 10px;
+    font-size: 12px;
+  }
+  #routePanel #rnShareMyPosBtn:hover {
+    background: #fde68a;
   }
   #routePanel:not(.rn-more-open) .rn-secondary-bar,
   #routePanel:not(.rn-more-open) .rn-more-wrap,
@@ -3378,8 +3409,12 @@
       grid-template-columns: 1fr auto;
       gap: 6px;
     }
-    #routePanel .rn-v286-toprow #rnTrackStatePill {
+    #routePanel .rn-v286-toprow .rn-gps-status-row {
       grid-column: 1 / -1;
+      width: 100%;
+    }
+    #routePanel .rn-v286-toprow #rnTrackStatePill {
+      flex: 1 1 auto;
       text-align: center;
     }
     #routePanel #rnMoreControlsBtn {
@@ -3397,7 +3432,7 @@
   body.rn-map-fullscreen #routePanel .rn-filter-legend-wrap { display: none !important; }
 
 
-  /* === v2.94: Compact labeled pills on #routeMap + clean guide === */
+  /* === v2.95: Compact labeled pills on #routeMap + clean guide === */
   #rnFloatingExpandBtn,
   #rnFloatingOfflineBtn {
     width: auto !important;
@@ -3427,7 +3462,7 @@
     margin-bottom: 8px;
   }
 
-/* === v2.94: Sửa lỗi tràn ngang & cắt nút ở màn hình điện thoại đứng === */
+/* === v2.95: Sửa lỗi tràn ngang & cắt nút ở màn hình điện thoại đứng === */
 @media (max-width: 768px) {
   html, body {
     overflow-x: hidden !important;
@@ -3568,7 +3603,7 @@ body.force-mobile-view #rnTypeFilterBar {
 }
 
 
-  /* v2.94: (1) 4 tab lớn & phân màu riêng, (2) Ẩn nút Tìm & Lọc lô ở tab Chỉ đường, (3) Đổi màu nhãn Công trình */
+  /* v2.95: (1) 4 tab lớn & phân màu riêng, (2) Ẩn nút Tìm & Lọc lô ở tab Chỉ đường, (3) Đổi màu nhãn Công trình */
   .view-tabs .tab-btn {
     display: inline-flex;
     align-items: center;
@@ -3663,7 +3698,7 @@ body.force-mobile-view #rnTypeFilterBar {
   }
 
 
-  /* v2.94: Thanh 4 nút nhanh gọn ngay trên bản đồ (3 lô gần • Giữ sáng • Xoay • Xe máy/Ô tô) */
+  /* v2.95: Thanh 4 nút nhanh gọn ngay trên bản đồ (3 lô gần • Giữ sáng • Xoay • Xe máy/Ô tô) */
   #rnQuickPillBar {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -4076,7 +4111,10 @@ body.force-mobile-view #rnTypeFilterBar {
  <div class="rn-v286-toprow">
  <button type="button" class="btn btn-primary btn-sm" id="rnToggleTrackBtn" onclick="RouteNav.toggleTracking()">▶️ Bật GPS</button>
  <button type="button" id="rnMoreControlsBtn" onclick="RouteNav.toggleMoreControls()" aria-expanded="false">⚙️ Tùy chọn ▾</button>
+ <div class="rn-gps-status-row">
  <span class="rn-pill" id="rnTrackStatePill">GPS: Đang tắt</span>
+ <button type="button" class="btn btn-outline btn-sm" id="rnShareMyPosBtn" onclick="openShareMyLocationModal()" title="Chia sẻ vị trí GPS hiện tại của tôi">📤 Gửi vị trí</button>
+ </div>
  </div>
  <div class="rn-more-wrap">
  <button type="button" class="btn btn-outline btn-sm" id="rnWakeBtn" onclick="RouteNav.toggleWakeLock()" title="Giữ màn hình điện thoại luôn sáng khi đang di chuyển ngoài vườn">🔦 Giữ sáng: TỰ BẬT</button>
@@ -4156,6 +4194,7 @@ body.force-mobile-view #rnTypeFilterBar {
 
  <div id="rnFsToolbar" role="toolbar" aria-label="Thanh tác vụ chế độ toàn màn hình">
    <button type="button" class="rn-fs-btn" id="rnFsLabelsBtn" onclick="RouteNav.toggleLotLabels()" title="Hiện / Ẩn nhãn lô trên bản đồ">🏷️ Nhãn</button>
+   <button type="button" class="rn-fs-btn is-share-pos" id="rnFsSharePosBtn" onclick="openShareMyLocationModal()" title="Chia sẻ vị trí GPS hiện tại của tôi">📤 Gửi vị trí</button>
  </div>
  <div id="rnGmSpeedBadge">
    <div id="rnGmSpeedVal">0</div>
@@ -4260,7 +4299,6 @@ body.force-mobile-view #rnTypeFilterBar {
    <div class="rn-step-actions-sub">
      <button type="button" class="btn btn-outline btn-sm" id="rnJumpExcelBtn" onclick="RouteNav.jumpToExcelLot()" disabled>📊 Sơ đồ</button>
      <button type="button" class="btn btn-outline btn-sm" id="rnShareLotBtn" onclick="copyLotShareLink(RouteNav.targetLotId)" disabled title="Copy link mở thẳng tới điểm đến gửi qua Zalo">📤 Link</button>
-     <button type="button" class="btn btn-outline btn-sm" id="rnShareMyPosBtn" onclick="openShareMyLocationModal()" title="Chia sẻ vị trí GPS hiện tại của tôi">📤 Gửi vị trí</button>
    </div>
  </div>
  </div>
@@ -13426,7 +13464,7 @@ function switchTab(tab) {
 </script>
 
 <script>
-// ===== v2.94: CHIA SẺ VỊ TRÍ CỦA TÔI (SƠ ĐỒ NỘI BỘ & GOOGLE MAPS) + MỞ LINK ?pos= =====
+// ===== v2.95: CHIA SẺ VỊ TRÍ CỦA TÔI (SƠ ĐỒ NỘI BỘ & GOOGLE MAPS) + MỞ LINK ?pos= =====
 var _shareLocCurrent = null; // { lat, lng, acc, nearLabel }
 var _incomingSharedPos = null; // { lat, lng, label }
 var _sharedPosDeepLinkHandled = false;
