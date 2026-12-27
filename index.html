@@ -2719,7 +2719,7 @@
   }
 
 
-  /* v2.92 (from v2.63): Bỏ nút Thu nhỏ trùng trên #rnFsToolbar, làm nổi bật #rnFloatingExpandBtn & fix khoảng đen đáy bản đồ toàn màn hình */
+  /* v2.94 (from v2.63): Bỏ nút Thu nhỏ trùng trên #rnFsToolbar, làm nổi bật #rnFloatingExpandBtn & fix khoảng đen đáy bản đồ toàn màn hình */
   #rnFsExitBtn {
     display: none !important;
   }
@@ -2814,7 +2814,7 @@
   }
 
 
-  /* v2.92: Khắc phục góc đen & hụt nền vệ tinh khi xoay toàn màn hình */
+  /* v2.94: Khắc phục góc đen & hụt nền vệ tinh khi xoay toàn màn hình */
   body.rn-map-fullscreen #routePanel #routeMap.is-heading-up-square,
   body.force-mobile-view.rn-map-fullscreen #routePanel #routeMap.is-heading-up-square,
   body.rn-map-fullscreen #routePanel .rn-map-wrap > #routeMap.is-heading-up-square,
@@ -2846,7 +2846,7 @@
       max-height: none !important;
     }
   }
-  /* v2.92: Mở rộng bản đồ Chỉ đường lấp đầy khoảng trắng bên dưới trên giao diện máy tính */
+  /* v2.94: Mở rộng bản đồ Chỉ đường lấp đầy khoảng trắng bên dưới trên giao diện máy tính */
   @media (min-width: 961px) {
     body:not(.rn-map-fullscreen) #routePanel .rn-controls-grid {
       align-items: stretch;
@@ -2876,7 +2876,7 @@
     -webkit-backface-visibility: hidden;
   }
 
-  /* === v2.92: Outdoor High-Contrast 1-line HUD & Thumb-Zone Bottom Bar === */
+  /* === v2.94: Outdoor High-Contrast 1-line HUD & Thumb-Zone Bottom Bar === */
   #rnLiveHudBar {
     top: 8px !important;
     left: 8px !important;
@@ -3170,7 +3170,7 @@
  .lot-type-badge.is-structure { background: #ffedd5; color: #9a3412; }
  .lot-type-badge.is-landmark { background: #f3e8ff; color: #6b21a8; }
 
-  /* ===== v2.92: Tối giản tab Chỉ đường 3 bước + Chú giải ký hiệu + Lọc nhanh ===== */
+  /* ===== v2.94: Tối giản tab Chỉ đường 3 bước + Chú giải ký hiệu + Lọc nhanh ===== */
   #routePanel #rnMoreControlsBtn {
     display: inline-flex !important;
     width: auto;
@@ -3397,7 +3397,7 @@
   body.rn-map-fullscreen #routePanel .rn-filter-legend-wrap { display: none !important; }
 
 
-  /* === v2.92: Compact labeled pills on #routeMap + clean guide === */
+  /* === v2.94: Compact labeled pills on #routeMap + clean guide === */
   #rnFloatingExpandBtn,
   #rnFloatingOfflineBtn {
     width: auto !important;
@@ -3427,7 +3427,7 @@
     margin-bottom: 8px;
   }
 
-/* === v2.92: Sửa lỗi tràn ngang & cắt nút ở màn hình điện thoại đứng === */
+/* === v2.94: Sửa lỗi tràn ngang & cắt nút ở màn hình điện thoại đứng === */
 @media (max-width: 768px) {
   html, body {
     overflow-x: hidden !important;
@@ -3568,7 +3568,7 @@ body.force-mobile-view #rnTypeFilterBar {
 }
 
 
-  /* v2.92: (1) 4 tab lớn & phân màu riêng, (2) Ẩn nút Tìm & Lọc lô ở tab Chỉ đường, (3) Đổi màu nhãn Công trình */
+  /* v2.94: (1) 4 tab lớn & phân màu riêng, (2) Ẩn nút Tìm & Lọc lô ở tab Chỉ đường, (3) Đổi màu nhãn Công trình */
   .view-tabs .tab-btn {
     display: inline-flex;
     align-items: center;
@@ -3663,7 +3663,7 @@ body.force-mobile-view #rnTypeFilterBar {
   }
 
 
-  /* v2.92: Thanh 4 nút nhanh gọn ngay trên bản đồ (3 lô gần • Giữ sáng • Xoay • Xe máy/Ô tô) */
+  /* v2.94: Thanh 4 nút nhanh gọn ngay trên bản đồ (3 lô gần • Giữ sáng • Xoay • Xe máy/Ô tô) */
   #rnQuickPillBar {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -4079,7 +4079,7 @@ body.force-mobile-view #rnTypeFilterBar {
  <span class="rn-pill" id="rnTrackStatePill">GPS: Đang tắt</span>
  </div>
  <div class="rn-more-wrap">
- <button type="button" class="btn btn-outline btn-sm" id="rnWakeBtn" onclick="RouteNav.toggleWakeLock()" title="Giữ màn hình điện thoại luôn sáng khi đang di chuyển ngoài vườn">🔦 Giữ sáng: TẮT</button>
+ <button type="button" class="btn btn-outline btn-sm" id="rnWakeBtn" onclick="RouteNav.toggleWakeLock()" title="Giữ màn hình điện thoại luôn sáng khi đang di chuyển ngoài vườn">🔦 Giữ sáng: TỰ BẬT</button>
  </div>
  <div class="rn-secondary-bar">
  <button type="button" class="btn btn-outline btn-sm rn-toggle-on" id="rnFollowBtn" onclick="RouteNav.toggleFollowUser()" title="Tự động di chuyển bản đồ bám theo vị trí GPS của bạn">🧭 Bám theo tôi: BẬT</button>
@@ -4156,8 +4156,6 @@ body.force-mobile-view #rnTypeFilterBar {
 
  <div id="rnFsToolbar" role="toolbar" aria-label="Thanh tác vụ chế độ toàn màn hình">
    <button type="button" class="rn-fs-btn" id="rnFsLabelsBtn" onclick="RouteNav.toggleLotLabels()" title="Hiện / Ẩn nhãn lô trên bản đồ">🏷️ Nhãn</button>
-   <button type="button" class="rn-fs-btn is-heading-on" id="rnFsHeadingBtn" onclick="RouteNav.toggleHeadingUp()" title="Bật / Tắt xoay bản đồ theo hướng di chuyển (Heading-Up)">🧭 Xoay</button>
-   <button type="button" class="rn-fs-btn" id="rnFsModeBtn" onclick="RouteNav.setTravelMode(RouteNav.travelMode === 'car' ? 'bike' : 'car')" title="Chuyển nhanh chế độ Xe máy / Ô tô">🏍️ Xe máy</button>
  </div>
  <div id="rnGmSpeedBadge">
    <div id="rnGmSpeedVal">0</div>
@@ -8304,6 +8302,9 @@ function switchTab(tab) {
  if (tab !== 'route' && typeof RouteNav !== 'undefined') {
  if (RouteNav.isMapFullscreen) RouteNav.setFullscreenMap(false);
  if (RouteNav.isTracking) RouteNav.pauseTracking(true);
+ if (RouteNav.isWakeLockOn && typeof RouteNav.releaseWakeLock === 'function') {
+ RouteNav.releaseWakeLock(true);
+ }
  }
 
  if (tab === 'map') {
@@ -9503,8 +9504,8 @@ function switchTab(tab) {
  if (typeof document !== 'undefined' && !this._rnVisBound) {
  this._rnVisBound = true;
  document.addEventListener('visibilitychange', () => {
- if (document.visibilityState === 'visible' && this.isGmNavigating && !this.isWakeLockOn && navigator.wakeLock) {
- try { this.toggleWakeLock(); } catch (_) {}
+ if (document.visibilityState === 'visible' && this.preferWakeLock && this._isRouteTabActive() && !this.isWakeLockOn) {
+ try { this.ensureWakeLock(true); } catch (_) {}
  }
  });
  }
@@ -9536,7 +9537,12 @@ function switchTab(tab) {
  this._applyDisplayPrefsUI();
  this._updateToggleButtons();
  if (typeof renderSharedPosPinOnMap === 'function') renderSharedPosPinOnMap();
+ this._loadWakeLockPref();
+ this._bindWakeLockGestureRetry();
  this._updateWakeLockUI();
+ if (this.preferWakeLock && !this.isWakeLockOn) {
+ this.ensureWakeLock(true);
+ }
  this._updateHeadingUpButtons();
  this._updateTravelModeUI();
  this._applyDisplayPrefsUI();
@@ -9938,15 +9944,20 @@ function switchTab(tab) {
 
  _updateWakeLockUI() {
  const on = !!this.isWakeLockOn;
+ const pref = !!this.preferWakeLock;
  const btn = (typeof document !== 'undefined') ? document.getElementById('rnWakeBtn') : null;
  if (btn) {
- btn.classList.toggle('rn-toggle-on', on);
- btn.textContent = on ? '🔦 Giữ sáng: BẬT' : '🔦 Giữ sáng: TẮT';
+ btn.classList.toggle('rn-toggle-on', on || pref);
+ btn.textContent = on ? '🔦 Giữ sáng: BẬT' : (pref ? '🔦 Giữ sáng: TỰ BẬT' : '🔦 Giữ sáng: TẮT');
  }
  const qBtn = (typeof document !== 'undefined') ? document.getElementById('rnQuickWakeBtn') : null;
  if (qBtn) {
- qBtn.classList.toggle('is-active', on);
- qBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
+ qBtn.classList.toggle('is-active', on || pref);
+ qBtn.setAttribute('aria-pressed', (on || pref) ? 'true' : 'false');
+ qBtn.textContent = on ? '☀️ Giữ sáng' : (pref ? '☀️ Giữ sáng' : '🌙 Giữ sáng');
+ qBtn.title = on
+ ? 'Đang bật giữ sáng màn hình (bấm để tắt)'
+ : (pref ? 'Ưu tiên tự bật giữ sáng khi dùng tab Chỉ đường (bấm để bật ngay hoặc tắt)' : 'Đang tắt giữ sáng màn hình (bấm để bật lại)');
  }
  },
 
@@ -10147,33 +10158,103 @@ function switchTab(tab) {
  const fsLbl = document.getElementById('rnFsLabelsBtn'); if (fsLbl) fsLbl.classList.toggle('is-active', !!this.showLotLabels);
  },
 
+ STORAGE_WAKELOCK_PREF_KEY: 'tvluu_rn_wakelock_pref_v1',
  wakeLock: null,
  isWakeLockOn: false,
+ preferWakeLock: true,
+ _wlGestureBound: false,
 
- async toggleWakeLock() {
- const btn = document.getElementById('rnWakeBtn');
- if (this.isWakeLockOn && this.wakeLock) {
- try { await this.wakeLock.release(); } catch (_) {}
- this.wakeLock = null;
- this.isWakeLockOn = false;
- this._updateWakeLockUI();
- return;
+ _loadWakeLockPref() {
+ try {
+ const saved = localStorage.getItem(this.STORAGE_WAKELOCK_PREF_KEY);
+ this.preferWakeLock = (saved === null) ? true : (saved === '1');
+ } catch (_) {
+ this.preferWakeLock = true;
  }
- if (!('wakeLock' in navigator) || !navigator.wakeLock) {
+ },
+
+ _saveWakeLockPref(val) {
+ this.preferWakeLock = !!val;
+ try { localStorage.setItem(this.STORAGE_WAKELOCK_PREF_KEY, this.preferWakeLock ? '1' : '0'); } catch (_) {}
+ },
+
+ _isRouteTabActive() {
+ if (typeof document === 'undefined') return false;
+ if (document.body && document.body.classList && document.body.classList.contains('is-tab-route')) return true;
+ const p = document.getElementById('routePanel');
+ return !!(p && p.style && p.style.display === 'block');
+ },
+
+ _bindWakeLockGestureRetry() {
+ if (typeof document === 'undefined' || this._wlGestureBound) return;
+ this._wlGestureBound = true;
+ const onFirstGesture = () => {
+ if (this.preferWakeLock && !this.isWakeLockOn && this._isRouteTabActive()) {
+ this.ensureWakeLock(true);
+ }
+ };
+ document.addEventListener('pointerdown', onFirstGesture, { passive: true });
+ },
+
+ async ensureWakeLock(silent = true) {
+ if (this.isWakeLockOn && this.wakeLock) {
+ this._updateWakeLockUI();
+ return true;
+ }
+ if (typeof navigator === 'undefined' || !('wakeLock' in navigator) || !navigator.wakeLock) {
+ if (!silent && typeof showAppMessage === 'function') {
  showAppMessage('Trình duyệt này chưa hỗ trợ giữ sáng màn hình tự động (Wake Lock).', 'err');
- return;
+ }
+ this._updateWakeLockUI();
+ return false;
  }
  try {
  this.wakeLock = await navigator.wakeLock.request('screen');
  this.isWakeLockOn = true;
  this._updateWakeLockUI();
+ if (this.wakeLock && typeof this.wakeLock.addEventListener === 'function') {
  this.wakeLock.addEventListener('release', () => {
  this.isWakeLockOn = false;
  this.wakeLock = null;
  this._updateWakeLockUI();
  });
+ }
+ return true;
  } catch (err) {
+ this.isWakeLockOn = false;
+ this.wakeLock = null;
+ this._updateWakeLockUI();
+ if (!silent && typeof showAppMessage === 'function') {
  showAppMessage('Không bật được giữ sáng màn hình: ' + ((err && err.message) || 'bị chặn'), 'err');
+ }
+ return false;
+ }
+ },
+
+ async releaseWakeLock(keepPref = true) {
+ if (!keepPref) this._saveWakeLockPref(false);
+ if (this.wakeLock) {
+ try { await this.wakeLock.release(); } catch (_) {}
+ this.wakeLock = null;
+ }
+ this.isWakeLockOn = false;
+ this._updateWakeLockUI();
+ },
+
+ async toggleWakeLock() {
+ if (this.isWakeLockOn || this.preferWakeLock) {
+ if (this.isWakeLockOn) {
+ await this.releaseWakeLock(false);
+ if (typeof showAppMessage === 'function') {
+ showAppMessage('Đã tắt giữ sáng màn hình (bấm lại để bật khi chỉ đường).', 'info');
+ }
+ return;
+ }
+ }
+ this._saveWakeLockPref(true);
+ const ok = await this.ensureWakeLock(false);
+ if (ok && typeof showAppMessage === 'function') {
+ showAppMessage('☀️ Đã bật giữ sáng màn hình khi sử dụng tab Chỉ đường.', 'ok');
  }
  },
 
@@ -13345,7 +13426,7 @@ function switchTab(tab) {
 </script>
 
 <script>
-// ===== v2.92: CHIA SẺ VỊ TRÍ CỦA TÔI (SƠ ĐỒ NỘI BỘ & GOOGLE MAPS) + MỞ LINK ?pos= =====
+// ===== v2.94: CHIA SẺ VỊ TRÍ CỦA TÔI (SƠ ĐỒ NỘI BỘ & GOOGLE MAPS) + MỞ LINK ?pos= =====
 var _shareLocCurrent = null; // { lat, lng, acc, nearLabel }
 var _incomingSharedPos = null; // { lat, lng, label }
 var _sharedPosDeepLinkHandled = false;
