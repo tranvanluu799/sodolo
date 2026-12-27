@@ -2728,7 +2728,7 @@
   }
 
 
-  /* v2.95 (from v2.63): Bỏ nút Thu nhỏ trùng trên #rnFsToolbar, làm nổi bật #rnFloatingExpandBtn & fix khoảng đen đáy bản đồ toàn màn hình */
+  /* v2.97 (from v2.63): Bỏ nút Thu nhỏ trùng trên #rnFsToolbar, làm nổi bật #rnFloatingExpandBtn & fix khoảng đen đáy bản đồ toàn màn hình */
   #rnFsExitBtn {
     display: none !important;
   }
@@ -2823,7 +2823,7 @@
   }
 
 
-  /* v2.95: Khắc phục góc đen & hụt nền vệ tinh khi xoay toàn màn hình */
+  /* v2.97: Khắc phục góc đen & hụt nền vệ tinh khi xoay toàn màn hình */
   body.rn-map-fullscreen #routePanel #routeMap.is-heading-up-square,
   body.force-mobile-view.rn-map-fullscreen #routePanel #routeMap.is-heading-up-square,
   body.rn-map-fullscreen #routePanel .rn-map-wrap > #routeMap.is-heading-up-square,
@@ -2855,7 +2855,7 @@
       max-height: none !important;
     }
   }
-  /* v2.95: Mở rộng bản đồ Chỉ đường lấp đầy khoảng trắng bên dưới trên giao diện máy tính */
+  /* v2.97: Mở rộng bản đồ Chỉ đường lấp đầy khoảng trắng bên dưới trên giao diện máy tính */
   @media (min-width: 961px) {
     body:not(.rn-map-fullscreen) #routePanel .rn-controls-grid {
       align-items: stretch;
@@ -2885,7 +2885,7 @@
     -webkit-backface-visibility: hidden;
   }
 
-  /* === v2.95: Outdoor High-Contrast 1-line HUD & Thumb-Zone Bottom Bar === */
+  /* === v2.97: Outdoor High-Contrast 1-line HUD & Thumb-Zone Bottom Bar === */
   #rnLiveHudBar {
     top: 8px !important;
     left: 8px !important;
@@ -3179,7 +3179,7 @@
  .lot-type-badge.is-structure { background: #ffedd5; color: #9a3412; }
  .lot-type-badge.is-landmark { background: #f3e8ff; color: #6b21a8; }
 
-  /* ===== v2.95: Tối giản tab Chỉ đường 3 bước + Chú giải ký hiệu + Lọc nhanh ===== */
+  /* ===== v2.97: Tối giản tab Chỉ đường 3 bước + Chú giải ký hiệu + Lọc nhanh ===== */
   #routePanel #rnMoreControlsBtn {
     display: inline-flex !important;
     width: auto;
@@ -3432,7 +3432,7 @@
   body.rn-map-fullscreen #routePanel .rn-filter-legend-wrap { display: none !important; }
 
 
-  /* === v2.95: Compact labeled pills on #routeMap + clean guide === */
+  /* === v2.97: Compact labeled pills on #routeMap + clean guide === */
   #rnFloatingExpandBtn,
   #rnFloatingOfflineBtn {
     width: auto !important;
@@ -3462,7 +3462,7 @@
     margin-bottom: 8px;
   }
 
-/* === v2.95: Sửa lỗi tràn ngang & cắt nút ở màn hình điện thoại đứng === */
+/* === v2.97: Sửa lỗi tràn ngang & cắt nút ở màn hình điện thoại đứng === */
 @media (max-width: 768px) {
   html, body {
     overflow-x: hidden !important;
@@ -3603,7 +3603,7 @@ body.force-mobile-view #rnTypeFilterBar {
 }
 
 
-  /* v2.95: (1) 4 tab lớn & phân màu riêng, (2) Ẩn nút Tìm & Lọc lô ở tab Chỉ đường, (3) Đổi màu nhãn Công trình */
+  /* v2.97: (1) 4 tab lớn & phân màu riêng, (2) Ẩn nút Tìm & Lọc lô ở tab Chỉ đường, (3) Đổi màu nhãn Công trình */
   .view-tabs .tab-btn {
     display: inline-flex;
     align-items: center;
@@ -3698,7 +3698,7 @@ body.force-mobile-view #rnTypeFilterBar {
   }
 
 
-  /* v2.95: Thanh 4 nút nhanh gọn ngay trên bản đồ (3 lô gần • Giữ sáng • Xoay • Xe máy/Ô tô) */
+  /* v2.97: Thanh 4 nút nhanh gọn ngay trên bản đồ (3 lô gần • Giữ sáng • Xoay • Xe máy/Ô tô) */
   #rnQuickPillBar {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -3766,6 +3766,28 @@ body.force-mobile-view #rnTypeFilterBar {
     .rn-qpill { font-size: 11px; padding: 5px 4px; min-height: 34px; }
   }
 
+
+  /* v2.97: Nút chữ rõ nghĩa trên bản đồ & thanh nhanh không bị tràn chữ trên điện thoại */
+  #rnFloatingLocateBtn {
+    width: auto !important;
+    min-width: 0 !important;
+    height: 33px !important;
+    padding: 0 10px !important;
+    border-radius: 999px !important;
+    font-size: 11.5px !important;
+    font-weight: 700 !important;
+    white-space: nowrap !important;
+    gap: 4px !important;
+  }
+  @media (max-width: 520px) {
+    #rnQuickPillBar {
+      grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    }
+    .rn-qpill {
+      font-size: 12px !important;
+      padding: 6px 8px !important;
+    }
+  }
 </style>
 </head>
 <body>
@@ -4117,11 +4139,11 @@ body.force-mobile-view #rnTypeFilterBar {
  </div>
  </div>
  <div class="rn-more-wrap">
- <button type="button" class="btn btn-outline btn-sm" id="rnWakeBtn" onclick="RouteNav.toggleWakeLock()" title="Giữ màn hình điện thoại luôn sáng khi đang di chuyển ngoài vườn">🔦 Giữ sáng: TỰ BẬT</button>
+ <button type="button" class="btn btn-outline btn-sm" id="rnWakeBtn" onclick="RouteNav.toggleWakeLock()" title="Giữ màn hình điện thoại luôn sáng khi đang di chuyển ngoài vườn">🔆 Sáng màn hình: BẬT</button>
  </div>
  <div class="rn-secondary-bar">
  <button type="button" class="btn btn-outline btn-sm rn-toggle-on" id="rnFollowBtn" onclick="RouteNav.toggleFollowUser()" title="Tự động di chuyển bản đồ bám theo vị trí GPS của bạn">🧭 Bám theo tôi: BẬT</button>
- <button type="button" class="btn btn-outline btn-sm rn-toggle-on" id="rnLabelsBtn" onclick="RouteNav.toggleLotLabels()" title="Hiện hoặc ẩn tên lô trên bản đồ vệ tinh">🏷️ Nhãn lô: HIỆN</button>
+ <button type="button" class="btn btn-outline btn-sm rn-toggle-on" id="rnLabelsBtn" onclick="RouteNav.toggleLotLabels()" title="Hiện hoặc ẩn tên lô trên bản đồ">🏷️ Tên lô: HIỆN</button>
  <button type="button" class="btn btn-outline btn-sm" id="rnTryOsrmBtn" onclick="RouteNav.routeToTargetOnMap(true)" title="Gợi ý đường nhựa bên ngoài (chỉ để tham khảo, có thể sai trong vườn cao su)">🛣️ Gợi ý đường bộ ngoài</button>
  <button type="button" class="btn btn-outline btn-sm admin-only" data-admin-display="inline-flex" id="rnSimToggleBtn" onclick="RouteNav.toggleSimMode()">🧪 Giả lập GPS</button>
  </div>
@@ -4143,7 +4165,7 @@ body.force-mobile-view #rnTypeFilterBar {
  </div>
  <button type="button" class="btn btn-outline btn-sm rn-toggle-on" id="rnToggleOffRouteBtn" onclick="RouteNav.toggleOffRouteWarn()" title="Hiện hoặc ẩn cảnh báo khi đi lệch khỏi tuyến đường nội bộ">🚧 Cảnh báo lệch làn: BẬT</button>
  <button type="button" class="btn btn-outline btn-sm rn-toggle-on" id="rnToggleNearbyBtn" onclick="RouteNav.toggleNearbyLotsPanel()" title="Hiện hoặc ẩn mục Đang gần lô nào & hướng đang di chuyển">📍 Đang gần lô nào: HIỆN</button>
- <button type="button" class="btn btn-outline btn-sm rn-toggle-on" id="rnToggleHeadingUpBtn" onclick="RouteNav.toggleHeadingUp()" title="Tự xoay bản đồ theo hướng di chuyển giống Google Maps">🧭 Xoay: BẬT</button>
+ <button type="button" class="btn btn-outline btn-sm rn-toggle-on" id="rnToggleHeadingUpBtn" onclick="RouteNav.toggleHeadingUp()" title="Tự xoay bản đồ theo hướng di chuyển">🔄 Xoay bản đồ: BẬT</button>
  </div>
  <div id="rnRestoreNearbyWrap" style="display:none;margin-bottom:6px;">
  <button type="button" class="btn btn-outline btn-sm" id="rnRestoreNearbyBtn" onclick="RouteNav.toggleNearbyLotsPanel()" style="font-size:11.5px;padding:4px 10px;border-radius:999px;">📍 Hiện 3 lô gần nhất</button>
@@ -4181,8 +4203,8 @@ body.force-mobile-view #rnTypeFilterBar {
 
  <div id="rnQuickPillBar" role="toolbar" aria-label="Điều khiển nhanh">
    <button type="button" class="rn-qpill" id="rnQuickNearbyBtn" onclick="RouteNav.toggleNearbyLotsPanel()" title="Bật/tắt danh sách 3 lô gần nhất">📍 3 lô gần</button>
-   <button type="button" class="rn-qpill" id="rnQuickWakeBtn" onclick="RouteNav.toggleWakeLock()" title="Bật/tắt giữ màn hình luôn sáng khi đi ngoài vườn">☀️ Giữ sáng</button>
-   <button type="button" class="rn-qpill" id="rnQuickHeadingUpBtn" onclick="RouteNav.toggleHeadingUp()" title="Bật/tắt tự xoay bản đồ theo hướng di chuyển">🧭 Xoay</button>
+   <button type="button" class="rn-qpill" id="rnQuickWakeBtn" onclick="RouteNav.toggleWakeLock()" title="Bật/tắt sáng màn hình khi đi ngoài vườn">🔆 Sáng màn hình</button>
+   <button type="button" class="rn-qpill" id="rnQuickHeadingUpBtn" onclick="RouteNav.toggleHeadingUp()" title="Bật/tắt tự xoay bản đồ theo hướng di chuyển">🔄 Xoay bản đồ</button>
    <button type="button" class="rn-qpill" id="rnQuickTravelModeBtn" onclick="RouteNav.setTravelMode(RouteNav.travelMode === 'car' ? 'bike' : 'car')" title="Chạm để đổi nhanh giữa Xe máy và Ô tô">🛵 Xe máy</button>
  </div>
 
@@ -4193,7 +4215,7 @@ body.force-mobile-view #rnTypeFilterBar {
  <div id="rnLiveHudBar" role="status" aria-live="polite">📍 Đang chờ tín hiệu GPS...</div>
 
  <div id="rnFsToolbar" role="toolbar" aria-label="Thanh tác vụ chế độ toàn màn hình">
-   <button type="button" class="rn-fs-btn" id="rnFsLabelsBtn" onclick="RouteNav.toggleLotLabels()" title="Hiện / Ẩn nhãn lô trên bản đồ">🏷️ Nhãn</button>
+   <button type="button" class="rn-fs-btn" id="rnFsLabelsBtn" onclick="RouteNav.toggleLotLabels()" title="Hiện / Ẩn tên lô trên bản đồ">🏷️ Tên lô</button>
    <button type="button" class="rn-fs-btn is-share-pos" id="rnFsSharePosBtn" onclick="openShareMyLocationModal()" title="Chia sẻ vị trí GPS hiện tại của tôi">📤 Gửi vị trí</button>
  </div>
  <div id="rnGmSpeedBadge">
@@ -4223,9 +4245,9 @@ body.force-mobile-view #rnTypeFilterBar {
    <button type="button" id="rnZoomInBtn" onclick="RouteNav.zoomMapBy(1)" title="Phóng to bản đồ">+</button>
    <button type="button" id="rnZoomOutBtn" onclick="RouteNav.zoomMapBy(-1)" title="Thu nhỏ bản đồ">−</button>
  </div>
- <button type="button" id="rnFloatingExpandBtn" onclick="RouteNav.toggleFullscreenMap()" title="Mở rộng / Thu nhỏ bản đồ toàn màn hình">⤢ Rộng</button>
- <button type="button" id="rnFloatingOfflineBtn" onclick="RouteNav.toggleOfflineBasemap()" title="Bật/tắt nền tối giản không cần mạng (offline)">🛰️ Vệ tinh</button>
- <button type="button" id="rnFloatingLocateBtn" onclick="RouteNav.locateMeAndFocus()" title="Đưa bản đồ về chấm xanh vị trí của tôi">🎯</button>
+ <button type="button" id="rnFloatingExpandBtn" onclick="RouteNav.toggleFullscreenMap()" title="Mở rộng / Thu nhỏ bản đồ toàn màn hình">⛶ Mở rộng</button>
+ <button type="button" id="rnFloatingOfflineBtn" onclick="RouteNav.toggleOfflineBasemap()" title="Đổi giữa ảnh vệ tinh và nền nhẹ khi mất sóng 4G">🛰️ Ảnh vệ tinh</button>
+ <button type="button" id="rnFloatingLocateBtn" onclick="RouteNav.locateMeAndFocus()" title="Đưa bản đồ về vị trí hiện tại của tôi">📍 Về chỗ tôi</button>
  <div id="rnQuickFindSheet" role="dialog" aria-label="Tìm nhanh lô trên bản đồ">
    <div class="rn-qf-head">
      <input type="text" id="rnQuickFindInput" placeholder="Gõ mã lô (VD: 73A, 61...)" oninput="RouteNav.renderQuickFindResults()" />
@@ -4270,8 +4292,8 @@ body.force-mobile-view #rnTypeFilterBar {
        <select id="rnOriginSelect" style="flex:1 1 150px;" onchange="RouteNav.selectOrigin(this.value)">
          <option value="">📍 Vị trí của tôi (mặc định)</option>
        </select>
-       <button type="button" class="btn btn-outline btn-sm" id="rnResetOriginBtn" onclick="RouteNav.resetOriginToMyLocation()" title="Quay lại xuất phát từ vị trí GPS của tôi">↩ GPS tôi</button>
-       <button type="button" class="btn btn-outline btn-sm" onclick="RouteNav.swapOriginDestination()" title="Đổi chiều Điểm đi ↔ Điểm đến">⇄ Đổi</button>
+       <button type="button" class="btn btn-outline btn-sm" id="rnResetOriginBtn" onclick="RouteNav.resetOriginToMyLocation()" title="Quay lại xuất phát từ vị trí hiện tại của tôi">↩ Về vị trí tôi</button>
+       <button type="button" class="btn btn-outline btn-sm" onclick="RouteNav.swapOriginDestination()" title="Đổi chiều Điểm đi ↔ Điểm đến">⇄ Đổi chiều</button>
      </div>
    </div>
  </div>
@@ -4294,11 +4316,11 @@ body.force-mobile-view #rnTypeFilterBar {
    <div class="rn-dest-summary" id="rnDestSummary" style="margin-top:0;">Chưa chọn điểm đến.</div>
    <div class="rn-step-actions-primary">
      <button type="button" class="btn btn-accent btn-sm" id="rnDestInlineRouteBtn" onclick="RouteNav.startGmNavigation()" disabled>🧭 Dẫn đường</button>
-     <button type="button" class="btn btn-outline btn-sm" id="rnGoogleMapsBtn" onclick="RouteNav.openGoogleMaps()" disabled>🗺️ GG Maps</button>
+     <button type="button" class="btn btn-outline btn-sm" id="rnGoogleMapsBtn" onclick="RouteNav.openGoogleMaps()" disabled>🗺️ Mở Google Maps</button>
    </div>
    <div class="rn-step-actions-sub">
-     <button type="button" class="btn btn-outline btn-sm" id="rnJumpExcelBtn" onclick="RouteNav.jumpToExcelLot()" disabled>📊 Sơ đồ</button>
-     <button type="button" class="btn btn-outline btn-sm" id="rnShareLotBtn" onclick="copyLotShareLink(RouteNav.targetLotId)" disabled title="Copy link mở thẳng tới điểm đến gửi qua Zalo">📤 Link</button>
+     <button type="button" class="btn btn-outline btn-sm" id="rnJumpExcelBtn" onclick="RouteNav.jumpToExcelLot()" disabled>🗺️ Xem sơ đồ</button>
+     <button type="button" class="btn btn-outline btn-sm" id="rnShareLotBtn" onclick="copyLotShareLink(RouteNav.targetLotId)" disabled title="Sao chép đường link mở thẳng tới lô này để gửi Zalo">📤 Chép link lô</button>
    </div>
  </div>
  </div>
@@ -7961,7 +7983,7 @@ function readConfig_(ss) {
  hasGps ? `<div class="inspector-row"><strong>Tọa độ:</strong> <code>${escapeHtml(m.lat)}, ${escapeHtml(m.lng)}</code></div>` : `<div class="inspector-row" style="color:#94a3b8;"><strong>Tọa độ:</strong> Chưa gắn GPS</div>`
  ].filter(Boolean).join('');
 
- return `<div class="inspector-card ${matches.length > 1 ? 'dup-card' : ''}"><div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:4px;"><span style="font-size:14px;font-weight:800;color:#14532d;">Lô ${escapeHtml(m.lotName || lotName)}</span><span class="badge ${hasGps ? 'badge-ok' : 'badge-no'}">${hasGps ? 'Có GPS' : 'Chưa GPS'}</span></div><div style="font-size:11.5px;color:#64748b;margin-bottom:6px;">${escapeHtml(m.id)}</div>${details}<div style="display:flex;gap:6px;margin-top:8px;flex-wrap:wrap;">${hasGps ? `<button type="button" class="btn btn-sm btn-accent" onclick="openInternalRouteToLot('${jsAttr(m.id)}')" title="Mở chỉ đường nội bộ trên bản đồ vệ tinh">🧭 Chỉ đường nội bộ</button><a class="btn btn-sm btn-primary" href="${navUrl}" target="_blank" rel="noopener">🗺️ GG Maps</a>` : ''}${isAdmin() ? `<button type="button" class="btn btn-sm btn-outline" onclick="openEditModal('${jsAttr(m.id)}')">${hasGps ? '✏️ Sửa GPS/TT' : '📡 Gắn GPS'}</button>` : ''}</div></div>`;
+ return `<div class="inspector-card ${matches.length > 1 ? 'dup-card' : ''}"><div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:4px;"><span style="font-size:14px;font-weight:800;color:#14532d;">Lô ${escapeHtml(m.lotName || lotName)}</span><span class="badge ${hasGps ? 'badge-ok' : 'badge-no'}">${hasGps ? 'Có GPS' : 'Chưa GPS'}</span></div><div style="font-size:11.5px;color:#64748b;margin-bottom:6px;">${escapeHtml(m.id)}</div>${details}<div style="display:flex;gap:6px;margin-top:8px;flex-wrap:wrap;">${hasGps ? `<button type="button" class="btn btn-sm btn-accent" onclick="openInternalRouteToLot('${jsAttr(m.id)}')" title="Mở chỉ đường nội bộ trên bản đồ vệ tinh">🧭 Chỉ đường nội bộ</button><a class="btn btn-sm btn-primary" href="${navUrl}" target="_blank" rel="noopener">🗺️ Mở Google Maps</a>` : ''}${isAdmin() ? `<button type="button" class="btn btn-sm btn-outline" onclick="openEditModal('${jsAttr(m.id)}')">${hasGps ? '✏️ Sửa GPS/TT' : '📡 Gắn GPS'}</button>` : ''}</div></div>`;
  }).join('');
 
  body.innerHTML = pinBanner + adminCellActions + cardsHtml;
@@ -8055,7 +8077,7 @@ function readConfig_(ss) {
  if (item.note) subParts.push(item.note);
  const metaText = subParts.length ? subParts.join(' • ') : (item.group || 'Đội Trần Văn Lưu');
 
- return `<div class="lot-card ${hasGps ? 'has-gps' : ''}"><div class="lot-head"><div class="lot-code">${escapeHtml(item.lotName || item.id)}</div><span class="badge ${hasGps ? 'badge-ok' : 'badge-no'}">${hasGps ? 'Có GPS' : 'Chưa GPS'}</span></div><div style="font-size:11px;color:#475569;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;" title="${escapeHtml(item.id)}">${escapeHtml(item.id)}</div><div class="lot-meta">${escapeHtml(metaText)}</div>${hasGps ? `<div class="lot-coords">${escapeHtml(item.lat)}, ${escapeHtml(item.lng)}</div>` : `<div class="lot-coords" style="background:#f8fafc;color:#94a3b8;">Chưa có tọa độ</div>`}<div class="lot-actions">${hasGps ? `<button type="button" class="btn btn-sm btn-primary" onclick="openInternalRouteToLot('${jsAttr(item.id)}')" title="Mở chỉ đường nội bộ ngay trên bản đồ vệ tinh">🧭 Chỉ đường nội bộ</button><a class="btn btn-sm btn-outline" href="${mapsUrl}" target="_blank" rel="noopener" title="Mở Google Maps ngoài">🗺️ GG</a>` : ''}<button type="button" class="btn btn-sm btn-outline" onclick="copyLotShareLink('${jsAttr(item.id)}')" title="Copy đường link mở thẳng tới lô này để gửi qua Zalo">📤 Link</button>${admin ? `<button type="button" class="btn btn-sm btn-outline" onclick="openEditModal('${jsAttr(item.id)}')">${hasGps ? '✏️ Sửa' : '📡 Gắn GPS'}</button>` : ''}</div></div>`;
+ return `<div class="lot-card ${hasGps ? 'has-gps' : ''}"><div class="lot-head"><div class="lot-code">${escapeHtml(item.lotName || item.id)}</div><span class="badge ${hasGps ? 'badge-ok' : 'badge-no'}">${hasGps ? 'Có GPS' : 'Chưa GPS'}</span></div><div style="font-size:11px;color:#475569;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;" title="${escapeHtml(item.id)}">${escapeHtml(item.id)}</div><div class="lot-meta">${escapeHtml(metaText)}</div>${hasGps ? `<div class="lot-coords">${escapeHtml(item.lat)}, ${escapeHtml(item.lng)}</div>` : `<div class="lot-coords" style="background:#f8fafc;color:#94a3b8;">Chưa có tọa độ</div>`}<div class="lot-actions">${hasGps ? `<button type="button" class="btn btn-sm btn-primary" onclick="openInternalRouteToLot('${jsAttr(item.id)}')" title="Mở chỉ đường nội bộ ngay trên bản đồ vệ tinh">🧭 Chỉ đường nội bộ</button><a class="btn btn-sm btn-outline" href="${mapsUrl}" target="_blank" rel="noopener" title="Mở Google Maps ngoài">🗺️ GG</a>` : ''}<button type="button" class="btn btn-sm btn-outline" onclick="copyLotShareLink('${jsAttr(item.id)}')" title="Sao chép đường link mở thẳng tới lô này để gửi Zalo">📤 Chép link lô</button>${admin ? `<button type="button" class="btn btn-sm btn-outline" onclick="openEditModal('${jsAttr(item.id)}')">${hasGps ? '✏️ Sửa' : '📡 Gắn GPS'}</button>` : ''}</div></div>`;
  }).join('');
  }
 
@@ -9767,7 +9789,7 @@ function switchTab(tab) {
  const lb = document.getElementById('rnLabelsBtn');
  if (lb) {
  lb.classList.toggle('rn-toggle-on', !!this.showLotLabels);
- lb.textContent = this.showLotLabels ? '🏷️ Nhãn lô: HIỆN' : '🏷️ Nhãn lô: ẨN';
+ lb.textContent = this.showLotLabels ? '🏷️ Tên lô: HIỆN' : '🏷️ Tên lô: ẨN';
  }
  const ob = document.getElementById('rnToggleOffRouteBtn');
  if (ob) {
@@ -9966,7 +9988,7 @@ function switchTab(tab) {
  const topBtn = (typeof document !== 'undefined') ? document.getElementById('rnToggleHeadingUpBtn') : null;
  if (topBtn) {
  topBtn.classList.toggle('rn-toggle-on', !!this.isHeadingUp);
- topBtn.textContent = this.isHeadingUp ? '🧭 Xoay: BẬT' : '🧭 Xoay: TẮT';
+ topBtn.textContent = this.isHeadingUp ? '🔄 Xoay bản đồ: BẬT' : '🔄 Xoay bản đồ: TẮT';
  }
  const qBtn = (typeof document !== 'undefined') ? document.getElementById('rnQuickHeadingUpBtn') : null;
  if (qBtn) {
@@ -9976,7 +9998,7 @@ function switchTab(tab) {
  const fsBtn = (typeof document !== 'undefined') ? document.getElementById('rnFsHeadingBtn') : null;
  if (fsBtn) {
  fsBtn.classList.toggle('is-heading-on', !!this.isHeadingUp);
- fsBtn.textContent = this.isHeadingUp ? '🧭 Xoay' : '🧭 Bắc';
+ fsBtn.textContent = this.isHeadingUp ? '🔄 Xoay bản đồ' : '🧭 Bắc';
  }
  },
 
@@ -9986,13 +10008,13 @@ function switchTab(tab) {
  const btn = (typeof document !== 'undefined') ? document.getElementById('rnWakeBtn') : null;
  if (btn) {
  btn.classList.toggle('rn-toggle-on', on || pref);
- btn.textContent = on ? '🔦 Giữ sáng: BẬT' : (pref ? '🔦 Giữ sáng: TỰ BẬT' : '🔦 Giữ sáng: TẮT');
+ btn.textContent = (on || pref) ? '🔆 Sáng màn hình: BẬT' : '🌙 Sáng màn hình: TẮT';
  }
  const qBtn = (typeof document !== 'undefined') ? document.getElementById('rnQuickWakeBtn') : null;
  if (qBtn) {
  qBtn.classList.toggle('is-active', on || pref);
  qBtn.setAttribute('aria-pressed', (on || pref) ? 'true' : 'false');
- qBtn.textContent = on ? '☀️ Giữ sáng' : (pref ? '☀️ Giữ sáng' : '🌙 Giữ sáng');
+ qBtn.textContent = (on || pref) ? '🔆 Sáng màn hình' : '🌙 Sáng màn hình';
  qBtn.title = on
  ? 'Đang bật giữ sáng màn hình (bấm để tắt)'
  : (pref ? 'Ưu tiên tự bật giữ sáng khi dùng tab Chỉ đường (bấm để bật ngay hoặc tắt)' : 'Đang tắt giữ sáng màn hình (bấm để bật lại)');
@@ -10466,7 +10488,7 @@ function switchTab(tab) {
    const btn = document.getElementById('rnFloatingOfflineBtn');
    if (btn) {
      btn.classList.toggle('is-active', !!this.isOfflineBasemap);
-     btn.textContent = this.isOfflineBasemap ? '📡 Offline' : '🛰️ Vệ tinh';
+     btn.textContent = this.isOfflineBasemap ? '📶 Nền nhẹ (offline)' : '🛰️ Ảnh vệ tinh';
      btn.title = this.isOfflineBasemap
        ? 'Đang dùng nền tối giản (Offline) — bấm để quay lại Vệ tinh'
        : 'Đang dùng Vệ tinh — bấm để chuyển nền tối giản (Offline)';
@@ -10474,7 +10496,7 @@ function switchTab(tab) {
    const fsOff = document.getElementById('rnFsOfflineBtn');
    if (fsOff) {
      fsOff.classList.toggle('is-active', !!this.isOfflineBasemap);
-     fsOff.textContent = this.isOfflineBasemap ? '📡 Offline' : '🛰️ Vệ tinh';
+     fsOff.textContent = this.isOfflineBasemap ? '📶 Nền nhẹ (offline)' : '🛰️ Ảnh vệ tinh';
    }
  },
 
@@ -11382,7 +11404,7 @@ function switchTab(tab) {
  return;
  }
  if (this.originLotId && this.originLotId === this.targetLotId) {
- if (destSummary) destSummary.innerHTML = `<div><strong>Điểm đi và Lô đích trùng nhau (Lô ${escapeHtml(dest.lotName)})</strong></div><div>Hãy chọn 1 lô khác hoặc bấm <strong>↩ GPS tôi</strong>.</div>`;
+ if (destSummary) destSummary.innerHTML = `<div><strong>Điểm đi và Lô đích trùng nhau (Lô ${escapeHtml(dest.lotName)})</strong></div><div>Hãy chọn 1 lô khác hoặc bấm <strong>↩ Về vị trí tôi</strong>.</div>`;
  this._updateGmNavigationUI();
  return;
  }
@@ -12007,7 +12029,7 @@ function switchTab(tab) {
    const btn = document.getElementById('rnFloatingExpandBtn');
    if (btn) {
      btn.classList.toggle('is-active', this.isMapFullscreen);
-     btn.textContent = this.isMapFullscreen ? '⤡ Thu' : '⤢ Rộng';
+     btn.textContent = this.isMapFullscreen ? '✕ Thu nhỏ' : '⛶ Mở rộng';
      btn.title = this.isMapFullscreen
        ? 'Thu nhỏ bản đồ (hiện lại bảng điều khiển)'
        : 'Mở rộng bản đồ toàn màn hình';
@@ -12015,7 +12037,7 @@ function switchTab(tab) {
    const topBtn = document.getElementById('rnTopExpandBtn');
    if (topBtn) {
      topBtn.classList.toggle('rn-toggle-on', this.isMapFullscreen);
-     topBtn.textContent = this.isMapFullscreen ? '⤡ Thu nhỏ' : '⤢ Toàn màn hình';
+     topBtn.textContent = this.isMapFullscreen ? '✕ Thu nhỏ' : '⛶ Mở rộng';
    }
    this._updateTrackButtons();
    this._updateOfflineBasemapBtn();
@@ -13464,7 +13486,7 @@ function switchTab(tab) {
 </script>
 
 <script>
-// ===== v2.95: CHIA SẺ VỊ TRÍ CỦA TÔI (SƠ ĐỒ NỘI BỘ & GOOGLE MAPS) + MỞ LINK ?pos= =====
+// ===== v2.97: CHIA SẺ VỊ TRÍ CỦA TÔI (SƠ ĐỒ NỘI BỘ & GOOGLE MAPS) + MỞ LINK ?pos= =====
 var _shareLocCurrent = null; // { lat, lng, acc, nearLabel }
 var _incomingSharedPos = null; // { lat, lng, label }
 var _sharedPosDeepLinkHandled = false;
