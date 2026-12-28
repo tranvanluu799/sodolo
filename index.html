@@ -2728,7 +2728,7 @@
   }
 
 
-  /* v2.102 (from v2.63): Bỏ nút Thu nhỏ trùng trên #rnFsToolbar, làm nổi bật #rnFloatingExpandBtn & fix khoảng đen đáy bản đồ toàn màn hình */
+  /* v2.103 (from v2.63): Bỏ nút Thu nhỏ trùng trên #rnFsToolbar, làm nổi bật #rnFloatingExpandBtn & fix khoảng đen đáy bản đồ toàn màn hình */
   #rnFsExitBtn {
     display: none !important;
   }
@@ -2823,7 +2823,7 @@
   }
 
 
-  /* v2.102: Khắc phục góc đen & hụt nền vệ tinh khi xoay toàn màn hình */
+  /* v2.103: Khắc phục góc đen & hụt nền vệ tinh khi xoay toàn màn hình */
   body.rn-map-fullscreen #routePanel #routeMap.is-heading-up-square,
   body.force-mobile-view.rn-map-fullscreen #routePanel #routeMap.is-heading-up-square,
   body.rn-map-fullscreen #routePanel .rn-map-wrap > #routeMap.is-heading-up-square,
@@ -2855,7 +2855,7 @@
       max-height: none !important;
     }
   }
-  /* v2.102: Mở rộng bản đồ Chỉ đường lấp đầy khoảng trắng bên dưới trên giao diện máy tính */
+  /* v2.103: Mở rộng bản đồ Chỉ đường lấp đầy khoảng trắng bên dưới trên giao diện máy tính */
   @media (min-width: 961px) {
     body:not(.rn-map-fullscreen) #routePanel .rn-controls-grid {
       align-items: stretch;
@@ -2885,7 +2885,7 @@
     -webkit-backface-visibility: hidden;
   }
 
-  /* === v2.102: Outdoor High-Contrast 1-line HUD & Thumb-Zone Bottom Bar === */
+  /* === v2.103: Outdoor High-Contrast 1-line HUD & Thumb-Zone Bottom Bar === */
   #rnLiveHudBar {
     top: 8px !important;
     left: 8px !important;
@@ -3176,10 +3176,13 @@
  .tvl-marker-icon svg { display: block; filter: drop-shadow(0 1px 2px rgba(0,0,0,0.45)); }
  .lot-type-badge { display: inline-flex; align-items: center; gap: 4px; font-size: 11px; font-weight: 700; padding: 2px 7px; border-radius: 999px; margin-left: 6px; vertical-align: middle; }
  .lot-type-badge.is-lot { background: #dcfce7; color: #166534; }
+ .lot-type-badge.is-lot_kd { background: #ffffff; color: #0f172a; border: 1px solid #475569; }
+ .lot-type-badge.is-lot_ktcb { background: #dcfce7; color: #166534; border: 1px solid #15803d; }
+ .lot-type-badge.is-lot_other { background: #fee2e2; color: #991b1b; border: 1px solid #dc2626; }
  .lot-type-badge.is-structure { background: #ffedd5; color: #9a3412; }
  .lot-type-badge.is-landmark { background: #f3e8ff; color: #6b21a8; }
 
-  /* ===== v2.102: Tối giản tab Chỉ đường 3 bước + Chú giải ký hiệu + Lọc nhanh ===== */
+  /* ===== v2.103: Tối giản tab Chỉ đường 3 bước + Chú giải ký hiệu + Lọc nhanh ===== */
   #routePanel #rnMoreControlsBtn {
     display: inline-flex !important;
     width: auto;
@@ -3432,7 +3435,7 @@
   body.rn-map-fullscreen #routePanel .rn-filter-legend-wrap { display: none !important; }
 
 
-  /* === v2.102: Compact labeled pills on #routeMap + clean guide === */
+  /* === v2.103: Compact labeled pills on #routeMap + clean guide === */
   #rnFloatingExpandBtn,
   #rnFloatingOfflineBtn {
     width: auto !important;
@@ -3462,7 +3465,7 @@
     margin-bottom: 8px;
   }
 
-/* === v2.102: Sửa lỗi tràn ngang & cắt nút ở màn hình điện thoại đứng === */
+/* === v2.103: Sửa lỗi tràn ngang & cắt nút ở màn hình điện thoại đứng === */
 @media (max-width: 768px) {
   html, body {
     overflow-x: hidden !important;
@@ -3603,7 +3606,7 @@ body.force-mobile-view #rnTypeFilterBar {
 }
 
 
-  /* v2.102: (1) 4 tab lớn & phân màu riêng, (2) Ẩn nút Tìm & Lọc lô ở tab Chỉ đường, (3) Đổi màu nhãn Công trình */
+  /* v2.103: (1) 4 tab lớn & phân màu riêng, (2) Ẩn nút Tìm & Lọc lô ở tab Chỉ đường, (3) Đổi màu nhãn Công trình */
   .view-tabs .tab-btn {
     display: inline-flex;
     align-items: center;
@@ -3698,7 +3701,7 @@ body.force-mobile-view #rnTypeFilterBar {
   }
 
 
-  /* v2.102: Thanh 4 nút nhanh gọn ngay trên bản đồ (3 lô gần • Giữ sáng • Xoay • Xe máy/Ô tô) */
+  /* v2.103: Thanh 4 nút nhanh gọn ngay trên bản đồ (3 lô gần • Giữ sáng • Xoay • Xe máy/Ô tô) */
   #rnQuickPillBar {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -3767,7 +3770,7 @@ body.force-mobile-view #rnTypeFilterBar {
   }
 
 
-  /* v2.102: Nút chữ rõ nghĩa trên bản đồ & thanh nhanh không bị tràn chữ trên điện thoại */
+  /* v2.103: Nút chữ rõ nghĩa trên bản đồ & thanh nhanh không bị tràn chữ trên điện thoại */
   #rnFloatingLocateBtn {
     width: auto !important;
     min-width: 0 !important;
@@ -3789,7 +3792,7 @@ body.force-mobile-view #rnTypeFilterBar {
     }
   }
 
-  /* ===== v2.102: Tối giản tab Đường lô ===== */
+  /* ===== v2.103: Tối giản tab Đường lô ===== */
   /* 1. Ẩn nhóm Giao diện / Admin / Có GPS trên header khi ở tab Đường lô (đã chuyển vào Tùy chọn) */
   body.is-tab-route header .header-actions-group {
     display: none !important;
@@ -3863,7 +3866,7 @@ body.force-mobile-view #rnTypeFilterBar {
     display: none !important;
   }
 
-  /* v2.102: Khi mở rộng toàn màn hình, bỏ 1 nút Gửi vị trí bị trùng và xếp gọn 3 dòng thành 2 dòng (mỗi dòng 3 nút) */
+  /* v2.103: Khi mở rộng toàn màn hình, bỏ 1 nút Gửi vị trí bị trùng và xếp gọn 3 dòng thành 2 dòng (mỗi dòng 3 nút) */
   body.rn-map-fullscreen #rnQuickSharePosBtn {
     display: none !important;
   }
@@ -3887,7 +3890,7 @@ body.force-mobile-view #rnTypeFilterBar {
   body.rn-map-fullscreen #rnFsToolbar .rn-fs-btn {
     white-space: nowrap !important;
   }
-  /* ===== v2.102: Tối ưu giao diện tab Đường lô ===== */
+  /* ===== v2.103: Tối ưu giao diện tab Đường lô ===== */
 
   /* 1. Ẩn viên thuốc/chấm đỏ tách rời bị bẹp; gộp chấm trạng thái GPS gọn thẳng vào nút ▶ Bật GPS */
   #routePanel .rn-v286-toprow #rnTrackStatePill {
@@ -3987,7 +3990,7 @@ body.force-mobile-view #rnTypeFilterBar {
     padding: 6px 8px !important;
   }
 
-  /* ===== v2.102: Chế độ Mở rộng tối giản kiểu Google Maps + dòng Đích trên thẻ ETA ===== */
+  /* ===== v2.103: Chế độ Mở rộng tối giản kiểu Google Maps + dòng Đích trên thẻ ETA ===== */
   #rnGmEtaDest {
     font-size: 10.5px;
     font-weight: 600;
@@ -4006,7 +4009,7 @@ body.force-mobile-view #rnTypeFilterBar {
   body.rn-map-fullscreen #routePanel #rnQuickPillBar {
     display: none !important;
   }
-  /* v2.102: Đưa nút Giữ màn hình lên trên đầu màn hình, ẩn Tên lô & Chia sẻ vị trí khi mở rộng để không đè 3 nút đáy */
+  /* v2.103: Đưa nút Giữ màn hình lên trên đầu màn hình, ẩn Tên lô & Chia sẻ vị trí khi mở rộng để không đè 3 nút đáy */
   body.rn-map-fullscreen #rnFsToolbar {
     display: flex !important;
     top: calc(8px + env(safe-area-inset-top, 0px)) !important;
@@ -4526,12 +4529,17 @@ body.force-mobile-view #rnTypeFilterBar {
    </div>
    <div id="rnTypeFilterBar" class="is-collapsed" role="tablist" aria-label="Lọc nhanh loại điểm trên bản đồ">
      <button type="button" class="rn-type-chip is-active" data-type="all" onclick="RouteNav.setMarkerTypeFilter('all')">Tất cả <span class="rn-tc-count" id="rnTypeCntAll">(0)</span></button>
-     <button type="button" class="rn-type-chip" data-type="lot" onclick="RouteNav.setMarkerTypeFilter('lot')"><svg width="11" height="11" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="#22c55e" stroke="#14532d" stroke-width="3"/></svg> Lô <span class="rn-tc-count" id="rnTypeCntLot">(0)</span></button>
+     <button type="button" class="rn-type-chip" data-type="lot_kd" onclick="RouteNav.setMarkerTypeFilter('lot_kd')"><svg width="11" height="11" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="#ffffff" stroke="#334155" stroke-width="3"/></svg> Lô KD <span class="rn-tc-count" id="rnTypeCntLotKd">(0)</span></button>
+     <button type="button" class="rn-type-chip" data-type="lot_ktcb" onclick="RouteNav.setMarkerTypeFilter('lot_ktcb')"><svg width="11" height="11" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="#22c55e" stroke="#14532d" stroke-width="3"/></svg> Lô KTCB <span class="rn-tc-count" id="rnTypeCntLotKtcb">(0)</span></button>
+     <button type="button" class="rn-type-chip" data-type="lot_other" onclick="RouteNav.setMarkerTypeFilter('lot_other')"><svg width="11" height="11" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="#ef4444" stroke="#991b1b" stroke-width="3"/></svg> DT khác <span class="rn-tc-count" id="rnTypeCntLotOther">(0)</span></button>
+     <button type="button" class="rn-type-chip" data-type="lot" onclick="RouteNav.setMarkerTypeFilter('lot')"><svg width="11" height="11" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="#22c55e" stroke="#14532d" stroke-width="3"/></svg> Lô khác <span class="rn-tc-count" id="rnTypeCntLot">(0)</span></button>
      <button type="button" class="rn-type-chip" data-type="structure" onclick="RouteNav.setMarkerTypeFilter('structure')"><svg width="12" height="12" viewBox="0 0 24 24" aria-hidden="true"><polygon points="12,3 22,20 2,20" fill="#f97316" stroke="#9a3412" stroke-width="2.5" stroke-linejoin="round"/></svg> Công trình <span class="rn-tc-count" id="rnTypeCntStructure">(0)</span></button>
      <button type="button" class="rn-type-chip" data-type="landmark" onclick="RouteNav.setMarkerTypeFilter('landmark')"><svg width="11" height="11" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2.5" fill="#9333ea" stroke="#581c87" stroke-width="3"/></svg> Kho / Mốc <span class="rn-tc-count" id="rnTypeCntLandmark">(0)</span></button>
    </div>
    <div id="rnMarkerLegend" aria-label="Chú giải ký hiệu bản đồ">
-     <span class="rn-leg-item"><svg width="11" height="11" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="#22c55e" stroke="#14532d" stroke-width="2.5"/></svg> Lô</span>
+     <span class="rn-leg-item"><svg width="11" height="11" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="#ffffff" stroke="#334155" stroke-width="3"/></svg> KD</span>
+     <span class="rn-leg-item"><svg width="11" height="11" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="#22c55e" stroke="#14532d" stroke-width="2.5"/></svg> KTCB</span>
+     <span class="rn-leg-item"><svg width="11" height="11" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="#ef4444" stroke="#991b1b" stroke-width="2.5"/></svg> DT khác</span>
      <span class="rn-leg-item"><svg width="12" height="12" viewBox="0 0 24 24" aria-hidden="true"><polygon points="12,3 22,20 2,20" fill="#f97316" stroke="#9a3412" stroke-width="2.5" stroke-linejoin="round"/></svg> Công trình</span>
      <span class="rn-leg-item"><svg width="11" height="11" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2.5" fill="#9333ea" stroke="#581c87" stroke-width="2.5"/></svg> Kho / Mốc</span>
      <span class="rn-leg-item"><span class="rn-leg-line is-air"></span> Chim bay</span>
@@ -5271,7 +5279,10 @@ function readConfig_(ss) {
  <div class="form-group">
  <label for="markerTypeInput">Ký hiệu trên bản đồ</label>
  <select id="markerTypeInput">
- <option value="lot">🟢 Chấm tròn xanh lá – Lô</option>
+ <option value="lot_kd">⚪ Chấm tròn trắng – Lô KD (Kinh doanh)</option>
+ <option value="lot_ktcb">🟢 Chấm tròn xanh lá – Lô KTCB (Kiến thiết cơ bản)</option>
+ <option value="lot_other">🔴 Chấm tròn đỏ – Diện tích khác</option>
+ <option value="lot">🟢 Chấm tròn xanh lá – Lô (mặc định)</option>
  <option value="structure">▲ Tam giác cam – Công trình</option>
  <option value="landmark">■ Vuông tím – Điểm mốc / Kho</option>
  </select>
@@ -8671,7 +8682,7 @@ function switchTab(tab) {
  const labelText = item.lotName || item.id;
  const mapsUrl = `https://www.google.com/maps/dir/?api=1&destination=${lat},${lng}&travelmode=driving`;
  const mt = normalizeLotMarkerType(item.markerType);
- const mtIconSize = mt === 'lot' ? 18 : 22;
+ const mtIconSize = isLotCircleMarkerType(mt) ? 18 : 22;
  const markerIcon = L.divIcon({
  className: 'tvl-marker-icon',
  html: buildLotMarkerSvgHtml(mt, mtIconSize),
@@ -8891,18 +8902,35 @@ function switchTab(tab) {
  const v = String(val || '').trim().toLowerCase();
  if (v === 'structure' || v === 'congtrinh' || v === 'công trình' || v === 'triangle' || v === 'tamgiac') return 'structure';
  if (v === 'landmark' || v === 'kho' || v === 'diemmoc' || v === 'điểm mốc' || v === 'square' || v === 'vuong') return 'landmark';
+ if (v === 'lot_kd' || v === 'kd' || v === 'lô kd' || v === 'lo kd' || v === 'kinh doanh' || v === 'kinhdoanh') return 'lot_kd';
+ if (v === 'lot_ktcb' || v === 'ktcb' || v === 'lô ktcb' || v === 'lo ktcb' || v === 'kiến thiết cơ bản' || v === 'kien thiet co ban' || v === 'kiến thiết' || v === 'kienthiet') return 'lot_ktcb';
+ if (v === 'lot_other' || v === 'dtk' || v === 'dt khac' || v === 'dt khác' || v === 'diện tích khác' || v === 'dien tich khac' || v === 'dientichkhac' || v === 'khac' || v === 'khác') return 'lot_other';
  return 'lot';
+ }
+
+ function isLotCircleMarkerType(val) {
+ const t = normalizeLotMarkerType(val);
+ return t === 'lot' || t === 'lot_kd' || t === 'lot_ktcb' || t === 'lot_other';
  }
 
  function hasExplicitMarkerType(val) {
  const v = String(val || '').trim().toLowerCase();
- return ['lot', 'structure', 'landmark', 'congtrinh', 'công trình', 'triangle', 'tamgiac', 'kho', 'diemmoc', 'điểm mốc', 'square', 'vuong'].includes(v);
+ return [
+   'lot', 'lot_kd', 'kd', 'lô kd', 'lo kd', 'kinh doanh', 'kinhdoanh',
+   'lot_ktcb', 'ktcb', 'lô ktcb', 'lo ktcb', 'kiến thiết cơ bản', 'kien thiet co ban', 'kiến thiết', 'kienthiet',
+   'lot_other', 'dtk', 'dt khac', 'dt khác', 'diện tích khác', 'dien tich khac', 'dientichkhac', 'khac', 'khác',
+   'structure', 'landmark', 'congtrinh', 'công trình', 'triangle', 'tamgiac',
+   'kho', 'diemmoc', 'điểm mốc', 'square', 'vuong'
+ ].includes(v);
  }
 
  function getMarkerTypeLabelVN(val) {
  const t = normalizeLotMarkerType(val);
  if (t === 'structure') return 'Công trình';
  if (t === 'landmark') return 'Điểm mốc / Kho';
+ if (t === 'lot_kd') return 'Lô KD';
+ if (t === 'lot_ktcb') return 'Lô KTCB';
+ if (t === 'lot_other') return 'Diện tích khác';
  return 'Lô';
  }
 
@@ -8947,6 +8975,16 @@ function switchTab(tab) {
  const fill = fillColor || '#9333ea';
  const stroke = strokeColor || '#581c87';
  return `<svg width="${s}" height="${s}" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2.5" fill="${fill}" stroke="${stroke}" stroke-width="2.5"/></svg>`;
+ }
+ if (t === 'lot_kd') {
+ const fill = fillColor || '#ffffff';
+ const stroke = strokeColor || '#334155';
+ return `<svg width="${s}" height="${s}" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8" fill="${fill}" stroke="${stroke}" stroke-width="3"/></svg>`;
+ }
+ if (t === 'lot_other') {
+ const fill = fillColor || '#ef4444';
+ const stroke = strokeColor || '#991b1b';
+ return `<svg width="${s}" height="${s}" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8" fill="${fill}" stroke="${stroke}" stroke-width="2.5"/></svg>`;
  }
  const fill = fillColor || '#22c55e';
  const stroke = strokeColor || '#14532d';
@@ -10404,14 +10442,14 @@ function switchTab(tab) {
  _loadMarkerTypeFilter() {
  try {
  const saved = localStorage.getItem(this.STORAGE_TYPE_FILTER_KEY);
- if (saved && ['all', 'lot', 'structure', 'landmark'].includes(saved)) {
+ if (saved && ['all', 'lot_kd', 'lot_ktcb', 'lot_other', 'lot', 'structure', 'landmark'].includes(saved)) {
  this.markerTypeFilter = saved;
  }
  } catch (e) {}
  },
 
  setMarkerTypeFilter(type) {
- const next = ['all', 'lot', 'structure', 'landmark'].includes(type) ? type : 'all';
+ const next = ['all', 'lot_kd', 'lot_ktcb', 'lot_other', 'lot', 'structure', 'landmark'].includes(type) ? type : 'all';
  this.markerTypeFilter = next;
  try { localStorage.setItem(this.STORAGE_TYPE_FILTER_KEY, next); } catch (e) {}
  this._syncMarkerTypeFilterUI();
@@ -10445,15 +10483,21 @@ function switchTab(tab) {
 
  updateMarkerTypeFilterCounts() {
  const gpsLots = this.getGpsLotsReadOnly();
- let cLot = 0, cStr = 0, cLand = 0;
+ let cKd = 0, cKtcb = 0, cOther = 0, cLot = 0, cStr = 0, cLand = 0;
  gpsLots.forEach(l => {
  const mt = (typeof normalizeLotMarkerType === 'function') ? normalizeLotMarkerType(l.markerType) : 'lot';
  if (mt === 'structure') cStr++;
  else if (mt === 'landmark') cLand++;
+ else if (mt === 'lot_kd') cKd++;
+ else if (mt === 'lot_ktcb') cKtcb++;
+ else if (mt === 'lot_other') cOther++;
  else cLot++;
  });
  const setTxt = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = '(' + val + ')'; };
  setTxt('rnTypeCntAll', gpsLots.length);
+ setTxt('rnTypeCntLotKd', cKd);
+ setTxt('rnTypeCntLotKtcb', cKtcb);
+ setTxt('rnTypeCntLotOther', cOther);
  setTxt('rnTypeCntLot', cLot);
  setTxt('rnTypeCntStructure', cStr);
  setTxt('rnTypeCntLandmark', cLand);
@@ -11454,9 +11498,9 @@ function switchTab(tab) {
  : (isOrigin ? Math.max(7.5, baseRadius + 2)
  : (isNearest ? Math.max(7, baseRadius + 1.5) : baseRadius));
  const mt = normalizeLotMarkerType(l.markerType);
- const strokeCol = isTarget ? '#991b1b' : (isOrigin ? '#1e40af' : (isNearest ? '#b45309' : (mt === 'structure' ? '#9a3412' : (mt === 'landmark' ? '#581c87' : '#14532d'))));
- const fillCol = isTarget ? '#ef4444' : (isOrigin ? '#2563eb' : (isNearest ? '#f59e0b' : (mt === 'structure' ? '#f97316' : (mt === 'landmark' ? '#9333ea' : '#22c55e'))));
- const marker = mt === 'lot'
+ const strokeCol = isTarget ? '#991b1b' : (isOrigin ? '#1e40af' : (isNearest ? '#b45309' : (mt === 'structure' ? '#9a3412' : (mt === 'landmark' ? '#581c87' : (mt === 'lot_kd' ? '#334155' : (mt === 'lot_other' ? '#991b1b' : '#14532d'))))));
+ const fillCol = isTarget ? '#ef4444' : (isOrigin ? '#2563eb' : (isNearest ? '#f59e0b' : (mt === 'structure' ? '#f97316' : (mt === 'landmark' ? '#9333ea' : (mt === 'lot_kd' ? '#ffffff' : (mt === 'lot_other' ? '#ef4444' : '#22c55e'))))));
+ const marker = isLotCircleMarkerType(mt)
  ? L.circleMarker([l.lat, l.lng], {
  radius: r,
  color: strokeCol,
@@ -13780,7 +13824,7 @@ function switchTab(tab) {
 </script>
 
 <script>
-// ===== v2.102: CHIA SẺ VỊ TRÍ CỦA TÔI (SƠ ĐỒ NỘI BỘ & GOOGLE MAPS) + MỞ LINK ?pos= =====
+// ===== v2.103: CHIA SẺ VỊ TRÍ CỦA TÔI (SƠ ĐỒ NỘI BỘ & GOOGLE MAPS) + MỞ LINK ?pos= =====
 var _shareLocCurrent = null; // { lat, lng, acc, nearLabel }
 var _incomingSharedPos = null; // { lat, lng, label }
 var _sharedPosDeepLinkHandled = false;
