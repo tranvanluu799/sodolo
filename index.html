@@ -1684,7 +1684,7 @@
   body.role-viewer #viewerQuickGuide {
     display: block;
   }
-  /* v2.116: Khóa thao tác xem mã nguồn & sao chép giao diện cho Người xem */
+  /* v2.117: Khóa thao tác xem mã nguồn & sao chép giao diện cho Người xem */
 body.role-viewer .excel-workspace,
 body.role-viewer #routeMap,
 body.role-viewer #lotMap {
@@ -2765,7 +2765,7 @@ body.role-viewer .admin-only,
   }
 
 
-  /* v2.116 (from v2.63): Bỏ nút Thu nhỏ trùng trên #rnFsToolbar, làm nổi bật #rnFloatingExpandBtn & fix khoảng đen đáy bản đồ toàn màn hình */
+  /* v2.117 (from v2.63): Bỏ nút Thu nhỏ trùng trên #rnFsToolbar, làm nổi bật #rnFloatingExpandBtn & fix khoảng đen đáy bản đồ toàn màn hình */
   #rnFsExitBtn {
     display: none !important;
   }
@@ -2860,7 +2860,7 @@ body.role-viewer .admin-only,
   }
 
 
-  /* v2.116: Khắc phục góc đen & hụt nền vệ tinh khi xoay toàn màn hình */
+  /* v2.117: Khắc phục góc đen & hụt nền vệ tinh khi xoay toàn màn hình */
   body.rn-map-fullscreen #routePanel #routeMap.is-heading-up-square,
   body.force-mobile-view.rn-map-fullscreen #routePanel #routeMap.is-heading-up-square,
   body.rn-map-fullscreen #routePanel .rn-map-wrap > #routeMap.is-heading-up-square,
@@ -2892,7 +2892,7 @@ body.role-viewer .admin-only,
       max-height: none !important;
     }
   }
-  /* v2.116: Mở rộng bản đồ Chỉ đường lấp đầy khoảng trắng bên dưới trên giao diện máy tính */
+  /* v2.117: Mở rộng bản đồ Chỉ đường lấp đầy khoảng trắng bên dưới trên giao diện máy tính */
   @media (min-width: 961px) {
     body:not(.rn-map-fullscreen) #routePanel .rn-controls-grid {
       align-items: stretch;
@@ -2922,7 +2922,7 @@ body.role-viewer .admin-only,
     -webkit-backface-visibility: hidden;
   }
 
-  /* === v2.116: Outdoor High-Contrast 1-line HUD & Thumb-Zone Bottom Bar === */
+  /* === v2.117: Outdoor High-Contrast 1-line HUD & Thumb-Zone Bottom Bar === */
   #rnLiveHudBar {
     top: 8px !important;
     left: 8px !important;
@@ -3219,7 +3219,7 @@ body.role-viewer .admin-only,
  .lot-type-badge.is-structure { background: #ffedd5; color: #9a3412; }
  .lot-type-badge.is-landmark { background: #f3e8ff; color: #6b21a8; }
 
-  /* ===== v2.116: Tối giản tab Chỉ đường 3 bước + Chú giải ký hiệu + Lọc nhanh ===== */
+  /* ===== v2.117: Tối giản tab Chỉ đường 3 bước + Chú giải ký hiệu + Lọc nhanh ===== */
   #routePanel #rnMoreControlsBtn {
     display: inline-flex !important;
     width: auto;
@@ -3715,7 +3715,7 @@ body.role-viewer .admin-only,
   body.rn-map-fullscreen #routePanel .rn-filter-legend-wrap { display: none !important; }
 
 
-  /* === v2.116: Compact labeled pills on #routeMap + clean guide === */
+  /* === v2.117: Compact labeled pills on #routeMap + clean guide === */
   #rnFloatingExpandBtn,
   #rnFloatingOfflineBtn {
     width: auto !important;
@@ -3745,7 +3745,7 @@ body.role-viewer .admin-only,
     margin-bottom: 8px;
   }
 
-/* === v2.116: Sửa lỗi tràn ngang & cắt nút ở màn hình điện thoại đứng === */
+/* === v2.117: Sửa lỗi tràn ngang & cắt nút ở màn hình điện thoại đứng === */
 @media (max-width: 768px) {
   html, body {
     overflow-x: hidden !important;
@@ -3886,7 +3886,7 @@ body.force-mobile-view #rnTypeFilterBar {
 }
 
 
-  /* v2.116: (1) 4 tab lớn & phân màu riêng, (2) Ẩn nút Tìm & Lọc lô ở tab Chỉ đường, (3) Đổi màu nhãn Công trình */
+  /* v2.117: (1) 4 tab lớn & phân màu riêng, (2) Ẩn nút Tìm & Lọc lô ở tab Chỉ đường, (3) Đổi màu nhãn Công trình */
   .view-tabs .tab-btn {
     display: inline-flex;
     align-items: center;
@@ -3981,7 +3981,7 @@ body.force-mobile-view #rnTypeFilterBar {
   }
 
 
-  /* v2.116: Thanh 4 nút nhanh gọn ngay trên bản đồ (3 lô gần • Giữ sáng • Xoay • Xe máy/Ô tô) */
+  /* v2.117: Thanh 4 nút nhanh gọn ngay trên bản đồ (3 lô gần • Giữ sáng • Xoay • Xe máy/Ô tô) */
   #rnQuickPillBar {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -4055,7 +4055,7 @@ body.force-mobile-view #rnTypeFilterBar {
   }
 
 
-  /* v2.116: Nút chữ rõ nghĩa trên bản đồ & thanh nhanh không bị tràn chữ trên điện thoại */
+  /* v2.117: Nút chữ rõ nghĩa trên bản đồ & thanh nhanh không bị tràn chữ trên điện thoại */
   #rnFloatingLocateBtn {
     width: auto !important;
     min-width: 0 !important;
@@ -4077,7 +4077,7 @@ body.force-mobile-view #rnTypeFilterBar {
     }
   }
 
-  /* ===== v2.116: Tối giản tab Đường lô ===== */
+  /* ===== v2.117: Tối giản tab Đường lô ===== */
   /* 1. Ẩn nhóm Giao diện / Admin / Có GPS trên header khi ở tab Đường lô (đã chuyển vào Tùy chọn) */
   body.is-tab-route header .header-actions-group {
     display: none !important;
@@ -4151,7 +4151,7 @@ body.force-mobile-view #rnTypeFilterBar {
     display: none !important;
   }
 
-  /* v2.116: Khi mở rộng toàn màn hình, bỏ 1 nút Gửi vị trí bị trùng và xếp gọn 3 dòng thành 2 dòng (mỗi dòng 3 nút) */
+  /* v2.117: Khi mở rộng toàn màn hình, bỏ 1 nút Gửi vị trí bị trùng và xếp gọn 3 dòng thành 2 dòng (mỗi dòng 3 nút) */
   body.rn-map-fullscreen #rnQuickSharePosBtn {
     display: none !important;
   }
@@ -4175,7 +4175,7 @@ body.force-mobile-view #rnTypeFilterBar {
   body.rn-map-fullscreen #rnFsToolbar .rn-fs-btn {
     white-space: nowrap !important;
   }
-  /* ===== v2.116: Tối ưu giao diện tab Đường lô ===== */
+  /* ===== v2.117: Tối ưu giao diện tab Đường lô ===== */
 
   /* 1. Ẩn viên thuốc/chấm đỏ tách rời bị bẹp; gộp chấm trạng thái GPS gọn thẳng vào nút ▶ Bật GPS */
   #routePanel .rn-v286-toprow #rnTrackStatePill {
@@ -4275,7 +4275,7 @@ body.force-mobile-view #rnTypeFilterBar {
     padding: 6px 8px !important;
   }
 
-  /* ===== v2.116: Chế độ Mở rộng tối giản kiểu Google Maps + dòng Đích trên thẻ ETA ===== */
+  /* ===== v2.117: Chế độ Mở rộng tối giản kiểu Google Maps + dòng Đích trên thẻ ETA ===== */
   #rnGmEtaDest {
     font-size: 10.5px;
     font-weight: 600;
@@ -4294,7 +4294,7 @@ body.force-mobile-view #rnTypeFilterBar {
   body.rn-map-fullscreen #routePanel #rnQuickPillBar {
     display: none !important;
   }
-  /* v2.116: Đưa nút Giữ màn hình lên trên đầu màn hình, ẩn Tên lô & Chia sẻ vị trí khi mở rộng để không đè 3 nút đáy */
+  /* v2.117: Đưa nút Giữ màn hình lên trên đầu màn hình, ẩn Tên lô & Chia sẻ vị trí khi mở rộng để không đè 3 nút đáy */
   body.rn-map-fullscreen #rnFsToolbar {
     display: flex !important;
     top: calc(8px + env(safe-area-inset-top, 0px)) !important;
@@ -4783,10 +4783,7 @@ body.force-mobile-view #rnTypeFilterBar {
    <span id="rnRoadDrawText">✏️ Chạm bản đồ để nối đường nội bộ</span>
    <div id="rnDrawMetaRow">
      <select id="rnDrawRoadKind" aria-label="Loại đường khi vẽ" onchange="RouteNav._renderRoadDrawPreview()">
-       <option value="normal">🛣️ Đường thường</option>
-       <option value="moto">🏍️ Chỉ xe máy</option>
-       <option value="truck">🚛 Xe tải nặng</option>
-       <option value="boundary">🚧 Giáp ranh (ko đi)</option>
+       <option value="shared">🛣️ Đường chung</option>
      </select>
      <input type="text" id="rnDrawRoadName" placeholder="Tên tuyến/đoạn (VD: Đường A, Ranh suối...)" maxlength="80" />
    </div>
@@ -4957,6 +4954,8 @@ const SHEET_CELLS_VIEW = &#x27;SoDo_O_Lo&#x27;;
 const SHEET_SHAPES_VIEW = &#x27;SoDo_Hinh_Ve&#x27;;
 const SHEET_ROADS = &#x27;DuongNoiBo_GPS&#x27;;
 const SHEET_CONFIG = &#x27;CauHinh_HeThong&#x27;;
+const SHEET_MARKER_TYPES = &#x27;KyHieu_TuyChinh&#x27;;
+const SHEET_ROAD_STYLES = &#x27;KyHieu_Duong&#x27;;
 
 function doGet(e) {
  try {
@@ -4965,20 +4964,24 @@ function doGet(e) {
  const diagram = readFullDiagram_(ss);
  const roads = readRoads_(ss);
  const config = readConfig_(ss);
+ const markerTypes = readMarkerTypes_(ss);
+ const roadStyles = readRoadStyles_(ss);
  return jsonResponse_({
  status: &#x27;ok&#x27;,
  config: config,
  lots: lots,
  data: lots,
  diagram: diagram,
- roads: roads
+ roads: roads,
+ markerTypes: markerTypes,
+ roadStyles: roadStyles
  });
  } catch (err) {
  return jsonResponse_({ status: &#x27;error&#x27;, message: err.message });
  }
 }
 
-// ===== v2.116: XÁC THỰC MẬT KHẨU ADMIN &amp; PIN ĐỒNG BỘ TRÊN MÁY CHỦ GOOGLE =====
+// ===== v2.121: XÁC THỰC MẬT KHẨU ADMIN &amp; PIN ĐỒNG BỘ TRÊN MÁY CHỦ GOOGLE =====
 // Mật khẩu được lưu kín trong Script Properties (PropertiesService), KHÔNG BAO GIỜ lộ ra GitHub hay doGet().
 const PROP_ADMIN_PIN = &#x27;TVL_ADMIN_PIN&#x27;;
 const PROP_SYNC_PIN = &#x27;TVL_SYNC_PIN&#x27;;
@@ -5086,11 +5089,11 @@ function doPost(e) {
  ? payload.lots
  : (Array.isArray(payload.data) ? payload.data : null);
 
- if (scope !== &#x27;diagram&#x27; &amp;&amp; scope !== &#x27;roads&#x27; &amp;&amp; Array.isArray(incomingLots)) {
+ if (scope !== &#x27;diagram&#x27; &amp;&amp; scope !== &#x27;roads&#x27; &amp;&amp; scope !== &#x27;markerTypes&#x27; &amp;&amp; scope !== &#x27;roadStyles&#x27; &amp;&amp; Array.isArray(incomingLots)) {
  writeLots_(ss, incomingLots);
  }
 
- if (scope !== &#x27;lots&#x27; &amp;&amp; scope !== &#x27;roads&#x27; &amp;&amp; payload.diagram &amp;&amp; typeof payload.diagram === &#x27;object&#x27;) {
+ if (scope !== &#x27;lots&#x27; &amp;&amp; scope !== &#x27;roads&#x27; &amp;&amp; scope !== &#x27;markerTypes&#x27; &amp;&amp; scope !== &#x27;roadStyles&#x27; &amp;&amp; payload.diagram &amp;&amp; typeof payload.diagram === &#x27;object&#x27;) {
  writeFullDiagram_(ss, payload.diagram);
  }
 
@@ -5098,9 +5101,19 @@ function doPost(e) {
  writeRoads_(ss, payload.roads);
  }
 
+ if ((scope === &#x27;all&#x27; || scope === &#x27;markerTypes&#x27;) &amp;&amp; Array.isArray(payload.markerTypes)) {
+ writeMarkerTypes_(ss, payload.markerTypes);
+ }
+
+ if ((scope === &#x27;all&#x27; || scope === &#x27;markerTypes&#x27; || scope === &#x27;roadStyles&#x27;) &amp;&amp; payload.roadStyles &amp;&amp; typeof payload.roadStyles === &#x27;object&#x27;) {
+ writeRoadStyles_(ss, payload.roadStyles);
+ }
+
  const updatedLots = readLots_(ss);
  const updatedDiagram = readFullDiagram_(ss);
  const updatedRoads = readRoads_(ss);
+ const updatedMarkerTypes = readMarkerTypes_(ss);
+ const updatedRoadStyles = readRoadStyles_(ss);
  return jsonResponse_({
  status: &#x27;ok&#x27;,
  lots: updatedLots,
@@ -5109,7 +5122,11 @@ function doPost(e) {
  diagramShapesCount: (updatedDiagram.shapes || []).length,
  diagramMergesCount: (updatedDiagram.merges || []).length,
  roadsCount: updatedRoads.length,
- roads: updatedRoads
+ roads: updatedRoads,
+ markerTypesCount: updatedMarkerTypes.length,
+ markerTypes: updatedMarkerTypes,
+ roadStylesCount: updatedRoadStyles.length,
+ roadStyles: updatedRoadStyles
  });
  } catch (err) {
  return jsonResponse_({ status: &#x27;error&#x27;, message: err.message });
@@ -5139,14 +5156,88 @@ function readRoads_(ss) {
  }
  } catch (_) {}
  }
+ let isTruck = false;
+ if (r[5]) {
+ try {
+ const parsedTruck = JSON.parse(String(r[5]));
+ if (parsedTruck &amp;&amp; (parsedTruck.truckOk === true || parsedTruck.truckOk === &#x27;true&#x27; || parsedTruck.truckOk === 1 || parsedTruck.truckOk === &#x27;1&#x27;)) {
+ isTruck = true;
+ }
+ } catch (_) {}
+ }
  if (!isMoto &amp;&amp; r[7] !== undefined &amp;&amp; r[7] !== null &amp;&amp; r[7] !== &#x27;&#x27;) {
  const flag = String(r[7]).trim().toLowerCase();
  if (flag === &#x27;1&#x27; || flag === &#x27;true&#x27; || flag === &#x27;x&#x27; || flag === &#x27;co&#x27; || flag === &#x27;có&#x27;) {
  isMoto = true;
  }
  }
+ if (!isTruck &amp;&amp; r[8] !== undefined &amp;&amp; r[8] !== null &amp;&amp; r[8] !== &#x27;&#x27;) {
+ const flagT = String(r[8]).trim().toLowerCase();
+ if (flagT === &#x27;1&#x27; || flagT === &#x27;true&#x27; || flagT === &#x27;x&#x27; || flagT === &#x27;co&#x27; || flagT === &#x27;có&#x27;) {
+ isTruck = true;
+ }
+ }
+ let isBoundary = false;
+ let segName = &#x27;&#x27;;
+ if (r[5]) {
+ try {
+ const parsedMeta = JSON.parse(String(r[5]));
+ if (parsedMeta) {
+ if (parsedMeta.isBoundary === true || parsedMeta.isBoundary === &#x27;true&#x27; || parsedMeta.isBoundary === 1 || parsedMeta.isBoundary === &#x27;1&#x27;) {
+ isBoundary = true;
+ }
+ if (typeof parsedMeta.name === &#x27;string&#x27; &amp;&amp; parsedMeta.name.trim()) {
+ segName = parsedMeta.name.trim();
+ }
+ }
+ } catch (_) {}
+ }
+ if (!isBoundary &amp;&amp; r[9] !== undefined &amp;&amp; r[9] !== null &amp;&amp; r[9] !== &#x27;&#x27;) {
+ const flagB = String(r[9]).trim().toLowerCase();
+ if (flagB === &#x27;1&#x27; || flagB === &#x27;true&#x27; || flagB === &#x27;x&#x27; || flagB === &#x27;co&#x27; || flagB === &#x27;có&#x27;) {
+ isBoundary = true;
+ }
+ }
+ if (!segName &amp;&amp; r[10] !== undefined &amp;&amp; r[10] !== null &amp;&amp; String(r[10]).trim() !== &#x27;&#x27;) {
+ segName = String(r[10]).trim();
+ }
+ let vehicles = [];
+ if (r[5]) {
+ try {
+ const parsedVeh = JSON.parse(String(r[5]));
+ if (parsedVeh &amp;&amp; Array.isArray(parsedVeh.vehicles)) {
+ vehicles = parsedVeh.vehicles.map(function(v) { return String(v).trim(); }).filter(function(v) {
+ return v === &#x27;bike&#x27; || v === &#x27;car&#x27; || v === &#x27;light_truck&#x27; || v === &#x27;truck&#x27; || v === &#x27;tractor&#x27;;
+ });
+ }
+ } catch (_) {}
+ }
+ if (vehicles.length === 0 &amp;&amp; r[11] !== undefined &amp;&amp; r[11] !== null &amp;&amp; String(r[11]).trim() !== &#x27;&#x27;) {
+ vehicles = String(r[11]).split(/[,;|\s]+/).map(function(v) { return v.trim(); }).filter(function(v) {
+ return v === &#x27;bike&#x27; || v === &#x27;car&#x27; || v === &#x27;light_truck&#x27; || v === &#x27;truck&#x27; || v === &#x27;tractor&#x27;;
+ });
+ }
+ let roadStyleKey = &#x27;&#x27;;
+ if (r[5]) {
+ try {
+ const parsedStyle = JSON.parse(String(r[5]));
+ if (parsedStyle &amp;&amp; typeof parsedStyle.roadStyleKey === &#x27;string&#x27; &amp;&amp; parsedStyle.roadStyleKey.trim()) {
+ roadStyleKey = parsedStyle.roadStyleKey.trim();
+ }
+ } catch (_) {}
+ }
+ if (!roadStyleKey &amp;&amp; r[12] !== undefined &amp;&amp; r[12] !== null &amp;&amp; String(r[12]).trim() !== &#x27;&#x27;) {
+ roadStyleKey = String(r[12]).trim();
+ }
+ if (isBoundary) { isMoto = false; isTruck = false; vehicles = []; }
+ else if (isMoto) { isTruck = false; }
  const seg = { from: [aLat, aLng], to: [bLat, bLng] };
- if (isMoto) seg.motoOnly = true;
+ if (roadStyleKey) seg.roadStyleKey = roadStyleKey;
+ if (isBoundary) seg.isBoundary = true;
+ else if (isMoto) seg.motoOnly = true;
+ else if (isTruck) seg.truckOk = true;
+ if (vehicles.length &gt; 0) seg.vehicles = vehicles;
+ if (segName) seg.name = segName;
  segments.push(seg);
  }
  }
@@ -5157,7 +5248,7 @@ function writeRoads_(ss, roads) {
  let sh = ss.getSheetByName(SHEET_ROADS);
  if (!sh) sh = ss.insertSheet(SHEET_ROADS);
  sh.clearContents();
- const headers = [&#x27;STT&#x27;, &#x27;Tu_Lat&#x27;, &#x27;Tu_Lng&#x27;, &#x27;Den_Lat&#x27;, &#x27;Den_Lng&#x27;, &#x27;JSON_SEGMENT&#x27;, &#x27;UPDATED_AT&#x27;, &#x27;CHI_XE_MAY&#x27;, &#x27;XE_TAI_NANG&#x27;];
+ const headers = [&#x27;STT&#x27;, &#x27;Tu_Lat&#x27;, &#x27;Tu_Lng&#x27;, &#x27;Den_Lat&#x27;, &#x27;Den_Lng&#x27;, &#x27;JSON_SEGMENT&#x27;, &#x27;UPDATED_AT&#x27;, &#x27;CHI_XE_MAY&#x27;, &#x27;XE_TAI_NANG&#x27;, &#x27;GIAP_RANH&#x27;, &#x27;TEN_TUYEN&#x27;, &#x27;PHUONG_TIEN_DUOC_DI&#x27;, &#x27;LOAI_DUONG_STYLE&#x27;];
  const rows = [headers];
  const now = new Date();
  (Array.isArray(roads) ? roads : []).forEach(function(seg, idx) {
@@ -5167,8 +5258,24 @@ function writeRoads_(ss, roads) {
  const bLat = Number(seg.to[0]);
  const bLng = Number(seg.to[1]);
  if (!isFinite(aLat) || !isFinite(aLng) || !isFinite(bLat) || !isFinite(bLng)) return;
- const isMoto = Boolean(seg.motoOnly === true || seg.motoOnly === &#x27;true&#x27; || seg.motoOnly === 1 || seg.motoOnly === &#x27;1&#x27;);
- const segObj = isMoto ? { from: [aLat, aLng], to: [bLat, bLng], motoOnly: true } : { from: [aLat, aLng], to: [bLat, bLng] };
+ const isBoundary = Boolean(seg.isBoundary === true || seg.isBoundary === &#x27;true&#x27; || seg.isBoundary === 1 || seg.isBoundary === &#x27;1&#x27;);
+ const isMoto = !isBoundary &amp;&amp; Boolean(seg.motoOnly === true || seg.motoOnly === &#x27;true&#x27; || seg.motoOnly === 1 || seg.motoOnly === &#x27;1&#x27;);
+ const isTruck = !isBoundary &amp;&amp; !isMoto &amp;&amp; Boolean(seg.truckOk === true || seg.truckOk === &#x27;true&#x27; || seg.truckOk === 1 || seg.truckOk === &#x27;1&#x27;);
+ const segName = (typeof seg.name === &#x27;string&#x27;) ? seg.name.trim() : &#x27;&#x27;;
+ const roadStyleKey = (typeof seg.roadStyleKey === &#x27;string&#x27;) ? seg.roadStyleKey.trim() : &#x27;&#x27;;
+ let vehicles = [];
+ if (!isBoundary &amp;&amp; Array.isArray(seg.vehicles)) {
+ vehicles = seg.vehicles.map(function(v) { return String(v).trim(); }).filter(function(v) {
+ return v === &#x27;bike&#x27; || v === &#x27;car&#x27; || v === &#x27;light_truck&#x27; || v === &#x27;truck&#x27; || v === &#x27;tractor&#x27;;
+ });
+ }
+ const segObj = { from: [aLat, aLng], to: [bLat, bLng] };
+ if (roadStyleKey) segObj.roadStyleKey = roadStyleKey;
+ if (isBoundary) segObj.isBoundary = true;
+ else if (isMoto) segObj.motoOnly = true;
+ else if (isTruck) segObj.truckOk = true;
+ if (vehicles.length &gt; 0) segObj.vehicles = vehicles;
+ if (segName) segObj.name = segName;
  rows.push([
  idx + 1,
  aLat,
@@ -5177,7 +5284,12 @@ function writeRoads_(ss, roads) {
  bLng,
  JSON.stringify(segObj),
  now,
- isMoto ? &#x27;1&#x27; : &#x27;&#x27;
+ isMoto ? &#x27;1&#x27; : &#x27;&#x27;,
+ isTruck ? &#x27;1&#x27; : &#x27;&#x27;,
+ isBoundary ? &#x27;1&#x27; : &#x27;&#x27;,
+ segName,
+ vehicles.join(&#x27;,&#x27;),
+ roadStyleKey
  ]);
  });
  sh.getRange(1, 1, rows.length, headers.length).setValues(rows);
@@ -5462,6 +5574,157 @@ function readConfig_(ss) {
   }
   return cfg;
 }
+
+// ===== v2.121: ĐỒNG BỘ KÝ HIỆU TÙY CHỈNH (KyHieu_TuyChinh) =====
+function readMarkerTypes_(ss) {
+ const sh = ss.getSheetByName(SHEET_MARKER_TYPES);
+ if (!sh) return [];
+ const values = sh.getDataRange().getValues();
+ if (values.length &lt;= 1) return [];
+ const out = [];
+ const seen = {};
+ for (let i = 1; i &lt; values.length; i++) {
+ const r = values[i];
+ if (!r) continue;
+ const id = String(r[0] || &#x27;&#x27;).trim();
+ const name = String(r[1] || &#x27;&#x27;).trim();
+ if (!id || !name || seen[id]) continue;
+ seen[id] = true;
+ const legend = String(r[2] || name).trim() || name;
+ const shape = String(r[3] || &#x27;circle&#x27;).trim() || &#x27;circle&#x27;;
+ const fill = String(r[4] || &#x27;#22c55e&#x27;).trim() || &#x27;#22c55e&#x27;;
+ const stroke = String(r[5] || &#x27;#14532d&#x27;).trim() || &#x27;#14532d&#x27;;
+ const rawBuiltin = r[6];
+ const builtin = (rawBuiltin === true || String(rawBuiltin).trim().toLowerCase() === &#x27;true&#x27; || String(rawBuiltin).trim() === &#x27;1&#x27;);
+ out.push({
+ id: id,
+ name: name,
+ legend: legend,
+ shape: shape,
+ fill: fill,
+ stroke: stroke,
+ builtin: builtin
+ });
+ }
+ return out;
+}
+
+function writeMarkerTypes_(ss, markerTypes) {
+ let sh = ss.getSheetByName(SHEET_MARKER_TYPES);
+ if (!sh) sh = ss.insertSheet(SHEET_MARKER_TYPES);
+ sh.clearContents();
+ const headers = [&#x27;ID&#x27;, &#x27;Ten&#x27;, &#x27;Chu_Giai&#x27;, &#x27;Hinh_Dang&#x27;, &#x27;Mau_Nen&#x27;, &#x27;Mau_Vien&#x27;, &#x27;Mac_Dinh&#x27;, &#x27;UPDATED_AT&#x27;];
+ const rows = [headers];
+ const now = new Date();
+ const seen = {};
+ (Array.isArray(markerTypes) ? markerTypes : []).forEach(function(item) {
+ if (!item || typeof item !== &#x27;object&#x27;) return;
+ const id = String(item.id || &#x27;&#x27;).trim();
+ const name = String(item.name || &#x27;&#x27;).trim();
+ if (!id || !name || seen[id]) return;
+ seen[id] = true;
+ const legend = String(item.legend || name).trim() || name;
+ const shape = String(item.shape || &#x27;circle&#x27;).trim() || &#x27;circle&#x27;;
+ const fill = String(item.fill || &#x27;#22c55e&#x27;).trim() || &#x27;#22c55e&#x27;;
+ const stroke = String(item.stroke || &#x27;#14532d&#x27;).trim() || &#x27;#14532d&#x27;;
+ const builtin = Boolean(item.builtin === true || item.builtin === &#x27;true&#x27; || item.builtin === 1 || item.builtin === &#x27;1&#x27;);
+ rows.push([id, name, legend, shape, fill, stroke, builtin ? &#x27;1&#x27; : &#x27;&#x27;, now]);
+ });
+ sh.getRange(1, 1, rows.length, headers.length).setValues(rows);
+ if (rows.length &gt; 1) {
+ sh.getRange(2, 1, rows.length - 1, 7).setNumberFormat(&#x27;@&#x27;);
+ }
+ sh.getRange(1, 1, 1, headers.length).setFontWeight(&#x27;bold&#x27;);
+}
+
+
+// ===== v2.121: ĐỒNG BỘ KIỂU ĐƯỜNG &amp; LOẠI ĐƯỜNG TÙY CHỈNH (sheet KyHieu_Duong) =====
+function readRoadStyles_(ss) {
+ const sh = ss.getSheetByName(SHEET_ROAD_STYLES);
+ if (!sh) return [];
+ const values = sh.getDataRange().getValues();
+ if (values.length &lt;= 1) return [];
+ const out = [];
+ const seen = {};
+ for (let i = 1; i &lt; values.length; i++) {
+ const r = values[i];
+ if (!r) continue;
+ const key = String(r[0] || &#x27;&#x27;).trim();
+ const label = String(r[1] || &#x27;&#x27;).trim();
+ if (!key || !label || seen[key]) continue;
+ seen[key] = true;
+ const color = String(r[2] || &#x27;#d97706&#x27;).trim() || &#x27;#d97706&#x27;;
+ const weightNum = Number(r[3]);
+ const weight = (isFinite(weightNum) &amp;&amp; weightNum &gt;= 1.5 &amp;&amp; weightNum &lt;= 8) ? weightNum : 3.5;
+ const rawDashed = r[4];
+ const dashed = (rawDashed === true || String(rawDashed).trim().toLowerCase() === &#x27;true&#x27; || String(rawDashed).trim() === &#x27;1&#x27;);
+ const opNum = Number(r[5]);
+ const opacity = (isFinite(opNum) &amp;&amp; opNum &gt; 0 &amp;&amp; opNum &lt;= 1) ? opNum : 0.9;
+ let vehicles = null;
+ const rawVeh = String(r[6] || &#x27;&#x27;).trim();
+ if (rawVeh) {
+ try {
+ const parsed = JSON.parse(rawVeh);
+ if (Array.isArray(parsed)) {
+ vehicles = parsed.map(function(v) { return String(v || &#x27;&#x27;).trim(); }).filter(function(v) { return Boolean(v); });
+ }
+ } catch (e) {
+ vehicles = rawVeh.split(&#x27;,&#x27;).map(function(v) { return String(v || &#x27;&#x27;).trim(); }).filter(function(v) { return Boolean(v); });
+ }
+ }
+ const rawCustom = r[7];
+ const isCustom = (rawCustom === true || String(rawCustom).trim().toLowerCase() === &#x27;true&#x27; || String(rawCustom).trim() === &#x27;1&#x27;);
+ out.push({
+ key: key,
+ label: label.slice(0, 24),
+ color: /^#[0-9a-fA-F]{6}$/.test(color) ? color : &#x27;#d97706&#x27;,
+ weight: weight,
+ dashed: dashed,
+ opacity: opacity,
+ vehicles: vehicles,
+ isCustom: isCustom
+ });
+ }
+ return out;
+}
+
+function writeRoadStyles_(ss, roadStyles) {
+ let sh = ss.getSheetByName(SHEET_ROAD_STYLES);
+ if (!sh) sh = ss.insertSheet(SHEET_ROAD_STYLES);
+ sh.clearContents();
+ const headers = [&#x27;Key&#x27;, &#x27;Ten&#x27;, &#x27;Mau&#x27;, &#x27;Do_Day&#x27;, &#x27;Net_Dut&#x27;, &#x27;Do_Mo&#x27;, &#x27;Xe_Cho_Phep&#x27;, &#x27;Tu_Them&#x27;, &#x27;UPDATED_AT&#x27;];
+ const rows = [headers];
+ const now = new Date();
+ const seen = {};
+ const list = Array.isArray(roadStyles)
+ ? roadStyles
+ : Object.keys(roadStyles || {}).map(function(k) {
+ const v = roadStyles[k];
+ return (v &amp;&amp; typeof v === &#x27;object&#x27;) ? Object.assign({ key: k }, v) : null;
+ });
+ list.forEach(function(item) {
+ if (!item || typeof item !== &#x27;object&#x27;) return;
+ const key = String(item.key || &#x27;&#x27;).trim();
+ const label = String(item.label || &#x27;&#x27;).trim().slice(0, 24);
+ if (!key || !label || seen[key]) return;
+ seen[key] = true;
+ const colorRaw = String(item.color || &#x27;#d97706&#x27;).trim();
+ const color = /^#[0-9a-fA-F]{6}$/.test(colorRaw) ? colorRaw : &#x27;#d97706&#x27;;
+ const weightNum = Number(item.weight);
+ const weight = (isFinite(weightNum) &amp;&amp; weightNum &gt;= 1.5 &amp;&amp; weightNum &lt;= 8) ? weightNum : 3.5;
+ const dashed = (item.dashed === true || String(item.dashed).trim().toLowerCase() === &#x27;true&#x27; || String(item.dashed).trim() === &#x27;1&#x27;);
+ const opNum = Number(item.opacity);
+ const opacity = (isFinite(opNum) &amp;&amp; opNum &gt; 0 &amp;&amp; opNum &lt;= 1) ? opNum : 0.9;
+ const vehStr = Array.isArray(item.vehicles) ? JSON.stringify(item.vehicles.filter(function(v) { return typeof v === &#x27;string&#x27; &amp;&amp; v.trim(); })) : &#x27;&#x27;;
+ const isCustom = (item.isCustom === true || String(item.isCustom).trim().toLowerCase() === &#x27;true&#x27; || String(item.isCustom).trim() === &#x27;1&#x27;);
+ rows.push([key, label, color, String(weight), dashed ? &#x27;1&#x27; : &#x27;&#x27;, String(opacity), vehStr, isCustom ? &#x27;1&#x27; : &#x27;&#x27;, now]);
+ });
+ sh.getRange(1, 1, rows.length, headers.length).setValues(rows);
+ if (rows.length &gt; 1) {
+ sh.getRange(2, 1, rows.length - 1, 8).setNumberFormat(&#x27;@&#x27;);
+ }
+ sh.getRange(1, 1, 1, headers.length).setFontWeight(&#x27;bold&#x27;);
+}
 </pre>
  <div class="modal-footer">
  <button type="button" class="btn btn-outline" onclick="closeGasScriptModal()">Đóng</button>
@@ -5653,7 +5916,7 @@ function readConfig_(ss) {
  <div class="rsm-list" id="rsmStyleList"></div>
  </div>
  <div class="modal-footer" style="justify-content:space-between;flex-wrap:wrap;gap:6px;">
- <button type="button" class="btn btn-primary btn-sm" onclick="pushMarkerTypesToSheet()">☁️ Đồng bộ ký hiệu lên Sheet</button>
+ <button type="button" class="btn btn-primary btn-sm" onclick="pushMarkerTypesToSheet()">☁️ Đồng bộ ký hiệu & kiểu đường lên Sheet</button>
  <button type="button" class="btn btn-outline" onclick="closeMarkerTypeMgrModal()">Đóng</button>
  </div>
  </div>
@@ -5936,12 +6199,12 @@ function readConfig_(ss) {
  const ADMIN_PASS_KEY = 'tvluu_sodo_admin_pass_2026_v1_v2_7';
  const SYNC_PASS_KEY = 'tvluu_sodo_sync_pass_2026_v1_v2_30';
  let _verifiedSyncPin = '';
- // v2.116: Không lưu mật khẩu Admin/Đồng bộ trong mã nguồn giao diện (xác thực qua Google Apps Script).
+ // v2.117: Không lưu mật khẩu Admin/Đồng bộ trong mã nguồn giao diện (xác thực qua Google Apps Script).
  let _pendingSyncPushScope = null;
  // Dán link Web App Google Apps Script cố định của đơn vị vào giữa dấu nháy đơn bên dưới:
  const DEFAULT_GAS_URL = 'https://script.google.com/macros/s/AKfycbw8bg6Li3w0TRdpgylD8rHqENH25Fd4luEW2c-cniUETEVGNdIbeQnLYLEpZihvjLf5/exec';
  const GAS_URL_KEY = 'tvluu_sodo_gps_gas_url_2026_v2_7';
- // v2.116: Đã chuyển xác thực Admin PIN sang máy chủ Google Apps Script (PropertiesService).
+ // v2.117: Đã chuyển xác thực Admin PIN sang máy chủ Google Apps Script (PropertiesService).
 
  const EXCEL_ROWS = 25;
  const EXCEL_COLS = 32;
@@ -6249,7 +6512,7 @@ function readConfig_(ss) {
  return {
  status: 'error',
  code: 'OLD_GAS',
- message: '⚠️ Google Apps Script đang ở bản cũ chưa hỗ trợ xác thực mật khẩu. Vui lòng dán lại file Code.gs bản v2.116 và bấm Triển khai (Deploy) phiên bản mới!'
+ message: '⚠️ Google Apps Script đang ở bản cũ chưa hỗ trợ xác thực mật khẩu. Vui lòng dán lại file Code.gs bản v2.117 và bấm Triển khai (Deploy) phiên bản mới!'
  };
  }
  return data;
@@ -6295,8 +6558,10 @@ function readConfig_(ss) {
  summary.textContent = scope === 'roads'
  ? `Bạn chuẩn bị GHI ĐÈ sheet DuongNoiBo_GPS (${roadCount} đoạn đường) lên Google Sheet. Nhập mã PIN Đồng bộ để xác nhận.`
  : (scope === 'markerTypes'
- ? `Bạn chuẩn bị GHI ĐÈ sheet KyHieu_TuyChinh (${mtCount} ký hiệu tùy chỉnh) lên Google Sheet. Nhập mã PIN Đồng bộ để xác nhận.`
- : `Bạn chuẩn bị GHI ĐÈ toàn bộ dữ liệu (${lotCount} lô, ${shapeCount} hình vẽ, ${roadCount} đoạn đường, ${mtCount} ký hiệu) lên Google Sheet. Nhập mã PIN Đồng bộ để xác nhận.`);
+ ? `Bạn chuẩn bị GHI ĐÈ sheet KyHieu_TuyChinh (${mtCount} ký hiệu) và KyHieu_Duong (${(typeof getRoadStylesPayload === 'function') ? getRoadStylesPayload().length : 0} kiểu đường) lên Google Sheet. Nhập mã PIN Đồng bộ để xác nhận.`
+ : (scope === 'roadStyles'
+ ? `Bạn chuẩn bị GHI ĐÈ sheet KyHieu_Duong (${(typeof getRoadStylesPayload === 'function') ? getRoadStylesPayload().length : 0} kiểu đường) lên Google Sheet. Nhập mã PIN Đồng bộ để xác nhận.`
+ : `Bạn chuẩn bị GHI ĐÈ toàn bộ dữ liệu (${lotCount} lô, ${shapeCount} hình vẽ, ${roadCount} đoạn đường, ${mtCount} ký hiệu, ${(typeof getRoadStylesPayload === 'function') ? getRoadStylesPayload().length : 0} kiểu đường) lên Google Sheet. Nhập mã PIN Đồng bộ để xác nhận.`));
  }
  }
  if (modal) {
@@ -7316,6 +7581,11 @@ function readConfig_(ss) {
  markerTypesSynced = applyRemoteMarkerTypes(data.markerTypes);
  }
 
+ let roadStylesSynced = false;
+ if (data && data.roadStyles && ((Array.isArray(data.roadStyles) && data.roadStyles.length > 0) || (!Array.isArray(data.roadStyles) && typeof data.roadStyles === 'object' && Object.keys(data.roadStyles).length > 0)) && typeof applyRemoteRoadStyles === 'function') {
+ roadStylesSynced = applyRemoteRoadStyles(data.roadStyles);
+ }
+
  let roadsSynced = false;
  if (data && Array.isArray(data.roads) && typeof RouteNav !== 'undefined' && typeof RouteNav.applyRemoteRoads === 'function') {
  roadsSynced = RouteNav.applyRemoteRoads(data.roads);
@@ -7340,7 +7610,8 @@ function readConfig_(ss) {
  const nowStr = new Date().toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' });
  const roadCount = (typeof RouteNav !== 'undefined' && Array.isArray(RouteNav.roads)) ? RouteNav.roads.length : 0;
  const mtSyncedCount = (typeof getMarkerTypeDefs === 'function') ? getMarkerTypeDefs().length : 0;
- const mtSuffix = markerTypesSynced ? `, ${mtSyncedCount} ký hiệu` : '';
+ const rsSyncedCount = (typeof getRoadStylesPayload === 'function') ? getRoadStylesPayload().length : 0;
+ const mtSuffix = (markerTypesSynced ? `, ${mtSyncedCount} ký hiệu` : '') + (roadStylesSynced ? `, ${rsSyncedCount} kiểu đường` : '');
  const roadSuffix = (roadsSynced ? `, ${roadCount} đoạn đường` : '') + mtSuffix;
  const msg = remoteLotsEmptyBlocked
  ? `⚠️ Sheet trả về 0 lô — giữ nguyên ${lots.length} lô đang có trên máy (kiểm tra lại sheet ToaDo_GPS_Lo)`
@@ -7383,12 +7654,14 @@ function readConfig_(ss) {
  hasUnsyncedLocalEdits = true;
  setSyncStatus(scope === 'roads' ? 'Đang đẩy đường nội bộ lên Sheet...' : 'Đang đẩy 100% sơ đồ, lô & đường nội bộ lên Sheet...', 'loading');
 
- const includeLots = (scope !== 'diagram' && scope !== 'roads' && scope !== 'markerTypes');
- const includeDiagram = (scope !== 'lots' && scope !== 'roads' && scope !== 'markerTypes');
+ const includeLots = (scope !== 'diagram' && scope !== 'roads' && scope !== 'markerTypes' && scope !== 'roadStyles');
+ const includeDiagram = (scope !== 'lots' && scope !== 'roads' && scope !== 'markerTypes' && scope !== 'roadStyles');
  const includeRoads = (scope === 'all' || scope === 'roads');
  const includeMarkerTypes = (scope === 'all' || scope === 'markerTypes');
+ const includeRoadStyles = (scope === 'all' || scope === 'markerTypes' || scope === 'roadStyles');
  const roadsPayload = (includeRoads && typeof RouteNav !== 'undefined' && Array.isArray(RouteNav.roads)) ? RouteNav.roads : null;
  const markerTypesPayload = (includeMarkerTypes && typeof getMarkerTypeDefs === 'function') ? getMarkerTypeDefs() : null;
+ const roadStylesPayload = (includeRoadStyles && typeof getRoadStylesPayload === 'function') ? getRoadStylesPayload() : null;
 
  const diagramPayload = includeDiagram ? buildFullDiagramSnapshot() : { cells: {}, styles: {}, shapes: [] };
  if (includeDiagram) {
@@ -7411,7 +7684,8 @@ function readConfig_(ss) {
  data: includeLots ? lots : null,
  diagram: includeDiagram ? diagramPayload : null,
  roads: roadsPayload,
- markerTypes: markerTypesPayload
+ markerTypes: markerTypesPayload,
+ roadStyles: roadStylesPayload
  };
  const serializedBody = JSON.stringify(bodyPayload);
 
@@ -7466,21 +7740,30 @@ function readConfig_(ss) {
  applyRemoteMarkerTypes(respJson.markerTypes);
  }
 
+ const serverSupportsRoadStyles = (respJson && typeof respJson.roadStylesCount === 'number');
+ if (includeRoadStyles && Array.isArray(respJson.roadStyles) && respJson.roadStyles.length > 0 && typeof applyRemoteRoadStyles === 'function') {
+ applyRemoteRoadStyles(respJson.roadStyles);
+ }
+
  const serverSupportsRoads = (respJson && typeof respJson.roadsCount === 'number');
  syncErrorBackoffUntil = 0;
- hasUnsyncedLocalEdits = (serverLostMotoFlags || serverLostTruckFlags || (includeMarkerTypes && !serverSupportsMarkerTypes)) ? true : false;
+ hasUnsyncedLocalEdits = (serverLostMotoFlags || serverLostTruckFlags || (includeMarkerTypes && !serverSupportsMarkerTypes) || (includeRoadStyles && !serverSupportsRoadStyles)) ? true : false;
  const nowStr = new Date().toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' });
  const pushedRoadsCount = Array.isArray(roadsPayload) ? roadsPayload.length : 0;
  let summary;
- if (scope === 'markerTypes') {
- if (!serverSupportsMarkerTypes) {
- summary = `⚠️ Apps Script cũ chưa hỗ trợ sheet KyHieu_TuyChinh. Hãy dán & triển khai Code_v2_107.gs!`;
+ if (scope === 'markerTypes' || scope === 'roadStyles') {
+ if (scope === 'markerTypes' && !serverSupportsMarkerTypes) {
+ summary = `⚠️ Apps Script cũ chưa hỗ trợ sheet KyHieu_TuyChinh. Hãy dán & triển khai Code_v2_117.gs!`;
+ } else if (!serverSupportsRoadStyles) {
+ summary = `⚠️ Apps Script chưa hỗ trợ sheet KyHieu_Duong (${scope === 'markerTypes' ? 'đã lưu ký hiệu điểm' : 'chưa lưu kiểu đường'}). Hãy dán & triển khai Code_v2_117.gs!`;
+ } else if (scope === 'roadStyles') {
+ summary = `✓ Đã đồng bộ ${respJson.roadStylesCount} kiểu đường lên Google Sheet lúc ${nowStr}`;
  } else {
- summary = `✓ Đã đồng bộ ${respJson.markerTypesCount} ký hiệu tùy chỉnh lên Google Sheet lúc ${nowStr}`;
+ summary = `✓ Đã đồng bộ ${respJson.markerTypesCount} ký hiệu & ${respJson.roadStylesCount} kiểu đường lên Google Sheet lúc ${nowStr}`;
  }
  } else if (scope === 'roads') {
  if (!serverSupportsRoads) {
- summary = `⚠️ Đã gửi nhưng Apps Script cũ chưa hỗ trợ DuongNoiBo_GPS. Hãy cập nhật mã Apps Script bản v2.116!`;
+ summary = `⚠️ Đã gửi nhưng Apps Script cũ chưa hỗ trợ DuongNoiBo_GPS. Hãy cập nhật mã Apps Script bản v2.117!`;
  } else if (serverLostMotoFlags || serverLostTruckFlags) {
  const missParts = [];
  if (serverLostMotoFlags) missParts.push(`${pushedMotoCount} đoạn xe máy`);
@@ -9806,7 +10089,8 @@ function switchTab(tab) {
    }
  }
 
- const ROAD_STYLES_KEY = 'tvluu_road_styles_v1_v2_116';
+ const ROAD_STYLES_KEY = 'tvluu_road_styles_v1_v2_117';
+const LEGACY_ROAD_STYLES_KEY_116 = 'tvluu_road_styles_v1_v2_116';
 const LEGACY_ROAD_STYLES_KEY_115 = 'tvluu_road_styles_v1_v2_115';
 const TVL_VEHICLE_TYPES = [
   { key: 'bike',        icon: '🏍️', label: 'Xe máy',          short: 'Xe máy',     gmMode: 'two_wheeler', desc: 'Đi được cả đường nhỏ/đoạn đỏ chỉ xe máy' },
@@ -9873,7 +10157,7 @@ function getRoadStyleOrder(stylesObj) {
 function getRoadStyles() {
   let saved = {};
   try {
-    const raw = localStorage.getItem(ROAD_STYLES_KEY) || localStorage.getItem(LEGACY_ROAD_STYLES_KEY_115) || '{}';
+    const raw = localStorage.getItem(ROAD_STYLES_KEY) || localStorage.getItem(LEGACY_ROAD_STYLES_KEY_116) || localStorage.getItem(LEGACY_ROAD_STYLES_KEY_115) || '{}';
     saved = JSON.parse(raw) || {};
   } catch (e) { saved = {}; }
   const out = {};
@@ -9922,6 +10206,80 @@ function saveRoadStyles(styles) {
   applyRoadStylesLive();
 }
 
+function getRoadStylesPayload() {
+  const rs = getRoadStyles();
+  return getRoadStyleOrder(rs).map(k => {
+    const item = rs[k];
+    if (!item) return null;
+    return {
+      key: item.key,
+      label: item.label,
+      color: item.color,
+      weight: item.weight,
+      dashed: Boolean(item.dashed),
+      opacity: item.opacity,
+      vehicles: NON_VEHICLE_ROAD_STYLE_KEYS.includes(item.key) ? null : (Array.isArray(item.vehicles) ? item.vehicles.filter(v => TVL_VEHICLE_MAP[v]) : []),
+      isCustom: Boolean(item.isCustom)
+    };
+  }).filter(Boolean);
+}
+
+function applyRemoteRoadStyles(remoteStyles) {
+  if (!remoteStyles) return false;
+  const list = Array.isArray(remoteStyles)
+    ? remoteStyles
+    : (typeof remoteStyles === 'object' ? Object.keys(remoteStyles).map(k => (remoteStyles[k] && typeof remoteStyles[k] === 'object') ? { key: k, ...remoteStyles[k] } : null) : []);
+  if (list.length === 0) return false;
+  const next = {};
+  let applied = 0;
+  list.forEach(item => {
+    if (!item || typeof item !== 'object') return;
+    const key = String(item.key || '').trim();
+    const label = String(item.label || '').trim().slice(0, 24);
+    if (!key || !label) return;
+    const isBuiltin = Boolean(DEFAULT_ROAD_STYLES[key]);
+    const def = isBuiltin ? DEFAULT_ROAD_STYLES[key] : null;
+    const isNonVeh = NON_VEHICLE_ROAD_STYLE_KEYS.includes(key);
+    let vehs = null;
+    if (!isNonVeh) {
+      if (Array.isArray(item.vehicles)) {
+        vehs = item.vehicles.filter(v => TVL_VEHICLE_MAP[v]);
+      } else if (def && Array.isArray(def.vehicles)) {
+        vehs = [...def.vehicles];
+      } else {
+        vehs = [];
+      }
+    }
+    const color = (typeof item.color === 'string' && /^#[0-9a-fA-F]{6}$/.test(item.color)) ? item.color : (def ? def.color : '#16a34a');
+    const weight = (Number.isFinite(Number(item.weight)) && Number(item.weight) >= 1.5 && Number(item.weight) <= 8) ? Number(item.weight) : (def ? def.weight : 3.5);
+    const dashed = typeof item.dashed === 'boolean' ? item.dashed : (def ? def.dashed : false);
+    const opacity = (Number.isFinite(Number(item.opacity)) && Number(item.opacity) > 0 && Number(item.opacity) <= 1) ? Number(item.opacity) : (def ? def.opacity : 0.90);
+    next[key] = {
+      key,
+      label,
+      badge: isNonVeh ? (def ? def.badge : 'Tham chiếu') : formatRoadVehicleBadge(vehs, def ? def.badge : 'Không đi'),
+      color,
+      weight,
+      dashed,
+      opacity,
+      vehicles: vehs,
+      isCustom: !isBuiltin
+    };
+    applied++;
+  });
+  if (applied === 0) return false;
+  saveRoadStyles(next);
+  const modal = document.getElementById('markerTypeMgrModal');
+  if (modal && modal.classList.contains('open') && typeof renderRoadStyleManagerList === 'function') {
+    renderRoadStyleManagerList();
+  }
+  if (typeof RouteNav !== 'undefined' && RouteNav.map) {
+    if (typeof RouteNav.renderRoadsOnMap === 'function') RouteNav.renderRoadsOnMap();
+    if (typeof RouteNav.recomputeAndRender === 'function') RouteNav.recomputeAndRender();
+  }
+  return true;
+}
+
 function applyRoadStylesLive() {
   const leg = document.getElementById('rnMarkerLegend');
   if (leg) {
@@ -9938,6 +10296,7 @@ function applyRoadStylesLive() {
     leg.innerHTML = legHtml;
   }
   if (typeof RouteNav !== 'undefined') {
+    if (typeof RouteNav.populateDrawRoadKindSelect === 'function') RouteNav.populateDrawRoadKindSelect();
     if (typeof RouteNav.renderRoadsOnMap === 'function') RouteNav.renderRoadsOnMap();
     if (typeof RouteNav.recomputeAndRender === 'function') RouteNav.recomputeAndRender();
   }
@@ -11319,6 +11678,7 @@ function openMarkerTypeMgrModal() {
  this.updateMarkerTypeFilterCounts();
  this._syncMarkerTypeFilterUI();
  this.populateDestinationSelect();
+ this.populateDrawRoadKindSelect();
  this.renderLotsOnMap();
  this.renderRoadsOnMap();
  if (typeof syncAllMarkerTypeUIs === 'function') syncAllMarkerTypeUIs();
@@ -12283,6 +12643,7 @@ function openMarkerTypeMgrModal() {
    } else {
      this.isRoadDrawMode = true;
      this.roadDrawPoints = [];
+     this.populateDrawRoadKindSelect();
      this._renderRoadDrawPreview();
      const bar = document.getElementById('rnRoadDrawBar');
      if (bar) bar.classList.add('show');
@@ -12337,15 +12698,26 @@ function openMarkerTypeMgrModal() {
  _renderRoadDrawPreview() {
    if (!this.roadDrawLayer || typeof L === 'undefined') return;
    this.roadDrawLayer.clearLayers();
+   const meta = this._getDrawRoadMeta();
+   const rs = (typeof getRoadStyles === 'function') ? getRoadStyles() : null;
+   const st = (rs && rs[meta.kind]) ? rs[meta.kind] : null;
+   const lineColor = st ? st.color : '#f59e0b';
+   const lineWeight = st ? Math.max(3, Number(st.weight) || 4) : 4;
+   const isDashed = st ? Boolean(st.dashed) : true;
    if (this.roadDrawPoints.length >= 2) {
-     L.polyline(this.roadDrawPoints, { color: '#f59e0b', weight: 4, opacity: 0.95, dashArray: '6,4' }).addTo(this.roadDrawLayer);
+     L.polyline(this.roadDrawPoints, {
+       color: lineColor,
+       weight: lineWeight,
+       opacity: 0.95,
+       ...(isDashed ? { dashArray: meta.kind === 'boundary' ? '4,6' : '7,5' } : {})
+     }).addTo(this.roadDrawLayer);
    }
    this.roadDrawPoints.forEach((pt, idx) => {
      L.circleMarker(pt, {
        radius: idx === 0 ? 6 : 5,
-       color: '#78350f',
+       color: '#1e293b',
        weight: 2,
-       fillColor: idx === 0 ? '#22c55e' : '#fbbf24',
+       fillColor: idx === 0 ? '#22c55e' : lineColor,
        fillOpacity: 0.95
      }).addTo(this.roadDrawLayer);
    });
@@ -12367,18 +12739,29 @@ function openMarkerTypeMgrModal() {
    const newSegs = [];
    if (this.roadDrawPoints.length >= 2) {
      const meta = this._getDrawRoadMeta();
+     const rs = (typeof getRoadStyles === 'function') ? getRoadStyles() : null;
+     const st = (rs && rs[meta.kind]) ? rs[meta.kind] : null;
+     const stVehs = (st && Array.isArray(st.vehicles)) ? st.vehicles.slice() : null;
+     const isNoVehicleCustom = Boolean(st && st.isCustom && Array.isArray(st.vehicles) && st.vehicles.length === 0);
+     const isNonDriveable = (meta.kind === 'boundary') || isNoVehicleCustom;
      for (let i = 0; i < this.roadDrawPoints.length - 1; i++) {
        const seg = { from: this.roadDrawPoints[i], to: this.roadDrawPoints[i + 1] };
-       if (meta.kind === 'boundary') seg.isBoundary = true;
-       else if (meta.kind === 'moto') seg.motoOnly = true;
-       else if (meta.kind === 'truck') seg.truckOk = true;
+       if (meta.kind && meta.kind !== 'normal') seg.roadStyleKey = meta.kind;
+       if (isNonDriveable) {
+         seg.isBoundary = true;
+       } else if (meta.kind === 'moto' || (stVehs && stVehs.length === 1 && stVehs[0] === 'bike')) {
+         seg.motoOnly = true;
+       } else if (meta.kind === 'truck' || (stVehs && stVehs.includes('truck') && meta.kind !== 'shared')) {
+         seg.truckOk = true;
+       }
+       if (stVehs && !isNonDriveable) seg.vehicles = stVehs;
        if (meta.name) seg.name = meta.name;
        newSegs.push(seg);
      }
      this._pushRoadUndo();
      const prevLen = this.roads.length;
-     if (meta.kind === 'boundary') {
-       // Keep boundary/stream/neighbor lines separate from driveable road network
+     if (isNonDriveable) {
+       // Keep boundary/stream/no-vehicle lines separate from driveable road network
        this.roads = this.roads.concat(newSegs);
      } else {
        this.roads = this._mergeAndAutoSplitRoads(this.roads, newSegs, 18);
@@ -13668,10 +14051,35 @@ function openMarkerTypeMgrModal() {
    if (btn) btn.textContent = '⏹️ Dừng tẩy';
  },
 
+ populateDrawRoadKindSelect(preferredKey) {
+   const sel = document.getElementById('rnDrawRoadKind');
+   if (!sel || typeof getRoadStyles !== 'function') return;
+   const rs = getRoadStyles();
+   const order = (typeof getRoadStyleOrder === 'function') ? getRoadStyleOrder(rs) : Object.keys(rs);
+   const prev = (preferredKey !== undefined && preferredKey !== null && preferredKey !== '')
+     ? String(preferredKey)
+     : String(sel.value || '');
+   const opts = [];
+   order.forEach(k => {
+     const st = rs[k];
+     if (!st) return;
+     const badgeTxt = st.badge ? ` (${st.badge})` : '';
+     const icon = k === 'boundary' ? '🚧 ' : (k === 'moto' ? '🏍️ ' : (k === 'truck' ? '🚛 ' : (st.isCustom ? '✨ ' : '🛣️ ')));
+     opts.push(`<option value="${escapeHtml(k)}">${icon}${escapeHtml(st.label)}${escapeHtml(badgeTxt)}</option>`);
+   });
+   if (opts.length === 0) {
+     opts.push('<option value="shared">🛣️ Đường chung</option>');
+   }
+   sel.innerHTML = opts.join('');
+   if (prev && rs[prev]) sel.value = prev;
+   else if (rs.shared) sel.value = 'shared';
+   else if (order.length > 0) sel.value = order[0];
+ },
+
  _getDrawRoadMeta() {
    const kEl = document.getElementById('rnDrawRoadKind');
    const nEl = document.getElementById('rnDrawRoadName');
-   const kind = (kEl && kEl.value) ? String(kEl.value) : 'normal';
+   const kind = (kEl && kEl.value) ? String(kEl.value) : 'shared';
    const name = (nEl && nEl.value) ? String(nEl.value).trim() : '';
    return { kind, name };
  },
@@ -14359,9 +14767,11 @@ function openMarkerTypeMgrModal() {
  _normalizeRoads(raw) {
  const segments = [];
  const toFlag = (v) => (v === true || v === 'true' || v === 1 || v === '1');
- const pushLineCoords = (coords, motoOnly = false, truckOk = false, isBoundary = false, name = '') => {
+ const pushLineCoords = (coords, motoOnly = false, truckOk = false, isBoundary = false, name = '', roadStyleKey = '', vehicles = null) => {
  if (!Array.isArray(coords) || coords.length < 2) return;
  const cleanName = (typeof name === 'string') ? name.trim() : '';
+ const cleanStyle = (typeof roadStyleKey === 'string') ? roadStyleKey.trim() : '';
+ const cleanVehs = Array.isArray(vehicles) ? vehicles.filter(v => typeof v === 'string' && v.trim()) : [];
  for (let i = 0; i < coords.length - 1; i++) {
  const a = coords[i], b = coords[i + 1];
  // GeoJSON order is [lng, lat]
@@ -14369,6 +14779,8 @@ function openMarkerTypeMgrModal() {
  const bLat = Number(b[1]), bLng = Number(b[0]);
  if (Number.isFinite(aLat) && Number.isFinite(aLng) && Number.isFinite(bLat) && Number.isFinite(bLng) && this.haversine(aLat, aLng, bLat, bLng) >= 0.5) {
  const item = { from: [aLat, aLng], to: [bLat, bLng] };
+ if (cleanStyle) item.roadStyleKey = cleanStyle;
+ if (cleanVehs.length > 0 && !isBoundary) item.vehicles = cleanVehs;
  if (isBoundary) item.isBoundary = true;
  else if (motoOnly) item.motoOnly = true;
  else if (truckOk) item.truckOk = true;
@@ -14381,18 +14793,28 @@ function openMarkerTypeMgrModal() {
  if (raw.type === 'FeatureCollection' && Array.isArray(raw.features)) {
  raw.features.forEach(f => {
  if (!f || !f.geometry) return;
- const isMoto = Boolean(f.properties && toFlag(f.properties.motoOnly));
- const isTruck = !isMoto && Boolean(f.properties && toFlag(f.properties.truckOk));
- if (f.geometry.type === 'LineString') pushLineCoords(f.geometry.coordinates, isMoto, isTruck);
+ const props = f.properties || {};
+ const isBoundary = Boolean(toFlag(props.isBoundary));
+ const isMoto = !isBoundary && Boolean(toFlag(props.motoOnly));
+ const isTruck = !isBoundary && !isMoto && Boolean(toFlag(props.truckOk));
+ const fName = typeof props.name === 'string' ? props.name : '';
+ const fStyle = typeof props.roadStyleKey === 'string' ? props.roadStyleKey : '';
+ const fVehs = Array.isArray(props.vehicles) ? props.vehicles : null;
+ if (f.geometry.type === 'LineString') pushLineCoords(f.geometry.coordinates, isMoto, isTruck, isBoundary, fName, fStyle, fVehs);
  if (f.geometry.type === 'MultiLineString' && Array.isArray(f.geometry.coordinates)) {
- f.geometry.coordinates.forEach(c => pushLineCoords(c, isMoto, isTruck));
+ f.geometry.coordinates.forEach(c => pushLineCoords(c, isMoto, isTruck, isBoundary, fName, fStyle, fVehs));
  }
  });
  } else if (raw.type === 'Feature' && raw.geometry) {
- const isMoto = Boolean(raw.properties && toFlag(raw.properties.motoOnly));
- const isTruck = !isMoto && Boolean(raw.properties && toFlag(raw.properties.truckOk));
- if (raw.geometry.type === 'LineString') pushLineCoords(raw.geometry.coordinates, isMoto, isTruck);
- if (raw.geometry.type === 'MultiLineString') raw.geometry.coordinates.forEach(c => pushLineCoords(c, isMoto, isTruck));
+ const props = raw.properties || {};
+ const isBoundary = Boolean(toFlag(props.isBoundary));
+ const isMoto = !isBoundary && Boolean(toFlag(props.motoOnly));
+ const isTruck = !isBoundary && !isMoto && Boolean(toFlag(props.truckOk));
+ const fName = typeof props.name === 'string' ? props.name : '';
+ const fStyle = typeof props.roadStyleKey === 'string' ? props.roadStyleKey : '';
+ const fVehs = Array.isArray(props.vehicles) ? props.vehicles : null;
+ if (raw.geometry.type === 'LineString') pushLineCoords(raw.geometry.coordinates, isMoto, isTruck, isBoundary, fName, fStyle, fVehs);
+ if (raw.geometry.type === 'MultiLineString') raw.geometry.coordinates.forEach(c => pushLineCoords(c, isMoto, isTruck, isBoundary, fName, fStyle, fVehs));
  } else if (raw.type === 'LineString') {
  pushLineCoords(raw.coordinates, false, false);
  } else if (Array.isArray(raw)) {
@@ -14405,6 +14827,8 @@ function openMarkerTypeMgrModal() {
  const isBoundary = toFlag(seg.isBoundary);
  const isMoto = !isBoundary && toFlag(seg.motoOnly);
  const isTruck = !isBoundary && !isMoto && toFlag(seg.truckOk);
+ if (typeof seg.roadStyleKey === 'string' && seg.roadStyleKey.trim()) item.roadStyleKey = seg.roadStyleKey.trim();
+ if (Array.isArray(seg.vehicles)) item.vehicles = seg.vehicles.filter(v => typeof v === 'string' && v.trim());
  if (isBoundary) item.isBoundary = true;
  else if (isMoto) item.motoOnly = true;
  else if (isTruck) item.truckOk = true;
@@ -14425,11 +14849,25 @@ function openMarkerTypeMgrModal() {
  } else {
  let totalM = 0;
  this.roads.forEach(s => { totalM += this.haversine(s.from[0], s.from[1], s.to[0], s.to[1]); });
- const boundaryCnt = this.roads.filter(s => s && s.isBoundary).length;
- const motoCnt = this.roads.filter(s => s && !s.isBoundary && s.motoOnly).length;
- const truckCnt = this.roads.filter(s => s && !s.isBoundary && !s.motoOnly && s.truckOk).length;
+ const _rs = (typeof getRoadStyles === 'function') ? getRoadStyles() : null;
+ const styleCounts = {};
+ this.roads.forEach(s => {
+   if (!s) return;
+   let k = (s.roadStyleKey && _rs && _rs[s.roadStyleKey]) ? s.roadStyleKey : '';
+   if (!k) {
+     if (s.isBoundary) k = 'boundary';
+     else if (s.motoOnly) k = 'moto';
+     else if (s.truckOk) k = 'truck';
+     else k = 'shared';
+   }
+   if (k !== 'shared') styleCounts[k] = (styleCounts[k] || 0) + 1;
+ });
+ const styleParts = Object.keys(styleCounts).map(k => {
+   const label = (_rs && _rs[k] && _rs[k].label) ? _rs[k].label : k;
+   return `${styleCounts[k]} ${label}`;
+ });
  const namedCnt = this.roads.filter(s => s && typeof s.name === 'string' && s.name.trim()).length;
- el.textContent = `Đã nạp ${this.roads.length} đoạn (tổng ~${this.formatDist(totalM)}${boundaryCnt ? `, ${boundaryCnt} tím giáp ranh` : ''}${motoCnt ? `, ${motoCnt} đỏ chỉ xe máy` : ''}${truckCnt ? `, ${truckCnt} xanh xe tải nặng` : ''}${namedCnt ? `, ${namedCnt} đoạn đã đặt tên` : ''}).`;
+ el.textContent = `Đã nạp ${this.roads.length} đoạn (tổng ~${this.formatDist(totalM)}${styleParts.length ? ', ' + styleParts.join(', ') : ''}${namedCnt ? `, ${namedCnt} đoạn đã đặt tên` : ''}).`;
  }
  },
 
@@ -14443,14 +14881,15 @@ function openMarkerTypeMgrModal() {
  const segVehs = (!isBoundary && Array.isArray(s && s.vehicles)) ? s.vehicles : [];
  const segName = (s && typeof s.name === 'string') ? s.name.trim() : '';
  const _rs = (typeof getRoadStyles === 'function') ? getRoadStyles() : null;
+ const _hasCustomStyle = Boolean(s && s.roadStyleKey && _rs && _rs[s.roadStyleKey] && _rs[s.roadStyleKey].isCustom);
  let _styleKey = (s && s.roadStyleKey && _rs && _rs[s.roadStyleKey]) ? s.roadStyleKey : 'shared';
- if (isBoundary) _styleKey = 'boundary';
- else if (isMoto) _styleKey = 'moto';
- else if (isTruck) _styleKey = 'truck';
- else if (segVehs.length === 1) _styleKey = segVehs[0] === 'bike' ? 'moto' : segVehs[0];
- else if (segVehs.includes('tractor') && !segVehs.includes('car') && !segVehs.includes('truck')) _styleKey = 'tractor';
- else if (segVehs.includes('light_truck') && !segVehs.includes('truck')) _styleKey = 'light_truck';
- else if (segVehs.includes('car') && !segVehs.includes('truck') && !segVehs.includes('light_truck')) _styleKey = 'car';
+ if (isBoundary && !_hasCustomStyle) _styleKey = 'boundary';
+ else if (!_hasCustomStyle && isMoto) _styleKey = 'moto';
+ else if (!_hasCustomStyle && isTruck) _styleKey = 'truck';
+ else if (!_hasCustomStyle && segVehs.length === 1) _styleKey = segVehs[0] === 'bike' ? 'moto' : segVehs[0];
+ else if (!_hasCustomStyle && segVehs.includes('tractor') && !segVehs.includes('car') && !segVehs.includes('truck')) _styleKey = 'tractor';
+ else if (!_hasCustomStyle && segVehs.includes('light_truck') && !segVehs.includes('truck')) _styleKey = 'light_truck';
+ else if (!_hasCustomStyle && segVehs.includes('car') && !segVehs.includes('truck') && !segVehs.includes('light_truck')) _styleKey = 'car';
  const _st = _rs ? (_rs[_styleKey] || _rs.shared) : null;
  const opts = _st
  ? { color: _st.color, weight: _st.weight, opacity: _st.opacity, ...( _st.dashed ? { dashArray: isBoundary ? '4,6' : '7,5' } : {} ) }
@@ -15687,7 +16126,7 @@ function openMarkerTypeMgrModal() {
 </script>
 
 <script>
-// ===== v2.116: CHIA SẺ VỊ TRÍ CỦA TÔI (SƠ ĐỒ NỘI BỘ & GOOGLE MAPS) + MỞ LINK ?pos= =====
+// ===== v2.117: CHIA SẺ VỊ TRÍ CỦA TÔI (SƠ ĐỒ NỘI BỘ & GOOGLE MAPS) + MỞ LINK ?pos= =====
 var _shareLocCurrent = null; // { lat, lng, acc, nearLabel }
 var _incomingSharedPos = null; // { lat, lng, label }
 var _sharedPosDeepLinkHandled = false;
@@ -16074,7 +16513,7 @@ function syncRouteOptionHeaderMirrors() {
   }
 })();
 
- // ===== v2.116: Khóa Ctrl+U / F12 / chuột phải / DevTools cho Người xem =====
+ // ===== v2.117: Khóa Ctrl+U / F12 / chuột phải / DevTools cho Người xem =====
  (function initViewerProtection() {
  let lastWarnAt = 0;
  function notifyViewerLocked() {
