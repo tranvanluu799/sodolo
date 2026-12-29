@@ -1684,7 +1684,7 @@
   body.role-viewer #viewerQuickGuide {
     display: block;
   }
-  /* v2.110: Khóa thao tác xem mã nguồn & sao chép giao diện cho Người xem */
+  /* v2.111: Khóa thao tác xem mã nguồn & sao chép giao diện cho Người xem */
 body.role-viewer .excel-workspace,
 body.role-viewer #routeMap,
 body.role-viewer #lotMap {
@@ -2735,7 +2735,7 @@ body.role-viewer .admin-only,
   }
 
 
-  /* v2.110 (from v2.63): Bỏ nút Thu nhỏ trùng trên #rnFsToolbar, làm nổi bật #rnFloatingExpandBtn & fix khoảng đen đáy bản đồ toàn màn hình */
+  /* v2.111 (from v2.63): Bỏ nút Thu nhỏ trùng trên #rnFsToolbar, làm nổi bật #rnFloatingExpandBtn & fix khoảng đen đáy bản đồ toàn màn hình */
   #rnFsExitBtn {
     display: none !important;
   }
@@ -2830,7 +2830,7 @@ body.role-viewer .admin-only,
   }
 
 
-  /* v2.110: Khắc phục góc đen & hụt nền vệ tinh khi xoay toàn màn hình */
+  /* v2.111: Khắc phục góc đen & hụt nền vệ tinh khi xoay toàn màn hình */
   body.rn-map-fullscreen #routePanel #routeMap.is-heading-up-square,
   body.force-mobile-view.rn-map-fullscreen #routePanel #routeMap.is-heading-up-square,
   body.rn-map-fullscreen #routePanel .rn-map-wrap > #routeMap.is-heading-up-square,
@@ -2862,7 +2862,7 @@ body.role-viewer .admin-only,
       max-height: none !important;
     }
   }
-  /* v2.110: Mở rộng bản đồ Chỉ đường lấp đầy khoảng trắng bên dưới trên giao diện máy tính */
+  /* v2.111: Mở rộng bản đồ Chỉ đường lấp đầy khoảng trắng bên dưới trên giao diện máy tính */
   @media (min-width: 961px) {
     body:not(.rn-map-fullscreen) #routePanel .rn-controls-grid {
       align-items: stretch;
@@ -2892,7 +2892,7 @@ body.role-viewer .admin-only,
     -webkit-backface-visibility: hidden;
   }
 
-  /* === v2.110: Outdoor High-Contrast 1-line HUD & Thumb-Zone Bottom Bar === */
+  /* === v2.111: Outdoor High-Contrast 1-line HUD & Thumb-Zone Bottom Bar === */
   #rnLiveHudBar {
     top: 8px !important;
     left: 8px !important;
@@ -3189,7 +3189,7 @@ body.role-viewer .admin-only,
  .lot-type-badge.is-structure { background: #ffedd5; color: #9a3412; }
  .lot-type-badge.is-landmark { background: #f3e8ff; color: #6b21a8; }
 
-  /* ===== v2.110: Tối giản tab Chỉ đường 3 bước + Chú giải ký hiệu + Lọc nhanh ===== */
+  /* ===== v2.111: Tối giản tab Chỉ đường 3 bước + Chú giải ký hiệu + Lọc nhanh ===== */
   #routePanel #rnMoreControlsBtn {
     display: inline-flex !important;
     width: auto;
@@ -3531,7 +3531,7 @@ body.role-viewer .admin-only,
   body.rn-map-fullscreen #routePanel .rn-filter-legend-wrap { display: none !important; }
 
 
-  /* === v2.110: Compact labeled pills on #routeMap + clean guide === */
+  /* === v2.111: Compact labeled pills on #routeMap + clean guide === */
   #rnFloatingExpandBtn,
   #rnFloatingOfflineBtn {
     width: auto !important;
@@ -3561,7 +3561,7 @@ body.role-viewer .admin-only,
     margin-bottom: 8px;
   }
 
-/* === v2.110: Sửa lỗi tràn ngang & cắt nút ở màn hình điện thoại đứng === */
+/* === v2.111: Sửa lỗi tràn ngang & cắt nút ở màn hình điện thoại đứng === */
 @media (max-width: 768px) {
   html, body {
     overflow-x: hidden !important;
@@ -3702,7 +3702,7 @@ body.force-mobile-view #rnTypeFilterBar {
 }
 
 
-  /* v2.110: (1) 4 tab lớn & phân màu riêng, (2) Ẩn nút Tìm & Lọc lô ở tab Chỉ đường, (3) Đổi màu nhãn Công trình */
+  /* v2.111: (1) 4 tab lớn & phân màu riêng, (2) Ẩn nút Tìm & Lọc lô ở tab Chỉ đường, (3) Đổi màu nhãn Công trình */
   .view-tabs .tab-btn {
     display: inline-flex;
     align-items: center;
@@ -3797,7 +3797,7 @@ body.force-mobile-view #rnTypeFilterBar {
   }
 
 
-  /* v2.110: Thanh 4 nút nhanh gọn ngay trên bản đồ (3 lô gần • Giữ sáng • Xoay • Xe máy/Ô tô) */
+  /* v2.111: Thanh 4 nút nhanh gọn ngay trên bản đồ (3 lô gần • Giữ sáng • Xoay • Xe máy/Ô tô) */
   #rnQuickPillBar {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -3871,7 +3871,7 @@ body.force-mobile-view #rnTypeFilterBar {
   }
 
 
-  /* v2.110: Nút chữ rõ nghĩa trên bản đồ & thanh nhanh không bị tràn chữ trên điện thoại */
+  /* v2.111: Nút chữ rõ nghĩa trên bản đồ & thanh nhanh không bị tràn chữ trên điện thoại */
   #rnFloatingLocateBtn {
     width: auto !important;
     min-width: 0 !important;
@@ -3893,7 +3893,7 @@ body.force-mobile-view #rnTypeFilterBar {
     }
   }
 
-  /* ===== v2.110: Tối giản tab Đường lô ===== */
+  /* ===== v2.111: Tối giản tab Đường lô ===== */
   /* 1. Ẩn nhóm Giao diện / Admin / Có GPS trên header khi ở tab Đường lô (đã chuyển vào Tùy chọn) */
   body.is-tab-route header .header-actions-group {
     display: none !important;
@@ -3967,7 +3967,7 @@ body.force-mobile-view #rnTypeFilterBar {
     display: none !important;
   }
 
-  /* v2.110: Khi mở rộng toàn màn hình, bỏ 1 nút Gửi vị trí bị trùng và xếp gọn 3 dòng thành 2 dòng (mỗi dòng 3 nút) */
+  /* v2.111: Khi mở rộng toàn màn hình, bỏ 1 nút Gửi vị trí bị trùng và xếp gọn 3 dòng thành 2 dòng (mỗi dòng 3 nút) */
   body.rn-map-fullscreen #rnQuickSharePosBtn {
     display: none !important;
   }
@@ -3991,7 +3991,7 @@ body.force-mobile-view #rnTypeFilterBar {
   body.rn-map-fullscreen #rnFsToolbar .rn-fs-btn {
     white-space: nowrap !important;
   }
-  /* ===== v2.110: Tối ưu giao diện tab Đường lô ===== */
+  /* ===== v2.111: Tối ưu giao diện tab Đường lô ===== */
 
   /* 1. Ẩn viên thuốc/chấm đỏ tách rời bị bẹp; gộp chấm trạng thái GPS gọn thẳng vào nút ▶ Bật GPS */
   #routePanel .rn-v286-toprow #rnTrackStatePill {
@@ -4091,7 +4091,7 @@ body.force-mobile-view #rnTypeFilterBar {
     padding: 6px 8px !important;
   }
 
-  /* ===== v2.110: Chế độ Mở rộng tối giản kiểu Google Maps + dòng Đích trên thẻ ETA ===== */
+  /* ===== v2.111: Chế độ Mở rộng tối giản kiểu Google Maps + dòng Đích trên thẻ ETA ===== */
   #rnGmEtaDest {
     font-size: 10.5px;
     font-weight: 600;
@@ -4110,7 +4110,7 @@ body.force-mobile-view #rnTypeFilterBar {
   body.rn-map-fullscreen #routePanel #rnQuickPillBar {
     display: none !important;
   }
-  /* v2.110: Đưa nút Giữ màn hình lên trên đầu màn hình, ẩn Tên lô & Chia sẻ vị trí khi mở rộng để không đè 3 nút đáy */
+  /* v2.111: Đưa nút Giữ màn hình lên trên đầu màn hình, ẩn Tên lô & Chia sẻ vị trí khi mở rộng để không đè 3 nút đáy */
   body.rn-map-fullscreen #rnFsToolbar {
     display: flex !important;
     top: calc(8px + env(safe-area-inset-top, 0px)) !important;
@@ -4715,6 +4715,7 @@ body.force-mobile-view #rnTypeFilterBar {
  <button type="button" class="btn btn-outline btn-sm admin-only" onclick="RouteNav.loadDemoRoadsNearLots()">🧪 Tạo đường mẫu</button>
  <button type="button" class="btn btn-outline btn-sm admin-only" onclick="RouteNav.exportRoadsJSON()">💾 Xuất JSON</button>
  <button type="button" class="btn btn-outline btn-sm admin-only" onclick="RouteNav.analyzeRoadNetwork()">🔍 Kiểm tra nối đường</button>
+ <button type="button" class="btn btn-accent btn-sm admin-only" onclick="RouteNav.autoConnectRoads()">🔗 Tự nối đường rời</button>
  <button type="button" class="btn btn-outline btn-sm admin-only" style="color:#dc2626;border-color:#fca5a5;" onclick="RouteNav.clearRoads()">🗑️ Xóa</button>
  <button type="button" class="btn btn-primary btn-sm admin-only" onclick="RouteNav.pushRoadsToSheet()">☁️ Đẩy đường lên Sheet</button>
  <button type="button" class="btn btn-outline btn-sm admin-only" onclick="RouteNav.pullRoadsFromSheet()">⬇️ Tải đường từ Sheet</button>
@@ -4779,7 +4780,7 @@ function doGet(e) {
  }
 }
 
-// ===== v2.110: XÁC THỰC MẬT KHẨU ADMIN &amp; PIN ĐỒNG BỘ TRÊN MÁY CHỦ GOOGLE =====
+// ===== v2.111: XÁC THỰC MẬT KHẨU ADMIN &amp; PIN ĐỒNG BỘ TRÊN MÁY CHỦ GOOGLE =====
 // Mật khẩu được lưu kín trong Script Properties (PropertiesService), KHÔNG BAO GIỜ lộ ra GitHub hay doGet().
 const PROP_ADMIN_PIN = &#x27;TVL_ADMIN_PIN&#x27;;
 const PROP_SYNC_PIN = &#x27;TVL_SYNC_PIN&#x27;;
@@ -5667,12 +5668,12 @@ function readConfig_(ss) {
  const ADMIN_PASS_KEY = 'tvluu_sodo_admin_pass_2026_v1_v2_7';
  const SYNC_PASS_KEY = 'tvluu_sodo_sync_pass_2026_v1_v2_30';
  let _verifiedSyncPin = '';
- // v2.110: Không lưu mật khẩu Admin/Đồng bộ trong mã nguồn giao diện (xác thực qua Google Apps Script).
+ // v2.111: Không lưu mật khẩu Admin/Đồng bộ trong mã nguồn giao diện (xác thực qua Google Apps Script).
  let _pendingSyncPushScope = null;
  // Dán link Web App Google Apps Script cố định của đơn vị vào giữa dấu nháy đơn bên dưới:
  const DEFAULT_GAS_URL = 'https://script.google.com/macros/s/AKfycbw8bg6Li3w0TRdpgylD8rHqENH25Fd4luEW2c-cniUETEVGNdIbeQnLYLEpZihvjLf5/exec';
  const GAS_URL_KEY = 'tvluu_sodo_gps_gas_url_2026_v2_7';
- // v2.110: Đã chuyển xác thực Admin PIN sang máy chủ Google Apps Script (PropertiesService).
+ // v2.111: Đã chuyển xác thực Admin PIN sang máy chủ Google Apps Script (PropertiesService).
 
  const EXCEL_ROWS = 25;
  const EXCEL_COLS = 32;
@@ -5980,7 +5981,7 @@ function readConfig_(ss) {
  return {
  status: 'error',
  code: 'OLD_GAS',
- message: '⚠️ Google Apps Script đang ở bản cũ chưa hỗ trợ xác thực mật khẩu. Vui lòng dán lại file Code.gs bản v2.110 và bấm Triển khai (Deploy) phiên bản mới!'
+ message: '⚠️ Google Apps Script đang ở bản cũ chưa hỗ trợ xác thực mật khẩu. Vui lòng dán lại file Code.gs bản v2.111 và bấm Triển khai (Deploy) phiên bản mới!'
  };
  }
  return data;
@@ -7211,7 +7212,7 @@ function readConfig_(ss) {
  }
  } else if (scope === 'roads') {
  if (!serverSupportsRoads) {
- summary = `⚠️ Đã gửi nhưng Apps Script cũ chưa hỗ trợ DuongNoiBo_GPS. Hãy cập nhật mã Apps Script bản v2.110!`;
+ summary = `⚠️ Đã gửi nhưng Apps Script cũ chưa hỗ trợ DuongNoiBo_GPS. Hãy cập nhật mã Apps Script bản v2.111!`;
  } else if (serverLostMotoFlags || serverLostTruckFlags) {
  const missParts = [];
  if (serverLostMotoFlags) missParts.push(`${pushedMotoCount} đoạn xe máy`);
@@ -10513,8 +10514,8 @@ function switchTab(tab) {
  minMoveUpdateMeters: 3,
  historyLimit: 5,
  offRouteWarnMeters: 45,
- mergeNodeTolMeters: 15,
- junctionSnapMeters: 15,
+ mergeNodeTolMeters: 18,
+ junctionSnapMeters: 18,
  drawMagnetMeters: 18,
  approachMaxAngleDeg: 65,
  snapToRoadMaxMeters: 150
@@ -10522,6 +10523,7 @@ function switchTab(tab) {
  map: null,
  lotsLayer: null,
  roadsLayer: null,
+ roadGapLayer: null,
  routeLayer: null,
  userLayer: null,
  simLayer: null,
@@ -10630,6 +10632,7 @@ function switchTab(tab) {
  });
 
  this.roadsLayer = L.layerGroup().addTo(this.map);
+ this.roadGapLayer = L.layerGroup().addTo(this.map);
  this.routeLayer = L.layerGroup().addTo(this.map);
  this.lotsLayer = L.layerGroup().addTo(this.map);
  this.simLayer = L.layerGroup().addTo(this.map);
@@ -11804,8 +11807,12 @@ function switchTab(tab) {
        btn.style.color = '';
        btn.style.borderColor = '';
      }
+     if (this.roads.length > 0 && typeof this._mergeAndAutoSplitRoads === 'function') {
+       this.roads = this._mergeAndAutoSplitRoads(this.roads, [], 18, false);
+       this.saveRoads();
+     }
      if (typeof showAppMessage === 'function') {
-       showAppMessage('Đã dừng ghi vệt GPS. Bấm "☁️ Đẩy đường lên Sheet" để đồng bộ.', 'ok');
+       showAppMessage('Đã dừng ghi vệt GPS & tự bắt dính giao lộ. Bấm "☁️ Đẩy đường lên Sheet" để đồng bộ.', 'ok');
      }
    }
  },
@@ -12762,7 +12769,7 @@ function switchTab(tab) {
    if (this._roadUndoStack.length > 20) this._roadUndoStack.shift();
  },
 
- _mergeAndAutoSplitRoads(existingRoads, newSegs, snapMeters = 18) {
+ _mergeAndAutoSplitRoads(existingRoads, newSegs, snapMeters = 18, snapExisting = false) {
    const raw = [];
    const pushValid = (s) => {
      if (!s || !Array.isArray(s.from) || !Array.isArray(s.to)) return;
@@ -12770,9 +12777,10 @@ function switchTab(tab) {
      const b = [Number(s.to[0]), Number(s.to[1])];
      if (!Number.isFinite(a[0]) || !Number.isFinite(a[1]) || !Number.isFinite(b[0]) || !Number.isFinite(b[1])) return;
      if (this.haversine(a[0], a[1], b[0], b[1]) < 0.8) return;
-     raw.push({ from: a, to: b, motoOnly: !!s.motoOnly });
+     raw.push({ from: a, to: b, motoOnly: !!s.motoOnly, truckOk: !!s.truckOk });
    };
    (existingRoads || []).forEach(pushValid);
+   const existingCountValid = raw.length;
    (newSegs || []).forEach(pushValid);
    if (raw.length === 0) return [];
 
@@ -12785,7 +12793,7 @@ function switchTab(tab) {
    const toLL = (xy) => [Number((refLat + xy[1] / M_LAT).toFixed(6)), Number((refLng + xy[0] / M_LNG).toFixed(6))];
 
    // Build local segments in meters
-   let segs = raw.map(s => ({ a: toXY(s.from), b: toXY(s.to), motoOnly: !!s.motoOnly }));
+   let segs = raw.map(s => ({ a: toXY(s.from), b: toXY(s.to), motoOnly: !!s.motoOnly, truckOk: !!s.truckOk }));
 
    // Step 1: Snap nearby endpoints within snapMeters (18m)
    const distPt = (p, q) => Math.hypot(p[0] - q[0], p[1] - q[1]);
@@ -12820,8 +12828,8 @@ function switchTab(tab) {
      return bestPt;
    };
 
-   const existingCount = (existingRoads || []).length;
-   for (let i = existingCount; i < segs.length; i++) {
+   const snapStartIdx = snapExisting ? 0 : existingCountValid;
+   for (let i = snapStartIdx; i < segs.length; i++) {
      segs[i].a = snapEnd(segs[i].a, i);
      segs[i].b = snapEnd(segs[i].b, i);
    }
@@ -12871,7 +12879,7 @@ function switchTab(tab) {
 
    // Step 3: Materialize split segments & deduplicate
    const out = [];
-   const seen = new Set();
+   const seen = new Map();
    const keyPt = (ll) => `${Math.round(ll[0] * 1e5)},${Math.round(ll[1] * 1e5)}`;
    for (let i = 0; i < segs.length; i++) {
      const a = segs[i].a, b = segs[i].b;
@@ -12888,9 +12896,19 @@ function switchTab(tab) {
        const ll0 = toLL(p0), ll1 = toLL(p1);
        const k0 = keyPt(ll0), k1 = keyPt(ll1);
        const edgeKey = k0 < k1 ? `${k0}|${k1}` : `${k1}|${k0}`;
-       if (seen.has(edgeKey)) continue;
-       seen.add(edgeKey);
-       out.push(segs[i].motoOnly ? { from: ll0, to: ll1, motoOnly: true } : { from: ll0, to: ll1 });
+       if (seen.has(edgeKey)) {
+         const prev = seen.get(edgeKey);
+         if (prev) {
+           if (!segs[i].motoOnly && prev.motoOnly) delete prev.motoOnly;
+           if (segs[i].truckOk && !prev.truckOk) prev.truckOk = true;
+         }
+         continue;
+       }
+       const item = { from: ll0, to: ll1 };
+       if (segs[i].motoOnly) item.motoOnly = true;
+       if (segs[i].truckOk && !segs[i].motoOnly) item.truckOk = true;
+       seen.set(edgeKey, item);
+       out.push(item);
      }
    }
    return out;
@@ -13773,7 +13791,7 @@ function switchTab(tab) {
  if (Math.abs(denom) < 1e-6) return null;
  const t = ((cx - ax) * sdy - (cy - ay) * sdx) / denom;
  const u = ((cx - ax) * rdy - (cy - ay) * rdx) / denom;
- if (t > 0.001 && t < 0.999 && u > 0.001 && u < 0.999) {
+ if (t >= 0.0005 && t <= 0.9995 && u >= 0.0005 && u <= 0.9995) {
  const ix = ax + t * rdx;
  const iy = ay + t * rdy;
  return { lat: iy / ky, lng: ix / kx, t, u };
@@ -13942,6 +13960,78 @@ function switchTab(tab) {
  return { nodeId: snapId, snapDist: best.dist };
  },
 
+ _findComponentGaps(graph) {
+ const gaps = [];
+ if (!graph || graph.compCount <= 1) return gaps;
+ const compNodes = new Map();
+ for (let i = 0; i < graph.nodes.length; i++) {
+ const c = graph.compOf[i];
+ if (c < 0) continue;
+ if (!compNodes.has(c)) compNodes.set(c, []);
+ compNodes.get(c).push(graph.nodes[i]);
+ }
+ // Pick largest component as the main trunk
+ let mainComp = 0, mainSize = -1;
+ compNodes.forEach((arr, c) => {
+ if (arr.length > mainSize) { mainSize = arr.length; mainComp = c; }
+ });
+ const connectedSet = new Set([mainComp]);
+ const remaining = new Set([...compNodes.keys()].filter(c => c !== mainComp));
+ // Prim-style minimum gap bridge list across components
+ while (remaining.size > 0) {
+ let best = null;
+ remaining.forEach(rc => {
+ const rArr = compNodes.get(rc) || [];
+ connectedSet.forEach(cc => {
+ const cArr = compNodes.get(cc) || [];
+ for (let i = 0; i < rArr.length; i++) {
+ const p = rArr[i];
+ for (let j = 0; j < cArr.length; j++) {
+ const q = cArr[j];
+ const d = this.haversine(p.lat, p.lng, q.lat, q.lng);
+ if (!best || d < best.dist) {
+ best = { fromComp: rc, toComp: cc, from: [p.lat, p.lng], to: [q.lat, q.lng], dist: d };
+ }
+ }
+ }
+ });
+ });
+ if (!best) break;
+ gaps.push(best);
+ connectedSet.add(best.fromComp);
+ remaining.delete(best.fromComp);
+ }
+ return gaps;
+ },
+
+ _renderRoadGaps(gaps, zoomToFirst = false) {
+ if (!this.roadGapLayer || typeof L === 'undefined') return;
+ this.roadGapLayer.clearLayers();
+ if (!Array.isArray(gaps) || gaps.length === 0) return;
+ gaps.forEach((gp, idx) => {
+ L.polyline([gp.from, gp.to], {
+ color: '#e11d48',
+ weight: 4,
+ opacity: 0.95,
+ dashArray: '6,6'
+ }).addTo(this.roadGapLayer);
+ [gp.from, gp.to].forEach(pt => {
+ L.circleMarker(pt, {
+ radius: 7,
+ color: '#881337',
+ weight: 2.5,
+ fillColor: '#fb7185',
+ fillOpacity: 0.92
+ }).bindTooltip(`Điểm hở #${idx + 1} (~${Math.round(gp.dist)}m)`, { direction: 'top' }).addTo(this.roadGapLayer);
+ });
+ });
+ if (zoomToFirst && this.map && gaps[0]) {
+ try {
+ this.map.fitBounds([gaps[0].from, gaps[0].to], { padding: [70, 70], maxZoom: 17 });
+ } catch (e) {}
+ }
+ },
+
  analyzeRoadNetwork() {
  if (!isAdmin()) {
  showAppMessage('Chỉ tài khoản Admin mới có quyền kiểm tra mạng đường nội bộ.', 'err');
@@ -13951,10 +14041,21 @@ function switchTab(tab) {
  showAppMessage('Chưa có đoạn đường nội bộ nào để kiểm tra.', 'info');
  return { segments: 0, nodes: 0, components: 0, autoStitchedCount: 0, connected: false };
  }
- const g = this._buildConnectedRoadGraph();
+ const g = this._buildConnectedRoadGraph('bike');
+ const gaps = this._findComponentGaps(g);
+ this._renderRoadGaps(gaps, gaps.length > 0);
+ const curMode = this.travelMode || 'bike';
+ let modeNote = '';
+ if (curMode !== 'bike') {
+ const gm = this._buildConnectedRoadGraph(curMode);
+ if (gm.compCount !== g.compCount) {
+ const mName = curMode === 'truck' ? 'Xe tải nặng' : 'Ô tô';
+ modeNote = ` (Riêng chế độ ${mName}: ${gm.compCount} cụm)`;
+ }
+ }
  const msg = g.compCount === 1
- ? `✅ Mạng đường liên thông hoàn toàn! (${this.roads.length} đoạn, ${g.nodes.length} nút, tự nối ${g.autoStitchedCount} giao lộ)`
- : `⚠️ Phát hiện ${g.compCount} cụm đường bị rời nhau (${this.roads.length} đoạn, ${g.nodes.length} nút, đã tự nối ${g.autoStitchedCount} giao lộ). Hãy vẽ thêm đoạn nối giữa các cụm bị đứt!`;
+ ? `✅ Mạng đường liên thông hoàn toàn! (${this.roads.length} đoạn, ${g.nodes.length} nút, tự nối ${g.autoStitchedCount} giao lộ)${modeNote}`
+ : `⚠️ Phát hiện ${g.compCount} cụm đường rời nhau (${this.roads.length} đoạn, ${g.nodes.length} nút). Khoảng hở gần nhất ~${Math.round(gaps[0]?.dist || 0)}m (đã khoanh nét đứt đỏ trên bản đồ). Bấm "🔗 Tự nối đường rời" để nối nhanh!${modeNote}`;
  showAppMessage(msg, g.compCount === 1 ? 'ok' : 'err');
  const stats = document.getElementById('rnRoadStats');
  if (stats) stats.textContent = msg;
@@ -13963,7 +14064,63 @@ function switchTab(tab) {
  nodes: g.nodes.length,
  components: g.compCount,
  autoStitchedCount: g.autoStitchedCount,
+ gaps,
  connected: g.compCount === 1
+ };
+ },
+
+ autoConnectRoads() {
+ if (!isAdmin()) {
+ if (typeof openRoleModal === 'function') openRoleModal();
+ else showAppMessage('Chỉ tài khoản Admin mới có quyền tự nối đường nội bộ.', 'err');
+ return;
+ }
+ if (!this.roads.length) {
+ showAppMessage('Chưa có đoạn đường nội bộ nào để nối.', 'info');
+ return;
+ }
+ const gBefore = this._buildConnectedRoadGraph('bike');
+ const beforeComps = gBefore.compCount;
+ const beforeSegs = this.roads.length;
+ this._pushRoadUndo();
+
+ // Step 1: Snap existing endpoints within 25m, auto-split all crossings & T-junctions, deduplicate overlaps
+ this.roads = this._mergeAndAutoSplitRoads(this.roads, [], 25, true);
+
+ // Step 2: Bridge any remaining small gaps (<= 120m) between disconnected clusters
+ const MAX_BRIDGE_METERS = 120;
+ let gMid = this._buildConnectedRoadGraph('bike');
+ let bridgesAdded = 0;
+ let remainingGaps = this._findComponentGaps(gMid);
+ const bridgeSegs = [];
+ remainingGaps.forEach(gp => {
+ if (gp.dist > 0.8 && gp.dist <= MAX_BRIDGE_METERS) {
+ bridgeSegs.push({ from: gp.from, to: gp.to });
+ bridgesAdded++;
+ }
+ });
+ if (bridgeSegs.length > 0) {
+ this.roads = this._mergeAndAutoSplitRoads(this.roads, bridgeSegs, 20, false);
+ }
+
+ const gAfter = this._buildConnectedRoadGraph('bike');
+ const gapsAfter = this._findComponentGaps(gAfter);
+ this.saveRoads();
+ this._renderRoadGaps(gapsAfter, gapsAfter.length > 0);
+
+ const msg = gAfter.compCount === 1
+ ? `✅ Đã tự nối liền mạch! Cụm: ${beforeComps} → 1 • Đoạn: ${beforeSegs} → ${this.roads.length}${bridgesAdded ? ` (thêm ${bridgesAdded} cầu nối ngắn)` : ''}. Bấm "☁️ Đẩy đường lên Sheet" để lưu!`
+ : `⚠️ Đã nối xong các chỗ gần (${beforeComps} → ${gAfter.compCount} cụm, đoạn: ${beforeSegs} → ${this.roads.length}, thêm ${bridgesAdded} đoạn nối). Còn ${gapsAfter.length} khoảng hở > ${MAX_BRIDGE_METERS}m được khoanh nét đứt đỏ — hãy vẽ thêm đường thật ở chỗ đó.`;
+ showAppMessage(msg, gAfter.compCount === 1 ? 'ok' : 'info');
+ const stats = document.getElementById('rnRoadStats');
+ if (stats) stats.textContent = msg;
+ return {
+ beforeComps,
+ afterComps: gAfter.compCount,
+ beforeSegs,
+ afterSegs: this.roads.length,
+ bridgesAdded,
+ remainingGaps: gapsAfter
  };
  },
 
@@ -14695,7 +14852,7 @@ function switchTab(tab) {
 </script>
 
 <script>
-// ===== v2.110: CHIA SẺ VỊ TRÍ CỦA TÔI (SƠ ĐỒ NỘI BỘ & GOOGLE MAPS) + MỞ LINK ?pos= =====
+// ===== v2.111: CHIA SẺ VỊ TRÍ CỦA TÔI (SƠ ĐỒ NỘI BỘ & GOOGLE MAPS) + MỞ LINK ?pos= =====
 var _shareLocCurrent = null; // { lat, lng, acc, nearLabel }
 var _incomingSharedPos = null; // { lat, lng, label }
 var _sharedPosDeepLinkHandled = false;
@@ -15082,7 +15239,7 @@ function syncRouteOptionHeaderMirrors() {
   }
 })();
 
- // ===== v2.110: Khóa Ctrl+U / F12 / chuột phải / DevTools cho Người xem =====
+ // ===== v2.111: Khóa Ctrl+U / F12 / chuột phải / DevTools cho Người xem =====
  (function initViewerProtection() {
  let lastWarnAt = 0;
  function notifyViewerLocked() {
