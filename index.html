@@ -3608,6 +3608,28 @@ body.role-viewer .admin-only,
     margin-top: 10px;
     padding-right: 2px;
   }
+  .mtm-item.is-hidden-sym,
+  .rsm-row.is-hidden-sym {
+    opacity: 0.62;
+    background: #f1f5f9;
+    border-style: dashed;
+  }
+  .sym-vis-btn {
+    padding: 3px 8px;
+    font-size: 11px;
+    font-weight: 700;
+    border-radius: 999px;
+    border: 1px solid #86efac;
+    background: #f0fdf4;
+    color: #166534;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .sym-vis-btn.is-hidden {
+    border-color: #cbd5e1;
+    background: #e2e8f0;
+    color: #475569;
+  }
   .mtm-item {
     display: flex;
     align-items: center;
@@ -4981,7 +5003,7 @@ function doGet(e) {
  }
 }
 
-// ===== v2.121: XÁC THỰC MẬT KHẨU ADMIN &amp; PIN ĐỒNG BỘ TRÊN MÁY CHỦ GOOGLE =====
+// ===== v2.122: XÁC THỰC MẬT KHẨU ADMIN &amp; PIN ĐỒNG BỘ TRÊN MÁY CHỦ GOOGLE =====
 // Mật khẩu được lưu kín trong Script Properties (PropertiesService), KHÔNG BAO GIỜ lộ ra GitHub hay doGet().
 const PROP_ADMIN_PIN = &#x27;TVL_ADMIN_PIN&#x27;;
 const PROP_SYNC_PIN = &#x27;TVL_SYNC_PIN&#x27;;
@@ -5089,11 +5111,11 @@ function doPost(e) {
  ? payload.lots
  : (Array.isArray(payload.data) ? payload.data : null);
 
- if (scope !== &#x27;diagram&#x27; &amp;&amp; scope !== &#x27;roads&#x27; &amp;&amp; scope !== &#x27;markerTypes&#x27; &amp;&amp; scope !== &#x27;roadStyles&#x27; &amp;&amp; Array.isArray(incomingLots)) {
+ if (scope !== &#x27;diagram&#x27; &amp;&amp; scope !== &#x27;roads&#x27; &amp;&amp; scope !== &#x27;markerTypes&#x27; &amp;&amp; scope !== &#x27;roadStyles&#x27; &amp;&amp; scope !== &#x27;config&#x27; &amp;&amp; Array.isArray(incomingLots)) {
  writeLots_(ss, incomingLots);
  }
 
- if (scope !== &#x27;lots&#x27; &amp;&amp; scope !== &#x27;roads&#x27; &amp;&amp; scope !== &#x27;markerTypes&#x27; &amp;&amp; scope !== &#x27;roadStyles&#x27; &amp;&amp; payload.diagram &amp;&amp; typeof payload.diagram === &#x27;object&#x27;) {
+ if (scope !== &#x27;lots&#x27; &amp;&amp; scope !== &#x27;roads&#x27; &amp;&amp; scope !== &#x27;markerTypes&#x27; &amp;&amp; scope !== &#x27;roadStyles&#x27; &amp;&amp; scope !== &#x27;config&#x27; &amp;&amp; payload.diagram &amp;&amp; typeof payload.diagram === &#x27;object&#x27;) {
  writeFullDiagram_(ss, payload.diagram);
  }
 
@@ -5109,11 +5131,16 @@ function doPost(e) {
  writeRoadStyles_(ss, payload.roadStyles);
  }
 
+ if ((scope === &#x27;all&#x27; || scope === &#x27;markerTypes&#x27; || scope === &#x27;config&#x27;) &amp;&amp; payload.config &amp;&amp; typeof payload.config === &#x27;object&#x27;) {
+ writeConfigKeys_(ss, payload.config);
+ }
+
  const updatedLots = readLots_(ss);
  const updatedDiagram = readFullDiagram_(ss);
  const updatedRoads = readRoads_(ss);
  const updatedMarkerTypes = readMarkerTypes_(ss);
  const updatedRoadStyles = readRoadStyles_(ss);
+ const updatedConfig = readConfig_(ss);
  return jsonResponse_({
  status: &#x27;ok&#x27;,
  lots: updatedLots,
@@ -5126,7 +5153,8 @@ function doPost(e) {
  markerTypesCount: updatedMarkerTypes.length,
  markerTypes: updatedMarkerTypes,
  roadStylesCount: updatedRoadStyles.length,
- roadStyles: updatedRoadStyles
+ roadStyles: updatedRoadStyles,
+ config: updatedConfig
  });
  } catch (err) {
  return jsonResponse_({ status: &#x27;error&#x27;, message: err.message });
@@ -5562,6 +5590,7 @@ function readConfig_(ss) {
     sh.appendRow([&#x27;DATA_GAS_URL&#x27;, &#x27;&#x27;, &#x27;Dán Web App URL của Sheet dữ liệu đang dùng (để trống = dùng chính Sheet này)&#x27;]);
     sh.appendRow([&#x27;APP_TITLE&#x27;, &#x27;Sơ Đồ Lô &amp; GPS — Đội Sản Xuất Trần Văn Lưu&#x27;, &#x27;Tiêu đề hiển thị trên web GitHub&#x27;]);
     sh.appendRow([&#x27;MODE&#x27;, &#x27;test&#x27;, &#x27;test hoặc live&#x27;]);
+    sh.appendRow([&#x27;SHOW_NEARBY_DEFAULT&#x27;, &#x27;0&#x27;, &#x27;0 = ẩn 3 lô gần khi mở web, 1 = hiện mặc định&#x27;]);
     sh.appendRow([&#x27;UPDATED_AT&#x27;, Utilities.formatDate(new Date(), Session.getScriptTimeZone() || &#x27;Asia/Ho_Chi_Minh&#x27;, &#x27;yyyy-MM-dd HH:mm&#x27;), &#x27;Ngày cập nhật cấu hình&#x27;]);
     sh.getRange(1, 1, 1, 3).setFontWeight(&#x27;bold&#x27;);
   }
@@ -5575,7 +5604,37 @@ function readConfig_(ss) {
   return cfg;
 }
 
-// ===== v2.121: ĐỒNG BỘ KÝ HIỆU TÙY CHỈNH (KyHieu_TuyChinh) =====
+function writeConfigKeys_(ss, updates) {
+  if (!updates || typeof updates !== &#x27;object&#x27;) return;
+  let sh = ss.getSheetByName(SHEET_CONFIG);
+  if (!sh) {
+    readConfig_(ss);
+    sh = ss.getSheetByName(SHEET_CONFIG);
+  }
+  const values = sh.getDataRange().getValues();
+  const rowByKey = {};
+  for (let i = 1; i &lt; values.length; i++) {
+    const k = String(values[i][0] || &#x27;&#x27;).trim();
+    if (k) rowByKey[k] = i + 1;
+  }
+  const nowStr = Utilities.formatDate(new Date(), Session.getScriptTimeZone() || &#x27;Asia/Ho_Chi_Minh&#x27;, &#x27;yyyy-MM-dd HH:mm&#x27;);
+  Object.keys(updates).forEach(function(k) {
+    const key = String(k || &#x27;&#x27;).trim();
+    if (!key || /(PIN|PASS|SECRET)/i.test(key)) return;
+    const val = String(updates[k] === undefined || updates[k] === null ? &#x27;&#x27; : updates[k]);
+    if (rowByKey[key]) {
+      sh.getRange(rowByKey[key], 2).setValue(val);
+    } else {
+      sh.appendRow([key, val, &#x27;Đồng bộ từ ứng dụng web&#x27;]);
+      rowByKey[key] = sh.getLastRow();
+    }
+  });
+  if (rowByKey[&#x27;UPDATED_AT&#x27;]) {
+    sh.getRange(rowByKey[&#x27;UPDATED_AT&#x27;], 2).setValue(nowStr);
+  }
+}
+
+// ===== v2.122: ĐỒNG BỘ KÝ HIỆU TÙY CHỈNH (KyHieu_TuyChinh) =====
 function readMarkerTypes_(ss) {
  const sh = ss.getSheetByName(SHEET_MARKER_TYPES);
  if (!sh) return [];
@@ -5596,6 +5655,8 @@ function readMarkerTypes_(ss) {
  const stroke = String(r[5] || &#x27;#14532d&#x27;).trim() || &#x27;#14532d&#x27;;
  const rawBuiltin = r[6];
  const builtin = (rawBuiltin === true || String(rawBuiltin).trim().toLowerCase() === &#x27;true&#x27; || String(rawBuiltin).trim() === &#x27;1&#x27;);
+ const rawHidden = r[8];
+ const hidden = (rawHidden === true || String(rawHidden).trim().toLowerCase() === &#x27;true&#x27; || String(rawHidden).trim() === &#x27;1&#x27;);
  out.push({
  id: id,
  name: name,
@@ -5603,7 +5664,8 @@ function readMarkerTypes_(ss) {
  shape: shape,
  fill: fill,
  stroke: stroke,
- builtin: builtin
+ builtin: builtin,
+ hidden: hidden
  });
  }
  return out;
@@ -5613,7 +5675,7 @@ function writeMarkerTypes_(ss, markerTypes) {
  let sh = ss.getSheetByName(SHEET_MARKER_TYPES);
  if (!sh) sh = ss.insertSheet(SHEET_MARKER_TYPES);
  sh.clearContents();
- const headers = [&#x27;ID&#x27;, &#x27;Ten&#x27;, &#x27;Chu_Giai&#x27;, &#x27;Hinh_Dang&#x27;, &#x27;Mau_Nen&#x27;, &#x27;Mau_Vien&#x27;, &#x27;Mac_Dinh&#x27;, &#x27;UPDATED_AT&#x27;];
+ const headers = [&#x27;ID&#x27;, &#x27;Ten&#x27;, &#x27;Chu_Giai&#x27;, &#x27;Hinh_Dang&#x27;, &#x27;Mau_Nen&#x27;, &#x27;Mau_Vien&#x27;, &#x27;Mac_Dinh&#x27;, &#x27;UPDATED_AT&#x27;, &#x27;An_Hien&#x27;];
  const rows = [headers];
  const now = new Date();
  const seen = {};
@@ -5628,7 +5690,8 @@ function writeMarkerTypes_(ss, markerTypes) {
  const fill = String(item.fill || &#x27;#22c55e&#x27;).trim() || &#x27;#22c55e&#x27;;
  const stroke = String(item.stroke || &#x27;#14532d&#x27;).trim() || &#x27;#14532d&#x27;;
  const builtin = Boolean(item.builtin === true || item.builtin === &#x27;true&#x27; || item.builtin === 1 || item.builtin === &#x27;1&#x27;);
- rows.push([id, name, legend, shape, fill, stroke, builtin ? &#x27;1&#x27; : &#x27;&#x27;, now]);
+ const hidden = Boolean(item.hidden === true || item.hidden === &#x27;true&#x27; || item.hidden === 1 || item.hidden === &#x27;1&#x27;);
+ rows.push([id, name, legend, shape, fill, stroke, builtin ? &#x27;1&#x27; : &#x27;&#x27;, now, hidden ? &#x27;1&#x27; : &#x27;&#x27;]);
  });
  sh.getRange(1, 1, rows.length, headers.length).setValues(rows);
  if (rows.length &gt; 1) {
@@ -5638,7 +5701,7 @@ function writeMarkerTypes_(ss, markerTypes) {
 }
 
 
-// ===== v2.121: ĐỒNG BỘ KIỂU ĐƯỜNG &amp; LOẠI ĐƯỜNG TÙY CHỈNH (sheet KyHieu_Duong) =====
+// ===== v2.122: ĐỒNG BỘ KIỂU ĐƯỜNG &amp; LOẠI ĐƯỜNG TÙY CHỈNH (sheet KyHieu_Duong) =====
 function readRoadStyles_(ss) {
  const sh = ss.getSheetByName(SHEET_ROAD_STYLES);
  if (!sh) return [];
@@ -5674,6 +5737,8 @@ function readRoadStyles_(ss) {
  }
  const rawCustom = r[7];
  const isCustom = (rawCustom === true || String(rawCustom).trim().toLowerCase() === &#x27;true&#x27; || String(rawCustom).trim() === &#x27;1&#x27;);
+ const rawHidden = r[9];
+ const hidden = (rawHidden === true || String(rawHidden).trim().toLowerCase() === &#x27;true&#x27; || String(rawHidden).trim() === &#x27;1&#x27;);
  out.push({
  key: key,
  label: label.slice(0, 24),
@@ -5682,7 +5747,8 @@ function readRoadStyles_(ss) {
  dashed: dashed,
  opacity: opacity,
  vehicles: vehicles,
- isCustom: isCustom
+ isCustom: isCustom,
+ hidden: hidden
  });
  }
  return out;
@@ -5692,7 +5758,7 @@ function writeRoadStyles_(ss, roadStyles) {
  let sh = ss.getSheetByName(SHEET_ROAD_STYLES);
  if (!sh) sh = ss.insertSheet(SHEET_ROAD_STYLES);
  sh.clearContents();
- const headers = [&#x27;Key&#x27;, &#x27;Ten&#x27;, &#x27;Mau&#x27;, &#x27;Do_Day&#x27;, &#x27;Net_Dut&#x27;, &#x27;Do_Mo&#x27;, &#x27;Xe_Cho_Phep&#x27;, &#x27;Tu_Them&#x27;, &#x27;UPDATED_AT&#x27;];
+ const headers = [&#x27;Key&#x27;, &#x27;Ten&#x27;, &#x27;Mau&#x27;, &#x27;Do_Day&#x27;, &#x27;Net_Dut&#x27;, &#x27;Do_Mo&#x27;, &#x27;Xe_Cho_Phep&#x27;, &#x27;Tu_Them&#x27;, &#x27;UPDATED_AT&#x27;, &#x27;An_Hien&#x27;];
  const rows = [headers];
  const now = new Date();
  const seen = {};
@@ -5717,7 +5783,8 @@ function writeRoadStyles_(ss, roadStyles) {
  const opacity = (isFinite(opNum) &amp;&amp; opNum &gt; 0 &amp;&amp; opNum &lt;= 1) ? opNum : 0.9;
  const vehStr = Array.isArray(item.vehicles) ? JSON.stringify(item.vehicles.filter(function(v) { return typeof v === &#x27;string&#x27; &amp;&amp; v.trim(); })) : &#x27;&#x27;;
  const isCustom = (item.isCustom === true || String(item.isCustom).trim().toLowerCase() === &#x27;true&#x27; || String(item.isCustom).trim() === &#x27;1&#x27;);
- rows.push([key, label, color, String(weight), dashed ? &#x27;1&#x27; : &#x27;&#x27;, String(opacity), vehStr, isCustom ? &#x27;1&#x27; : &#x27;&#x27;, now]);
+ const hidden = (item.hidden === true || String(item.hidden).trim().toLowerCase() === &#x27;true&#x27; || String(item.hidden).trim() === &#x27;1&#x27;);
+ rows.push([key, label, color, String(weight), dashed ? &#x27;1&#x27; : &#x27;&#x27;, String(opacity), vehStr, isCustom ? &#x27;1&#x27; : &#x27;&#x27;, now, hidden ? &#x27;1&#x27; : &#x27;&#x27;]);
  });
  sh.getRange(1, 1, rows.length, headers.length).setValues(rows);
  if (rows.length &gt; 1) {
@@ -5916,7 +5983,11 @@ function writeRoadStyles_(ss, roadStyles) {
  <div class="rsm-list" id="rsmStyleList"></div>
  </div>
  <div class="modal-footer" style="justify-content:space-between;flex-wrap:wrap;gap:6px;">
- <button type="button" class="btn btn-primary btn-sm" onclick="pushMarkerTypesToSheet()">☁️ Đồng bộ ký hiệu & kiểu đường lên Sheet</button>
+ <label style="display:flex;align-items:center;gap:6px;width:100%;font-size:12px;color:#334155;background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;padding:6px 10px;cursor:pointer;margin-bottom:2px;">
+   <input type="checkbox" id="mtmShowNearbyDefaultChk" onchange="toggleNearbyDefaultPref(this.checked)" />
+   <span>Mặc định <strong>HIỆN "3 lô gần nhất"</strong> khi mở web (bỏ chọn = ưu tiên ẩn để thấy ngay các nút dẫn đường)</span>
+ </label>
+ <button type="button" class="btn btn-primary btn-sm" onclick="pushMarkerTypesToSheet()">☁️ Đồng bộ ký hiệu, kiểu đường &amp; cài đặt lên Sheet</button>
  <button type="button" class="btn btn-outline" onclick="closeMarkerTypeMgrModal()">Đóng</button>
  </div>
  </div>
@@ -6772,6 +6843,19 @@ function writeRoadStyles_(ss, roadStyles) {
  setSyncStatus('✓ Đã tự đồng bộ link DATA_GAS_URL từ CauHinh_HeThong', 'ok');
  changed = true;
  }
+ }
+ const rawNearbyDef = cfg.SHOW_NEARBY_DEFAULT;
+ if (rawNearbyDef !== undefined && rawNearbyDef !== null && String(rawNearbyDef).trim() !== '') {
+ const showNear = String(rawNearbyDef).trim() === '1' || String(rawNearbyDef).trim().toLowerCase() === 'true';
+ if (typeof RouteNav !== 'undefined') {
+ RouteNav.showNearbyPanel = showNear;
+ try { localStorage.setItem(RouteNav.STORAGE_NEARBY_KEY, showNear ? '1' : '0'); } catch (_) {}
+ if (typeof RouteNav._applyDisplayPrefsUI === 'function') RouteNav._applyDisplayPrefsUI();
+ if (typeof RouteNav._updateToggleButtons === 'function') RouteNav._updateToggleButtons();
+ }
+ const _nbChk2 = document.getElementById('mtmShowNearbyDefaultChk');
+ if (_nbChk2) _nbChk2.checked = showNear;
+ changed = true;
  }
  return changed;
  }
@@ -7654,8 +7738,8 @@ function writeRoadStyles_(ss, roadStyles) {
  hasUnsyncedLocalEdits = true;
  setSyncStatus(scope === 'roads' ? 'Đang đẩy đường nội bộ lên Sheet...' : 'Đang đẩy 100% sơ đồ, lô & đường nội bộ lên Sheet...', 'loading');
 
- const includeLots = (scope !== 'diagram' && scope !== 'roads' && scope !== 'markerTypes' && scope !== 'roadStyles');
- const includeDiagram = (scope !== 'lots' && scope !== 'roads' && scope !== 'markerTypes' && scope !== 'roadStyles');
+ const includeLots = (scope !== 'diagram' && scope !== 'roads' && scope !== 'markerTypes' && scope !== 'roadStyles' && scope !== 'config');
+ const includeDiagram = (scope !== 'lots' && scope !== 'roads' && scope !== 'markerTypes' && scope !== 'roadStyles' && scope !== 'config');
  const includeRoads = (scope === 'all' || scope === 'roads');
  const includeMarkerTypes = (scope === 'all' || scope === 'markerTypes');
  const includeRoadStyles = (scope === 'all' || scope === 'markerTypes' || scope === 'roadStyles');
@@ -7685,7 +7769,10 @@ function writeRoadStyles_(ss, roadStyles) {
  diagram: includeDiagram ? diagramPayload : null,
  roads: roadsPayload,
  markerTypes: markerTypesPayload,
- roadStyles: roadStylesPayload
+ roadStyles: roadStylesPayload,
+ config: (scope === 'all' || scope === 'markerTypes' || scope === 'config') && typeof RouteNav !== 'undefined'
+   ? { SHOW_NEARBY_DEFAULT: RouteNav.showNearbyPanel ? '1' : '0' }
+   : null
  };
  const serializedBody = JSON.stringify(bodyPayload);
 
@@ -7702,6 +7789,9 @@ function writeRoadStyles_(ss, roadStyles) {
  throw new Error(respJson.message || 'Lỗi từ Apps Script');
  }
 
+ if (respJson && respJson.config && typeof respJson.config === 'object' && typeof applyRemoteConfigPayload === 'function') {
+ applyRemoteConfigPayload(respJson.config);
+ }
  if (includeLots && Array.isArray(respJson.lots)) {
  lots = normalizeLotsArray(respJson.lots);
  localStorage.setItem(STORAGE_KEY, JSON.stringify(lots));
@@ -9956,7 +10046,8 @@ function switchTab(tab) {
      const fill = String(item.fill || '#22c55e').trim() || '#22c55e';
      const stroke = String(item.stroke || '#14532d').trim() || '#14532d';
      const builtin = Boolean(item.builtin === true || item.builtin === 'true' || item.builtin === 1 || item.builtin === '1');
-     out.push({ id, name, legend, shape, fill, stroke, builtin });
+     const hidden = Boolean(item.hidden === true || item.hidden === 'true' || item.hidden === 1 || item.hidden === '1');
+     out.push({ id, name, legend, shape, fill, stroke, builtin, hidden });
    });
    return out;
  }
@@ -9979,6 +10070,8 @@ function switchTab(tab) {
    const modal = document.getElementById('markerTypeMgrModal');
    if (modal && modal.classList.contains('open') && typeof renderMtmTypeList === 'function') {
      renderMtmTypeList(); if (typeof renderRoadStyleManagerList === 'function') renderRoadStyleManagerList();
+ const _nbChk = document.getElementById('mtmShowNearbyDefaultChk');
+ if (_nbChk && typeof RouteNav !== 'undefined') _nbChk.checked = !!RouteNav.showNearbyPanel;
    }
    return true;
  }
@@ -10052,7 +10145,7 @@ function switchTab(tab) {
    const sel = document.getElementById('markerTypeInput');
    if (sel) {
      const prev = sel.value;
-     sel.innerHTML = defs.map(d => `<option value="${escapeHtml(d.id)}">${escapeHtml(d.name)}</option>`).join('');
+     sel.innerHTML = defs.map(d => `<option value="${escapeHtml(d.id)}">${escapeHtml(d.name)}${d.hidden ? ' (đang ẩn)' : ''}</option>`).join('');
      if (prev && defs.some(d => d.id === prev)) sel.value = prev;
    }
    // 2) Sync #rnTypeFilterBar chips
@@ -10060,7 +10153,7 @@ function switchTab(tab) {
    if (bar) {
      const curFilter = (typeof RouteNav !== 'undefined' && RouteNav.markerTypeFilter) ? RouteNav.markerTypeFilter : 'all';
      let chipHtml = `<button type="button" class="rn-type-chip ${curFilter === 'all' ? 'is-active' : ''}" data-type="all" onclick="RouteNav.setMarkerTypeFilter('all')">Tất cả <span class="rn-tc-count" id="rnTypeCntAll">(0)</span></button>`;
-     defs.forEach(d => {
+     defs.filter(d => !d.hidden).forEach(d => {
        const icon = renderShapeSvg(d.shape, 11, d.fill, d.stroke);
        chipHtml += `<button type="button" class="rn-type-chip ${curFilter === d.id ? 'is-active' : ''}" data-type="${escapeHtml(d.id)}" onclick="RouteNav.setMarkerTypeFilter('${jsAttr(d.id)}')">${icon} ${escapeHtml(d.name)} <span class="rn-tc-count" data-cnt-type="${escapeHtml(d.id)}">(0)</span></button>`;
      });
@@ -10069,11 +10162,11 @@ function switchTab(tab) {
    // 3) Sync #rnMarkerLegend
    const leg = document.getElementById('rnMarkerLegend');
    if (leg) {
-     let legHtml = defs.map(d => `<span class="rn-leg-item">${renderShapeSvg(d.shape, 11, d.fill, d.stroke)} ${escapeHtml(d.legend || d.name)}</span>`).join('');
+     let legHtml = defs.filter(d => !d.hidden).map(d => `<span class="rn-leg-item">${renderShapeSvg(d.shape, 11, d.fill, d.stroke)} ${escapeHtml(d.legend || d.name)}</span>`).join('');
      const _rsLeg = (typeof getRoadStyles === 'function') ? getRoadStyles() : null;
      (typeof getRoadStyleOrder === 'function' ? getRoadStyleOrder(_rsLeg) : ['air', 'moto', 'car', 'light_truck', 'truck', 'tractor', 'shared', 'boundary', 'active']).forEach(k => {
        const r = _rsLeg ? _rsLeg[k] : null;
-       if (r) {
+       if (r && !r.hidden) {
          const bs = `${Math.max(2, Math.min(5, r.weight))}px ${r.dashed ? 'dashed' : 'solid'} ${r.color}`;
          legHtml += `<span class="rn-leg-item"><span class="rn-leg-line" style="border-top:${bs};"></span> ${escapeHtml(r.label)}</span>`;
        }
@@ -10178,7 +10271,8 @@ function getRoadStyles() {
       dashed: typeof s.dashed === 'boolean' ? s.dashed : def.dashed,
       opacity: def.opacity,
       vehicles: vehs,
-      isCustom: false
+      isCustom: false,
+      hidden: Boolean(s.hidden)
     };
   });
   Object.keys(saved).forEach(k => {
@@ -10195,7 +10289,8 @@ function getRoadStyles() {
       dashed: Boolean(s.dashed),
       opacity: 0.90,
       vehicles: vehs,
-      isCustom: true
+      isCustom: true,
+      hidden: Boolean(s.hidden)
     };
   });
   return out;
@@ -10219,7 +10314,8 @@ function getRoadStylesPayload() {
       dashed: Boolean(item.dashed),
       opacity: item.opacity,
       vehicles: NON_VEHICLE_ROAD_STYLE_KEYS.includes(item.key) ? null : (Array.isArray(item.vehicles) ? item.vehicles.filter(v => TVL_VEHICLE_MAP[v]) : []),
-      isCustom: Boolean(item.isCustom)
+      isCustom: Boolean(item.isCustom),
+      hidden: Boolean(item.hidden)
     };
   }).filter(Boolean);
 }
@@ -10263,7 +10359,8 @@ function applyRemoteRoadStyles(remoteStyles) {
       dashed,
       opacity,
       vehicles: vehs,
-      isCustom: !isBuiltin
+      isCustom: !isBuiltin,
+      hidden: Boolean(item.hidden === true || item.hidden === 'true' || item.hidden === 1 || item.hidden === '1')
     };
     applied++;
   });
@@ -10286,10 +10383,10 @@ function applyRoadStylesLive() {
     const rs = getRoadStyles();
     const defs = (typeof getAllMarkerTypes === 'function') ? getAllMarkerTypes() : [];
     const svgFn = (typeof renderShapeSvg === 'function') ? renderShapeSvg : null;
-    let legHtml = defs.map(d => `<span class="rn-leg-item">${svgFn ? svgFn(d.shape, 11, d.fill, d.stroke) : ''} ${escapeHtml(d.legend || d.name)}</span>`).join('');
+    let legHtml = defs.filter(d => !d.hidden).map(d => `<span class="rn-leg-item">${svgFn ? svgFn(d.shape, 11, d.fill, d.stroke) : ''} ${escapeHtml(d.legend || d.name)}</span>`).join('');
     getRoadStyleOrder(rs).forEach(k => {
       const r = rs[k];
-      if (!r) return;
+      if (!r || r.hidden) return;
       const borderStyle = `${Math.max(2, Math.min(5, r.weight))}px ${r.dashed ? 'dashed' : 'solid'} ${r.color}`;
       legHtml += `<span class="rn-leg-item"><span class="rn-leg-line" style="border-top:${borderStyle};"></span> ${escapeHtml(r.label)}</span>`;
     });
@@ -10427,14 +10524,17 @@ function renderRoadStyleManagerList() {
     const delBtnHtml = r.isCustom
       ? `<button type="button" class="rsm-del-btn" onclick="deleteCustomRoadStyle('${escapeHtml(k)}')" title="Xóa loại đường tự thêm">🗑️ Xóa</button>`
       : '';
+    const isHiddenRoad = Boolean(r.hidden);
+    const visRoadBtn = `<button type="button" class="sym-vis-btn ${isHiddenRoad ? 'is-hidden' : ''}" onclick="toggleRoadStyleHidden('${escapeHtml(k)}')" title="${isHiddenRoad ? 'Đang ẩn bên ngoài — bấm để hiện lại' : 'Đang hiện bên ngoài — bấm để ẩn'}">${isHiddenRoad ? '🙈 Đang ẩn' : '👁️ Đang hiện'}</button>`;
     return `
-      <div class="rsm-row" data-rkey="${escapeHtml(k)}">
+      <div class="rsm-row ${isHiddenRoad ? 'is-hidden-sym' : ''}" data-rkey="${escapeHtml(k)}">
         <div class="rsm-row-top">
           <span class="rsm-preview" style="border-top:${lineCss};"></span>
           <input type="text" class="rsm-name-input" value="${escapeHtml(r.label)}" maxlength="24"
             aria-label="Tên loại đường ${escapeHtml(r.label)}"
             onchange="updateRoadStyleField('${escapeHtml(k)}', 'label', this.value)" />
           <span class="rsm-badge">${escapeHtml(r.badge)}</span>
+          ${visRoadBtn}
           ${delBtnHtml}
         </div>
         <div class="rsm-row-controls">
@@ -10646,14 +10746,63 @@ function openMarkerTypeMgrModal() {
      const delBtn = d.builtin
        ? `<span class="mtm-item-sub">Mặc định</span>`
        : `<button type="button" class="btn btn-outline btn-sm" style="color:#dc2626;border-color:#fca5a5;padding:3px 7px;" onclick="deleteCustomMarkerType('${jsAttr(d.id)}')">Xóa</button>`;
-     return `<div class="mtm-item">
+     const isHidden = Boolean(d.hidden);
+     const visBtn = `<button type="button" class="sym-vis-btn ${isHidden ? 'is-hidden' : ''}" onclick="toggleMarkerTypeHidden('${jsAttr(d.id)}')" title="${isHidden ? 'Đang ẩn bên ngoài — bấm để hiện lại' : 'Đang hiện bên ngoài — bấm để ẩn'}">${isHidden ? '🙈 Đang ẩn' : '👁️ Đang hiện'}</button>`;
+     return `<div class="mtm-item ${isHidden ? 'is-hidden-sym' : ''}">
        <div class="mtm-item-main">${renderShapeSvg(d.shape, 18, d.fill, d.stroke)} <span>${escapeHtml(d.name)}</span></div>
-       <div style="display:flex;align-items:center;gap:6px;">
+       <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;justify-content:flex-end;">
+         ${visBtn}
          <button type="button" class="btn btn-outline btn-sm" style="padding:3px 7px;" onclick="editMtmType('${jsAttr(d.id)}')">Sửa</button>
          ${delBtn}
        </div>
      </div>`;
    }).join('');
+ }
+
+ function toggleMarkerTypeHidden(id) {
+   const defs = getMarkerTypeDefs();
+   const idx = defs.findIndex(d => d.id === id);
+   if (idx < 0) return;
+   defs[idx].hidden = !Boolean(defs[idx].hidden);
+   saveMarkerTypeDefs(defs);
+   if (defs[idx].hidden && typeof RouteNav !== 'undefined' && RouteNav.markerTypeFilter === id) {
+     RouteNav.markerTypeFilter = 'all';
+   }
+   renderMtmTypeList();
+   if (typeof syncAllMarkerTypeUIs === 'function') syncAllMarkerTypeUIs();
+   if (typeof showAppMessage === 'function') {
+     showAppMessage((defs[idx].hidden ? 'Đã ẩn' : 'Đã hiện') + ' ký hiệu "' + defs[idx].name + '" ở ngoài. Nhớ bấm Đồng bộ để cập nhật máy khác.', 'info');
+   }
+ }
+
+ function toggleRoadStyleHidden(key) {
+   const styles = getRoadStyles();
+   if (!styles[key]) return;
+   styles[key].hidden = !Boolean(styles[key].hidden);
+   saveRoadStyles(styles);
+   if (typeof renderRoadStyleManagerList === 'function') renderRoadStyleManagerList();
+   if (typeof applyRoadStylesToLegend === 'function') applyRoadStylesToLegend();
+   if (typeof syncAllMarkerTypeUIs === 'function') syncAllMarkerTypeUIs();
+   if (typeof RouteNav !== 'undefined' && RouteNav.map && typeof RouteNav.renderRoadsOnMap === 'function') {
+     RouteNav.renderRoadsOnMap();
+   }
+   if (typeof showAppMessage === 'function') {
+     showAppMessage((styles[key].hidden ? 'Đã ẩn' : 'Đã hiện') + ' ký hiệu đường "' + styles[key].label + '" ở ngoài. Nhớ bấm Đồng bộ để cập nhật máy khác.', 'info');
+   }
+ }
+
+ function toggleNearbyDefaultPref(checked) {
+   const show = Boolean(checked);
+   if (typeof RouteNav !== 'undefined') {
+     RouteNav.showNearbyPanel = show;
+     try { localStorage.setItem(RouteNav.STORAGE_NEARBY_KEY, show ? '1' : '0'); } catch (_) {}
+     if (typeof RouteNav._applyDisplayPrefsUI === 'function') RouteNav._applyDisplayPrefsUI();
+     if (typeof RouteNav._updateToggleButtons === 'function') RouteNav._updateToggleButtons();
+     if (show && typeof RouteNav.recomputeAndRender === 'function') RouteNav.recomputeAndRender();
+   }
+   if (typeof showAppMessage === 'function') {
+     showAppMessage(show ? 'Đã đặt mặc định HIỆN "3 lô gần" — bấm Đồng bộ để áp dụng cho máy khác.' : 'Đã đặt mặc định ẨN "3 lô gần" — bấm Đồng bộ để áp dụng cho máy khác.', 'info');
+   }
  }
 
  function normalizeLotMarkerType(val) {
@@ -11425,7 +11574,7 @@ function openMarkerTypeMgrModal() {
  _mapHeadingWrappedDeg: 0,
  showLotLabels: true,
  showOffRouteWarn: true,
- showNearbyPanel: true,
+ showNearbyPanel: false,
  travelMode: 'bike',
  isFollowUser: true,
  originLotId: '',
