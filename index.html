@@ -1684,7 +1684,7 @@
   body.role-viewer #viewerQuickGuide {
     display: block;
   }
-  /* v2.112: Khóa thao tác xem mã nguồn & sao chép giao diện cho Người xem */
+  /* v2.116: Khóa thao tác xem mã nguồn & sao chép giao diện cho Người xem */
 body.role-viewer .excel-workspace,
 body.role-viewer #routeMap,
 body.role-viewer #lotMap {
@@ -1940,6 +1940,36 @@ body.role-viewer .admin-only,
     display: flex;
     align-items: center;
     justify-content: center;
+  }
+  #rnDrawMetaRow {
+    display: none;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+    width: 100%;
+    margin-top: 2px;
+  }
+  #rnDrawMetaRow.show { display: flex; }
+  #rnDrawMetaRow select, #rnDrawMetaRow input[type="text"] {
+    font-size: 12px;
+    padding: 4px 7px;
+    border-radius: 6px;
+    border: 1px solid rgba(255,255,255,0.35);
+    background: rgba(255,255,255,0.96);
+    color: #0f172a;
+    min-width: 0;
+  }
+  #rnDrawMetaRow select { flex: 0 0 auto; }
+  #rnDrawMetaRow input[type="text"] { flex: 1 1 130px; }
+  #rnRoadBoundaryBtn.is-active {
+    background: #7c3aed !important;
+    color: #fff !important;
+    border-color: #6d28d9 !important;
+  }
+  #rnRoadRenameBtn.is-active {
+    background: #0284c7 !important;
+    color: #fff !important;
+    border-color: #0369a1 !important;
   }
   #rnGridInputs {
     display: none;
@@ -2210,7 +2240,7 @@ body.role-viewer .admin-only,
     padding: 5px 10px;
     border-radius: 999px;
   }
-  .rn-mode-toggle {
+  .rn-mode-toggle { flex-wrap: wrap !important; row-gap: 4px !important;
     display: inline-flex;
     align-items: center;
     background: #e2e8f0;
@@ -2735,7 +2765,7 @@ body.role-viewer .admin-only,
   }
 
 
-  /* v2.112 (from v2.63): Bỏ nút Thu nhỏ trùng trên #rnFsToolbar, làm nổi bật #rnFloatingExpandBtn & fix khoảng đen đáy bản đồ toàn màn hình */
+  /* v2.116 (from v2.63): Bỏ nút Thu nhỏ trùng trên #rnFsToolbar, làm nổi bật #rnFloatingExpandBtn & fix khoảng đen đáy bản đồ toàn màn hình */
   #rnFsExitBtn {
     display: none !important;
   }
@@ -2830,7 +2860,7 @@ body.role-viewer .admin-only,
   }
 
 
-  /* v2.112: Khắc phục góc đen & hụt nền vệ tinh khi xoay toàn màn hình */
+  /* v2.116: Khắc phục góc đen & hụt nền vệ tinh khi xoay toàn màn hình */
   body.rn-map-fullscreen #routePanel #routeMap.is-heading-up-square,
   body.force-mobile-view.rn-map-fullscreen #routePanel #routeMap.is-heading-up-square,
   body.rn-map-fullscreen #routePanel .rn-map-wrap > #routeMap.is-heading-up-square,
@@ -2862,7 +2892,7 @@ body.role-viewer .admin-only,
       max-height: none !important;
     }
   }
-  /* v2.112: Mở rộng bản đồ Chỉ đường lấp đầy khoảng trắng bên dưới trên giao diện máy tính */
+  /* v2.116: Mở rộng bản đồ Chỉ đường lấp đầy khoảng trắng bên dưới trên giao diện máy tính */
   @media (min-width: 961px) {
     body:not(.rn-map-fullscreen) #routePanel .rn-controls-grid {
       align-items: stretch;
@@ -2892,7 +2922,7 @@ body.role-viewer .admin-only,
     -webkit-backface-visibility: hidden;
   }
 
-  /* === v2.112: Outdoor High-Contrast 1-line HUD & Thumb-Zone Bottom Bar === */
+  /* === v2.116: Outdoor High-Contrast 1-line HUD & Thumb-Zone Bottom Bar === */
   #rnLiveHudBar {
     top: 8px !important;
     left: 8px !important;
@@ -3189,7 +3219,7 @@ body.role-viewer .admin-only,
  .lot-type-badge.is-structure { background: #ffedd5; color: #9a3412; }
  .lot-type-badge.is-landmark { background: #f3e8ff; color: #6b21a8; }
 
-  /* ===== v2.112: Tối giản tab Chỉ đường 3 bước + Chú giải ký hiệu + Lọc nhanh ===== */
+  /* ===== v2.116: Tối giản tab Chỉ đường 3 bước + Chú giải ký hiệu + Lọc nhanh ===== */
   #routePanel #rnMoreControlsBtn {
     display: inline-flex !important;
     width: auto;
@@ -3363,6 +3393,160 @@ body.role-viewer .admin-only,
   .rn-leg-line.is-moto { border-top: 3px dashed #dc2626; }
   .rn-leg-line.is-shared { border-top: 3px solid #d97706; }
   .rn-leg-line.is-truck { border-top: 4px solid #0f766e; }
+  .rn-leg-line.is-boundary { border-top: 3.5px dashed #7c3aed; }
+  .mtm-tabs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+    margin: 8px 0 12px;
+    background: #f1f5f9;
+    padding: 4px;
+    border-radius: 10px;
+  }
+  .mtm-tab-btn {
+    border: none;
+    background: transparent;
+    color: #475569;
+    font-weight: 700;
+    font-size: 13px;
+    padding: 8px 10px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  .mtm-tab-btn.active {
+    background: #ffffff;
+    color: #0f172a;
+    box-shadow: 0 1px 4px rgba(15, 23, 42, 0.12);
+  }
+  .rsm-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  .rsm-row {
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    padding: 9px 10px;
+    background: #f8fafc;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+  }
+  .rsm-row-top {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .rsm-preview {
+    display: inline-block;
+    width: 34px;
+    height: 0;
+    border-radius: 2px;
+    flex: 0 0 auto;
+  }
+  .rsm-row-controls {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    font-size: 12px;
+    color: #334155;
+  }
+  .rsm-veh-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    align-items: center;
+    padding-top: 2px;
+  }
+  .rsm-veh-lbl {
+    font-size: 11px;
+    color: #64748b;
+    font-weight: 600;
+    margin-right: 2px;
+  }
+  .rsm-veh-chip {
+    border: 1px solid #cbd5e1;
+    background: #ffffff;
+    color: #475569;
+    border-radius: 999px;
+    padding: 3px 8px;
+    font-size: 11.5px;
+    font-weight: 600;
+    cursor: pointer;
+    line-height: 1.25;
+    transition: background .15s, border-color .15s, color .15s;
+  }
+  .rsm-veh-chip:hover {
+    border-color: #94a3b8;
+    background: #f1f5f9;
+  }
+  .rsm-veh-chip.is-on {
+    background: #dcfce7;
+    border-color: #16a34a;
+    color: #14532d;
+  }
+  .rsm-add-box {
+    display: none;
+    border: 1.5px dashed #0284c7;
+    background: #f0f9ff;
+    border-radius: 10px;
+    padding: 10px;
+    margin-bottom: 10px;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .rsm-add-box.open {
+    display: flex;
+  }
+  .rsm-del-btn {
+    border: 1px solid #fecaca;
+    background: #fef2f2;
+    color: #b91c1c;
+    border-radius: 6px;
+    padding: 2px 7px;
+    font-size: 11.5px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .rsm-row-controls input[type="color"] {
+    width: 34px;
+    height: 28px;
+    padding: 1px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    cursor: pointer;
+    background: #fff;
+  }
+  .rsm-row-controls select {
+    padding: 4px 7px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    font-size: 12px;
+    background: #fff;
+  }
+  .rsm-name-input {
+    flex: 1 1 130px;
+    min-width: 110px;
+    padding: 5px 8px;
+    border: 1px solid #cbd5e1;
+    border-radius: 7px;
+    font-size: 13px;
+    font-weight: 600;
+    color: #0f172a;
+    background: #fff;
+  }
+  .rsm-badge {
+    font-size: 11px;
+    color: #64748b;
+    background: #e2e8f0;
+    padding: 2px 6px;
+    border-radius: 999px;
+    font-weight: 600;
+  }
   .rn-mode-btn.is-truck.is-active { background: #0f766e; color: #fff; border-color: #115e59; }
   .rn-type-chip.is-manage-btn {
     border-style: dashed;
@@ -3531,7 +3715,7 @@ body.role-viewer .admin-only,
   body.rn-map-fullscreen #routePanel .rn-filter-legend-wrap { display: none !important; }
 
 
-  /* === v2.112: Compact labeled pills on #routeMap + clean guide === */
+  /* === v2.116: Compact labeled pills on #routeMap + clean guide === */
   #rnFloatingExpandBtn,
   #rnFloatingOfflineBtn {
     width: auto !important;
@@ -3561,7 +3745,7 @@ body.role-viewer .admin-only,
     margin-bottom: 8px;
   }
 
-/* === v2.112: Sửa lỗi tràn ngang & cắt nút ở màn hình điện thoại đứng === */
+/* === v2.116: Sửa lỗi tràn ngang & cắt nút ở màn hình điện thoại đứng === */
 @media (max-width: 768px) {
   html, body {
     overflow-x: hidden !important;
@@ -3702,7 +3886,7 @@ body.force-mobile-view #rnTypeFilterBar {
 }
 
 
-  /* v2.112: (1) 4 tab lớn & phân màu riêng, (2) Ẩn nút Tìm & Lọc lô ở tab Chỉ đường, (3) Đổi màu nhãn Công trình */
+  /* v2.116: (1) 4 tab lớn & phân màu riêng, (2) Ẩn nút Tìm & Lọc lô ở tab Chỉ đường, (3) Đổi màu nhãn Công trình */
   .view-tabs .tab-btn {
     display: inline-flex;
     align-items: center;
@@ -3797,7 +3981,7 @@ body.force-mobile-view #rnTypeFilterBar {
   }
 
 
-  /* v2.112: Thanh 4 nút nhanh gọn ngay trên bản đồ (3 lô gần • Giữ sáng • Xoay • Xe máy/Ô tô) */
+  /* v2.116: Thanh 4 nút nhanh gọn ngay trên bản đồ (3 lô gần • Giữ sáng • Xoay • Xe máy/Ô tô) */
   #rnQuickPillBar {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -3871,7 +4055,7 @@ body.force-mobile-view #rnTypeFilterBar {
   }
 
 
-  /* v2.112: Nút chữ rõ nghĩa trên bản đồ & thanh nhanh không bị tràn chữ trên điện thoại */
+  /* v2.116: Nút chữ rõ nghĩa trên bản đồ & thanh nhanh không bị tràn chữ trên điện thoại */
   #rnFloatingLocateBtn {
     width: auto !important;
     min-width: 0 !important;
@@ -3893,7 +4077,7 @@ body.force-mobile-view #rnTypeFilterBar {
     }
   }
 
-  /* ===== v2.112: Tối giản tab Đường lô ===== */
+  /* ===== v2.116: Tối giản tab Đường lô ===== */
   /* 1. Ẩn nhóm Giao diện / Admin / Có GPS trên header khi ở tab Đường lô (đã chuyển vào Tùy chọn) */
   body.is-tab-route header .header-actions-group {
     display: none !important;
@@ -3967,7 +4151,7 @@ body.force-mobile-view #rnTypeFilterBar {
     display: none !important;
   }
 
-  /* v2.112: Khi mở rộng toàn màn hình, bỏ 1 nút Gửi vị trí bị trùng và xếp gọn 3 dòng thành 2 dòng (mỗi dòng 3 nút) */
+  /* v2.116: Khi mở rộng toàn màn hình, bỏ 1 nút Gửi vị trí bị trùng và xếp gọn 3 dòng thành 2 dòng (mỗi dòng 3 nút) */
   body.rn-map-fullscreen #rnQuickSharePosBtn {
     display: none !important;
   }
@@ -3991,7 +4175,7 @@ body.force-mobile-view #rnTypeFilterBar {
   body.rn-map-fullscreen #rnFsToolbar .rn-fs-btn {
     white-space: nowrap !important;
   }
-  /* ===== v2.112: Tối ưu giao diện tab Đường lô ===== */
+  /* ===== v2.116: Tối ưu giao diện tab Đường lô ===== */
 
   /* 1. Ẩn viên thuốc/chấm đỏ tách rời bị bẹp; gộp chấm trạng thái GPS gọn thẳng vào nút ▶ Bật GPS */
   #routePanel .rn-v286-toprow #rnTrackStatePill {
@@ -4091,7 +4275,7 @@ body.force-mobile-view #rnTypeFilterBar {
     padding: 6px 8px !important;
   }
 
-  /* ===== v2.112: Chế độ Mở rộng tối giản kiểu Google Maps + dòng Đích trên thẻ ETA ===== */
+  /* ===== v2.116: Chế độ Mở rộng tối giản kiểu Google Maps + dòng Đích trên thẻ ETA ===== */
   #rnGmEtaDest {
     font-size: 10.5px;
     font-weight: 600;
@@ -4110,7 +4294,7 @@ body.force-mobile-view #rnTypeFilterBar {
   body.rn-map-fullscreen #routePanel #rnQuickPillBar {
     display: none !important;
   }
-  /* v2.112: Đưa nút Giữ màn hình lên trên đầu màn hình, ẩn Tên lô & Chia sẻ vị trí khi mở rộng để không đè 3 nút đáy */
+  /* v2.116: Đưa nút Giữ màn hình lên trên đầu màn hình, ẩn Tên lô & Chia sẻ vị trí khi mở rộng để không đè 3 nút đáy */
   body.rn-map-fullscreen #rnFsToolbar {
     display: flex !important;
     top: calc(8px + env(safe-area-inset-top, 0px)) !important;
@@ -4523,8 +4707,10 @@ body.force-mobile-view #rnTypeFilterBar {
  <div id="rnDisplayPrefsBar" role="toolbar" aria-label="Tùy chỉnh hiển thị tab Chỉ đường">
  <div class="rn-mode-toggle" role="group" aria-label="Chọn phương tiện di chuyển">
  <button type="button" class="rn-mode-btn is-active" id="rnModeBikeBtn" onclick="RouteNav.setTravelMode('bike')" title="Đi bằng xe máy (dùng được cả đoạn đỏ chỉ xe máy)">🏍️ Xe máy</button>
- <button type="button" class="rn-mode-btn is-car" id="rnModeCarBtn" onclick="RouteNav.setTravelMode('car')" title="Đi bằng ô tô (tự tránh đoạn đỏ chỉ xe máy)">🚗 Ô tô</button>
- <button type="button" class="rn-mode-btn is-truck" id="rnModeTruckBtn" onclick="RouteNav.setTravelMode('truck')" title="Đi bằng xe tải nặng (chỉ đi đường đánh dấu Xe tải nặng)">🚛 Xe tải</button>
+ <button type="button" class="rn-mode-btn is-car" id="rnModeCarBtn" onclick="RouteNav.setTravelMode('car')" title="Đi bằng ô tô/bán tải (tự tránh đoạn đỏ chỉ xe máy)">🚗 Ô tô/bán tải</button>
+ <button type="button" class="rn-mode-btn is-car" id="rnModeLightTruckBtn" onclick="RouteNav.setTravelMode('light_truck')" title="Đi bằng xe tải nhỏ">🚚 Xe tải nhỏ</button>
+ <button type="button" class="rn-mode-btn is-truck" id="rnModeTruckBtn" onclick="RouteNav.setTravelMode('truck')" title="Đi bằng xe tải nặng (chỉ đi đường đánh dấu Xe tải nặng)">🚛 Xe tải nặng</button>
+ <button type="button" class="rn-mode-btn is-truck" id="rnModeTractorBtn" onclick="RouteNav.setTravelMode('tractor')" title="Đi bằng máy cày/xe kéo">🚜 Máy cày/xe kéo</button>
  </div>
  <button type="button" class="btn btn-outline btn-sm rn-toggle-on" id="rnToggleOffRouteBtn" onclick="RouteNav.toggleOffRouteWarn()" title="Hiện hoặc ẩn cảnh báo khi đi lệch khỏi tuyến đường nội bộ">🚧 Cảnh báo lệch làn: BẬT</button>
  <button type="button" class="btn btn-outline btn-sm rn-toggle-on" id="rnToggleHeadingUpBtn" onclick="RouteNav.toggleHeadingUp()" title="Tự xoay bản đồ theo hướng di chuyển">🔄 Tự xoay: BẬT</button>
@@ -4595,6 +4781,15 @@ body.force-mobile-view #rnTypeFilterBar {
  </div>
  <div id="rnRoadDrawBar">
    <span id="rnRoadDrawText">✏️ Chạm bản đồ để nối đường nội bộ</span>
+   <div id="rnDrawMetaRow">
+     <select id="rnDrawRoadKind" aria-label="Loại đường khi vẽ" onchange="RouteNav._renderRoadDrawPreview()">
+       <option value="normal">🛣️ Đường thường</option>
+       <option value="moto">🏍️ Chỉ xe máy</option>
+       <option value="truck">🚛 Xe tải nặng</option>
+       <option value="boundary">🚧 Giáp ranh (ko đi)</option>
+     </select>
+     <input type="text" id="rnDrawRoadName" placeholder="Tên tuyến/đoạn (VD: Đường A, Ranh suối...)" maxlength="80" />
+   </div>
    <div id="rnGridInputs">
      <span>Hàng M:</span><input type="number" id="rnGridRows" min="1" max="12" value="2" />
      <span>Cột N:</span><input type="number" id="rnGridCols" min="1" max="12" value="2" />
@@ -4649,6 +4844,7 @@ body.force-mobile-view #rnTypeFilterBar {
      <span class="rn-leg-item"><span class="rn-leg-line is-moto"></span> Xe máy</span>
      <span class="rn-leg-item"><span class="rn-leg-line is-shared"></span> Đường chung</span>
      <span class="rn-leg-item"><span class="rn-leg-line is-truck"></span> Xe tải</span>
+      <span class="rn-leg-item"><span class="rn-leg-line is-boundary"></span> Giáp ranh</span>
      <span class="rn-leg-item"><span class="rn-leg-line"></span> Đang đi</span>
      <span id="rnFilterStatsText" class="admin-only" data-admin-display="inline" style="margin-left:auto;color:#64748b;"></span>
    </div>
@@ -4711,6 +4907,8 @@ body.force-mobile-view #rnTypeFilterBar {
  <button type="button" class="btn btn-outline btn-sm admin-only" id="rnRoadEraseBtn" onclick="RouteNav.toggleRoadEraseMode()">🧹 Tẩy đoạn</button>
  <button type="button" class="btn btn-outline btn-sm admin-only" id="rnRoadMotoBtn" onclick="RouteNav.toggleRoadMotoOnlyMode()" title="Chạm vào đoạn đường để đánh dấu đỏ chỉ xe máy đi được">🏍️ Chỉ xe máy</button>
  <button type="button" class="btn btn-outline btn-sm admin-only" id="rnRoadTruckBtn" onclick="RouteNav.toggleRoadTruckMode()" title="Chạm vào đoạn đường để đánh dấu xanh xe tải nặng đi được">🚛 Xe tải nặng</button>
+ <button type="button" class="btn btn-outline btn-sm admin-only" id="rnRoadBoundaryBtn" onclick="RouteNav.toggleRoadBoundaryMode()" title="Chạm vào đoạn đường để đánh dấu tím đường giáp ranh (mương/suối/dân) — KHÔNG đi được">🚧 Giáp ranh</button>
+ <button type="button" class="btn btn-outline btn-sm admin-only" id="rnRoadRenameBtn" onclick="RouteNav.toggleRoadRenameMode()" title="Chạm vào đoạn đường để đặt hoặc sửa tên riêng">🏷️ Đặt tên</button>
  <button type="button" class="btn btn-outline btn-sm admin-only" id="rnRoadGpsRecBtn" onclick="RouteNav.toggleRoadGpsRecord()">⏺️ Ghi vệt GPS</button>
  <button type="button" class="btn btn-outline btn-sm admin-only" onclick="RouteNav.loadDemoRoadsNearLots()">🧪 Tạo đường mẫu</button>
  <button type="button" class="btn btn-outline btn-sm admin-only" onclick="RouteNav.exportRoadsJSON()">💾 Xuất JSON</button>
@@ -4780,7 +4978,7 @@ function doGet(e) {
  }
 }
 
-// ===== v2.112: XÁC THỰC MẬT KHẨU ADMIN &amp; PIN ĐỒNG BỘ TRÊN MÁY CHỦ GOOGLE =====
+// ===== v2.116: XÁC THỰC MẬT KHẨU ADMIN &amp; PIN ĐỒNG BỘ TRÊN MÁY CHỦ GOOGLE =====
 // Mật khẩu được lưu kín trong Script Properties (PropertiesService), KHÔNG BAO GIỜ lộ ra GitHub hay doGet().
 const PROP_ADMIN_PIN = &#x27;TVL_ADMIN_PIN&#x27;;
 const PROP_SYNC_PIN = &#x27;TVL_SYNC_PIN&#x27;;
@@ -5383,7 +5581,12 @@ function readConfig_(ss) {
  <span>🏷️ Quản lý Ký hiệu &amp; Loại điểm</span>
  <button type="button" class="btn btn-sm btn-outline" onclick="closeMarkerTypeMgrModal()">✕</button>
  </h2>
- <p class="sub">Thêm, sửa hoặc xóa các loại ký hiệu hiển thị trên thanh lọc, chú giải và bản đồ (tự lưu trên thiết bị).</p>
+ <p class="sub">Thêm, sửa ký hiệu <strong>lô/điểm</strong> và tùy chỉnh màu sắc, nét vẽ, tên hiển thị của <strong>các loại đường</strong> (tự lưu trên thiết bị).</p>
+ <div class="mtm-tabs">
+ <button type="button" class="mtm-tab-btn active" id="mtmTabMarkersBtn" onclick="switchMarkerMgrTab('markers')">📍 Ký hiệu lô / điểm</button>
+ <button type="button" class="mtm-tab-btn" id="mtmTabRoadsBtn" onclick="switchMarkerMgrTab('roads')">🛣️ Ký hiệu đường</button>
+ </div>
+ <div id="mtmMarkersPane">
  <div class="form-group">
  <label for="mtmNameInput">Tên loại điểm</label>
  <input type="text" id="mtmNameInput" placeholder="VD: Trạm bơm, Bãi tập kết mủ, Đường ngập..." maxlength="32" />
@@ -5407,9 +5610,74 @@ function readConfig_(ss) {
  <button type="button" class="btn btn-outline btn-sm" style="margin-left:auto;" onclick="resetAllMarkerTypesToDefault()">↺ Khôi phục mặc định</button>
  </div>
  <div class="mtm-list" id="mtmTypeList"></div>
+ </div>
+ <div id="mtmRoadsPane" style="display:none;">
+ <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
+ <span style="font-size:12px;color:#475569;">Chỉnh <strong>tên</strong>, <strong>màu</strong>, <strong>kiểu nét</strong>, <strong>độ dày</strong> và <strong>chọn 1 hoặc nhiều loại xe</strong> cho từng loại đường:</span>
+ <div style="display:flex;gap:6px;flex-wrap:wrap;">
+ <button type="button" class="btn btn-primary btn-sm" onclick="toggleAddRoadStyleForm(true)">➕ Thêm loại đường mới</button>
+ <button type="button" class="btn btn-outline btn-sm" onclick="resetRoadStylesToDefault()">↺ Mặc định đường</button>
+ </div>
+ </div>
+ <div class="rsm-add-box" id="rsmAddRoadBox">
+ <div style="font-size:12.5px;font-weight:700;color:#0c4a6e;">➕ Tạo loại đường mới</div>
+ <input type="text" id="rsmNewLabel" class="rsm-name-input" maxlength="24" placeholder="Nhập tên loại đường (VD: Đường đất đỏ, Bờ kênh...)" style="width:100%;" />
+ <div class="rsm-row-controls">
+ <label style="display:flex;align-items:center;gap:4px;">Màu:
+ <input type="color" id="rsmNewColor" value="#16a34a" />
+ </label>
+ <label style="display:flex;align-items:center;gap:4px;">Nét:
+ <select id="rsmNewDashed">
+ <option value="solid">Liền</option>
+ <option value="dashed">Đứt</option>
+ </select>
+ </label>
+ <label style="display:flex;align-items:center;gap:4px;">Dày:
+ <select id="rsmNewWeight">
+ <option value="2.5">2.5px</option>
+ <option value="3">3px</option>
+ <option value="3.5" selected>3.5px</option>
+ <option value="4">4px</option>
+ <option value="4.5">4.5px</option>
+ <option value="5">5px</option>
+ <option value="6">6px</option>
+ </select>
+ </label>
+ </div>
+ <div class="rsm-veh-row" id="rsmNewVehChoices"></div>
+ <div style="display:flex;gap:6px;justify-content:flex-end;">
+ <button type="button" class="btn btn-outline btn-sm" onclick="toggleAddRoadStyleForm(false)">Hủy</button>
+ <button type="button" class="btn btn-primary btn-sm" onclick="saveNewRoadStyle()">✅ Lưu loại đường</button>
+ </div>
+ </div>
+ <div class="rsm-list" id="rsmStyleList"></div>
+ </div>
  <div class="modal-footer" style="justify-content:space-between;flex-wrap:wrap;gap:6px;">
  <button type="button" class="btn btn-primary btn-sm" onclick="pushMarkerTypesToSheet()">☁️ Đồng bộ ký hiệu lên Sheet</button>
  <button type="button" class="btn btn-outline" onclick="closeMarkerTypeMgrModal()">Đóng</button>
+ </div>
+ </div>
+</div>
+
+<div class="modal-backdrop" id="rnRoadNameModal">
+ <div class="modal">
+ <h2>
+ <span>🏷️ Đặt tên tuyến / đoạn đường</span>
+ <button type="button" class="btn btn-sm btn-outline" onclick="RouteNav.closeRoadNameModal()">✕</button>
+ </h2>
+ <p class="sub" id="rnRoadNameModalInfo"></p>
+ <div class="form-group">
+ <label for="rnRoadNameModalInput">Tên tuyến / đoạn đường</label>
+ <input type="text" id="rnRoadNameModalInput" maxlength="80" placeholder="VD: Đường chính A, Ranh suối phía Đông, Giáp đất dân..." onkeydown="if(event.key==='Enter') RouteNav.saveRoadNameModal();" />
+ </div>
+ <label id="rnRoadNameApplyAllWrap" style="display:none;align-items:center;gap:7px;font-size:12.5px;color:#334155;margin-bottom:10px;cursor:pointer;">
+ <input type="checkbox" id="rnRoadNameApplyAll" />
+ <span>Áp dụng tên mới cho tất cả các đoạn đang có cùng tên cũ</span>
+ </label>
+ <div class="modal-footer">
+ <button type="button" class="btn btn-outline" style="color:#dc2626;border-color:#fca5a5;" onclick="RouteNav.clearRoadNameModal()">Xóa tên</button>
+ <button type="button" class="btn btn-outline" onclick="RouteNav.closeRoadNameModal()">Hủy</button>
+ <button type="button" class="btn btn-primary" onclick="RouteNav.saveRoadNameModal()">💾 Lưu tên</button>
  </div>
  </div>
 </div>
@@ -5668,12 +5936,12 @@ function readConfig_(ss) {
  const ADMIN_PASS_KEY = 'tvluu_sodo_admin_pass_2026_v1_v2_7';
  const SYNC_PASS_KEY = 'tvluu_sodo_sync_pass_2026_v1_v2_30';
  let _verifiedSyncPin = '';
- // v2.112: Không lưu mật khẩu Admin/Đồng bộ trong mã nguồn giao diện (xác thực qua Google Apps Script).
+ // v2.116: Không lưu mật khẩu Admin/Đồng bộ trong mã nguồn giao diện (xác thực qua Google Apps Script).
  let _pendingSyncPushScope = null;
  // Dán link Web App Google Apps Script cố định của đơn vị vào giữa dấu nháy đơn bên dưới:
  const DEFAULT_GAS_URL = 'https://script.google.com/macros/s/AKfycbw8bg6Li3w0TRdpgylD8rHqENH25Fd4luEW2c-cniUETEVGNdIbeQnLYLEpZihvjLf5/exec';
  const GAS_URL_KEY = 'tvluu_sodo_gps_gas_url_2026_v2_7';
- // v2.112: Đã chuyển xác thực Admin PIN sang máy chủ Google Apps Script (PropertiesService).
+ // v2.116: Đã chuyển xác thực Admin PIN sang máy chủ Google Apps Script (PropertiesService).
 
  const EXCEL_ROWS = 25;
  const EXCEL_COLS = 32;
@@ -5981,7 +6249,7 @@ function readConfig_(ss) {
  return {
  status: 'error',
  code: 'OLD_GAS',
- message: '⚠️ Google Apps Script đang ở bản cũ chưa hỗ trợ xác thực mật khẩu. Vui lòng dán lại file Code.gs bản v2.112 và bấm Triển khai (Deploy) phiên bản mới!'
+ message: '⚠️ Google Apps Script đang ở bản cũ chưa hỗ trợ xác thực mật khẩu. Vui lòng dán lại file Code.gs bản v2.116 và bấm Triển khai (Deploy) phiên bản mới!'
  };
  }
  return data;
@@ -7212,7 +7480,7 @@ function readConfig_(ss) {
  }
  } else if (scope === 'roads') {
  if (!serverSupportsRoads) {
- summary = `⚠️ Đã gửi nhưng Apps Script cũ chưa hỗ trợ DuongNoiBo_GPS. Hãy cập nhật mã Apps Script bản v2.112!`;
+ summary = `⚠️ Đã gửi nhưng Apps Script cũ chưa hỗ trợ DuongNoiBo_GPS. Hãy cập nhật mã Apps Script bản v2.116!`;
  } else if (serverLostMotoFlags || serverLostTruckFlags) {
  const missParts = [];
  if (serverLostMotoFlags) missParts.push(`${pushedMotoCount} đoạn xe máy`);
@@ -9427,7 +9695,7 @@ function switchTab(tab) {
    if (typeof syncAllMarkerTypeUIs === 'function') syncAllMarkerTypeUIs();
    const modal = document.getElementById('markerTypeMgrModal');
    if (modal && modal.classList.contains('open') && typeof renderMtmTypeList === 'function') {
-     renderMtmTypeList();
+     renderMtmTypeList(); if (typeof renderRoadStyleManagerList === 'function') renderRoadStyleManagerList();
    }
    return true;
  }
@@ -9519,11 +9787,14 @@ function switchTab(tab) {
    const leg = document.getElementById('rnMarkerLegend');
    if (leg) {
      let legHtml = defs.map(d => `<span class="rn-leg-item">${renderShapeSvg(d.shape, 11, d.fill, d.stroke)} ${escapeHtml(d.legend || d.name)}</span>`).join('');
-     legHtml += `<span class="rn-leg-item"><span class="rn-leg-line is-air"></span> Chim bay</span>`;
-     legHtml += `<span class="rn-leg-item"><span class="rn-leg-line is-moto"></span> Xe máy</span>`;
-     legHtml += `<span class="rn-leg-item"><span class="rn-leg-line is-shared"></span> Đường chung</span>`;
-     legHtml += `<span class="rn-leg-item"><span class="rn-leg-line is-truck"></span> Xe tải</span>`;
-     legHtml += `<span class="rn-leg-item"><span class="rn-leg-line"></span> Đang đi</span>`;
+     const _rsLeg = (typeof getRoadStyles === 'function') ? getRoadStyles() : null;
+     (typeof getRoadStyleOrder === 'function' ? getRoadStyleOrder(_rsLeg) : ['air', 'moto', 'car', 'light_truck', 'truck', 'tractor', 'shared', 'boundary', 'active']).forEach(k => {
+       const r = _rsLeg ? _rsLeg[k] : null;
+       if (r) {
+         const bs = `${Math.max(2, Math.min(5, r.weight))}px ${r.dashed ? 'dashed' : 'solid'} ${r.color}`;
+         legHtml += `<span class="rn-leg-item"><span class="rn-leg-line" style="border-top:${bs};"></span> ${escapeHtml(r.label)}</span>`;
+       }
+     });
      leg.innerHTML = legHtml;
    }
    if (typeof RouteNav !== 'undefined') {
@@ -9535,7 +9806,328 @@ function switchTab(tab) {
    }
  }
 
- function openMarkerTypeMgrModal() {
+ const ROAD_STYLES_KEY = 'tvluu_road_styles_v1_v2_116';
+const LEGACY_ROAD_STYLES_KEY_115 = 'tvluu_road_styles_v1_v2_115';
+const TVL_VEHICLE_TYPES = [
+  { key: 'bike',        icon: '🏍️', label: 'Xe máy',          short: 'Xe máy',     gmMode: 'two_wheeler', desc: 'Đi được cả đường nhỏ/đoạn đỏ chỉ xe máy' },
+  { key: 'car',         icon: '🚗', label: 'Ô tô/bán tải',    short: 'Ô tô/bán tải', gmMode: 'driving',   desc: 'Tránh đoạn đỏ chỉ xe máy' },
+  { key: 'light_truck', icon: '🚚', label: 'Xe tải nhỏ',      short: 'Tải nhỏ',    gmMode: 'driving',     desc: 'Đi được đường tải nhỏ, tải nặng & đường chung' },
+  { key: 'truck',       icon: '🚛', label: 'Xe tải nặng',     short: 'Tải nặng',   gmMode: 'driving',     desc: 'Chỉ đi các tuyến đánh dấu Xe tải nặng' },
+  { key: 'tractor',     icon: '🚜', label: 'Máy cày/xe kéo',  short: 'Máy cày',    gmMode: 'driving',     desc: 'Tránh đoạn đỏ chỉ xe máy; ưu tiên tuyến máy cày/nội bộ' }
+];
+const TVL_VEHICLE_MAP = Object.fromEntries(TVL_VEHICLE_TYPES.map(v => [v.key, v]));
+
+function isSegmentAllowedForVehicle(seg, mode) {
+  if (!seg || seg.isBoundary) return false;
+  if (Array.isArray(seg.vehicles) && seg.vehicles.length > 0) {
+    return seg.vehicles.includes(mode);
+  }
+  if (seg.roadStyleKey && typeof getRoadStyles === 'function') {
+    const _rsAll = getRoadStyles();
+    const _st = _rsAll[seg.roadStyleKey];
+    if (_st && Array.isArray(_st.vehicles)) {
+      return _st.vehicles.includes(mode);
+    }
+  }
+  if (mode === 'bike') return true;
+  if (mode === 'car' || mode === 'light_truck' || mode === 'tractor') return !seg.motoOnly;
+  if (mode === 'truck') return !seg.motoOnly && Boolean(seg.truckOk);
+  return true;
+}
+
+function getVehicleMeta(mode) {
+  return TVL_VEHICLE_MAP[mode] || TVL_VEHICLE_TYPES[0];
+}
+
+const DEFAULT_ROAD_STYLES = {
+  shared:      { key: 'shared',      label: 'Đường chung',     badge: 'Tất cả 5 loại', color: '#d97706', weight: 3,   dashed: false, opacity: 0.78, vehicles: ['bike', 'car', 'light_truck', 'truck', 'tractor'], isCustom: false },
+  moto:        { key: 'moto',        label: 'Xe máy',          badge: 'Chỉ Xe máy',    color: '#dc2626', weight: 4,   dashed: true,  opacity: 0.90, vehicles: ['bike'], isCustom: false },
+  car:         { key: 'car',         label: 'Ô tô/bán tải',    badge: 'Ô tô/bán tải',  color: '#0284c7', weight: 3.5, dashed: false, opacity: 0.88, vehicles: ['car'], isCustom: false },
+  light_truck: { key: 'light_truck', label: 'Xe tải nhỏ',      badge: 'Tải nhỏ',       color: '#0891b2', weight: 4,   dashed: false, opacity: 0.90, vehicles: ['light_truck'], isCustom: false },
+  truck:       { key: 'truck',       label: 'Xe tải nặng',     badge: 'Tải nặng',      color: '#0f766e', weight: 4.5, dashed: false, opacity: 0.92, vehicles: ['truck'], isCustom: false },
+  tractor:     { key: 'tractor',     label: 'Máy cày/xe kéo',  badge: 'Máy cày',       color: '#92400e', weight: 4,   dashed: true,  opacity: 0.90, vehicles: ['tractor'], isCustom: false },
+  boundary:    { key: 'boundary',    label: 'Giáp ranh',       badge: 'Không đi',      color: '#7c3aed', weight: 3.5, dashed: true,  opacity: 0.90, vehicles: [], isCustom: false },
+  air:         { key: 'air',         label: 'Chim bay',        badge: 'Đường thẳng',   color: '#7c3aed', weight: 3,   dashed: true,  opacity: 0.88, vehicles: null, isCustom: false },
+  active:      { key: 'active',      label: 'Đang đi',         badge: 'Tuyến chọn',    color: '#2563eb', weight: 4.5, dashed: false, opacity: 0.95, vehicles: null, isCustom: false }
+};
+
+const NON_VEHICLE_ROAD_STYLE_KEYS = ['air', 'active'];
+const BUILTIN_ROAD_STYLE_ORDER = ['shared', 'moto', 'car', 'light_truck', 'truck', 'tractor', 'boundary', 'air', 'active'];
+let _newRoadStyleVehicles = ['bike', 'car'];
+
+function formatRoadVehicleBadge(vehicles, fallbackBadge) {
+  if (!Array.isArray(vehicles)) return fallbackBadge || 'Tùy chỉnh';
+  const valid = vehicles.filter(v => TVL_VEHICLE_MAP[v]);
+  if (valid.length === 0) return 'Không đi';
+  if (valid.length === TVL_VEHICLE_TYPES.length) return `Tất cả ${valid.length} loại`;
+  if (valid.length === 1) return 'Chỉ ' + TVL_VEHICLE_MAP[valid[0]].short;
+  return `${valid.length} loại xe`;
+}
+
+function getRoadStyleOrder(stylesObj) {
+  const rs = stylesObj || getRoadStyles();
+  const customKeys = Object.keys(rs).filter(k => !DEFAULT_ROAD_STYLES[k]);
+  return [...BUILTIN_ROAD_STYLE_ORDER.slice(0, 7), ...customKeys, ...BUILTIN_ROAD_STYLE_ORDER.slice(7)];
+}
+
+function getRoadStyles() {
+  let saved = {};
+  try {
+    const raw = localStorage.getItem(ROAD_STYLES_KEY) || localStorage.getItem(LEGACY_ROAD_STYLES_KEY_115) || '{}';
+    saved = JSON.parse(raw) || {};
+  } catch (e) { saved = {}; }
+  const out = {};
+  Object.keys(DEFAULT_ROAD_STYLES).forEach(k => {
+    const def = DEFAULT_ROAD_STYLES[k];
+    const s = saved[k] || {};
+    const vehs = NON_VEHICLE_ROAD_STYLE_KEYS.includes(k)
+      ? null
+      : (Array.isArray(s.vehicles)
+        ? s.vehicles.filter(v => TVL_VEHICLE_MAP[v])
+        : (Array.isArray(def.vehicles) ? [...def.vehicles] : []));
+    out[k] = {
+      key: k,
+      label: (typeof s.label === 'string' && s.label.trim()) ? s.label.trim().slice(0, 24) : def.label,
+      badge: NON_VEHICLE_ROAD_STYLE_KEYS.includes(k) ? def.badge : formatRoadVehicleBadge(vehs, def.badge),
+      color: (typeof s.color === 'string' && /^#[0-9a-fA-F]{6}$/.test(s.color)) ? s.color : def.color,
+      weight: (Number.isFinite(Number(s.weight)) && Number(s.weight) >= 1.5 && Number(s.weight) <= 8) ? Number(s.weight) : def.weight,
+      dashed: typeof s.dashed === 'boolean' ? s.dashed : def.dashed,
+      opacity: def.opacity,
+      vehicles: vehs,
+      isCustom: false
+    };
+  });
+  Object.keys(saved).forEach(k => {
+    if (DEFAULT_ROAD_STYLES[k]) return;
+    const s = saved[k];
+    if (!s || typeof s !== 'object' || !s.isCustom) return;
+    const vehs = Array.isArray(s.vehicles) ? s.vehicles.filter(v => TVL_VEHICLE_MAP[v]) : [];
+    out[k] = {
+      key: k,
+      label: (typeof s.label === 'string' && s.label.trim()) ? s.label.trim().slice(0, 24) : 'Đường mới',
+      badge: formatRoadVehicleBadge(vehs, 'Không đi'),
+      color: (typeof s.color === 'string' && /^#[0-9a-fA-F]{6}$/.test(s.color)) ? s.color : '#16a34a',
+      weight: (Number.isFinite(Number(s.weight)) && Number(s.weight) >= 1.5 && Number(s.weight) <= 8) ? Number(s.weight) : 3.5,
+      dashed: Boolean(s.dashed),
+      opacity: 0.90,
+      vehicles: vehs,
+      isCustom: true
+    };
+  });
+  return out;
+}
+
+function saveRoadStyles(styles) {
+  try { localStorage.setItem(ROAD_STYLES_KEY, JSON.stringify(styles)); } catch (e) {}
+  applyRoadStylesLive();
+}
+
+function applyRoadStylesLive() {
+  const leg = document.getElementById('rnMarkerLegend');
+  if (leg) {
+    const rs = getRoadStyles();
+    const defs = (typeof getAllMarkerTypes === 'function') ? getAllMarkerTypes() : [];
+    const svgFn = (typeof renderShapeSvg === 'function') ? renderShapeSvg : null;
+    let legHtml = defs.map(d => `<span class="rn-leg-item">${svgFn ? svgFn(d.shape, 11, d.fill, d.stroke) : ''} ${escapeHtml(d.legend || d.name)}</span>`).join('');
+    getRoadStyleOrder(rs).forEach(k => {
+      const r = rs[k];
+      if (!r) return;
+      const borderStyle = `${Math.max(2, Math.min(5, r.weight))}px ${r.dashed ? 'dashed' : 'solid'} ${r.color}`;
+      legHtml += `<span class="rn-leg-item"><span class="rn-leg-line" style="border-top:${borderStyle};"></span> ${escapeHtml(r.label)}</span>`;
+    });
+    leg.innerHTML = legHtml;
+  }
+  if (typeof RouteNav !== 'undefined') {
+    if (typeof RouteNav.renderRoadsOnMap === 'function') RouteNav.renderRoadsOnMap();
+    if (typeof RouteNav.recomputeAndRender === 'function') RouteNav.recomputeAndRender();
+  }
+}
+
+function switchMarkerMgrTab(tab) {
+  const mPane = document.getElementById('mtmMarkersPane');
+  const rPane = document.getElementById('mtmRoadsPane');
+  const mBtn = document.getElementById('mtmTabMarkersBtn');
+  const rBtn = document.getElementById('mtmTabRoadsBtn');
+  const isRoads = tab === 'roads';
+  if (mPane) mPane.style.display = isRoads ? 'none' : 'block';
+  if (rPane) rPane.style.display = isRoads ? 'block' : 'none';
+  if (mBtn) mBtn.classList.toggle('active', !isRoads);
+  if (rBtn) rBtn.classList.toggle('active', isRoads);
+  if (isRoads) renderRoadStyleManagerList();
+}
+
+function renderNewRoadVehicleChoices() {
+  const box = document.getElementById('rsmNewVehChoices');
+  if (!box) return;
+  box.innerHTML = '<span class="rsm-veh-lbl">Xe được đi:</span>' + TVL_VEHICLE_TYPES.map(v => {
+    const on = _newRoadStyleVehicles.includes(v.key);
+    return `<button type="button" class="rsm-veh-chip ${on ? 'is-on' : ''}" onclick="toggleNewRoadVehicle('${v.key}')">${v.icon} ${escapeHtml(v.short)}</button>`;
+  }).join('');
+}
+
+function toggleNewRoadVehicle(vKey) {
+  if (!TVL_VEHICLE_MAP[vKey]) return;
+  if (_newRoadStyleVehicles.includes(vKey)) {
+    _newRoadStyleVehicles = _newRoadStyleVehicles.filter(x => x !== vKey);
+  } else {
+    _newRoadStyleVehicles = [..._newRoadStyleVehicles, vKey];
+  }
+  renderNewRoadVehicleChoices();
+}
+
+function toggleAddRoadStyleForm(show) {
+  const box = document.getElementById('rsmAddRoadBox');
+  if (!box) return;
+  if (show) {
+    _newRoadStyleVehicles = ['bike', 'car'];
+    const nameEl = document.getElementById('rsmNewLabel');
+    if (nameEl) nameEl.value = '';
+    renderNewRoadVehicleChoices();
+    box.classList.add('open');
+    setTimeout(() => { if (nameEl) nameEl.focus(); }, 40);
+  } else {
+    box.classList.remove('open');
+  }
+}
+
+function saveNewRoadStyle() {
+  const nameEl = document.getElementById('rsmNewLabel');
+  const colorEl = document.getElementById('rsmNewColor');
+  const dashedEl = document.getElementById('rsmNewDashed');
+  const weightEl = document.getElementById('rsmNewWeight');
+  const label = nameEl ? nameEl.value.trim().slice(0, 24) : '';
+  if (!label) {
+    if (typeof showAppMessage === 'function') showAppMessage('Vui lòng nhập tên loại đường mới.', 'err');
+    if (nameEl) nameEl.focus();
+    return;
+  }
+  const color = (colorEl && /^#[0-9a-fA-F]{6}$/.test(colorEl.value)) ? colorEl.value : '#16a34a';
+  const dashed = dashedEl ? (dashedEl.value === 'dashed') : false;
+  const weight = weightEl ? Number(weightEl.value) : 3.5;
+  const key = 'custom_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 5);
+  const styles = getRoadStyles();
+  styles[key] = {
+    key,
+    label,
+    badge: formatRoadVehicleBadge(_newRoadStyleVehicles, 'Không đi'),
+    color,
+    weight: (Number.isFinite(weight) && weight >= 1.5 && weight <= 8) ? weight : 3.5,
+    dashed,
+    opacity: 0.90,
+    vehicles: [..._newRoadStyleVehicles],
+    isCustom: true
+  };
+  saveRoadStyles(styles);
+  toggleAddRoadStyleForm(false);
+  renderRoadStyleManagerList();
+  if (typeof showAppMessage === 'function') showAppMessage(`Đã thêm loại đường "${label}"!`, 'ok');
+}
+
+function deleteCustomRoadStyle(key) {
+  if (DEFAULT_ROAD_STYLES[key]) return;
+  const styles = getRoadStyles();
+  if (!styles[key]) return;
+  const label = styles[key].label;
+  delete styles[key];
+  saveRoadStyles(styles);
+  renderRoadStyleManagerList();
+  if (typeof showAppMessage === 'function') showAppMessage(`Đã xóa loại đường "${label}".`, 'info');
+}
+
+function toggleRoadStyleVehicle(key, vKey) {
+  if (NON_VEHICLE_ROAD_STYLE_KEYS.includes(key) || !TVL_VEHICLE_MAP[vKey]) return;
+  const styles = getRoadStyles();
+  if (!styles[key]) return;
+  const curr = Array.isArray(styles[key].vehicles) ? [...styles[key].vehicles] : [];
+  const next = curr.includes(vKey) ? curr.filter(x => x !== vKey) : [...curr, vKey];
+  styles[key].vehicles = next;
+  styles[key].badge = formatRoadVehicleBadge(next, 'Không đi');
+  saveRoadStyles(styles);
+  renderRoadStyleManagerList();
+}
+
+function renderRoadStyleManagerList() {
+  const box = document.getElementById('rsmStyleList');
+  if (!box) return;
+  const rs = getRoadStyles();
+  const order = getRoadStyleOrder(rs);
+  box.innerHTML = order.map(k => {
+    const r = rs[k];
+    if (!r) return '';
+    const lineCss = `${Math.max(2, Math.min(7, r.weight))}px ${r.dashed ? 'dashed' : 'solid'} ${r.color}`;
+    const isVehEditable = !NON_VEHICLE_ROAD_STYLE_KEYS.includes(k);
+    const vehs = Array.isArray(r.vehicles) ? r.vehicles : [];
+    const vehRowHtml = isVehEditable
+      ? `<div class="rsm-veh-row"><span class="rsm-veh-lbl">Xe được đi:</span>` +
+        TVL_VEHICLE_TYPES.map(v => {
+          const on = vehs.includes(v.key);
+          return `<button type="button" class="rsm-veh-chip ${on ? 'is-on' : ''}" onclick="toggleRoadStyleVehicle('${escapeHtml(k)}', '${v.key}')">${v.icon} ${escapeHtml(v.short)}</button>`;
+        }).join('') +
+        `</div>`
+      : '';
+    const delBtnHtml = r.isCustom
+      ? `<button type="button" class="rsm-del-btn" onclick="deleteCustomRoadStyle('${escapeHtml(k)}')" title="Xóa loại đường tự thêm">🗑️ Xóa</button>`
+      : '';
+    return `
+      <div class="rsm-row" data-rkey="${escapeHtml(k)}">
+        <div class="rsm-row-top">
+          <span class="rsm-preview" style="border-top:${lineCss};"></span>
+          <input type="text" class="rsm-name-input" value="${escapeHtml(r.label)}" maxlength="24"
+            aria-label="Tên loại đường ${escapeHtml(r.label)}"
+            onchange="updateRoadStyleField('${escapeHtml(k)}', 'label', this.value)" />
+          <span class="rsm-badge">${escapeHtml(r.badge)}</span>
+          ${delBtnHtml}
+        </div>
+        <div class="rsm-row-controls">
+          <label style="display:flex;align-items:center;gap:4px;">Màu:
+            <input type="color" value="${r.color}" onchange="updateRoadStyleField('${escapeHtml(k)}', 'color', this.value)" />
+          </label>
+          <label style="display:flex;align-items:center;gap:4px;">Nét:
+            <select onchange="updateRoadStyleField('${escapeHtml(k)}', 'dashed', this.value === 'dashed')">
+              <option value="solid" ${!r.dashed ? 'selected' : ''}>Liền</option>
+              <option value="dashed" ${r.dashed ? 'selected' : ''}>Đứt</option>
+            </select>
+          </label>
+          <label style="display:flex;align-items:center;gap:4px;">Dày:
+            <select onchange="updateRoadStyleField('${escapeHtml(k)}', 'weight', Number(this.value))">
+              ${[2.5, 3, 3.5, 4, 4.5, 5, 6].map(w => `<option value="${w}" ${Math.abs(r.weight - w) < 0.01 ? 'selected' : ''}>${w}px</option>`).join('')}
+            </select>
+          </label>
+        </div>
+        ${vehRowHtml}
+      </div>`;
+  }).join('');
+}
+
+function updateRoadStyleField(key, field, value) {
+  const styles = getRoadStyles();
+  if (!styles[key]) return;
+  if (field === 'label') {
+    const clean = String(value || '').trim().slice(0, 24);
+    styles[key].label = clean || (DEFAULT_ROAD_STYLES[key] ? DEFAULT_ROAD_STYLES[key].label : styles[key].label);
+  } else if (field === 'color') {
+    if (/^#[0-9a-fA-F]{6}$/.test(String(value || ''))) styles[key].color = String(value);
+  } else if (field === 'dashed') {
+    styles[key].dashed = Boolean(value);
+  } else if (field === 'weight') {
+    const n = Number(value);
+    if (Number.isFinite(n) && n >= 1.5 && n <= 8) styles[key].weight = n;
+  }
+  saveRoadStyles(styles);
+  renderRoadStyleManagerList();
+}
+
+function resetRoadStylesToDefault() {
+  try {
+    localStorage.removeItem(ROAD_STYLES_KEY);
+    localStorage.removeItem(LEGACY_ROAD_STYLES_KEY_115);
+  } catch (e) {}
+  applyRoadStylesLive();
+  renderRoadStyleManagerList();
+  if (typeof showAppMessage === 'function') showAppMessage('Đã khôi phục mặc định kiểu & phương tiện các loại đường.', 'ok');
+}
+
+function openMarkerTypeMgrModal() {
    if (typeof isAdmin === 'function' && !isAdmin()) {
      if (typeof openRoleModal === 'function') openRoleModal();
      return;
@@ -10494,6 +11086,9 @@ function switchTab(tab) {
  isRoadEraseMode: false,
  isRoadMotoOnlyMode: false,
  isRoadTruckMode: false,
+ isRoadBoundaryMode: false,
+ isRoadRenameMode: false,
+ _renameRoadIdx: -1,
  _roadUndoStack: [],
  isGmNavigating: false,
  isMapFullscreen: false,
@@ -10645,6 +11240,14 @@ function switchTab(tab) {
  this.roadDrawLayer = L.layerGroup().addTo(this.map);
 
  this.map.on('click', (ev) => {
+ if (this.isRoadBoundaryMode) {
+   this.toggleBoundaryNearPoint(ev.latlng.lat, ev.latlng.lng);
+   return;
+ }
+ if (this.isRoadRenameMode) {
+   this.openRoadNameNearPoint(ev.latlng.lat, ev.latlng.lng);
+   return;
+ }
  if (this.isRoadTruckMode) {
    this.toggleTruckNearPoint(ev.latlng.lat, ev.latlng.lng);
    return;
@@ -10936,30 +11539,35 @@ function switchTab(tab) {
  },
 
  _updateTravelModeUI() {
- const isCar = this.travelMode === 'car';
- const isTruck = this.travelMode === 'truck';
- const bBike = document.getElementById('rnModeBikeBtn');
- const bCar = document.getElementById('rnModeCarBtn');
- const bTruck = document.getElementById('rnModeTruckBtn');
- if (bBike) bBike.classList.toggle('is-active', !isCar && !isTruck);
- if (bCar) bCar.classList.toggle('is-active', isCar);
- if (bTruck) bTruck.classList.toggle('is-active', isTruck);
+ const m = getVehicleMeta(this.travelMode);
+ const activeIdMap = {
+   bike: 'rnModeBikeBtn',
+   car: 'rnModeCarBtn',
+   light_truck: 'rnModeLightTruckBtn',
+   truck: 'rnModeTruckBtn',
+   tractor: 'rnModeTractorBtn'
+ };
+ Object.keys(activeIdMap).forEach(k => {
+   const el = document.getElementById(activeIdMap[k]);
+   if (el) el.classList.toggle('is-active', m.key === k);
+ });
  const qMode = document.getElementById('rnQuickTravelModeBtn');
  if (qMode) {
-   qMode.textContent = isTruck ? '🚛 Xe tải' : (isCar ? '🚗 Ô tô' : '🏍️ Xe máy');
-   qMode.classList.toggle('is-car', isCar);
-   qMode.classList.toggle('is-truck', isTruck);
-   qMode.setAttribute('aria-pressed', (isCar || isTruck) ? 'true' : 'false');
+   qMode.textContent = `${m.icon} ${m.short}`;
+   qMode.classList.toggle('is-car', m.key === 'car' || m.key === 'light_truck');
+   qMode.classList.toggle('is-truck', m.key === 'truck' || m.key === 'tractor');
+   qMode.setAttribute('aria-pressed', m.key !== 'bike' ? 'true' : 'false');
  }
  const fsMode = document.getElementById('rnFsModeBtn');
  if (fsMode) {
-   fsMode.textContent = isTruck ? '🚛 Xe tải' : (isCar ? '🚗 Ô tô' : '🏍️ Xe máy');
-   fsMode.classList.toggle('is-active', isCar || isTruck);
+   fsMode.textContent = `${m.icon} ${m.short}`;
+   fsMode.classList.toggle('is-active', m.key !== 'bike');
  }
  },
 
  setTravelMode(mode) {
- const next = mode === 'truck' ? 'truck' : (mode === 'car' ? 'car' : 'bike');
+ const validKeys = TVL_VEHICLE_TYPES.map(v => v.key);
+ const next = validKeys.includes(mode) ? mode : 'bike';
  if (this.travelMode === next) return;
  this.travelMode = next;
  try { localStorage.setItem(this.STORAGE_TRAVEL_MODE_KEY, next); } catch (_) {}
@@ -10967,19 +11575,15 @@ function switchTab(tab) {
  this.renderRoadsOnMap();
  this.recomputeAndRender();
  if (typeof showAppMessage === 'function') {
-   showAppMessage(
-     next === 'truck'
-       ? '🚛 Đã chuyển sang chế độ Xe tải nặng — chỉ đi trên các tuyến đã đánh dấu xanh Xe tải nặng.'
-       : (next === 'car'
-         ? '🚗 Đã chuyển sang chế độ Ô tô — tự động tránh các đoạn đỏ chỉ xe máy.'
-         : '🏍️ Đã chuyển sang chế độ Xe máy — đi được cả đoạn đỏ nội bộ.'),
-     'info'
-   );
+   const m = getVehicleMeta(next);
+   showAppMessage(`${m.icon} Đã chuyển sang chế độ ${m.label} — ${m.desc}.`, 'info');
  }
  },
 
  toggleTravelMode() {
- const next = this.travelMode === 'bike' ? 'car' : (this.travelMode === 'car' ? 'truck' : 'bike');
+ const keys = TVL_VEHICLE_TYPES.map(v => v.key);
+ const idx = keys.indexOf(this.travelMode);
+ const next = keys[(idx + 1) % keys.length];
  this.setTravelMode(next);
  },
 
@@ -10992,7 +11596,7 @@ function switchTab(tab) {
  const savedNavBar = localStorage.getItem(this.STORAGE_NAV_BAR_KEY);
  if (savedNavBar !== null) this.showNavBanner = savedNavBar === '1';
  const savedMode = localStorage.getItem(this.STORAGE_TRAVEL_MODE_KEY);
- if (savedMode === 'car' || savedMode === 'bike') this.travelMode = savedMode;
+ if (TVL_VEHICLE_MAP[savedMode]) this.travelMode = savedMode;
  } catch (_) {}
  },
 
@@ -11682,6 +12286,8 @@ function switchTab(tab) {
      this._renderRoadDrawPreview();
      const bar = document.getElementById('rnRoadDrawBar');
      if (bar) bar.classList.add('show');
+   const metaRow = document.getElementById('rnDrawMetaRow');
+   if (metaRow) metaRow.classList.add('show');
      const btn = document.getElementById('rnRoadDrawBtn');
      if (btn) btn.textContent = '⏹️ Dừng vẽ đường';
      this._updateRoadDrawText();
@@ -11760,17 +12366,31 @@ function switchTab(tab) {
  finishRoadDrawMode() {
    const newSegs = [];
    if (this.roadDrawPoints.length >= 2) {
+     const meta = this._getDrawRoadMeta();
      for (let i = 0; i < this.roadDrawPoints.length - 1; i++) {
-       newSegs.push({ from: this.roadDrawPoints[i], to: this.roadDrawPoints[i + 1] });
+       const seg = { from: this.roadDrawPoints[i], to: this.roadDrawPoints[i + 1] };
+       if (meta.kind === 'boundary') seg.isBoundary = true;
+       else if (meta.kind === 'moto') seg.motoOnly = true;
+       else if (meta.kind === 'truck') seg.truckOk = true;
+       if (meta.name) seg.name = meta.name;
+       newSegs.push(seg);
      }
      this._pushRoadUndo();
      const prevLen = this.roads.length;
-     this.roads = this._mergeAndAutoSplitRoads(this.roads, newSegs, 18);
+     if (meta.kind === 'boundary') {
+       // Keep boundary/stream/neighbor lines separate from driveable road network
+       this.roads = this.roads.concat(newSegs);
+     } else {
+       this.roads = this._mergeAndAutoSplitRoads(this.roads, newSegs, 18);
+     }
      this.saveRoads();
      const delta = this.roads.length - prevLen;
      this.cancelAllRoadTools();
      if (typeof showAppMessage === 'function') {
-       showAppMessage(`Đã nối đường & tự cắt ngã tư (bắt dính 18m): hiện có ${this.roads.length} đoạn (${delta >= 0 ? '+' : ''}${delta}).`, 'ok');
+       const label = meta.kind === 'boundary'
+         ? 'Đã vẽ đường giáp ranh (không đi được)'
+         : 'Đã nối đường & tự cắt ngã tư (bắt dính 18m)';
+       showAppMessage(`${label}${meta.name ? ` — "${meta.name}"` : ''}: hiện có ${this.roads.length} đoạn (${delta >= 0 ? '+' : ''}${delta}).`, 'ok');
      }
      return;
    }
@@ -12784,7 +13404,7 @@ function switchTab(tab) {
      const b = [Number(s.to[0]), Number(s.to[1])];
      if (!Number.isFinite(a[0]) || !Number.isFinite(a[1]) || !Number.isFinite(b[0]) || !Number.isFinite(b[1])) return;
      if (this.haversine(a[0], a[1], b[0], b[1]) < 0.8) return;
-     raw.push({ from: a, to: b, motoOnly: !!s.motoOnly, truckOk: !!s.truckOk });
+     raw.push({ from: a, to: b, motoOnly: !!s.motoOnly && !s.isBoundary, truckOk: !!s.truckOk && !s.isBoundary && !s.motoOnly, isBoundary: !!s.isBoundary, name: (typeof s.name === 'string' ? s.name.trim() : '') });
    };
    (existingRoads || []).forEach(pushValid);
    const existingCountValid = raw.length;
@@ -12800,7 +13420,7 @@ function switchTab(tab) {
    const toLL = (xy) => [Number((refLat + xy[1] / M_LAT).toFixed(6)), Number((refLng + xy[0] / M_LNG).toFixed(6))];
 
    // Build local segments in meters
-   let segs = raw.map(s => ({ a: toXY(s.from), b: toXY(s.to), motoOnly: !!s.motoOnly, truckOk: !!s.truckOk }));
+   let segs = raw.map(s => ({ a: toXY(s.from), b: toXY(s.to), motoOnly: !!s.motoOnly, truckOk: !!s.truckOk, isBoundary: !!s.isBoundary, name: s.name || '' }));
 
    // Step 1: Snap nearby endpoints within snapMeters (18m)
    const distPt = (p, q) => Math.hypot(p[0] - q[0], p[1] - q[1]);
@@ -12906,14 +13526,20 @@ function switchTab(tab) {
        if (seen.has(edgeKey)) {
          const prev = seen.get(edgeKey);
          if (prev) {
-           if (!segs[i].motoOnly && prev.motoOnly) delete prev.motoOnly;
-           if (segs[i].truckOk && !prev.truckOk) prev.truckOk = true;
+           if (segs[i].isBoundary) { prev.isBoundary = true; delete prev.motoOnly; delete prev.truckOk; }
+           else {
+             if (!segs[i].motoOnly && prev.motoOnly) delete prev.motoOnly;
+             if (segs[i].truckOk && !prev.truckOk && !prev.isBoundary) prev.truckOk = true;
+           }
+           if (segs[i].name && !prev.name) prev.name = segs[i].name;
          }
          continue;
        }
        const item = { from: ll0, to: ll1 };
-       if (segs[i].motoOnly) item.motoOnly = true;
-       if (segs[i].truckOk && !segs[i].motoOnly) item.truckOk = true;
+       if (segs[i].isBoundary) item.isBoundary = true;
+       else if (segs[i].motoOnly) item.motoOnly = true;
+       else if (segs[i].truckOk) item.truckOk = true;
+       if (segs[i].name) item.name = segs[i].name;
        seen.set(edgeKey, item);
        out.push(item);
      }
@@ -13042,6 +13668,164 @@ function switchTab(tab) {
    if (btn) btn.textContent = '⏹️ Dừng tẩy';
  },
 
+ _getDrawRoadMeta() {
+   const kEl = document.getElementById('rnDrawRoadKind');
+   const nEl = document.getElementById('rnDrawRoadName');
+   const kind = (kEl && kEl.value) ? String(kEl.value) : 'normal';
+   const name = (nEl && nEl.value) ? String(nEl.value).trim() : '';
+   return { kind, name };
+ },
+
+ toggleRoadBoundaryMode() {
+   if (typeof isAdmin === 'function' && !isAdmin()) {
+     if (typeof openRoleModal === 'function') openRoleModal();
+     return;
+   }
+   if (this.isRoadBoundaryMode) {
+     this.cancelAllRoadTools();
+     return;
+   }
+   this.cancelAllRoadTools();
+   this.isRoadBoundaryMode = true;
+   const bar = document.getElementById('rnRoadDrawBar');
+   const gridInputs = document.getElementById('rnGridInputs');
+   const doneBtn = document.getElementById('rnRoadDoneBtn');
+   const txt = document.getElementById('rnRoadDrawText');
+   if (bar) bar.classList.add('show');
+   if (gridInputs) gridInputs.classList.remove('show');
+   if (doneBtn) doneBtn.textContent = '✓ Xong';
+   if (txt) txt.textContent = '🚧 Chạm đoạn đường để bật/tắt TÍM giáp ranh (KHÔNG đi được)';
+   const btn = document.getElementById('rnRoadBoundaryBtn');
+   if (btn) { btn.textContent = '⏹️ Dừng giáp ranh'; btn.classList.add('is-active'); }
+ },
+
+ toggleBoundaryNearPoint(lat, lng) {
+   if (!this.roads || this.roads.length === 0) return;
+   let bestIdx = -1;
+   let bestDist = Infinity;
+   for (let i = 0; i < this.roads.length; i++) {
+     const s = this.roads[i];
+     if (!s || !Array.isArray(s.from) || !Array.isArray(s.to)) continue;
+     const d = this.minDistToPolyline(lat, lng, [s.from, s.to]);
+     if (d < bestDist) { bestDist = d; bestIdx = i; }
+   }
+   if (bestIdx < 0 || bestDist > 45) {
+     if (typeof showAppMessage === 'function') showAppMessage('Chạm gần hơn vào đoạn đường để bật/tắt Giáp ranh.', 'info');
+     return;
+   }
+   this._pushRoadUndo();
+   const seg = this.roads[bestIdx];
+   if (seg.isBoundary) {
+     delete seg.isBoundary;
+   } else {
+     seg.isBoundary = true;
+     delete seg.motoOnly;
+     delete seg.truckOk;
+   }
+   this.saveRoads();
+   const bCount = this.roads.filter(r => r && r.isBoundary).length;
+   const txt = document.getElementById('rnRoadDrawText');
+   if (txt) txt.textContent = `🚧 Đã cập nhật (${bCount} đoạn giáp ranh). Chạm tiếp hoặc bấm ✓ Xong.`;
+ },
+
+ toggleRoadRenameMode() {
+   if (typeof isAdmin === 'function' && !isAdmin()) {
+     if (typeof openRoleModal === 'function') openRoleModal();
+     return;
+   }
+   if (this.isRoadRenameMode) {
+     this.cancelAllRoadTools();
+     return;
+   }
+   this.cancelAllRoadTools();
+   this.isRoadRenameMode = true;
+   const bar = document.getElementById('rnRoadDrawBar');
+   const gridInputs = document.getElementById('rnGridInputs');
+   const doneBtn = document.getElementById('rnRoadDoneBtn');
+   const txt = document.getElementById('rnRoadDrawText');
+   if (bar) bar.classList.add('show');
+   if (gridInputs) gridInputs.classList.remove('show');
+   if (doneBtn) doneBtn.textContent = '✓ Xong';
+   if (txt) txt.textContent = '🏷️ Chạm vào bất kỳ đoạn đường / giáp ranh nào để đặt tên riêng';
+   const btn = document.getElementById('rnRoadRenameBtn');
+   if (btn) { btn.textContent = '⏹️ Dừng đặt tên'; btn.classList.add('is-active'); }
+ },
+
+ openRoadNameNearPoint(lat, lng) {
+   if (!this.roads || this.roads.length === 0) return;
+   let bestIdx = -1;
+   let bestDist = Infinity;
+   for (let i = 0; i < this.roads.length; i++) {
+     const s = this.roads[i];
+     if (!s || !Array.isArray(s.from) || !Array.isArray(s.to)) continue;
+     const d = this.minDistToPolyline(lat, lng, [s.from, s.to]);
+     if (d < bestDist) { bestDist = d; bestIdx = i; }
+   }
+   if (bestIdx < 0 || bestDist > 45) {
+     if (typeof showAppMessage === 'function') showAppMessage('Chạm gần hơn vào đoạn đường để đặt tên.', 'info');
+     return;
+   }
+   this._renameRoadIdx = bestIdx;
+   const seg = this.roads[bestIdx];
+   const modal = document.getElementById('rnRoadNameModal');
+   const info = document.getElementById('rnRoadNameModalInfo');
+   const inp = document.getElementById('rnRoadNameModalInput');
+   const wrap = document.getElementById('rnRoadNameApplyAllWrap');
+   const chk = document.getElementById('rnRoadNameApplyAll');
+   const lenM = Math.round(this.haversine(seg.from[0], seg.from[1], seg.to[0], seg.to[1]));
+   const kindTxt = seg.isBoundary ? '🚧 Giáp ranh (không đi được)' : (seg.motoOnly ? '🏍️ Chỉ xe máy' : (seg.truckOk ? '🚛 Xe tải nặng' : '🛣️ Đường thường'));
+   if (info) info.textContent = `Đoạn #${bestIdx + 1} • ${kindTxt} • ~${lenM}m`;
+   const curName = (typeof seg.name === 'string') ? seg.name.trim() : '';
+   if (inp) inp.value = curName;
+   const sameCount = curName ? this.roads.filter(r => r && (r.name || '').trim() === curName).length : 0;
+   if (wrap) wrap.style.display = sameCount > 1 ? 'flex' : 'none';
+   if (chk) chk.checked = false;
+   if (modal) {
+     modal.style.display = '';
+     modal.classList.add('open');
+   }
+   setTimeout(() => { if (inp) inp.focus(); }, 60);
+ },
+
+ closeRoadNameModal() {
+   this._renameRoadIdx = -1;
+   const modal = document.getElementById('rnRoadNameModal');
+   if (modal) modal.classList.remove('open');
+ },
+
+ saveRoadNameModal() {
+   const idx = this._renameRoadIdx;
+   if (idx < 0 || !this.roads[idx]) { this.closeRoadNameModal(); return; }
+   const inp = document.getElementById('rnRoadNameModalInput');
+   const chk = document.getElementById('rnRoadNameApplyAll');
+   const newName = inp ? inp.value.trim() : '';
+   const oldName = (typeof this.roads[idx].name === 'string') ? this.roads[idx].name.trim() : '';
+   const applyAll = Boolean(chk && chk.checked && oldName);
+   this._pushRoadUndo();
+   if (applyAll) {
+     this.roads.forEach(s => {
+       if (s && (s.name || '').trim() === oldName) {
+         if (newName) s.name = newName;
+         else delete s.name;
+       }
+     });
+   } else {
+     if (newName) this.roads[idx].name = newName;
+     else delete this.roads[idx].name;
+   }
+   this.closeRoadNameModal();
+   this.saveRoads();
+   if (typeof showAppMessage === 'function') {
+     showAppMessage(newName ? `Đã lưu tên "${newName}"` : 'Đã xóa tên đoạn đường.', 'ok');
+   }
+ },
+
+ clearRoadNameModal() {
+   const inp = document.getElementById('rnRoadNameModalInput');
+   if (inp) inp.value = '';
+   this.saveRoadNameModal();
+ },
+
  toggleRoadTruckMode() {
    if (typeof isAdmin === 'function' && !isAdmin()) {
      if (typeof openRoleModal === 'function') openRoleModal();
@@ -13086,6 +13870,7 @@ function switchTab(tab) {
    } else {
      seg.truckOk = true;
      delete seg.motoOnly;
+     delete seg.isBoundary;
    }
    this.saveRoads();
    const truckCount = this.roads.filter(r => r && !r.motoOnly && r.truckOk).length;
@@ -13145,6 +13930,7 @@ function switchTab(tab) {
    } else {
      seg.motoOnly = true;
      delete seg.truckOk;
+     delete seg.isBoundary;
    }
    this.saveRoads();
    const motoCount = this.roads.filter(r => r && r.motoOnly).length;
@@ -13215,6 +14001,8 @@ function switchTab(tab) {
    this.isRoadEraseMode = false;
    this.isRoadMotoOnlyMode = false;
    this.isRoadTruckMode = false;
+   this.isRoadBoundaryMode = false;
+   this.isRoadRenameMode = false;
    this.roadDrawPoints = [];
    this.roadGridPoints = [];
    if (this.roadDrawLayer) this.roadDrawLayer.clearLayers();
@@ -13224,8 +14012,14 @@ function switchTab(tab) {
    if (gridInputs) gridInputs.classList.remove('show');
    const doneBtn = document.getElementById('rnRoadDoneBtn');
    if (doneBtn) doneBtn.textContent = '✓ Xong';
+   const metaRow = document.getElementById('rnDrawMetaRow');
+   if (metaRow) metaRow.classList.remove('show');
    const bTruck = document.getElementById('rnRoadTruckBtn');
    if (bTruck) { bTruck.textContent = '🚛 Xe tải nặng'; bTruck.classList.remove('is-active'); }
+   const bBound = document.getElementById('rnRoadBoundaryBtn');
+   if (bBound) { bBound.textContent = '🚧 Giáp ranh'; bBound.classList.remove('is-active'); }
+   const bRen = document.getElementById('rnRoadRenameBtn');
+   if (bRen) { bRen.textContent = '🏷️ Đặt tên'; bRen.classList.remove('is-active'); }
    const bDraw = document.getElementById('rnRoadDrawBtn');
    if (bDraw) bDraw.textContent = '✏️ Chấm vẽ đường';
    const bGrid = document.getElementById('rnRoadGridBtn');
@@ -13565,8 +14359,9 @@ function switchTab(tab) {
  _normalizeRoads(raw) {
  const segments = [];
  const toFlag = (v) => (v === true || v === 'true' || v === 1 || v === '1');
- const pushLineCoords = (coords, motoOnly = false, truckOk = false) => {
+ const pushLineCoords = (coords, motoOnly = false, truckOk = false, isBoundary = false, name = '') => {
  if (!Array.isArray(coords) || coords.length < 2) return;
+ const cleanName = (typeof name === 'string') ? name.trim() : '';
  for (let i = 0; i < coords.length - 1; i++) {
  const a = coords[i], b = coords[i + 1];
  // GeoJSON order is [lng, lat]
@@ -13574,8 +14369,10 @@ function switchTab(tab) {
  const bLat = Number(b[1]), bLng = Number(b[0]);
  if (Number.isFinite(aLat) && Number.isFinite(aLng) && Number.isFinite(bLat) && Number.isFinite(bLng) && this.haversine(aLat, aLng, bLat, bLng) >= 0.5) {
  const item = { from: [aLat, aLng], to: [bLat, bLng] };
- if (motoOnly) item.motoOnly = true;
+ if (isBoundary) item.isBoundary = true;
+ else if (motoOnly) item.motoOnly = true;
  else if (truckOk) item.truckOk = true;
+ if (cleanName) item.name = cleanName;
  segments.push(item);
  }
  }
@@ -13605,10 +14402,13 @@ function switchTab(tab) {
  const bLat = Number(seg.to[0]), bLng = Number(seg.to[1]);
  if (Number.isFinite(aLat) && Number.isFinite(aLng) && Number.isFinite(bLat) && Number.isFinite(bLng) && this.haversine(aLat, aLng, bLat, bLng) >= 0.5) {
  const item = { from: [aLat, aLng], to: [bLat, bLng] };
- const isMoto = toFlag(seg.motoOnly);
- const isTruck = !isMoto && toFlag(seg.truckOk);
- if (isMoto) item.motoOnly = true;
- if (isTruck) item.truckOk = true;
+ const isBoundary = toFlag(seg.isBoundary);
+ const isMoto = !isBoundary && toFlag(seg.motoOnly);
+ const isTruck = !isBoundary && !isMoto && toFlag(seg.truckOk);
+ if (isBoundary) item.isBoundary = true;
+ else if (isMoto) item.motoOnly = true;
+ else if (isTruck) item.truckOk = true;
+ if (typeof seg.name === 'string' && seg.name.trim()) item.name = seg.name.trim();
  segments.push(item);
  }
  }
@@ -13625,9 +14425,11 @@ function switchTab(tab) {
  } else {
  let totalM = 0;
  this.roads.forEach(s => { totalM += this.haversine(s.from[0], s.from[1], s.to[0], s.to[1]); });
- const motoCnt = this.roads.filter(s => s && s.motoOnly).length;
- const truckCnt = this.roads.filter(s => s && !s.motoOnly && s.truckOk).length;
- el.textContent = `Đã nạp ${this.roads.length} đoạn đường nội bộ (tổng ~${this.formatDist(totalM)}${motoCnt ? `, ${motoCnt} đoạn đỏ chỉ xe máy` : ''}${truckCnt ? `, ${truckCnt} đoạn xe tải nặng` : ''}).`;
+ const boundaryCnt = this.roads.filter(s => s && s.isBoundary).length;
+ const motoCnt = this.roads.filter(s => s && !s.isBoundary && s.motoOnly).length;
+ const truckCnt = this.roads.filter(s => s && !s.isBoundary && !s.motoOnly && s.truckOk).length;
+ const namedCnt = this.roads.filter(s => s && typeof s.name === 'string' && s.name.trim()).length;
+ el.textContent = `Đã nạp ${this.roads.length} đoạn (tổng ~${this.formatDist(totalM)}${boundaryCnt ? `, ${boundaryCnt} tím giáp ranh` : ''}${motoCnt ? `, ${motoCnt} đỏ chỉ xe máy` : ''}${truckCnt ? `, ${truckCnt} xanh xe tải nặng` : ''}${namedCnt ? `, ${namedCnt} đoạn đã đặt tên` : ''}).`;
  }
  },
 
@@ -13635,16 +14437,42 @@ function switchTab(tab) {
  if (!this.roadsLayer) return;
  this.roadsLayer.clearLayers();
  this.roads.forEach(s => {
- const isMoto = Boolean(s && s.motoOnly);
- const isTruck = !isMoto && Boolean(s && s.truckOk);
- const opts = isMoto
- ? { color: '#dc2626', weight: 4, opacity: 0.9, dashArray: '7,5' }
- : (isTruck ? { color: '#0f766e', weight: 4.5, opacity: 0.92 } : { color: '#d97706', weight: 3, opacity: 0.75 });
+ const isBoundary = Boolean(s && s.isBoundary);
+ const isMoto = !isBoundary && Boolean(s && s.motoOnly);
+ const isTruck = !isBoundary && !isMoto && Boolean(s && s.truckOk);
+ const segVehs = (!isBoundary && Array.isArray(s && s.vehicles)) ? s.vehicles : [];
+ const segName = (s && typeof s.name === 'string') ? s.name.trim() : '';
+ const _rs = (typeof getRoadStyles === 'function') ? getRoadStyles() : null;
+ let _styleKey = (s && s.roadStyleKey && _rs && _rs[s.roadStyleKey]) ? s.roadStyleKey : 'shared';
+ if (isBoundary) _styleKey = 'boundary';
+ else if (isMoto) _styleKey = 'moto';
+ else if (isTruck) _styleKey = 'truck';
+ else if (segVehs.length === 1) _styleKey = segVehs[0] === 'bike' ? 'moto' : segVehs[0];
+ else if (segVehs.includes('tractor') && !segVehs.includes('car') && !segVehs.includes('truck')) _styleKey = 'tractor';
+ else if (segVehs.includes('light_truck') && !segVehs.includes('truck')) _styleKey = 'light_truck';
+ else if (segVehs.includes('car') && !segVehs.includes('truck') && !segVehs.includes('light_truck')) _styleKey = 'car';
+ const _st = _rs ? (_rs[_styleKey] || _rs.shared) : null;
+ const opts = _st
+ ? { color: _st.color, weight: _st.weight, opacity: _st.opacity, ...( _st.dashed ? { dashArray: isBoundary ? '4,6' : '7,5' } : {} ) }
+ : (isBoundary
+   ? { color: '#7c3aed', weight: 3.5, opacity: 0.9, dashArray: '4,6' }
+   : (isMoto
+     ? { color: '#dc2626', weight: 4, opacity: 0.9, dashArray: '7,5' }
+     : (isTruck ? { color: '#0f766e', weight: 4.5, opacity: 0.92 } : { color: '#d97706', weight: 3, opacity: 0.75 })));
  const line = L.polyline([s.from, s.to], opts).addTo(this.roadsLayer);
- if (isMoto && typeof line.bindTooltip === 'function') {
- line.bindTooltip('🏍️ Chỉ xe máy', { sticky: true });
- } else if (isTruck && typeof line.bindTooltip === 'function') {
- line.bindTooltip('🚛 Xe tải nặng đi được', { sticky: true });
+ if (typeof line.bindTooltip === 'function') {
+ const parts = [];
+ if (isBoundary) parts.push('🚧 ' + escapeHtml((_st && _st.label) || 'Giáp ranh') + ' (không đi được)');
+ else if (isMoto) parts.push('🏍️ ' + escapeHtml((_st && _st.label) || 'Chỉ xe máy'));
+ else if (isTruck) parts.push('🚛 ' + escapeHtml((_st && _st.label) || 'Xe tải nặng đi được'));
+ if (!isBoundary && segVehs.length > 0) {
+ const vLabels = segVehs.map(k => { const m = TVL_VEHICLE_MAP[k]; return m ? `${m.icon} ${m.short}` : k; }).join(', ');
+ parts.push('Đi được: ' + escapeHtml(vLabels));
+ }
+ if (segName) parts.push(escapeHtml(segName));
+ if (parts.length > 0) {
+ line.bindTooltip(parts.join(' • '), { sticky: true });
+ }
  }
  });
  },
@@ -13812,7 +14640,7 @@ function switchTab(tab) {
  s && Array.isArray(s.from) && Array.isArray(s.to) &&
  Number.isFinite(s.from[0]) && Number.isFinite(s.from[1]) &&
  Number.isFinite(s.to[0]) && Number.isFinite(s.to[1]) &&
- ((mode === 'bike') || (mode === 'car' && !s.motoOnly) || (mode === 'truck' && !s.motoOnly && Boolean(s.truckOk)))
+ isSegmentAllowedForVehicle(s, mode)
  );
  const mergeTol = Number.isFinite(this.config.mergeNodeTolMeters) ? this.config.mergeNodeTolMeters : 15;
  const juncTol = Number.isFinite(this.config.junctionSnapMeters) ? this.config.junctionSnapMeters : 15;
@@ -14380,7 +15208,7 @@ function switchTab(tab) {
  }
  const origin = this.getEffectiveOrigin();
  const origParam = (origin && origin.isLot) ? `&origin=${encodeURIComponent(origin.lat + ',' + origin.lng)}` : '';
- const gmMode = this.travelMode === 'car' ? 'driving' : 'two_wheeler';
+ const gmMode = getVehicleMeta(this.travelMode).gmMode;
  const url = `https://www.google.com/maps/dir/?api=1${origParam}&destination=${encodeURIComponent(dest.lat + ',' + dest.lng)}&travelmode=${gmMode}`;
  window.open(url, '_blank', 'noopener');
  }
@@ -14859,7 +15687,7 @@ function switchTab(tab) {
 </script>
 
 <script>
-// ===== v2.112: CHIA SẺ VỊ TRÍ CỦA TÔI (SƠ ĐỒ NỘI BỘ & GOOGLE MAPS) + MỞ LINK ?pos= =====
+// ===== v2.116: CHIA SẺ VỊ TRÍ CỦA TÔI (SƠ ĐỒ NỘI BỘ & GOOGLE MAPS) + MỞ LINK ?pos= =====
 var _shareLocCurrent = null; // { lat, lng, acc, nearLabel }
 var _incomingSharedPos = null; // { lat, lng, label }
 var _sharedPosDeepLinkHandled = false;
@@ -15077,7 +15905,7 @@ function startNavigationToSharedPos() {
 function openSharedPosInGoogleMaps() {
   if (!_incomingSharedPos) return;
   const { lat, lng } = _incomingSharedPos;
-  const gmMode = (typeof RouteNav !== 'undefined' && RouteNav.travelMode === 'car') ? 'driving' : 'two_wheeler';
+  const gmMode = (typeof RouteNav !== 'undefined') ? getVehicleMeta(RouteNav.travelMode).gmMode : 'two_wheeler';
   const url = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(lat + ',' + lng)}&travelmode=${gmMode}`;
   window.open(url, '_blank', 'noopener');
 }
@@ -15246,7 +16074,7 @@ function syncRouteOptionHeaderMirrors() {
   }
 })();
 
- // ===== v2.112: Khóa Ctrl+U / F12 / chuột phải / DevTools cho Người xem =====
+ // ===== v2.116: Khóa Ctrl+U / F12 / chuột phải / DevTools cho Người xem =====
  (function initViewerProtection() {
  let lastWarnAt = 0;
  function notifyViewerLocked() {
