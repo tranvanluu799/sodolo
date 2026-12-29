@@ -1684,7 +1684,7 @@
   body.role-viewer #viewerQuickGuide {
     display: block;
   }
-  /* v2.111: Khóa thao tác xem mã nguồn & sao chép giao diện cho Người xem */
+  /* v2.112: Khóa thao tác xem mã nguồn & sao chép giao diện cho Người xem */
 body.role-viewer .excel-workspace,
 body.role-viewer #routeMap,
 body.role-viewer #lotMap {
@@ -2735,7 +2735,7 @@ body.role-viewer .admin-only,
   }
 
 
-  /* v2.111 (from v2.63): Bỏ nút Thu nhỏ trùng trên #rnFsToolbar, làm nổi bật #rnFloatingExpandBtn & fix khoảng đen đáy bản đồ toàn màn hình */
+  /* v2.112 (from v2.63): Bỏ nút Thu nhỏ trùng trên #rnFsToolbar, làm nổi bật #rnFloatingExpandBtn & fix khoảng đen đáy bản đồ toàn màn hình */
   #rnFsExitBtn {
     display: none !important;
   }
@@ -2830,7 +2830,7 @@ body.role-viewer .admin-only,
   }
 
 
-  /* v2.111: Khắc phục góc đen & hụt nền vệ tinh khi xoay toàn màn hình */
+  /* v2.112: Khắc phục góc đen & hụt nền vệ tinh khi xoay toàn màn hình */
   body.rn-map-fullscreen #routePanel #routeMap.is-heading-up-square,
   body.force-mobile-view.rn-map-fullscreen #routePanel #routeMap.is-heading-up-square,
   body.rn-map-fullscreen #routePanel .rn-map-wrap > #routeMap.is-heading-up-square,
@@ -2862,7 +2862,7 @@ body.role-viewer .admin-only,
       max-height: none !important;
     }
   }
-  /* v2.111: Mở rộng bản đồ Chỉ đường lấp đầy khoảng trắng bên dưới trên giao diện máy tính */
+  /* v2.112: Mở rộng bản đồ Chỉ đường lấp đầy khoảng trắng bên dưới trên giao diện máy tính */
   @media (min-width: 961px) {
     body:not(.rn-map-fullscreen) #routePanel .rn-controls-grid {
       align-items: stretch;
@@ -2892,7 +2892,7 @@ body.role-viewer .admin-only,
     -webkit-backface-visibility: hidden;
   }
 
-  /* === v2.111: Outdoor High-Contrast 1-line HUD & Thumb-Zone Bottom Bar === */
+  /* === v2.112: Outdoor High-Contrast 1-line HUD & Thumb-Zone Bottom Bar === */
   #rnLiveHudBar {
     top: 8px !important;
     left: 8px !important;
@@ -3189,7 +3189,7 @@ body.role-viewer .admin-only,
  .lot-type-badge.is-structure { background: #ffedd5; color: #9a3412; }
  .lot-type-badge.is-landmark { background: #f3e8ff; color: #6b21a8; }
 
-  /* ===== v2.111: Tối giản tab Chỉ đường 3 bước + Chú giải ký hiệu + Lọc nhanh ===== */
+  /* ===== v2.112: Tối giản tab Chỉ đường 3 bước + Chú giải ký hiệu + Lọc nhanh ===== */
   #routePanel #rnMoreControlsBtn {
     display: inline-flex !important;
     width: auto;
@@ -3531,7 +3531,7 @@ body.role-viewer .admin-only,
   body.rn-map-fullscreen #routePanel .rn-filter-legend-wrap { display: none !important; }
 
 
-  /* === v2.111: Compact labeled pills on #routeMap + clean guide === */
+  /* === v2.112: Compact labeled pills on #routeMap + clean guide === */
   #rnFloatingExpandBtn,
   #rnFloatingOfflineBtn {
     width: auto !important;
@@ -3561,7 +3561,7 @@ body.role-viewer .admin-only,
     margin-bottom: 8px;
   }
 
-/* === v2.111: Sửa lỗi tràn ngang & cắt nút ở màn hình điện thoại đứng === */
+/* === v2.112: Sửa lỗi tràn ngang & cắt nút ở màn hình điện thoại đứng === */
 @media (max-width: 768px) {
   html, body {
     overflow-x: hidden !important;
@@ -3702,7 +3702,7 @@ body.force-mobile-view #rnTypeFilterBar {
 }
 
 
-  /* v2.111: (1) 4 tab lớn & phân màu riêng, (2) Ẩn nút Tìm & Lọc lô ở tab Chỉ đường, (3) Đổi màu nhãn Công trình */
+  /* v2.112: (1) 4 tab lớn & phân màu riêng, (2) Ẩn nút Tìm & Lọc lô ở tab Chỉ đường, (3) Đổi màu nhãn Công trình */
   .view-tabs .tab-btn {
     display: inline-flex;
     align-items: center;
@@ -3797,7 +3797,7 @@ body.force-mobile-view #rnTypeFilterBar {
   }
 
 
-  /* v2.111: Thanh 4 nút nhanh gọn ngay trên bản đồ (3 lô gần • Giữ sáng • Xoay • Xe máy/Ô tô) */
+  /* v2.112: Thanh 4 nút nhanh gọn ngay trên bản đồ (3 lô gần • Giữ sáng • Xoay • Xe máy/Ô tô) */
   #rnQuickPillBar {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -3871,7 +3871,7 @@ body.force-mobile-view #rnTypeFilterBar {
   }
 
 
-  /* v2.111: Nút chữ rõ nghĩa trên bản đồ & thanh nhanh không bị tràn chữ trên điện thoại */
+  /* v2.112: Nút chữ rõ nghĩa trên bản đồ & thanh nhanh không bị tràn chữ trên điện thoại */
   #rnFloatingLocateBtn {
     width: auto !important;
     min-width: 0 !important;
@@ -3893,7 +3893,7 @@ body.force-mobile-view #rnTypeFilterBar {
     }
   }
 
-  /* ===== v2.111: Tối giản tab Đường lô ===== */
+  /* ===== v2.112: Tối giản tab Đường lô ===== */
   /* 1. Ẩn nhóm Giao diện / Admin / Có GPS trên header khi ở tab Đường lô (đã chuyển vào Tùy chọn) */
   body.is-tab-route header .header-actions-group {
     display: none !important;
@@ -3967,7 +3967,7 @@ body.force-mobile-view #rnTypeFilterBar {
     display: none !important;
   }
 
-  /* v2.111: Khi mở rộng toàn màn hình, bỏ 1 nút Gửi vị trí bị trùng và xếp gọn 3 dòng thành 2 dòng (mỗi dòng 3 nút) */
+  /* v2.112: Khi mở rộng toàn màn hình, bỏ 1 nút Gửi vị trí bị trùng và xếp gọn 3 dòng thành 2 dòng (mỗi dòng 3 nút) */
   body.rn-map-fullscreen #rnQuickSharePosBtn {
     display: none !important;
   }
@@ -3991,7 +3991,7 @@ body.force-mobile-view #rnTypeFilterBar {
   body.rn-map-fullscreen #rnFsToolbar .rn-fs-btn {
     white-space: nowrap !important;
   }
-  /* ===== v2.111: Tối ưu giao diện tab Đường lô ===== */
+  /* ===== v2.112: Tối ưu giao diện tab Đường lô ===== */
 
   /* 1. Ẩn viên thuốc/chấm đỏ tách rời bị bẹp; gộp chấm trạng thái GPS gọn thẳng vào nút ▶ Bật GPS */
   #routePanel .rn-v286-toprow #rnTrackStatePill {
@@ -4091,7 +4091,7 @@ body.force-mobile-view #rnTypeFilterBar {
     padding: 6px 8px !important;
   }
 
-  /* ===== v2.111: Chế độ Mở rộng tối giản kiểu Google Maps + dòng Đích trên thẻ ETA ===== */
+  /* ===== v2.112: Chế độ Mở rộng tối giản kiểu Google Maps + dòng Đích trên thẻ ETA ===== */
   #rnGmEtaDest {
     font-size: 10.5px;
     font-weight: 600;
@@ -4110,7 +4110,7 @@ body.force-mobile-view #rnTypeFilterBar {
   body.rn-map-fullscreen #routePanel #rnQuickPillBar {
     display: none !important;
   }
-  /* v2.111: Đưa nút Giữ màn hình lên trên đầu màn hình, ẩn Tên lô & Chia sẻ vị trí khi mở rộng để không đè 3 nút đáy */
+  /* v2.112: Đưa nút Giữ màn hình lên trên đầu màn hình, ẩn Tên lô & Chia sẻ vị trí khi mở rộng để không đè 3 nút đáy */
   body.rn-map-fullscreen #rnFsToolbar {
     display: flex !important;
     top: calc(8px + env(safe-area-inset-top, 0px)) !important;
@@ -4780,7 +4780,7 @@ function doGet(e) {
  }
 }
 
-// ===== v2.111: XÁC THỰC MẬT KHẨU ADMIN &amp; PIN ĐỒNG BỘ TRÊN MÁY CHỦ GOOGLE =====
+// ===== v2.112: XÁC THỰC MẬT KHẨU ADMIN &amp; PIN ĐỒNG BỘ TRÊN MÁY CHỦ GOOGLE =====
 // Mật khẩu được lưu kín trong Script Properties (PropertiesService), KHÔNG BAO GIỜ lộ ra GitHub hay doGet().
 const PROP_ADMIN_PIN = &#x27;TVL_ADMIN_PIN&#x27;;
 const PROP_SYNC_PIN = &#x27;TVL_SYNC_PIN&#x27;;
@@ -5668,12 +5668,12 @@ function readConfig_(ss) {
  const ADMIN_PASS_KEY = 'tvluu_sodo_admin_pass_2026_v1_v2_7';
  const SYNC_PASS_KEY = 'tvluu_sodo_sync_pass_2026_v1_v2_30';
  let _verifiedSyncPin = '';
- // v2.111: Không lưu mật khẩu Admin/Đồng bộ trong mã nguồn giao diện (xác thực qua Google Apps Script).
+ // v2.112: Không lưu mật khẩu Admin/Đồng bộ trong mã nguồn giao diện (xác thực qua Google Apps Script).
  let _pendingSyncPushScope = null;
  // Dán link Web App Google Apps Script cố định của đơn vị vào giữa dấu nháy đơn bên dưới:
  const DEFAULT_GAS_URL = 'https://script.google.com/macros/s/AKfycbw8bg6Li3w0TRdpgylD8rHqENH25Fd4luEW2c-cniUETEVGNdIbeQnLYLEpZihvjLf5/exec';
  const GAS_URL_KEY = 'tvluu_sodo_gps_gas_url_2026_v2_7';
- // v2.111: Đã chuyển xác thực Admin PIN sang máy chủ Google Apps Script (PropertiesService).
+ // v2.112: Đã chuyển xác thực Admin PIN sang máy chủ Google Apps Script (PropertiesService).
 
  const EXCEL_ROWS = 25;
  const EXCEL_COLS = 32;
@@ -5981,7 +5981,7 @@ function readConfig_(ss) {
  return {
  status: 'error',
  code: 'OLD_GAS',
- message: '⚠️ Google Apps Script đang ở bản cũ chưa hỗ trợ xác thực mật khẩu. Vui lòng dán lại file Code.gs bản v2.111 và bấm Triển khai (Deploy) phiên bản mới!'
+ message: '⚠️ Google Apps Script đang ở bản cũ chưa hỗ trợ xác thực mật khẩu. Vui lòng dán lại file Code.gs bản v2.112 và bấm Triển khai (Deploy) phiên bản mới!'
  };
  }
  return data;
@@ -7212,7 +7212,7 @@ function readConfig_(ss) {
  }
  } else if (scope === 'roads') {
  if (!serverSupportsRoads) {
- summary = `⚠️ Đã gửi nhưng Apps Script cũ chưa hỗ trợ DuongNoiBo_GPS. Hãy cập nhật mã Apps Script bản v2.111!`;
+ summary = `⚠️ Đã gửi nhưng Apps Script cũ chưa hỗ trợ DuongNoiBo_GPS. Hãy cập nhật mã Apps Script bản v2.112!`;
  } else if (serverLostMotoFlags || serverLostTruckFlags) {
  const missParts = [];
  if (serverLostMotoFlags) missParts.push(`${pushedMotoCount} đoạn xe máy`);
@@ -9723,7 +9723,11 @@ function switchTab(tab) {
  }
 
  function hasExplicitMarkerType(val) {
- const v = String(val || '').trim().toLowerCase();
+ const raw = String(val || '').trim();
+ if (!raw) return false;
+ if (raw.startsWith('custom_')) return true;
+ if (typeof getMarkerTypeDefs === 'function' && getMarkerTypeDefs().some(d => d && d.id === raw)) return true;
+ const v = raw.toLowerCase();
  return [
    'lot', 'lot_kd', 'kd', 'lô kd', 'lo kd', 'kinh doanh', 'kinhdoanh',
    'lot_ktcb', 'ktcb', 'lô ktcb', 'lo ktcb', 'kiến thiết cơ bản', 'kien thiet co ban', 'kiến thiết', 'kienthiet',
@@ -12330,8 +12334,11 @@ function switchTab(tab) {
  : (isOrigin ? Math.max(7.5, baseRadius + 2)
  : (isNearest ? Math.max(7, baseRadius + 1.5) : baseRadius));
  const mt = normalizeLotMarkerType(l.markerType);
- const strokeCol = isTarget ? '#991b1b' : (isOrigin ? '#1e40af' : (isNearest ? '#b45309' : (mt === 'structure' ? '#9a3412' : (mt === 'landmark' ? '#581c87' : (mt === 'lot_kd' ? '#334155' : (mt === 'lot_other' ? '#991b1b' : '#14532d'))))));
- const fillCol = isTarget ? '#ef4444' : (isOrigin ? '#2563eb' : (isNearest ? '#f59e0b' : (mt === 'structure' ? '#f97316' : (mt === 'landmark' ? '#9333ea' : (mt === 'lot_kd' ? '#ffffff' : (mt === 'lot_other' ? '#ef4444' : '#22c55e'))))));
+ const mtDef = getMarkerTypeDefById(mt);
+ const mtStrokeDefault = (mtDef && mtDef.stroke) ? mtDef.stroke : (mt === 'structure' ? '#9a3412' : (mt === 'landmark' ? '#581c87' : (mt === 'lot_kd' ? '#334155' : (mt === 'lot_other' ? '#991b1b' : '#14532d'))));
+ const mtFillDefault = (mtDef && mtDef.fill) ? mtDef.fill : (mt === 'structure' ? '#f97316' : (mt === 'landmark' ? '#9333ea' : (mt === 'lot_kd' ? '#ffffff' : (mt === 'lot_other' ? '#ef4444' : '#22c55e'))));
+ const strokeCol = isTarget ? '#991b1b' : (isOrigin ? '#1e40af' : (isNearest ? '#b45309' : mtStrokeDefault));
+ const fillCol = isTarget ? '#ef4444' : (isOrigin ? '#2563eb' : (isNearest ? '#f59e0b' : mtFillDefault));
  const marker = isLotCircleMarkerType(mt)
  ? L.circleMarker([l.lat, l.lng], {
  radius: r,
@@ -14852,7 +14859,7 @@ function switchTab(tab) {
 </script>
 
 <script>
-// ===== v2.111: CHIA SẺ VỊ TRÍ CỦA TÔI (SƠ ĐỒ NỘI BỘ & GOOGLE MAPS) + MỞ LINK ?pos= =====
+// ===== v2.112: CHIA SẺ VỊ TRÍ CỦA TÔI (SƠ ĐỒ NỘI BỘ & GOOGLE MAPS) + MỞ LINK ?pos= =====
 var _shareLocCurrent = null; // { lat, lng, acc, nearLabel }
 var _incomingSharedPos = null; // { lat, lng, label }
 var _sharedPosDeepLinkHandled = false;
@@ -15239,7 +15246,7 @@ function syncRouteOptionHeaderMirrors() {
   }
 })();
 
- // ===== v2.111: Khóa Ctrl+U / F12 / chuột phải / DevTools cho Người xem =====
+ // ===== v2.112: Khóa Ctrl+U / F12 / chuột phải / DevTools cho Người xem =====
  (function initViewerProtection() {
  let lastWarnAt = 0;
  function notifyViewerLocked() {
