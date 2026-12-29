@@ -1684,7 +1684,7 @@
   body.role-viewer #viewerQuickGuide {
     display: block;
   }
-  /* v2.105: Khóa thao tác xem mã nguồn & sao chép giao diện cho Người xem */
+  /* v2.108: Khóa thao tác xem mã nguồn & sao chép giao diện cho Người xem */
 body.role-viewer .excel-workspace,
 body.role-viewer #routeMap,
 body.role-viewer #lotMap {
@@ -2735,7 +2735,7 @@ body.role-viewer .admin-only,
   }
 
 
-  /* v2.105 (from v2.63): Bỏ nút Thu nhỏ trùng trên #rnFsToolbar, làm nổi bật #rnFloatingExpandBtn & fix khoảng đen đáy bản đồ toàn màn hình */
+  /* v2.108 (from v2.63): Bỏ nút Thu nhỏ trùng trên #rnFsToolbar, làm nổi bật #rnFloatingExpandBtn & fix khoảng đen đáy bản đồ toàn màn hình */
   #rnFsExitBtn {
     display: none !important;
   }
@@ -2830,7 +2830,7 @@ body.role-viewer .admin-only,
   }
 
 
-  /* v2.105: Khắc phục góc đen & hụt nền vệ tinh khi xoay toàn màn hình */
+  /* v2.108: Khắc phục góc đen & hụt nền vệ tinh khi xoay toàn màn hình */
   body.rn-map-fullscreen #routePanel #routeMap.is-heading-up-square,
   body.force-mobile-view.rn-map-fullscreen #routePanel #routeMap.is-heading-up-square,
   body.rn-map-fullscreen #routePanel .rn-map-wrap > #routeMap.is-heading-up-square,
@@ -2862,7 +2862,7 @@ body.role-viewer .admin-only,
       max-height: none !important;
     }
   }
-  /* v2.105: Mở rộng bản đồ Chỉ đường lấp đầy khoảng trắng bên dưới trên giao diện máy tính */
+  /* v2.108: Mở rộng bản đồ Chỉ đường lấp đầy khoảng trắng bên dưới trên giao diện máy tính */
   @media (min-width: 961px) {
     body:not(.rn-map-fullscreen) #routePanel .rn-controls-grid {
       align-items: stretch;
@@ -2892,7 +2892,7 @@ body.role-viewer .admin-only,
     -webkit-backface-visibility: hidden;
   }
 
-  /* === v2.105: Outdoor High-Contrast 1-line HUD & Thumb-Zone Bottom Bar === */
+  /* === v2.108: Outdoor High-Contrast 1-line HUD & Thumb-Zone Bottom Bar === */
   #rnLiveHudBar {
     top: 8px !important;
     left: 8px !important;
@@ -3189,7 +3189,7 @@ body.role-viewer .admin-only,
  .lot-type-badge.is-structure { background: #ffedd5; color: #9a3412; }
  .lot-type-badge.is-landmark { background: #f3e8ff; color: #6b21a8; }
 
-  /* ===== v2.105: Tối giản tab Chỉ đường 3 bước + Chú giải ký hiệu + Lọc nhanh ===== */
+  /* ===== v2.108: Tối giản tab Chỉ đường 3 bước + Chú giải ký hiệu + Lọc nhanh ===== */
   #routePanel #rnMoreControlsBtn {
     display: inline-flex !important;
     width: auto;
@@ -3362,6 +3362,95 @@ body.role-viewer .admin-only,
   .rn-leg-line.is-air { border-top: 3px dashed #7c3aed; }
   .rn-leg-line.is-moto { border-top: 3px dashed #dc2626; }
   .rn-leg-line.is-shared { border-top: 3px solid #d97706; }
+  .rn-leg-line.is-truck { border-top: 4px solid #0f766e; }
+  .rn-mode-btn.is-truck.is-active { background: #0f766e; color: #fff; border-color: #115e59; }
+  .rn-type-chip.is-manage-btn {
+    border-style: dashed;
+    border-color: #0284c7;
+    color: #0369a1;
+    background: #f0f9ff;
+    font-weight: 700;
+  }
+  .mtm-grid-shapes {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 6px;
+    margin-top: 4px;
+  }
+  .mtm-shape-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    padding: 7px 4px;
+    border: 1.5px solid #cbd5e1;
+    border-radius: 9px;
+    background: #ffffff;
+    cursor: pointer;
+    font-size: 10px;
+    color: #334155;
+    font-weight: 600;
+  }
+  .mtm-shape-btn.is-selected {
+    border-color: #0284c7;
+    background: #e0f2fe;
+    color: #0369a1;
+  }
+  .mtm-grid-colors {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 6px;
+    margin-top: 4px;
+  }
+  .mtm-color-btn {
+    height: 30px;
+    border-radius: 8px;
+    border: 2px solid rgba(15,23,42,0.18);
+    cursor: pointer;
+    position: relative;
+  }
+  .mtm-color-btn.is-selected {
+    border-color: #0f172a;
+    box-shadow: 0 0 0 2px #38bdf8;
+    transform: scale(1.06);
+  }
+  .mtm-list {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    max-height: 220px;
+    overflow-y: auto;
+    margin-top: 10px;
+    padding-right: 2px;
+  }
+  .mtm-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 6px 9px;
+    border: 1px solid #e2e8f0;
+    border-radius: 9px;
+    background: #f8fafc;
+    font-size: 12.5px;
+  }
+  .mtm-item-main {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 700;
+    color: #0f172a;
+    min-width: 0;
+  }
+  .mtm-item-sub {
+    font-size: 10.5px;
+    font-weight: 600;
+    color: #64748b;
+  }
+  @media (max-width: 480px) {
+    .mtm-grid-shapes, .mtm-grid-colors { grid-template-columns: repeat(4, 1fr); }
+  }
   .rn-step-head {
     display: flex;
     align-items: center;
@@ -3442,7 +3531,7 @@ body.role-viewer .admin-only,
   body.rn-map-fullscreen #routePanel .rn-filter-legend-wrap { display: none !important; }
 
 
-  /* === v2.105: Compact labeled pills on #routeMap + clean guide === */
+  /* === v2.108: Compact labeled pills on #routeMap + clean guide === */
   #rnFloatingExpandBtn,
   #rnFloatingOfflineBtn {
     width: auto !important;
@@ -3472,7 +3561,7 @@ body.role-viewer .admin-only,
     margin-bottom: 8px;
   }
 
-/* === v2.105: Sửa lỗi tràn ngang & cắt nút ở màn hình điện thoại đứng === */
+/* === v2.108: Sửa lỗi tràn ngang & cắt nút ở màn hình điện thoại đứng === */
 @media (max-width: 768px) {
   html, body {
     overflow-x: hidden !important;
@@ -3613,7 +3702,7 @@ body.force-mobile-view #rnTypeFilterBar {
 }
 
 
-  /* v2.105: (1) 4 tab lớn & phân màu riêng, (2) Ẩn nút Tìm & Lọc lô ở tab Chỉ đường, (3) Đổi màu nhãn Công trình */
+  /* v2.108: (1) 4 tab lớn & phân màu riêng, (2) Ẩn nút Tìm & Lọc lô ở tab Chỉ đường, (3) Đổi màu nhãn Công trình */
   .view-tabs .tab-btn {
     display: inline-flex;
     align-items: center;
@@ -3708,7 +3797,7 @@ body.force-mobile-view #rnTypeFilterBar {
   }
 
 
-  /* v2.105: Thanh 4 nút nhanh gọn ngay trên bản đồ (3 lô gần • Giữ sáng • Xoay • Xe máy/Ô tô) */
+  /* v2.108: Thanh 4 nút nhanh gọn ngay trên bản đồ (3 lô gần • Giữ sáng • Xoay • Xe máy/Ô tô) */
   #rnQuickPillBar {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -3768,6 +3857,11 @@ body.force-mobile-view #rnTypeFilterBar {
     border-color: #fb923c;
     color: #9a3412;
   }
+  #rnQuickTravelModeBtn.is-truck {
+    background: #ccfbf1;
+    border-color: #14b8a6;
+    color: #115e59;
+  }
   #rnRestoreNearbyWrap {
     display: none !important;
   }
@@ -3777,7 +3871,7 @@ body.force-mobile-view #rnTypeFilterBar {
   }
 
 
-  /* v2.105: Nút chữ rõ nghĩa trên bản đồ & thanh nhanh không bị tràn chữ trên điện thoại */
+  /* v2.108: Nút chữ rõ nghĩa trên bản đồ & thanh nhanh không bị tràn chữ trên điện thoại */
   #rnFloatingLocateBtn {
     width: auto !important;
     min-width: 0 !important;
@@ -3799,7 +3893,7 @@ body.force-mobile-view #rnTypeFilterBar {
     }
   }
 
-  /* ===== v2.105: Tối giản tab Đường lô ===== */
+  /* ===== v2.108: Tối giản tab Đường lô ===== */
   /* 1. Ẩn nhóm Giao diện / Admin / Có GPS trên header khi ở tab Đường lô (đã chuyển vào Tùy chọn) */
   body.is-tab-route header .header-actions-group {
     display: none !important;
@@ -3873,7 +3967,7 @@ body.force-mobile-view #rnTypeFilterBar {
     display: none !important;
   }
 
-  /* v2.105: Khi mở rộng toàn màn hình, bỏ 1 nút Gửi vị trí bị trùng và xếp gọn 3 dòng thành 2 dòng (mỗi dòng 3 nút) */
+  /* v2.108: Khi mở rộng toàn màn hình, bỏ 1 nút Gửi vị trí bị trùng và xếp gọn 3 dòng thành 2 dòng (mỗi dòng 3 nút) */
   body.rn-map-fullscreen #rnQuickSharePosBtn {
     display: none !important;
   }
@@ -3897,7 +3991,7 @@ body.force-mobile-view #rnTypeFilterBar {
   body.rn-map-fullscreen #rnFsToolbar .rn-fs-btn {
     white-space: nowrap !important;
   }
-  /* ===== v2.105: Tối ưu giao diện tab Đường lô ===== */
+  /* ===== v2.108: Tối ưu giao diện tab Đường lô ===== */
 
   /* 1. Ẩn viên thuốc/chấm đỏ tách rời bị bẹp; gộp chấm trạng thái GPS gọn thẳng vào nút ▶ Bật GPS */
   #routePanel .rn-v286-toprow #rnTrackStatePill {
@@ -3997,7 +4091,7 @@ body.force-mobile-view #rnTypeFilterBar {
     padding: 6px 8px !important;
   }
 
-  /* ===== v2.105: Chế độ Mở rộng tối giản kiểu Google Maps + dòng Đích trên thẻ ETA ===== */
+  /* ===== v2.108: Chế độ Mở rộng tối giản kiểu Google Maps + dòng Đích trên thẻ ETA ===== */
   #rnGmEtaDest {
     font-size: 10.5px;
     font-weight: 600;
@@ -4016,7 +4110,7 @@ body.force-mobile-view #rnTypeFilterBar {
   body.rn-map-fullscreen #routePanel #rnQuickPillBar {
     display: none !important;
   }
-  /* v2.105: Đưa nút Giữ màn hình lên trên đầu màn hình, ẩn Tên lô & Chia sẻ vị trí khi mở rộng để không đè 3 nút đáy */
+  /* v2.108: Đưa nút Giữ màn hình lên trên đầu màn hình, ẩn Tên lô & Chia sẻ vị trí khi mở rộng để không đè 3 nút đáy */
   body.rn-map-fullscreen #rnFsToolbar {
     display: flex !important;
     top: calc(8px + env(safe-area-inset-top, 0px)) !important;
@@ -4430,6 +4524,7 @@ body.force-mobile-view #rnTypeFilterBar {
  <div class="rn-mode-toggle" role="group" aria-label="Chọn phương tiện di chuyển">
  <button type="button" class="rn-mode-btn is-active" id="rnModeBikeBtn" onclick="RouteNav.setTravelMode('bike')" title="Đi bằng xe máy (dùng được cả đoạn đỏ chỉ xe máy)">🏍️ Xe máy</button>
  <button type="button" class="rn-mode-btn is-car" id="rnModeCarBtn" onclick="RouteNav.setTravelMode('car')" title="Đi bằng ô tô (tự tránh đoạn đỏ chỉ xe máy)">🚗 Ô tô</button>
+ <button type="button" class="rn-mode-btn is-truck" id="rnModeTruckBtn" onclick="RouteNav.setTravelMode('truck')" title="Đi bằng xe tải nặng (chỉ đi đường đánh dấu Xe tải nặng)">🚛 Xe tải</button>
  </div>
  <button type="button" class="btn btn-outline btn-sm rn-toggle-on" id="rnToggleOffRouteBtn" onclick="RouteNav.toggleOffRouteWarn()" title="Hiện hoặc ẩn cảnh báo khi đi lệch khỏi tuyến đường nội bộ">🚧 Cảnh báo lệch làn: BẬT</button>
  <button type="button" class="btn btn-outline btn-sm rn-toggle-on" id="rnToggleHeadingUpBtn" onclick="RouteNav.toggleHeadingUp()" title="Tự xoay bản đồ theo hướng di chuyển">🔄 Tự xoay: BẬT</button>
@@ -4472,7 +4567,7 @@ body.force-mobile-view #rnTypeFilterBar {
    <button type="button" class="rn-qpill" id="rnQuickNearbyBtn" onclick="RouteNav.toggleNearbyLotsPanel()" title="Bật/tắt danh sách 3 lô gần nhất">📍 3 lô gần</button>
    <button type="button" class="rn-qpill" id="rnQuickSharePosBtn" onclick="openShareMyLocationModal()" title="Chia sẻ vị trí GPS hiện tại của tôi">📤 Chia sẻ vị trí</button>
    <button type="button" class="rn-qpill" id="rnQuickHeadingUpBtn" onclick="RouteNav.toggleHeadingUp()" title="Bật/tắt tự xoay bản đồ theo hướng di chuyển">🔄 Tự xoay</button>
-   <button type="button" class="rn-qpill" id="rnQuickTravelModeBtn" onclick="RouteNav.setTravelMode(RouteNav.travelMode === 'car' ? 'bike' : 'car')" title="Chạm để đổi nhanh giữa Xe máy và Ô tô">🛵 Xe máy</button>
+   <button type="button" class="rn-qpill" id="rnQuickTravelModeBtn" onclick="RouteNav.toggleTravelMode()" title="Chạm để đổi nhanh: Xe máy → Ô tô → Xe tải">🏍️ Xe máy</button>
  </div>
 
  <div class="rn-controls-grid">
@@ -4533,6 +4628,7 @@ body.force-mobile-view #rnTypeFilterBar {
  <div class="rn-filter-legend-wrap" id="rnMarkerFilterLegend">
    <div style="display:flex;align-items:center;justify-content:flex-start;margin-bottom:4px;">
      <button type="button" class="btn btn-outline btn-sm" id="rnToggleTypeFilterBtn" onclick="RouteNav.toggleTypeFilterBar()" aria-expanded="false" style="padding:3px 10px;font-size:11.5px;border-radius:999px;">🏷️ Lọc loại điểm ▾</button>
+     <button type="button" class="rn-type-chip is-manage-btn admin-only" id="rnManageMarkerTypesBtn" onclick="openMarkerTypeMgrModal()" title="Thêm, sửa hoặc xóa ký hiệu/loại điểm">＋ Ký hiệu</button>
    </div>
    <div id="rnTypeFilterBar" class="is-collapsed" role="tablist" aria-label="Lọc nhanh loại điểm trên bản đồ">
      <button type="button" class="rn-type-chip is-active" data-type="all" onclick="RouteNav.setMarkerTypeFilter('all')">Tất cả <span class="rn-tc-count" id="rnTypeCntAll">(0)</span></button>
@@ -4552,6 +4648,7 @@ body.force-mobile-view #rnTypeFilterBar {
      <span class="rn-leg-item"><span class="rn-leg-line is-air"></span> Chim bay</span>
      <span class="rn-leg-item"><span class="rn-leg-line is-moto"></span> Xe máy</span>
      <span class="rn-leg-item"><span class="rn-leg-line is-shared"></span> Đường chung</span>
+     <span class="rn-leg-item"><span class="rn-leg-line is-truck"></span> Xe tải</span>
      <span class="rn-leg-item"><span class="rn-leg-line"></span> Đang đi</span>
      <span id="rnFilterStatsText" class="admin-only" data-admin-display="inline" style="margin-left:auto;color:#64748b;"></span>
    </div>
@@ -4613,6 +4710,7 @@ body.force-mobile-view #rnTypeFilterBar {
  <button type="button" class="btn btn-outline btn-sm admin-only" id="rnRoadGridBtn" onclick="RouteNav.toggleRoadGridMode()">📐 Lưới M×N</button>
  <button type="button" class="btn btn-outline btn-sm admin-only" id="rnRoadEraseBtn" onclick="RouteNav.toggleRoadEraseMode()">🧹 Tẩy đoạn</button>
  <button type="button" class="btn btn-outline btn-sm admin-only" id="rnRoadMotoBtn" onclick="RouteNav.toggleRoadMotoOnlyMode()" title="Chạm vào đoạn đường để đánh dấu đỏ chỉ xe máy đi được">🏍️ Chỉ xe máy</button>
+ <button type="button" class="btn btn-outline btn-sm admin-only" id="rnRoadTruckBtn" onclick="RouteNav.toggleRoadTruckMode()" title="Chạm vào đoạn đường để đánh dấu xanh xe tải nặng đi được">🚛 Xe tải nặng</button>
  <button type="button" class="btn btn-outline btn-sm admin-only" id="rnRoadGpsRecBtn" onclick="RouteNav.toggleRoadGpsRecord()">⏺️ Ghi vệt GPS</button>
  <button type="button" class="btn btn-outline btn-sm admin-only" onclick="RouteNav.loadDemoRoadsNearLots()">🧪 Tạo đường mẫu</button>
  <button type="button" class="btn btn-outline btn-sm admin-only" onclick="RouteNav.exportRoadsJSON()">💾 Xuất JSON</button>
@@ -4681,7 +4779,7 @@ function doGet(e) {
  }
 }
 
-// ===== v2.105: XÁC THỰC MẬT KHẨU ADMIN &amp; PIN ĐỒNG BỘ TRÊN MÁY CHỦ GOOGLE =====
+// ===== v2.108: XÁC THỰC MẬT KHẨU ADMIN &amp; PIN ĐỒNG BỘ TRÊN MÁY CHỦ GOOGLE =====
 // Mật khẩu được lưu kín trong Script Properties (PropertiesService), KHÔNG BAO GIỜ lộ ra GitHub hay doGet().
 const PROP_ADMIN_PIN = &#x27;TVL_ADMIN_PIN&#x27;;
 const PROP_SYNC_PIN = &#x27;TVL_SYNC_PIN&#x27;;
@@ -4860,7 +4958,7 @@ function writeRoads_(ss, roads) {
  let sh = ss.getSheetByName(SHEET_ROADS);
  if (!sh) sh = ss.insertSheet(SHEET_ROADS);
  sh.clearContents();
- const headers = [&#x27;STT&#x27;, &#x27;Tu_Lat&#x27;, &#x27;Tu_Lng&#x27;, &#x27;Den_Lat&#x27;, &#x27;Den_Lng&#x27;, &#x27;JSON_SEGMENT&#x27;, &#x27;UPDATED_AT&#x27;, &#x27;CHI_XE_MAY&#x27;];
+ const headers = [&#x27;STT&#x27;, &#x27;Tu_Lat&#x27;, &#x27;Tu_Lng&#x27;, &#x27;Den_Lat&#x27;, &#x27;Den_Lng&#x27;, &#x27;JSON_SEGMENT&#x27;, &#x27;UPDATED_AT&#x27;, &#x27;CHI_XE_MAY&#x27;, &#x27;XE_TAI_NANG&#x27;];
  const rows = [headers];
  const now = new Date();
  (Array.isArray(roads) ? roads : []).forEach(function(seg, idx) {
@@ -5278,6 +5376,43 @@ function readConfig_(ss) {
  </div>
 </div>
 
+<div class="modal-backdrop" id="markerTypeMgrModal">
+ <div class="modal" style="max-width:520px;">
+ <h2>
+ <span>🏷️ Quản lý Ký hiệu &amp; Loại điểm</span>
+ <button type="button" class="btn btn-sm btn-outline" onclick="closeMarkerTypeMgrModal()">✕</button>
+ </h2>
+ <p class="sub">Thêm, sửa hoặc xóa các loại ký hiệu hiển thị trên thanh lọc, chú giải và bản đồ (tự lưu trên thiết bị).</p>
+ <div class="form-group">
+ <label for="mtmNameInput">Tên loại điểm</label>
+ <input type="text" id="mtmNameInput" placeholder="VD: Trạm bơm, Bãi tập kết mủ, Đường ngập..." maxlength="32" />
+ </div>
+ <div class="form-group">
+ <label>Chọn ký hiệu (12 hình)</label>
+ <div class="mtm-grid-shapes" id="mtmShapePicker"></div>
+ </div>
+ <div class="form-group">
+ <label>Chọn màu sắc (12 màu + tự chọn)</label>
+ <div class="mtm-grid-colors" id="mtmColorPicker"></div>
+ <div style="display:flex;align-items:center;gap:8px;margin-top:8px;">
+ <input type="color" id="mtmCustomColorInput" value="#2563eb" style="width:42px;height:30px;padding:1px;border:1px solid #cbd5e1;border-radius:6px;cursor:pointer;" onchange="setMtmSelectedColor(this.value)" />
+ <span style="font-size:11.5px;color:#475569;">Hoặc chọn màu bất kỳ • Xem trước:</span>
+ <span id="mtmLivePreview" style="display:inline-flex;align-items:center;gap:5px;padding:3px 8px;border-radius:999px;border:1px solid #cbd5e1;background:#fff;font-size:12px;font-weight:700;"></span>
+ </div>
+ </div>
+ <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:6px;">
+ <button type="button" class="btn btn-primary btn-sm" id="mtmSaveBtn" onclick="saveCustomMarkerType()">＋ Thêm ký hiệu</button>
+ <button type="button" class="btn btn-outline btn-sm" id="mtmCancelEditBtn" style="display:none;" onclick="resetMtmForm()">Hủy sửa</button>
+ <button type="button" class="btn btn-outline btn-sm" style="margin-left:auto;" onclick="resetAllMarkerTypesToDefault()">↺ Khôi phục mặc định</button>
+ </div>
+ <div class="mtm-list" id="mtmTypeList"></div>
+ <div class="modal-footer" style="justify-content:space-between;flex-wrap:wrap;gap:6px;">
+ <button type="button" class="btn btn-primary btn-sm" onclick="pushMarkerTypesToSheet()">☁️ Đồng bộ ký hiệu lên Sheet</button>
+ <button type="button" class="btn btn-outline" onclick="closeMarkerTypeMgrModal()">Đóng</button>
+ </div>
+ </div>
+</div>
+
 <div class="modal-backdrop" id="roleModal">
  <div class="modal">
  <h2>
@@ -5532,12 +5667,12 @@ function readConfig_(ss) {
  const ADMIN_PASS_KEY = 'tvluu_sodo_admin_pass_2026_v1_v2_7';
  const SYNC_PASS_KEY = 'tvluu_sodo_sync_pass_2026_v1_v2_30';
  let _verifiedSyncPin = '';
- // v2.105: Không lưu mật khẩu Admin/Đồng bộ trong mã nguồn giao diện (xác thực qua Google Apps Script).
+ // v2.108: Không lưu mật khẩu Admin/Đồng bộ trong mã nguồn giao diện (xác thực qua Google Apps Script).
  let _pendingSyncPushScope = null;
  // Dán link Web App Google Apps Script cố định của đơn vị vào giữa dấu nháy đơn bên dưới:
  const DEFAULT_GAS_URL = 'https://script.google.com/macros/s/AKfycbw8bg6Li3w0TRdpgylD8rHqENH25Fd4luEW2c-cniUETEVGNdIbeQnLYLEpZihvjLf5/exec';
  const GAS_URL_KEY = 'tvluu_sodo_gps_gas_url_2026_v2_7';
- // v2.105: Đã chuyển xác thực Admin PIN sang máy chủ Google Apps Script (PropertiesService).
+ // v2.108: Đã chuyển xác thực Admin PIN sang máy chủ Google Apps Script (PropertiesService).
 
  const EXCEL_ROWS = 25;
  const EXCEL_COLS = 32;
@@ -5846,7 +5981,7 @@ function readConfig_(ss) {
  return {
  status: 'error',
  code: 'OLD_GAS',
- message: '⚠️ Google Apps Script đang ở bản cũ chưa hỗ trợ xác thực mật khẩu. Vui lòng dán lại file Code.gs bản v2.105 và bấm Triển khai (Deploy) phiên bản mới!'
+ message: '⚠️ Google Apps Script đang ở bản cũ chưa hỗ trợ xác thực mật khẩu. Vui lòng dán lại file Code.gs bản v2.108 và bấm Triển khai (Deploy) phiên bản mới!'
  };
  }
  return data;
@@ -5887,10 +6022,13 @@ function readConfig_(ss) {
  submitBtn.style.background = '';
  submitBtn.style.borderColor = '';
  }
+ const mtCount = (typeof getMarkerTypeDefs === 'function') ? getMarkerTypeDefs().length : 0;
  if (summary) {
  summary.textContent = scope === 'roads'
  ? `Bạn chuẩn bị GHI ĐÈ sheet DuongNoiBo_GPS (${roadCount} đoạn đường) lên Google Sheet. Nhập mã PIN Đồng bộ để xác nhận.`
- : `Bạn chuẩn bị GHI ĐÈ toàn bộ dữ liệu (${lotCount} lô, ${shapeCount} hình vẽ, ${roadCount} đoạn đường) lên Google Sheet. Nhập mã PIN Đồng bộ để xác nhận.`;
+ : (scope === 'markerTypes'
+ ? `Bạn chuẩn bị GHI ĐÈ sheet KyHieu_TuyChinh (${mtCount} ký hiệu tùy chỉnh) lên Google Sheet. Nhập mã PIN Đồng bộ để xác nhận.`
+ : `Bạn chuẩn bị GHI ĐÈ toàn bộ dữ liệu (${lotCount} lô, ${shapeCount} hình vẽ, ${roadCount} đoạn đường, ${mtCount} ký hiệu) lên Google Sheet. Nhập mã PIN Đồng bộ để xác nhận.`);
  }
  }
  if (modal) {
@@ -5898,6 +6036,20 @@ function readConfig_(ss) {
  modal.classList.add('open');
  }
  setTimeout(() => { if (input) input.focus(); }, 60);
+ }
+
+ function pushMarkerTypesToSheet() {
+ if (!isAdmin()) {
+ showAppMessage('Chỉ tài khoản Admin mới có quyền đồng bộ ký hiệu lên Google Sheet.', 'err');
+ return;
+ }
+ const activeUrl = getGasUrl();
+ if (!activeUrl) {
+ if (typeof highlightMissingGasUrl === 'function') highlightMissingGasUrl('đồng bộ ký hiệu');
+ else showAppMessage('Vui lòng dán URL Web App Google Apps Script vào ô cấu hình trước khi đồng bộ.', 'err');
+ return;
+ }
+ openSyncPinModal('markerTypes');
  }
 
  function closeSyncPinModal() {
@@ -6890,6 +7042,11 @@ function readConfig_(ss) {
  applyRemoteConfigPayload(data.config);
  }
 
+ let markerTypesSynced = false;
+ if (data && Array.isArray(data.markerTypes) && data.markerTypes.length > 0 && typeof applyRemoteMarkerTypes === 'function') {
+ markerTypesSynced = applyRemoteMarkerTypes(data.markerTypes);
+ }
+
  let roadsSynced = false;
  if (data && Array.isArray(data.roads) && typeof RouteNav !== 'undefined' && typeof RouteNav.applyRemoteRoads === 'function') {
  roadsSynced = RouteNav.applyRemoteRoads(data.roads);
@@ -6913,7 +7070,9 @@ function readConfig_(ss) {
 
  const nowStr = new Date().toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' });
  const roadCount = (typeof RouteNav !== 'undefined' && Array.isArray(RouteNav.roads)) ? RouteNav.roads.length : 0;
- const roadSuffix = roadsSynced ? `, ${roadCount} đoạn đường` : '';
+ const mtSyncedCount = (typeof getMarkerTypeDefs === 'function') ? getMarkerTypeDefs().length : 0;
+ const mtSuffix = markerTypesSynced ? `, ${mtSyncedCount} ký hiệu` : '';
+ const roadSuffix = (roadsSynced ? `, ${roadCount} đoạn đường` : '') + mtSuffix;
  const msg = remoteLotsEmptyBlocked
  ? `⚠️ Sheet trả về 0 lô — giữ nguyên ${lots.length} lô đang có trên máy (kiểm tra lại sheet ToaDo_GPS_Lo)`
  : (diagramSynced
@@ -6955,10 +7114,12 @@ function readConfig_(ss) {
  hasUnsyncedLocalEdits = true;
  setSyncStatus(scope === 'roads' ? 'Đang đẩy đường nội bộ lên Sheet...' : 'Đang đẩy 100% sơ đồ, lô & đường nội bộ lên Sheet...', 'loading');
 
- const includeLots = (scope !== 'diagram' && scope !== 'roads');
- const includeDiagram = (scope !== 'lots' && scope !== 'roads');
+ const includeLots = (scope !== 'diagram' && scope !== 'roads' && scope !== 'markerTypes');
+ const includeDiagram = (scope !== 'lots' && scope !== 'roads' && scope !== 'markerTypes');
  const includeRoads = (scope === 'all' || scope === 'roads');
+ const includeMarkerTypes = (scope === 'all' || scope === 'markerTypes');
  const roadsPayload = (includeRoads && typeof RouteNav !== 'undefined' && Array.isArray(RouteNav.roads)) ? RouteNav.roads : null;
+ const markerTypesPayload = (includeMarkerTypes && typeof getMarkerTypeDefs === 'function') ? getMarkerTypeDefs() : null;
 
  const diagramPayload = includeDiagram ? buildFullDiagramSnapshot() : { cells: {}, styles: {}, shapes: [] };
  if (includeDiagram) {
@@ -6980,7 +7141,8 @@ function readConfig_(ss) {
  lots: includeLots ? lots : null,
  data: includeLots ? lots : null,
  diagram: includeDiagram ? diagramPayload : null,
- roads: roadsPayload
+ roads: roadsPayload,
+ markerTypes: markerTypesPayload
  };
  const serializedBody = JSON.stringify(bodyPayload);
 
@@ -7015,37 +7177,70 @@ function readConfig_(ss) {
  const serverMotoCount = (includeRoads && Array.isArray(respJson.roads))
  ? respJson.roads.filter(s => s && s.motoOnly).length
  : 0;
+ const pushedTruckCount = (includeRoads && Array.isArray(roadsPayload))
+ ? roadsPayload.filter(s => s && !s.motoOnly && s.truckOk).length
+ : 0;
+ const serverTruckCount = (includeRoads && Array.isArray(respJson.roads))
+ ? respJson.roads.filter(s => s && !s.motoOnly && s.truckOk).length
+ : 0;
  const serverLostMotoFlags = (includeRoads && pushedMotoCount > 0 && Array.isArray(respJson.roads) && serverMotoCount === 0);
+ const serverLostTruckFlags = (includeRoads && pushedTruckCount > 0 && Array.isArray(respJson.roads) && serverTruckCount === 0);
 
  if (includeRoads && Array.isArray(respJson.roads) && typeof RouteNav !== 'undefined' && typeof RouteNav.applyRemoteRoads === 'function') {
- if (!serverLostMotoFlags) {
+ if (!serverLostMotoFlags && !serverLostTruckFlags) {
  RouteNav.applyRemoteRoads(respJson.roads);
  }
  }
 
+ const serverSupportsMarkerTypes = (respJson && typeof respJson.markerTypesCount === 'number');
+ if (includeMarkerTypes && Array.isArray(respJson.markerTypes) && respJson.markerTypes.length > 0 && typeof applyRemoteMarkerTypes === 'function') {
+ applyRemoteMarkerTypes(respJson.markerTypes);
+ }
+
  const serverSupportsRoads = (respJson && typeof respJson.roadsCount === 'number');
  syncErrorBackoffUntil = 0;
- hasUnsyncedLocalEdits = serverLostMotoFlags ? true : false;
+ hasUnsyncedLocalEdits = (serverLostMotoFlags || serverLostTruckFlags || (includeMarkerTypes && !serverSupportsMarkerTypes)) ? true : false;
  const nowStr = new Date().toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' });
  const pushedRoadsCount = Array.isArray(roadsPayload) ? roadsPayload.length : 0;
  let summary;
- if (scope === 'roads') {
+ if (scope === 'markerTypes') {
+ if (!serverSupportsMarkerTypes) {
+ summary = `⚠️ Apps Script cũ chưa hỗ trợ sheet KyHieu_TuyChinh. Hãy dán & triển khai Code_v2_107.gs!`;
+ } else {
+ summary = `✓ Đã đồng bộ ${respJson.markerTypesCount} ký hiệu tùy chỉnh lên Google Sheet lúc ${nowStr}`;
+ }
+ } else if (scope === 'roads') {
  if (!serverSupportsRoads) {
- summary = `⚠️ Đã gửi nhưng Apps Script cũ chưa hỗ trợ DuongNoiBo_GPS. Hãy cập nhật mã Apps Script bản v2.105!`;
- } else if (serverLostMotoFlags) {
- summary = `⚠️ Đã lưu ${respJson.roadsCount} đoạn nhưng Apps Script cũ chưa lưu nhãn Đường xe máy (motoOnly). Đã giữ nguyên ${pushedMotoCount} đoạn đỏ trên máy — hãy cập nhật Code_v2_105.gs và triển khai lại!`;
+ summary = `⚠️ Đã gửi nhưng Apps Script cũ chưa hỗ trợ DuongNoiBo_GPS. Hãy cập nhật mã Apps Script bản v2.108!`;
+ } else if (serverLostMotoFlags || serverLostTruckFlags) {
+ const missParts = [];
+ if (serverLostMotoFlags) missParts.push(`${pushedMotoCount} đoạn xe máy`);
+ if (serverLostTruckFlags) missParts.push(`${pushedTruckCount} đoạn xe tải nặng`);
+ summary = `⚠️ Đã lưu ${respJson.roadsCount} đoạn nhưng Apps Script cũ chưa giữ nhãn ${missParts.join(' & ')}. Đã giữ nguyên trên máy — hãy cập nhật Code_v2_107.gs!`;
  } else {
- summary = `✓ Đã đồng bộ ${respJson.roadsCount} đoạn đường nội bộ${serverMotoCount > 0 ? ` (${serverMotoCount} đoạn xe máy)` : ''} lúc ${nowStr}`;
+ const tagParts = [];
+ if (serverMotoCount > 0) tagParts.push(`${serverMotoCount} xe máy`);
+ if (serverTruckCount > 0) tagParts.push(`${serverTruckCount} xe tải`);
+ summary = `✓ Đã đồng bộ ${respJson.roadsCount} đoạn đường nội bộ${tagParts.length ? ` (${tagParts.join(', ')})` : ''} lúc ${nowStr}`;
  }
  } else {
- summary = `✓ Đã đồng bộ (${lots.length} lô, ${Object.keys(diagramPayload.cells).length} ô sơ đồ, ${diagramPayload.shapes.length} hình vẽ${includeRoads && serverSupportsRoads ? `, ${respJson.roadsCount} đoạn đường${serverMotoCount > 0 ? ` [${serverMotoCount} xe máy]` : ''}` : ''}) lúc ${nowStr}`;
+ const roadTags = [];
+ if (serverMotoCount > 0) roadTags.push(`${serverMotoCount} xe máy`);
+ if (serverTruckCount > 0) roadTags.push(`${serverTruckCount} xe tải`);
+ summary = `✓ Đã đồng bộ (${lots.length} lô, ${Object.keys(diagramPayload.cells).length} ô sơ đồ, ${diagramPayload.shapes.length} hình vẽ${includeRoads && serverSupportsRoads ? `, ${respJson.roadsCount} đoạn đường${roadTags.length ? ` [${roadTags.join(', ')}]` : ''}` : ''}${includeMarkerTypes && serverSupportsMarkerTypes ? `, ${respJson.markerTypesCount} ký hiệu` : ''}) lúc ${nowStr}`;
  if (includeRoads && !serverSupportsRoads && pushedRoadsCount > 0) {
- summary += ' (cập nhật Code_v2_105.gs để lưu DuongNoiBo_GPS)';
- } else if (serverLostMotoFlags) {
- summary += ` (⚠️ cập nhật Code_v2_105.gs để lưu ${pushedMotoCount} đoạn xe máy)`;
+ summary += ' (cập nhật Code_v2_107.gs để lưu DuongNoiBo_GPS)';
+ } else if (serverLostMotoFlags || serverLostTruckFlags) {
+ summary += ' (⚠️ cập nhật Code_v2_107.gs để giữ đủ nhãn xe máy & xe tải nặng)';
+ }
+ if (includeMarkerTypes && !serverSupportsMarkerTypes) {
+ summary += ' (⚠️ cập nhật Code_v2_107.gs để lưu KyHieu_TuyChinh)';
  }
  }
- const finalType = (!includeRoads || (serverSupportsRoads && !serverLostMotoFlags)) ? 'ok' : 'info';
+ const finalType = (
+ (!includeRoads || (serverSupportsRoads && !serverLostMotoFlags && !serverLostTruckFlags)) &&
+ (!includeMarkerTypes || serverSupportsMarkerTypes)
+ ) ? 'ok' : 'info';
  setSyncStatus(summary, finalType);
  if (showAlert) showAppMessage(summary, finalType);
  } catch (err) {
@@ -9115,7 +9310,378 @@ function switchTab(tab) {
 
  const LOT_MARKER_TYPE_KEY = 'tvluu_lot_marker_type_map_v1';
 
+ const CUSTOM_MARKER_TYPES_KEY = 'tvluu_custom_marker_types_v1';
+ const MTM_SHAPES = [
+   { id: 'circle_outline', label: 'Tròn rỗng' },
+   { id: 'circle', label: 'Tròn đặc' },
+   { id: 'triangle', label: 'Tam giác' },
+   { id: 'box', label: 'Hình hộp' },
+   { id: 'square', label: 'Vuông' },
+   { id: 'diamond', label: 'Hình thoi' },
+   { id: 'star', label: 'Ngôi sao' },
+   { id: 'hexagon', label: 'Lục giác' },
+   { id: 'pentagon', label: 'Ngũ giác' },
+   { id: 'cross', label: 'Dấu cộng' },
+   { id: 'pin', label: 'Ghim' },
+   { id: 'flag', label: 'Cờ mốc' }
+ ];
+ const MTM_COLORS = [
+   { label: 'Trắng', fill: '#ffffff', stroke: '#334155' },
+   { label: 'Xanh lá', fill: '#22c55e', stroke: '#14532d' },
+   { label: 'Đỏ', fill: '#ef4444', stroke: '#991b1b' },
+   { label: 'Cam', fill: '#f97316', stroke: '#9a3412' },
+   { label: 'Tím', fill: '#9333ea', stroke: '#581c87' },
+   { label: 'Xanh dương', fill: '#2563eb', stroke: '#1e3a8a' },
+   { label: 'Xanh ngọc', fill: '#06b6d4', stroke: '#155e75' },
+   { label: 'Vàng', fill: '#eab308', stroke: '#854d0e' },
+   { label: 'Hồng', fill: '#ec4899', stroke: '#9d174d' },
+   { label: 'Nâu', fill: '#92400e', stroke: '#451a03' },
+   { label: 'Xám đậm', fill: '#64748b', stroke: '#1e293b' },
+   { label: 'Đen', fill: '#0f172a', stroke: '#000000' }
+ ];
+ const DEFAULT_MARKER_TYPE_DEFS = [
+   { id: 'lot_kd', name: 'Lô KD', legend: 'KD', shape: 'circle_outline', fill: '#ffffff', stroke: '#334155', builtin: true },
+   { id: 'lot_ktcb', name: 'Lô KTCB', legend: 'KTCB', shape: 'circle', fill: '#22c55e', stroke: '#14532d', builtin: true },
+   { id: 'lot_other', name: 'DT khác', legend: 'DT khác', shape: 'circle', fill: '#ef4444', stroke: '#991b1b', builtin: true },
+   { id: 'lot', name: 'Lô khác', legend: 'Lô khác', shape: 'circle', fill: '#22c55e', stroke: '#14532d', builtin: true },
+   { id: 'structure', name: 'Công trình', legend: 'Công trình', shape: 'triangle', fill: '#f97316', stroke: '#9a3412', builtin: true },
+   { id: 'landmark', name: 'Kho / Mốc', legend: 'Kho / Mốc', shape: 'box', fill: '#9333ea', stroke: '#581c87', builtin: true }
+ ];
+
+ let _mtmEditingId = null;
+ let _mtmSelectedShape = 'square';
+ let _mtmSelectedFill = '#2563eb';
+ let _mtmSelectedStroke = '#1e3a8a';
+
+ function getMarkerTypeDefs() {
+   try {
+     const raw = localStorage.getItem(CUSTOM_MARKER_TYPES_KEY);
+     if (raw) {
+       const parsed = JSON.parse(raw);
+       if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+     }
+   } catch (_) {}
+   return DEFAULT_MARKER_TYPE_DEFS.map(d => Object.assign({}, d));
+ }
+
+ function normalizeMarkerTypeDefs(raw) {
+   if (!Array.isArray(raw)) return [];
+   const out = [];
+   const seen = {};
+   raw.forEach(item => {
+     if (!item || typeof item !== 'object') return;
+     const id = String(item.id || '').trim();
+     const name = String(item.name || '').trim();
+     if (!id || !name || seen[id]) return;
+     seen[id] = true;
+     const legend = String(item.legend || name).trim() || name;
+     const shape = String(item.shape || 'circle').trim() || 'circle';
+     const fill = String(item.fill || '#22c55e').trim() || '#22c55e';
+     const stroke = String(item.stroke || '#14532d').trim() || '#14532d';
+     const builtin = Boolean(item.builtin === true || item.builtin === 'true' || item.builtin === 1 || item.builtin === '1');
+     out.push({ id, name, legend, shape, fill, stroke, builtin });
+   });
+   return out;
+ }
+
+ function saveMarkerTypeDefs(defs) {
+   const clean = normalizeMarkerTypeDefs(defs);
+   try { localStorage.setItem(CUSTOM_MARKER_TYPES_KEY, JSON.stringify(clean.length > 0 ? clean : defs)); } catch (_) {}
+ }
+
+ function applyRemoteMarkerTypes(remoteDefs) {
+   const clean = normalizeMarkerTypeDefs(remoteDefs);
+   if (clean.length === 0) return false;
+   saveMarkerTypeDefs(clean);
+   if (typeof RouteNav !== 'undefined' && RouteNav.markerTypeFilter && RouteNav.markerTypeFilter !== 'all') {
+     if (!clean.some(d => d.id === RouteNav.markerTypeFilter)) {
+       RouteNav.markerTypeFilter = 'all';
+     }
+   }
+   if (typeof syncAllMarkerTypeUIs === 'function') syncAllMarkerTypeUIs();
+   const modal = document.getElementById('markerTypeMgrModal');
+   if (modal && modal.classList.contains('open') && typeof renderMtmTypeList === 'function') {
+     renderMtmTypeList();
+   }
+   return true;
+ }
+
+ function getMarkerTypeDefById(id) {
+   const target = String(id || '').trim();
+   const defs = getMarkerTypeDefs();
+   return defs.find(d => d.id === target) || defs.find(d => d.id === 'lot') || DEFAULT_MARKER_TYPE_DEFS[3];
+ }
+
+ function darkenHexFallback(hex) {
+   const h = String(hex || '').replace('#', '');
+   if (h.length !== 6) return '#1e293b';
+   const r = Math.max(0, Math.round(parseInt(h.slice(0,2),16) * 0.6));
+   const g = Math.max(0, Math.round(parseInt(h.slice(2,4),16) * 0.6));
+   const b = Math.max(0, Math.round(parseInt(h.slice(4,6),16) * 0.6));
+   return '#' + [r,g,b].map(v => v.toString(16).padStart(2,'0')).join('');
+ }
+
+ function renderShapeSvg(shape, size, fill, stroke) {
+   const s = Math.max(10, Number(size) || 16);
+   const f = fill || '#22c55e';
+   const st = stroke || darkenHexFallback(f);
+   let inner = '';
+   switch (shape) {
+     case 'circle_outline':
+       inner = `<circle cx="12" cy="12" r="8.5" fill="${f}" stroke="${st}" stroke-width="3.2"/>`;
+       break;
+     case 'circle':
+       inner = `<circle cx="12" cy="12" r="8.5" fill="${f}" stroke="${st}" stroke-width="2.5"/>`;
+       break;
+     case 'triangle':
+       inner = `<polygon points="12,3 22,20 2,20" fill="${f}" stroke="${st}" stroke-width="2.4" stroke-linejoin="round"/>`;
+       break;
+     case 'box':
+       inner = `<rect x="4" y="4" width="16" height="16" rx="3.2" fill="${f}" stroke="${st}" stroke-width="2.4"/>`;
+       break;
+     case 'square':
+       inner = `<rect x="4" y="4" width="16" height="16" rx="0" fill="${f}" stroke="${st}" stroke-width="2.4"/>`;
+       break;
+     case 'diamond':
+       inner = `<polygon points="12,2.5 21.5,12 12,21.5 2.5,12" fill="${f}" stroke="${st}" stroke-width="2.3" stroke-linejoin="round"/>`;
+       break;
+     case 'star':
+       inner = `<polygon points="12,2.5 14.9,8.6 21.6,9.5 16.7,14.1 17.9,20.8 12,17.5 6.1,20.8 7.3,14.1 2.4,9.5 9.1,8.6" fill="${f}" stroke="${st}" stroke-width="1.9" stroke-linejoin="round"/>`;
+       break;
+     case 'hexagon':
+       inner = `<polygon points="12,2.5 20.5,7.2 20.5,16.8 12,21.5 3.5,16.8 3.5,7.2" fill="${f}" stroke="${st}" stroke-width="2.3" stroke-linejoin="round"/>`;
+       break;
+     case 'pentagon':
+       inner = `<polygon points="12,2.5 21.2,9.2 17.7,20.5 6.3,20.5 2.8,9.2" fill="${f}" stroke="${st}" stroke-width="2.3" stroke-linejoin="round"/>`;
+       break;
+     case 'cross':
+       inner = `<path d="M9 3h6v6h6v6h-6v6H9v-6H3V9h6z" fill="${f}" stroke="${st}" stroke-width="2" stroke-linejoin="round"/>`;
+       break;
+     case 'pin':
+       inner = `<path d="M12 2.5c-4.1 0-7.5 3.3-7.5 7.4 0 5.3 7.5 11.6 7.5 11.6s7.5-6.3 7.5-11.6c0-4.1-3.4-7.4-7.5-7.4z" fill="${f}" stroke="${st}" stroke-width="2" stroke-linejoin="round"/><circle cx="12" cy="9.8" r="2.6" fill="#fff"/>`;
+       break;
+     case 'flag':
+       inner = `<path d="M6 21V3" stroke="${st}" stroke-width="2.6" stroke-linecap="round"/><polygon points="7,4 20,7.8 7,12.5" fill="${f}" stroke="${st}" stroke-width="1.9" stroke-linejoin="round"/>`;
+       break;
+     default:
+       inner = `<circle cx="12" cy="12" r="8.5" fill="${f}" stroke="${st}" stroke-width="2.5"/>`;
+   }
+   return `<svg width="${s}" height="${s}" viewBox="0 0 24 24" aria-hidden="true">${inner}</svg>`;
+ }
+
+ function syncAllMarkerTypeUIs() {
+   const defs = getMarkerTypeDefs();
+   // 1) Sync #markerTypeInput select options
+   const sel = document.getElementById('markerTypeInput');
+   if (sel) {
+     const prev = sel.value;
+     sel.innerHTML = defs.map(d => `<option value="${escapeHtml(d.id)}">${escapeHtml(d.name)}</option>`).join('');
+     if (prev && defs.some(d => d.id === prev)) sel.value = prev;
+   }
+   // 2) Sync #rnTypeFilterBar chips
+   const bar = document.getElementById('rnTypeFilterBar');
+   if (bar) {
+     const curFilter = (typeof RouteNav !== 'undefined' && RouteNav.markerTypeFilter) ? RouteNav.markerTypeFilter : 'all';
+     let chipHtml = `<button type="button" class="rn-type-chip ${curFilter === 'all' ? 'is-active' : ''}" data-type="all" onclick="RouteNav.setMarkerTypeFilter('all')">Tất cả <span class="rn-tc-count" id="rnTypeCntAll">(0)</span></button>`;
+     defs.forEach(d => {
+       const icon = renderShapeSvg(d.shape, 11, d.fill, d.stroke);
+       chipHtml += `<button type="button" class="rn-type-chip ${curFilter === d.id ? 'is-active' : ''}" data-type="${escapeHtml(d.id)}" onclick="RouteNav.setMarkerTypeFilter('${jsAttr(d.id)}')">${icon} ${escapeHtml(d.name)} <span class="rn-tc-count" data-cnt-type="${escapeHtml(d.id)}">(0)</span></button>`;
+     });
+     bar.innerHTML = chipHtml;
+   }
+   // 3) Sync #rnMarkerLegend
+   const leg = document.getElementById('rnMarkerLegend');
+   if (leg) {
+     let legHtml = defs.map(d => `<span class="rn-leg-item">${renderShapeSvg(d.shape, 11, d.fill, d.stroke)} ${escapeHtml(d.legend || d.name)}</span>`).join('');
+     legHtml += `<span class="rn-leg-item"><span class="rn-leg-line is-air"></span> Chim bay</span>`;
+     legHtml += `<span class="rn-leg-item"><span class="rn-leg-line is-moto"></span> Xe máy</span>`;
+     legHtml += `<span class="rn-leg-item"><span class="rn-leg-line is-shared"></span> Đường chung</span>`;
+     legHtml += `<span class="rn-leg-item"><span class="rn-leg-line is-truck"></span> Xe tải</span>`;
+     legHtml += `<span class="rn-leg-item"><span class="rn-leg-line"></span> Đang đi</span>`;
+     leg.innerHTML = legHtml;
+   }
+   if (typeof RouteNav !== 'undefined') {
+     if (typeof RouteNav._updateMarkerTypeCounts === 'function') RouteNav._updateMarkerTypeCounts();
+     if (RouteNav.map && typeof RouteNav.renderLotsOnMap === 'function') RouteNav.renderLotsOnMap();
+   }
+   if (typeof renderMap === 'function' && typeof leafletMap !== 'undefined' && leafletMap) {
+     renderMap();
+   }
+ }
+
+ function openMarkerTypeMgrModal() {
+   if (typeof isAdmin === 'function' && !isAdmin()) {
+     if (typeof openRoleModal === 'function') openRoleModal();
+     return;
+   }
+   resetMtmForm();
+   renderMtmPickers();
+   renderMtmTypeList();
+   const modal = document.getElementById('markerTypeMgrModal');
+   if (modal) { modal.style.display = ''; modal.classList.add('open'); }
+ }
+
+ function closeMarkerTypeMgrModal() {
+   const modal = document.getElementById('markerTypeMgrModal');
+   if (modal) modal.classList.remove('open');
+ }
+
+ function renderMtmPickers() {
+   const sp = document.getElementById('mtmShapePicker');
+   if (sp) {
+     sp.innerHTML = MTM_SHAPES.map(sh =>
+       `<button type="button" class="mtm-shape-btn ${_mtmSelectedShape === sh.id ? 'is-selected' : ''}" onclick="setMtmSelectedShape('${sh.id}')">${renderShapeSvg(sh.id, 18, _mtmSelectedFill, _mtmSelectedStroke)}<span>${sh.label}</span></button>`
+     ).join('');
+   }
+   const cp = document.getElementById('mtmColorPicker');
+   if (cp) {
+     cp.innerHTML = MTM_COLORS.map(c =>
+       `<button type="button" class="mtm-color-btn ${_mtmSelectedFill.toLowerCase() === c.fill.toLowerCase() ? 'is-selected' : ''}" title="${c.label}" style="background:${c.fill};" onclick="setMtmSelectedColor('${c.fill}','${c.stroke}')"></button>`
+     ).join('');
+   }
+   const prev = document.getElementById('mtmLivePreview');
+   const nameVal = (document.getElementById('mtmNameInput')?.value || '').trim() || 'Mẫu ký hiệu';
+   if (prev) {
+     prev.innerHTML = `${renderShapeSvg(_mtmSelectedShape, 14, _mtmSelectedFill, _mtmSelectedStroke)} ${escapeHtml(nameVal)}`;
+   }
+ }
+
+ function setMtmSelectedShape(shapeId) {
+   _mtmSelectedShape = shapeId;
+   renderMtmPickers();
+ }
+
+ function setMtmSelectedColor(fillHex, strokeHex) {
+   _mtmSelectedFill = fillHex;
+   _mtmSelectedStroke = strokeHex || darkenHexFallback(fillHex);
+   const ci = document.getElementById('mtmCustomColorInput');
+   if (ci && /^#[0-9a-fA-F]{6}$/.test(fillHex)) ci.value = fillHex;
+   renderMtmPickers();
+ }
+
+ function resetMtmForm() {
+   _mtmEditingId = null;
+   _mtmSelectedShape = 'square';
+   _mtmSelectedFill = '#2563eb';
+   _mtmSelectedStroke = '#1e3a8a';
+   const nameEl = document.getElementById('mtmNameInput');
+   if (nameEl) nameEl.value = '';
+   const saveBtn = document.getElementById('mtmSaveBtn');
+   if (saveBtn) saveBtn.textContent = '＋ Thêm ký hiệu';
+   const cancelBtn = document.getElementById('mtmCancelEditBtn');
+   if (cancelBtn) cancelBtn.style.display = 'none';
+   renderMtmPickers();
+ }
+
+ function editMtmType(id) {
+   const def = getMarkerTypeDefs().find(d => d.id === id);
+   if (!def) return;
+   _mtmEditingId = def.id;
+   _mtmSelectedShape = def.shape || 'circle';
+   _mtmSelectedFill = def.fill || '#22c55e';
+   _mtmSelectedStroke = def.stroke || darkenHexFallback(_mtmSelectedFill);
+   const nameEl = document.getElementById('mtmNameInput');
+   if (nameEl) nameEl.value = def.name || '';
+   const saveBtn = document.getElementById('mtmSaveBtn');
+   if (saveBtn) saveBtn.textContent = '💾 Lưu thay đổi';
+   const cancelBtn = document.getElementById('mtmCancelEditBtn');
+   if (cancelBtn) cancelBtn.style.display = 'inline-flex';
+   renderMtmPickers();
+ }
+
+ function saveCustomMarkerType() {
+   const nameEl = document.getElementById('mtmNameInput');
+   const name = (nameEl ? nameEl.value : '').trim();
+   if (!name) {
+     if (typeof showAppMessage === 'function') showAppMessage('Vui lòng nhập tên loại điểm trước khi lưu.', 'err');
+     if (nameEl) nameEl.focus();
+     return;
+   }
+   const defs = getMarkerTypeDefs();
+   if (_mtmEditingId) {
+     const idx = defs.findIndex(d => d.id === _mtmEditingId);
+     if (idx >= 0) {
+       defs[idx] = Object.assign({}, defs[idx], {
+         name,
+         legend: name,
+         shape: _mtmSelectedShape,
+         fill: _mtmSelectedFill,
+         stroke: _mtmSelectedStroke
+       });
+     }
+   } else {
+     const slug = 'custom_' + Date.now().toString(36);
+     defs.push({
+       id: slug,
+       name,
+       legend: name,
+       shape: _mtmSelectedShape,
+       fill: _mtmSelectedFill,
+       stroke: _mtmSelectedStroke,
+       builtin: false
+     });
+   }
+   saveMarkerTypeDefs(defs);
+   hasUnsyncedLocalEdits = true;
+   if (typeof updateUnsyncBadge === 'function') updateUnsyncBadge();
+   resetMtmForm();
+   renderMtmTypeList();
+   syncAllMarkerTypeUIs();
+   if (typeof showAppMessage === 'function') showAppMessage('Đã lưu ký hiệu "' + name + '"! Bấm "☁️ Đồng bộ ký hiệu" hoặc "⬆️ Đẩy 100%" để cập nhật sang máy khác.', 'ok');
+ }
+
+ function deleteCustomMarkerType(id) {
+   const defs = getMarkerTypeDefs();
+   const target = defs.find(d => d.id === id);
+   if (!target) return;
+   if (target.builtin) {
+     if (typeof showAppMessage === 'function') showAppMessage('Ký hiệu mặc định không xóa hẳn để bảo vệ dữ liệu cũ — bạn có thể bấm Sửa để đổi tên/hình/màu.', 'info');
+     return;
+   }
+   const next = defs.filter(d => d.id !== id);
+   saveMarkerTypeDefs(next);
+   hasUnsyncedLocalEdits = true;
+   if (typeof updateUnsyncBadge === 'function') updateUnsyncBadge();
+   if (typeof RouteNav !== 'undefined' && RouteNav.markerTypeFilter === id) {
+     RouteNav.markerTypeFilter = 'all';
+   }
+   renderMtmTypeList();
+   syncAllMarkerTypeUIs();
+   if (typeof showAppMessage === 'function') showAppMessage('Đã xóa ký hiệu "' + target.name + '". Nhớ đẩy lên Sheet để đồng bộ máy khác.', 'ok');
+ }
+
+ function resetAllMarkerTypesToDefault() {
+   saveMarkerTypeDefs(DEFAULT_MARKER_TYPE_DEFS.map(d => Object.assign({}, d)));
+   hasUnsyncedLocalEdits = true;
+   if (typeof updateUnsyncBadge === 'function') updateUnsyncBadge();
+   if (typeof RouteNav !== 'undefined') RouteNav.markerTypeFilter = 'all';
+   resetMtmForm();
+   renderMtmTypeList();
+   syncAllMarkerTypeUIs();
+   if (typeof showAppMessage === 'function') showAppMessage('Đã khôi phục 6 ký hiệu mặc định.', 'ok');
+ }
+
+ function renderMtmTypeList() {
+   const box = document.getElementById('mtmTypeList');
+   if (!box) return;
+   const defs = getMarkerTypeDefs();
+   box.innerHTML = defs.map(d => {
+     const delBtn = d.builtin
+       ? `<span class="mtm-item-sub">Mặc định</span>`
+       : `<button type="button" class="btn btn-outline btn-sm" style="color:#dc2626;border-color:#fca5a5;padding:3px 7px;" onclick="deleteCustomMarkerType('${jsAttr(d.id)}')">Xóa</button>`;
+     return `<div class="mtm-item">
+       <div class="mtm-item-main">${renderShapeSvg(d.shape, 18, d.fill, d.stroke)} <span>${escapeHtml(d.name)}</span></div>
+       <div style="display:flex;align-items:center;gap:6px;">
+         <button type="button" class="btn btn-outline btn-sm" style="padding:3px 7px;" onclick="editMtmType('${jsAttr(d.id)}')">Sửa</button>
+         ${delBtn}
+       </div>
+     </div>`;
+   }).join('');
+ }
+
  function normalizeLotMarkerType(val) {
+ const raw = String(val || '').trim();
+ if (raw.startsWith('custom_')) return raw;
  const v = String(val || '').trim().toLowerCase();
  if (v === 'structure' || v === 'congtrinh' || v === 'công trình' || v === 'triangle' || v === 'tamgiac') return 'structure';
  if (v === 'landmark' || v === 'kho' || v === 'diemmoc' || v === 'điểm mốc' || v === 'square' || v === 'vuong') return 'landmark';
@@ -9143,6 +9709,8 @@ function switchTab(tab) {
 
  function getMarkerTypeLabelVN(val) {
  const t = normalizeLotMarkerType(val);
+ const def = getMarkerTypeDefs().find(d => d.id === t);
+ if (def && def.name) return def.name;
  if (t === 'structure') return 'Công trình';
  if (t === 'landmark') return 'Điểm mốc / Kho';
  if (t === 'lot_kd') return 'Lô KD';
@@ -9183,6 +9751,10 @@ function switchTab(tab) {
  function buildLotMarkerSvgHtml(markerType, size = 18, strokeColor = '', fillColor = '') {
  const t = normalizeLotMarkerType(markerType);
  const s = Math.max(12, Number(size) || 18);
+ const def = getMarkerTypeDefById(t);
+ if (def && def.shape) {
+   return renderShapeSvg(def.shape, s, fillColor || def.fill, strokeColor || def.stroke);
+ }
  if (t === 'structure') {
  const fill = fillColor || '#f97316';
  const stroke = strokeColor || '#9a3412';
@@ -9889,6 +10461,7 @@ function switchTab(tab) {
  roadGridPoints: [],
  isRoadEraseMode: false,
  isRoadMotoOnlyMode: false,
+ isRoadTruckMode: false,
  _roadUndoStack: [],
  isGmNavigating: false,
  isMapFullscreen: false,
@@ -10038,6 +10611,10 @@ function switchTab(tab) {
  this.roadDrawLayer = L.layerGroup().addTo(this.map);
 
  this.map.on('click', (ev) => {
+ if (this.isRoadTruckMode) {
+   this.toggleTruckNearPoint(ev.latlng.lat, ev.latlng.lng);
+   return;
+ }
  if (this.isRoadMotoOnlyMode) {
    this.toggleMotoOnlyNearPoint(ev.latlng.lat, ev.latlng.lng);
    return;
@@ -10107,6 +10684,7 @@ function switchTab(tab) {
  this.populateDestinationSelect();
  this.renderLotsOnMap();
  this.renderRoadsOnMap();
+ if (typeof syncAllMarkerTypeUIs === 'function') syncAllMarkerTypeUIs();
  this._loadDisplayPrefs();
  this._applyDisplayPrefsUI();
  this._updateToggleButtons();
@@ -10325,25 +10903,29 @@ function switchTab(tab) {
 
  _updateTravelModeUI() {
  const isCar = this.travelMode === 'car';
+ const isTruck = this.travelMode === 'truck';
  const bBike = document.getElementById('rnModeBikeBtn');
  const bCar = document.getElementById('rnModeCarBtn');
- if (bBike) bBike.classList.toggle('is-active', !isCar);
+ const bTruck = document.getElementById('rnModeTruckBtn');
+ if (bBike) bBike.classList.toggle('is-active', !isCar && !isTruck);
  if (bCar) bCar.classList.toggle('is-active', isCar);
+ if (bTruck) bTruck.classList.toggle('is-active', isTruck);
  const qMode = document.getElementById('rnQuickTravelModeBtn');
  if (qMode) {
-   qMode.textContent = isCar ? '🚗 Ô tô' : '🛵 Xe máy';
+   qMode.textContent = isTruck ? '🚛 Xe tải' : (isCar ? '🚗 Ô tô' : '🏍️ Xe máy');
    qMode.classList.toggle('is-car', isCar);
-   qMode.setAttribute('aria-pressed', isCar ? 'true' : 'false');
+   qMode.classList.toggle('is-truck', isTruck);
+   qMode.setAttribute('aria-pressed', (isCar || isTruck) ? 'true' : 'false');
  }
  const fsMode = document.getElementById('rnFsModeBtn');
  if (fsMode) {
-   fsMode.textContent = isCar ? '🚗 Ô tô' : '🏍️ Xe máy';
-   fsMode.classList.toggle('is-active', isCar);
+   fsMode.textContent = isTruck ? '🚛 Xe tải' : (isCar ? '🚗 Ô tô' : '🏍️ Xe máy');
+   fsMode.classList.toggle('is-active', isCar || isTruck);
  }
  },
 
  setTravelMode(mode) {
- const next = mode === 'car' ? 'car' : 'bike';
+ const next = mode === 'truck' ? 'truck' : (mode === 'car' ? 'car' : 'bike');
  if (this.travelMode === next) return;
  this.travelMode = next;
  try { localStorage.setItem(this.STORAGE_TRAVEL_MODE_KEY, next); } catch (_) {}
@@ -10352,16 +10934,19 @@ function switchTab(tab) {
  this.recomputeAndRender();
  if (typeof showAppMessage === 'function') {
    showAppMessage(
-     next === 'car'
-       ? '🚗 Đã chuyển sang chế độ Ô tô — tự động tránh các đoạn đỏ chỉ xe máy.'
-       : '🏍️ Đã chuyển sang chế độ Xe máy — đi được cả đoạn đỏ nội bộ.',
+     next === 'truck'
+       ? '🚛 Đã chuyển sang chế độ Xe tải nặng — chỉ đi trên các tuyến đã đánh dấu xanh Xe tải nặng.'
+       : (next === 'car'
+         ? '🚗 Đã chuyển sang chế độ Ô tô — tự động tránh các đoạn đỏ chỉ xe máy.'
+         : '🏍️ Đã chuyển sang chế độ Xe máy — đi được cả đoạn đỏ nội bộ.'),
      'info'
    );
  }
  },
 
  toggleTravelMode() {
- this.setTravelMode(this.travelMode === 'car' ? 'bike' : 'car');
+ const next = this.travelMode === 'bike' ? 'car' : (this.travelMode === 'car' ? 'truck' : 'bike');
+ this.setTravelMode(next);
  },
 
  _loadDisplayPrefs() {
@@ -10710,6 +11295,11 @@ function switchTab(tab) {
  else if (mt === 'lot_other') cOther++;
  else cLot++;
  });
+ const countsMap = { lot_kd: cKd, lot_ktcb: cKtcb, lot_other: cOther, lot: cLot, structure: cStr, landmark: cLand };
+ gpsLots.forEach(l => {
+   const mt = (typeof normalizeLotMarkerType === 'function') ? normalizeLotMarkerType(l.markerType) : 'lot';
+   if (!(mt in countsMap)) countsMap[mt] = (countsMap[mt] || 0) + 1;
+ });
  const setTxt = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = '(' + val + ')'; };
  setTxt('rnTypeCntAll', gpsLots.length);
  setTxt('rnTypeCntLotKd', cKd);
@@ -10718,6 +11308,10 @@ function switchTab(tab) {
  setTxt('rnTypeCntLot', cLot);
  setTxt('rnTypeCntStructure', cStr);
  setTxt('rnTypeCntLandmark', cLand);
+ document.querySelectorAll('[data-cnt-type]').forEach(el => {
+   const tid = el.getAttribute('data-cnt-type');
+   el.textContent = '(' + (countsMap[tid] || 0) + ')';
+ });
  },
 
  _matchesMarkerTypeFilter(lotObj) {
@@ -12409,6 +13003,57 @@ function switchTab(tab) {
    if (btn) btn.textContent = '⏹️ Dừng tẩy';
  },
 
+ toggleRoadTruckMode() {
+   if (typeof isAdmin === 'function' && !isAdmin()) {
+     if (typeof openRoleModal === 'function') openRoleModal();
+     return;
+   }
+   if (this.isRoadTruckMode) {
+     this.cancelAllRoadTools();
+     return;
+   }
+   this.cancelAllRoadTools();
+   this.isRoadTruckMode = true;
+   const bar = document.getElementById('rnRoadDrawBar');
+   const gridInputs = document.getElementById('rnGridInputs');
+   const doneBtn = document.getElementById('rnRoadDoneBtn');
+   const txt = document.getElementById('rnRoadDrawText');
+   if (bar) bar.classList.add('show');
+   if (gridInputs) gridInputs.classList.remove('show');
+   if (doneBtn) doneBtn.textContent = '✓ Xong';
+   if (txt) txt.textContent = '🚛 Chạm đoạn đường để bật/tắt XANH xe tải nặng đi được (có Hoàn tác)';
+   const btn = document.getElementById('rnRoadTruckBtn');
+   if (btn) { btn.textContent = '⏹️ Dừng đánh dấu'; btn.classList.add('is-active'); }
+ },
+
+ toggleTruckNearPoint(lat, lng) {
+   if (!this.roads || this.roads.length === 0) return;
+   let bestIdx = -1;
+   let bestDist = Infinity;
+   for (let i = 0; i < this.roads.length; i++) {
+     const s = this.roads[i];
+     if (!s || !Array.isArray(s.from) || !Array.isArray(s.to)) continue;
+     const d = this.minDistToPolyline(lat, lng, [s.from, s.to]);
+     if (d < bestDist) { bestDist = d; bestIdx = i; }
+   }
+   if (bestIdx < 0 || bestDist > 45) {
+     if (typeof showAppMessage === 'function') showAppMessage('Chạm gần hơn vào đoạn đường để bật/tắt Xe tải nặng.', 'info');
+     return;
+   }
+   this._pushRoadUndoSnapshot();
+   const seg = this.roads[bestIdx];
+   if (seg.truckOk) {
+     delete seg.truckOk;
+   } else {
+     seg.truckOk = true;
+     delete seg.motoOnly;
+   }
+   this.saveRoads();
+   if (typeof showAppMessage === 'function') {
+     showAppMessage(seg.truckOk ? '🚛 Đã đánh dấu đoạn đường XE TẢI NẶNG đi được.' : 'Đã chuyển đoạn đường về Đường chung.', 'ok');
+   }
+ },
+
  toggleRoadMotoOnlyMode() {
    if (typeof isAdmin === 'function' && !isAdmin()) {
      if (typeof openRoleModal === 'function') openRoleModal();
@@ -12521,6 +13166,7 @@ function switchTab(tab) {
    this.isRoadGridMode = false;
    this.isRoadEraseMode = false;
    this.isRoadMotoOnlyMode = false;
+   this.isRoadTruckMode = false;
    this.roadDrawPoints = [];
    this.roadGridPoints = [];
    if (this.roadDrawLayer) this.roadDrawLayer.clearLayers();
@@ -12530,6 +13176,8 @@ function switchTab(tab) {
    if (gridInputs) gridInputs.classList.remove('show');
    const doneBtn = document.getElementById('rnRoadDoneBtn');
    if (doneBtn) doneBtn.textContent = '✓ Xong';
+   const bTruck = document.getElementById('rnRoadTruckBtn');
+   if (bTruck) { bTruck.textContent = '🚛 Xe tải nặng'; bTruck.classList.remove('is-active'); }
    const bDraw = document.getElementById('rnRoadDrawBtn');
    if (bDraw) bDraw.textContent = '✏️ Chấm vẽ đường';
    const bGrid = document.getElementById('rnRoadGridBtn');
@@ -12774,7 +13422,7 @@ function switchTab(tab) {
    const etaMinEl = document.getElementById('rnGmEtaMin');
    const etaSubEl = document.getElementById('rnGmEtaSub');
    const spdValEl = document.getElementById('rnGmSpeedVal');
-   if (etaDestEl) etaDestEl.textContent = dest && dest.lotName ? `Đích: đang đến Lô ${dest.lotName}` : '';
+   if (etaDestEl) etaDestEl.textContent = dest && dest.lotName ? `Đang đến vị trí ${dest.lotName}` : '';
    if (etaMinEl) etaMinEl.textContent = `${etaMin} phút`;
    if (etaSubEl) etaSubEl.textContent = `${this.formatDist(totalDist)} • Dự kiến ${etaClock}`;
    if (spdValEl) spdValEl.textContent = String(Math.round(Number.isFinite(this.currentSpeedKmh) ? this.currentSpeedKmh : 0));
@@ -12884,7 +13532,8 @@ function switchTab(tab) {
 
  _normalizeRoads(raw) {
  const segments = [];
- const pushLineCoords = (coords, motoOnly = false) => {
+ const toFlag = (v) => (v === true || v === 'true' || v === 1 || v === '1');
+ const pushLineCoords = (coords, motoOnly = false, truckOk = false) => {
  if (!Array.isArray(coords) || coords.length < 2) return;
  for (let i = 0; i < coords.length - 1; i++) {
  const a = coords[i], b = coords[i + 1];
@@ -12894,6 +13543,7 @@ function switchTab(tab) {
  if (Number.isFinite(aLat) && Number.isFinite(aLng) && Number.isFinite(bLat) && Number.isFinite(bLng) && this.haversine(aLat, aLng, bLat, bLng) >= 0.5) {
  const item = { from: [aLat, aLng], to: [bLat, bLng] };
  if (motoOnly) item.motoOnly = true;
+ else if (truckOk) item.truckOk = true;
  segments.push(item);
  }
  }
@@ -12902,18 +13552,20 @@ function switchTab(tab) {
  if (raw.type === 'FeatureCollection' && Array.isArray(raw.features)) {
  raw.features.forEach(f => {
  if (!f || !f.geometry) return;
- const isMoto = Boolean(f.properties && f.properties.motoOnly);
- if (f.geometry.type === 'LineString') pushLineCoords(f.geometry.coordinates, isMoto);
+ const isMoto = Boolean(f.properties && toFlag(f.properties.motoOnly));
+ const isTruck = !isMoto && Boolean(f.properties && toFlag(f.properties.truckOk));
+ if (f.geometry.type === 'LineString') pushLineCoords(f.geometry.coordinates, isMoto, isTruck);
  if (f.geometry.type === 'MultiLineString' && Array.isArray(f.geometry.coordinates)) {
- f.geometry.coordinates.forEach(c => pushLineCoords(c, isMoto));
+ f.geometry.coordinates.forEach(c => pushLineCoords(c, isMoto, isTruck));
  }
  });
  } else if (raw.type === 'Feature' && raw.geometry) {
- const isMoto = Boolean(raw.properties && raw.properties.motoOnly);
- if (raw.geometry.type === 'LineString') pushLineCoords(raw.geometry.coordinates, isMoto);
- if (raw.geometry.type === 'MultiLineString') raw.geometry.coordinates.forEach(c => pushLineCoords(c, isMoto));
+ const isMoto = Boolean(raw.properties && toFlag(raw.properties.motoOnly));
+ const isTruck = !isMoto && Boolean(raw.properties && toFlag(raw.properties.truckOk));
+ if (raw.geometry.type === 'LineString') pushLineCoords(raw.geometry.coordinates, isMoto, isTruck);
+ if (raw.geometry.type === 'MultiLineString') raw.geometry.coordinates.forEach(c => pushLineCoords(c, isMoto, isTruck));
  } else if (raw.type === 'LineString') {
- pushLineCoords(raw.coordinates, false);
+ pushLineCoords(raw.coordinates, false, false);
  } else if (Array.isArray(raw)) {
  raw.forEach(seg => {
  if (seg && Array.isArray(seg.from) && Array.isArray(seg.to)) {
@@ -12921,7 +13573,10 @@ function switchTab(tab) {
  const bLat = Number(seg.to[0]), bLng = Number(seg.to[1]);
  if (Number.isFinite(aLat) && Number.isFinite(aLng) && Number.isFinite(bLat) && Number.isFinite(bLng) && this.haversine(aLat, aLng, bLat, bLng) >= 0.5) {
  const item = { from: [aLat, aLng], to: [bLat, bLng] };
- if (seg.motoOnly) item.motoOnly = true;
+ const isMoto = toFlag(seg.motoOnly);
+ const isTruck = !isMoto && toFlag(seg.truckOk);
+ if (isMoto) item.motoOnly = true;
+ if (isTruck) item.truckOk = true;
  segments.push(item);
  }
  }
@@ -12939,7 +13594,8 @@ function switchTab(tab) {
  let totalM = 0;
  this.roads.forEach(s => { totalM += this.haversine(s.from[0], s.from[1], s.to[0], s.to[1]); });
  const motoCnt = this.roads.filter(s => s && s.motoOnly).length;
- el.textContent = `Đã nạp ${this.roads.length} đoạn đường nội bộ (tổng ~${this.formatDist(totalM)}${motoCnt ? `, ${motoCnt} đoạn đỏ chỉ xe máy` : ''}).`;
+ const truckCnt = this.roads.filter(s => s && !s.motoOnly && s.truckOk).length;
+ el.textContent = `Đã nạp ${this.roads.length} đoạn đường nội bộ (tổng ~${this.formatDist(totalM)}${motoCnt ? `, ${motoCnt} đoạn đỏ chỉ xe máy` : ''}${truckCnt ? `, ${truckCnt} đoạn xe tải nặng` : ''}).`;
  }
  },
 
@@ -12948,12 +13604,15 @@ function switchTab(tab) {
  this.roadsLayer.clearLayers();
  this.roads.forEach(s => {
  const isMoto = Boolean(s && s.motoOnly);
+ const isTruck = !isMoto && Boolean(s && s.truckOk);
  const opts = isMoto
  ? { color: '#dc2626', weight: 4, opacity: 0.9, dashArray: '7,5' }
- : { color: '#d97706', weight: 3, opacity: 0.75 };
+ : (isTruck ? { color: '#0f766e', weight: 4.5, opacity: 0.92 } : { color: '#d97706', weight: 3, opacity: 0.75 });
  const line = L.polyline([s.from, s.to], opts).addTo(this.roadsLayer);
  if (isMoto && typeof line.bindTooltip === 'function') {
  line.bindTooltip('🏍️ Chỉ xe máy', { sticky: true });
+ } else if (isTruck && typeof line.bindTooltip === 'function') {
+ line.bindTooltip('🚛 Xe tải nặng đi được', { sticky: true });
  }
  });
  },
@@ -13121,7 +13780,7 @@ function switchTab(tab) {
  s && Array.isArray(s.from) && Array.isArray(s.to) &&
  Number.isFinite(s.from[0]) && Number.isFinite(s.from[1]) &&
  Number.isFinite(s.to[0]) && Number.isFinite(s.to[1]) &&
- (mode !== 'car' || !s.motoOnly)
+ ((mode === 'bike') || (mode === 'car' && !s.motoOnly) || (mode === 'truck' && !s.motoOnly && Boolean(s.truckOk)))
  );
  const mergeTol = Number.isFinite(this.config.mergeNodeTolMeters) ? this.config.mergeNodeTolMeters : 15;
  const juncTol = Number.isFinite(this.config.junctionSnapMeters) ? this.config.junctionSnapMeters : 15;
@@ -14041,7 +14700,7 @@ function switchTab(tab) {
 </script>
 
 <script>
-// ===== v2.105: CHIA SẺ VỊ TRÍ CỦA TÔI (SƠ ĐỒ NỘI BỘ & GOOGLE MAPS) + MỞ LINK ?pos= =====
+// ===== v2.108: CHIA SẺ VỊ TRÍ CỦA TÔI (SƠ ĐỒ NỘI BỘ & GOOGLE MAPS) + MỞ LINK ?pos= =====
 var _shareLocCurrent = null; // { lat, lng, acc, nearLabel }
 var _incomingSharedPos = null; // { lat, lng, label }
 var _sharedPosDeepLinkHandled = false;
@@ -14428,7 +15087,7 @@ function syncRouteOptionHeaderMirrors() {
   }
 })();
 
- // ===== v2.105: Khóa Ctrl+U / F12 / chuột phải / DevTools cho Người xem =====
+ // ===== v2.108: Khóa Ctrl+U / F12 / chuột phải / DevTools cho Người xem =====
  (function initViewerProtection() {
  let lastWarnAt = 0;
  function notifyViewerLocked() {
