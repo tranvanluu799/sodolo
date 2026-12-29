@@ -1684,7 +1684,14 @@
   body.role-viewer #viewerQuickGuide {
     display: block;
   }
-  body.role-viewer .admin-only,
+  /* v2.104: Khóa thao tác xem mã nguồn & sao chép giao diện cho Người xem */
+body.role-viewer .excel-workspace,
+body.role-viewer #routeMap,
+body.role-viewer #lotMap {
+  -webkit-user-select: none;
+  user-select: none;
+}
+body.role-viewer .admin-only,
   body.role-viewer .rn-road-details,
   body.role-viewer #deviceRoleHint,
   body.role-viewer #diagramSyncMetaBadge {
@@ -2728,7 +2735,7 @@
   }
 
 
-  /* v2.103 (from v2.63): Bỏ nút Thu nhỏ trùng trên #rnFsToolbar, làm nổi bật #rnFloatingExpandBtn & fix khoảng đen đáy bản đồ toàn màn hình */
+  /* v2.104 (from v2.63): Bỏ nút Thu nhỏ trùng trên #rnFsToolbar, làm nổi bật #rnFloatingExpandBtn & fix khoảng đen đáy bản đồ toàn màn hình */
   #rnFsExitBtn {
     display: none !important;
   }
@@ -2823,7 +2830,7 @@
   }
 
 
-  /* v2.103: Khắc phục góc đen & hụt nền vệ tinh khi xoay toàn màn hình */
+  /* v2.104: Khắc phục góc đen & hụt nền vệ tinh khi xoay toàn màn hình */
   body.rn-map-fullscreen #routePanel #routeMap.is-heading-up-square,
   body.force-mobile-view.rn-map-fullscreen #routePanel #routeMap.is-heading-up-square,
   body.rn-map-fullscreen #routePanel .rn-map-wrap > #routeMap.is-heading-up-square,
@@ -2855,7 +2862,7 @@
       max-height: none !important;
     }
   }
-  /* v2.103: Mở rộng bản đồ Chỉ đường lấp đầy khoảng trắng bên dưới trên giao diện máy tính */
+  /* v2.104: Mở rộng bản đồ Chỉ đường lấp đầy khoảng trắng bên dưới trên giao diện máy tính */
   @media (min-width: 961px) {
     body:not(.rn-map-fullscreen) #routePanel .rn-controls-grid {
       align-items: stretch;
@@ -2885,7 +2892,7 @@
     -webkit-backface-visibility: hidden;
   }
 
-  /* === v2.103: Outdoor High-Contrast 1-line HUD & Thumb-Zone Bottom Bar === */
+  /* === v2.104: Outdoor High-Contrast 1-line HUD & Thumb-Zone Bottom Bar === */
   #rnLiveHudBar {
     top: 8px !important;
     left: 8px !important;
@@ -3182,7 +3189,7 @@
  .lot-type-badge.is-structure { background: #ffedd5; color: #9a3412; }
  .lot-type-badge.is-landmark { background: #f3e8ff; color: #6b21a8; }
 
-  /* ===== v2.103: Tối giản tab Chỉ đường 3 bước + Chú giải ký hiệu + Lọc nhanh ===== */
+  /* ===== v2.104: Tối giản tab Chỉ đường 3 bước + Chú giải ký hiệu + Lọc nhanh ===== */
   #routePanel #rnMoreControlsBtn {
     display: inline-flex !important;
     width: auto;
@@ -3435,7 +3442,7 @@
   body.rn-map-fullscreen #routePanel .rn-filter-legend-wrap { display: none !important; }
 
 
-  /* === v2.103: Compact labeled pills on #routeMap + clean guide === */
+  /* === v2.104: Compact labeled pills on #routeMap + clean guide === */
   #rnFloatingExpandBtn,
   #rnFloatingOfflineBtn {
     width: auto !important;
@@ -3465,7 +3472,7 @@
     margin-bottom: 8px;
   }
 
-/* === v2.103: Sửa lỗi tràn ngang & cắt nút ở màn hình điện thoại đứng === */
+/* === v2.104: Sửa lỗi tràn ngang & cắt nút ở màn hình điện thoại đứng === */
 @media (max-width: 768px) {
   html, body {
     overflow-x: hidden !important;
@@ -3606,7 +3613,7 @@ body.force-mobile-view #rnTypeFilterBar {
 }
 
 
-  /* v2.103: (1) 4 tab lớn & phân màu riêng, (2) Ẩn nút Tìm & Lọc lô ở tab Chỉ đường, (3) Đổi màu nhãn Công trình */
+  /* v2.104: (1) 4 tab lớn & phân màu riêng, (2) Ẩn nút Tìm & Lọc lô ở tab Chỉ đường, (3) Đổi màu nhãn Công trình */
   .view-tabs .tab-btn {
     display: inline-flex;
     align-items: center;
@@ -3701,7 +3708,7 @@ body.force-mobile-view #rnTypeFilterBar {
   }
 
 
-  /* v2.103: Thanh 4 nút nhanh gọn ngay trên bản đồ (3 lô gần • Giữ sáng • Xoay • Xe máy/Ô tô) */
+  /* v2.104: Thanh 4 nút nhanh gọn ngay trên bản đồ (3 lô gần • Giữ sáng • Xoay • Xe máy/Ô tô) */
   #rnQuickPillBar {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -3770,7 +3777,7 @@ body.force-mobile-view #rnTypeFilterBar {
   }
 
 
-  /* v2.103: Nút chữ rõ nghĩa trên bản đồ & thanh nhanh không bị tràn chữ trên điện thoại */
+  /* v2.104: Nút chữ rõ nghĩa trên bản đồ & thanh nhanh không bị tràn chữ trên điện thoại */
   #rnFloatingLocateBtn {
     width: auto !important;
     min-width: 0 !important;
@@ -3792,7 +3799,7 @@ body.force-mobile-view #rnTypeFilterBar {
     }
   }
 
-  /* ===== v2.103: Tối giản tab Đường lô ===== */
+  /* ===== v2.104: Tối giản tab Đường lô ===== */
   /* 1. Ẩn nhóm Giao diện / Admin / Có GPS trên header khi ở tab Đường lô (đã chuyển vào Tùy chọn) */
   body.is-tab-route header .header-actions-group {
     display: none !important;
@@ -3866,7 +3873,7 @@ body.force-mobile-view #rnTypeFilterBar {
     display: none !important;
   }
 
-  /* v2.103: Khi mở rộng toàn màn hình, bỏ 1 nút Gửi vị trí bị trùng và xếp gọn 3 dòng thành 2 dòng (mỗi dòng 3 nút) */
+  /* v2.104: Khi mở rộng toàn màn hình, bỏ 1 nút Gửi vị trí bị trùng và xếp gọn 3 dòng thành 2 dòng (mỗi dòng 3 nút) */
   body.rn-map-fullscreen #rnQuickSharePosBtn {
     display: none !important;
   }
@@ -3890,7 +3897,7 @@ body.force-mobile-view #rnTypeFilterBar {
   body.rn-map-fullscreen #rnFsToolbar .rn-fs-btn {
     white-space: nowrap !important;
   }
-  /* ===== v2.103: Tối ưu giao diện tab Đường lô ===== */
+  /* ===== v2.104: Tối ưu giao diện tab Đường lô ===== */
 
   /* 1. Ẩn viên thuốc/chấm đỏ tách rời bị bẹp; gộp chấm trạng thái GPS gọn thẳng vào nút ▶ Bật GPS */
   #routePanel .rn-v286-toprow #rnTrackStatePill {
@@ -3990,7 +3997,7 @@ body.force-mobile-view #rnTypeFilterBar {
     padding: 6px 8px !important;
   }
 
-  /* ===== v2.103: Chế độ Mở rộng tối giản kiểu Google Maps + dòng Đích trên thẻ ETA ===== */
+  /* ===== v2.104: Chế độ Mở rộng tối giản kiểu Google Maps + dòng Đích trên thẻ ETA ===== */
   #rnGmEtaDest {
     font-size: 10.5px;
     font-weight: 600;
@@ -4009,7 +4016,7 @@ body.force-mobile-view #rnTypeFilterBar {
   body.rn-map-fullscreen #routePanel #rnQuickPillBar {
     display: none !important;
   }
-  /* v2.103: Đưa nút Giữ màn hình lên trên đầu màn hình, ẩn Tên lô & Chia sẻ vị trí khi mở rộng để không đè 3 nút đáy */
+  /* v2.104: Đưa nút Giữ màn hình lên trên đầu màn hình, ẩn Tên lô & Chia sẻ vị trí khi mở rộng để không đè 3 nút đáy */
   body.rn-map-fullscreen #rnFsToolbar {
     display: flex !important;
     top: calc(8px + env(safe-area-inset-top, 0px)) !important;
@@ -4674,12 +4681,108 @@ function doGet(e) {
  }
 }
 
+// ===== v2.104: XÁC THỰC MẬT KHẨU ADMIN &amp; PIN ĐỒNG BỘ TRÊN MÁY CHỦ GOOGLE =====
+// Mật khẩu được lưu kín trong Script Properties (PropertiesService), KHÔNG BAO GIỜ lộ ra GitHub hay doGet().
+const PROP_ADMIN_PIN = &#x27;TVL_ADMIN_PIN&#x27;;
+const PROP_SYNC_PIN = &#x27;TVL_SYNC_PIN&#x27;;
+
+function getServerPin_(propKey, fallback) {
+ const props = PropertiesService.getScriptProperties();
+ let val = String(props.getProperty(propKey) || &#x27;&#x27;).trim();
+ if (!val) {
+ val = String(fallback || &#x27;&#x27;);
+ props.setProperty(propKey, val);
+ }
+ return val;
+}
+
+function safeEqualPin_(a, b) {
+ const sa = String(a || &#x27;&#x27;).trim();
+ const sb = String(b || &#x27;&#x27;).trim();
+ if (!sa || !sb || sa.length !== sb.length) return false;
+ let diff = 0;
+ for (let i = 0; i &lt; sa.length; i++) {
+ diff |= (sa.charCodeAt(i) ^ sb.charCodeAt(i));
+ }
+ return diff === 0;
+}
+
+// Hàm tùy chọn: có thể chạy tay 1 lần trong Apps Script để đổi nhanh 2 mã PIN trên server
+function setupSecurityPins() {
+ const props = PropertiesService.getScriptProperties();
+ if (!props.getProperty(PROP_ADMIN_PIN)) props.setProperty(PROP_ADMIN_PIN, &#x27;1234&#x27;);
+ if (!props.getProperty(PROP_SYNC_PIN)) props.setProperty(PROP_SYNC_PIN, &#x27;5678&#x27;);
+}
+
 function doPost(e) {
  try {
  if (!e || !e.postData || !e.postData.contents) {
  return jsonResponse_({ status: &#x27;error&#x27;, message: &#x27;Empty POST body&#x27; });
  }
  const payload = JSON.parse(e.postData.contents);
+ const action = String(payload.action || &#x27;sync&#x27;).trim();
+
+ // 1) Kiểm tra mật khẩu Admin trực tiếp trên Google Apps Script
+ if (action === &#x27;verifyAdminPin&#x27;) {
+ const serverPin = getServerPin_(PROP_ADMIN_PIN, &#x27;1234&#x27;);
+ const ok = safeEqualPin_(payload.pin, serverPin);
+ return jsonResponse_({ status: &#x27;ok&#x27;, serverAuth: true, valid: ok });
+ }
+
+ // 2) Kiểm tra PIN Đồng bộ trực tiếp trên Google Apps Script
+ if (action === &#x27;verifySyncPin&#x27;) {
+ const serverPin = getServerPin_(PROP_SYNC_PIN, &#x27;5678&#x27;);
+ const ok = safeEqualPin_(payload.pin, serverPin);
+ return jsonResponse_({ status: &#x27;ok&#x27;, serverAuth: true, valid: ok });
+ }
+
+ // 3) Đổi mật khẩu Admin trên máy chủ
+ if (action === &#x27;changeAdminPin&#x27;) {
+ const curAdmin = getServerPin_(PROP_ADMIN_PIN, &#x27;1234&#x27;);
+ const curSync = getServerPin_(PROP_SYNC_PIN, &#x27;5678&#x27;);
+ if (!safeEqualPin_(payload.currentPin, curAdmin)) {
+ return jsonResponse_({ status: &#x27;error&#x27;, serverAuth: true, message: &#x27;Mật khẩu Admin hiện tại không đúng!&#x27; });
+ }
+ const nxt = String(payload.newPin || &#x27;&#x27;).trim();
+ if (nxt.length &lt; 4) {
+ return jsonResponse_({ status: &#x27;error&#x27;, serverAuth: true, message: &#x27;Mật khẩu Admin mới phải có ít nhất 4 ký tự.&#x27; });
+ }
+ if (safeEqualPin_(nxt, curSync)) {
+ return jsonResponse_({ status: &#x27;error&#x27;, serverAuth: true, message: &#x27;Mật khẩu Admin phải khác PIN Đồng bộ.&#x27; });
+ }
+ PropertiesService.getScriptProperties().setProperty(PROP_ADMIN_PIN, nxt);
+ return jsonResponse_({ status: &#x27;ok&#x27;, serverAuth: true, message: &#x27;Đã cập nhật mật khẩu Admin trên máy chủ!&#x27; });
+ }
+
+ // 4) Đổi PIN Đồng bộ trên máy chủ
+ if (action === &#x27;changeSyncPin&#x27;) {
+ const curAdmin = getServerPin_(PROP_ADMIN_PIN, &#x27;1234&#x27;);
+ const curSync = getServerPin_(PROP_SYNC_PIN, &#x27;5678&#x27;);
+ if (!safeEqualPin_(payload.currentPin, curSync)) {
+ return jsonResponse_({ status: &#x27;error&#x27;, serverAuth: true, message: &#x27;PIN Đồng bộ hiện tại không đúng!&#x27; });
+ }
+ const nxt = String(payload.newPin || &#x27;&#x27;).trim();
+ if (nxt.length &lt; 4) {
+ return jsonResponse_({ status: &#x27;error&#x27;, serverAuth: true, message: &#x27;PIN Đồng bộ mới phải có ít nhất 4 ký tự.&#x27; });
+ }
+ if (safeEqualPin_(nxt, curAdmin)) {
+ return jsonResponse_({ status: &#x27;error&#x27;, serverAuth: true, message: &#x27;PIN Đồng bộ phải khác mật khẩu Admin.&#x27; });
+ }
+ PropertiesService.getScriptProperties().setProperty(PROP_SYNC_PIN, nxt);
+ return jsonResponse_({ status: &#x27;ok&#x27;, serverAuth: true, message: &#x27;Đã cập nhật PIN Đồng bộ trên máy chủ!&#x27; });
+ }
+
+ // 5) Ghi dữ liệu đồng bộ: BẮT BUỘC xác thực syncPin trên máy chủ
+ const serverSyncPin = getServerPin_(PROP_SYNC_PIN, &#x27;5678&#x27;);
+ if (!safeEqualPin_(payload.syncPin, serverSyncPin)) {
+ return jsonResponse_({
+ status: &#x27;error&#x27;,
+ serverAuth: true,
+ code: &#x27;INVALID_SYNC_PIN&#x27;,
+ message: &#x27;Mã PIN Đồng bộ không đúng hoặc thiếu quyền ghi dữ liệu!&#x27;
+ });
+ }
+
  const ss = SpreadsheetApp.getActiveSpreadsheet();
  const scope = payload.scope || &#x27;all&#x27;;
  const incomingLots = Array.isArray(payload.lots)
@@ -4730,16 +4833,7 @@ function readRoads_(ss) {
  const bLat = Number(r[3]);
  const bLng = Number(r[4]);
  if (isFinite(aLat) &amp;&amp; isFinite(aLng) &amp;&amp; isFinite(bLat) &amp;&amp; isFinite(bLng)) {
- let motoOnly = false;
- if (r[5]) {
-  try {
-   const parsed = JSON.parse(String(r[5]));
-   if (parsed &amp;&amp; parsed.motoOnly) motoOnly = true;
-  } catch (e) {}
- }
- const seg = { from: [aLat, aLng], to: [bLat, bLng] };
- if (motoOnly) seg.motoOnly = true;
- segments.push(seg);
+ segments.push({ from: [aLat, aLng], to: [bLat, bLng] });
  }
  }
  return segments;
@@ -4765,7 +4859,7 @@ function writeRoads_(ss, roads) {
  aLng,
  bLat,
  bLng,
- JSON.stringify(seg.motoOnly ? { from: [aLat, aLng], to: [bLat, bLng], motoOnly: true } : { from: [aLat, aLng], to: [bLat, bLng] }),
+ JSON.stringify({ from: [aLat, aLng], to: [bLat, bLng] }),
  now
  ]);
  });
@@ -5029,7 +5123,7 @@ function jsonResponse_(obj) {
  .setMimeType(ContentService.MimeType.JSON);
 }
 
-// ===== v2.43: TAB CẤU HÌNH HỆ THỐNG (CauHinh_HeThong) =====
+// ===== v2.19: TAB CẤU HÌNH HỆ THỐNG (CauHinh_HeThong) =====
 // Cho phép đổi DATA_GAS_URL, APP_TITLE, MODE ngay trên Google Sheets mà không cần sửa code trên GitHub.
 function readConfig_(ss) {
   let sh = ss.getSheetByName(SHEET_CONFIG);
@@ -5047,7 +5141,7 @@ function readConfig_(ss) {
   for (let i = 1; i &lt; values.length; i++) {
     const k = String(values[i][0] || &#x27;&#x27;).trim();
     const v = String(values[i][1] || &#x27;&#x27;).trim();
-    if (k) cfg[k] = v;
+    if (k &amp;&amp; !/(PIN|PASS|SECRET)/i.test(k)) cfg[k] = v;
   }
   return cfg;
 }
@@ -5417,12 +5511,13 @@ function readConfig_(ss) {
  const ROLE_STORAGE_KEY = 'tvluu_sodo_user_role_2026_v1_v2_7';
  const ADMIN_PASS_KEY = 'tvluu_sodo_admin_pass_2026_v1_v2_7';
  const SYNC_PASS_KEY = 'tvluu_sodo_sync_pass_2026_v1_v2_30';
- const DEFAULT_SYNC_PIN = '5678';
+ let _verifiedSyncPin = '';
+ // v2.104: Không lưu mật khẩu Admin/Đồng bộ trong mã nguồn giao diện (xác thực qua Google Apps Script).
  let _pendingSyncPushScope = null;
  // Dán link Web App Google Apps Script cố định của đơn vị vào giữa dấu nháy đơn bên dưới:
  const DEFAULT_GAS_URL = 'https://script.google.com/macros/s/AKfycbw8bg6Li3w0TRdpgylD8rHqENH25Fd4luEW2c-cniUETEVGNdIbeQnLYLEpZihvjLf5/exec';
  const GAS_URL_KEY = 'tvluu_sodo_gps_gas_url_2026_v2_7';
- const DEFAULT_ADMIN_PIN = '1234';
+ // v2.104: Đã chuyển xác thực Admin PIN sang máy chủ Google Apps Script (PropertiesService).
 
  const EXCEL_ROWS = 25;
  const EXCEL_COLS = 32;
@@ -5701,12 +5796,40 @@ function readConfig_(ss) {
  return r === 'admin' ? 'admin' : 'viewer';
  }
 
- function getAdminPin() {
- return localStorage.getItem(ADMIN_PASS_KEY) || DEFAULT_ADMIN_PIN;
- }
+ // Dọn sạch mật khẩu cũ từng lưu trên máy (nếu có)
+ try { localStorage.removeItem(ADMIN_PASS_KEY); localStorage.removeItem(SYNC_PASS_KEY); } catch (_) {}
 
- function getSyncPin() {
- return localStorage.getItem(SYNC_PASS_KEY) || DEFAULT_SYNC_PIN;
+ function getAdminPin() { return ''; }
+ function getSyncPin() { return _verifiedSyncPin || ''; }
+
+ async function callGasAuthAction(payload) {
+ const url = getGasUrl();
+ if (!url) {
+ return { status: 'error', code: 'NO_URL', message: 'Chưa cấu hình URL Web App Google Apps Script.' };
+ }
+ const res = await fetchWithTimeout(url, {
+ method: 'POST',
+ redirect: 'follow',
+ headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+ body: JSON.stringify(payload)
+ }, 20000);
+ if (!res.ok) {
+ return { status: 'error', code: 'HTTP_' + res.status, message: 'Không kết nối được máy chủ xác thực (HTTP ' + res.status + ').' };
+ }
+ let data = null;
+ try {
+ data = await res.json();
+ } catch (_) {
+ return { status: 'error', code: 'BAD_JSON', message: 'Phản hồi từ Google Apps Script không hợp lệ. Vui lòng dán lại file Code.gs mới và Triển khai (Deploy) lại.' };
+ }
+ if (!data || data.serverAuth !== true) {
+ return {
+ status: 'error',
+ code: 'OLD_GAS',
+ message: '⚠️ Google Apps Script đang ở bản cũ chưa hỗ trợ xác thực mật khẩu. Vui lòng dán lại file Code.gs bản v2.104 và bấm Triển khai (Deploy) phiên bản mới!'
+ };
+ }
+ return data;
  }
 
  function openSyncPinModal(scope = 'all') {
@@ -5765,15 +5888,42 @@ function readConfig_(ss) {
  if (errEl) errEl.textContent = '';
  }
 
- function submitSyncPinPush() {
+ let _syncVerifyBusy = false;
+ async function submitSyncPinPush() {
+ if (_syncVerifyBusy) return;
  const input = document.getElementById('syncPinInput');
  const errEl = document.getElementById('syncPinModalMsg');
  const entered = input ? input.value.trim() : '';
- if (!entered || entered !== getSyncPin()) {
- if (errEl) errEl.textContent = '❌ Mã PIN Đồng bộ không đúng!';
+ if (!entered) {
+ if (errEl) errEl.textContent = 'Vui lòng nhập mã PIN Đồng bộ.';
+ return;
+ }
+ _syncVerifyBusy = true;
+ if (errEl) {
+ errEl.style.color = '#0369a1';
+ errEl.textContent = '⏳ Đang kiểm tra PIN Đồng bộ trên máy chủ...';
+ }
+ let resp = null;
+ try {
+ resp = await callGasAuthAction({ action: 'verifySyncPin', pin: entered });
+ } catch (_) {
+ if (errEl) {
+ errEl.style.color = '#dc2626';
+ errEl.textContent = '❌ Lỗi mạng khi kiểm tra PIN Đồng bộ.';
+ }
+ _syncVerifyBusy = false;
+ return;
+ }
+ _syncVerifyBusy = false;
+ if (!(resp && resp.status === 'ok' && resp.valid === true)) {
+ if (errEl) {
+ errEl.style.color = '#dc2626';
+ errEl.textContent = (resp && resp.message) ? resp.message : '❌ Mã PIN Đồng bộ không đúng!';
+ }
  setSyncStatus('Đã chặn đẩy dữ liệu (sai PIN Đồng bộ)', 'info');
  return;
  }
+ _verifiedSyncPin = entered;
  const scope = _pendingSyncPushScope || 'all';
  closeSyncPinModal();
  if (scope === 'clearRoads') {
@@ -6805,6 +6955,7 @@ function readConfig_(ss) {
 
  const bodyPayload = {
  action: 'sync',
+ syncPin: _verifiedSyncPin || '',
  scope: scope,
  lots: includeLots ? lots : null,
  data: includeLots ? lots : null,
@@ -6972,17 +7123,46 @@ function readConfig_(ss) {
 
  function closeRoleModal() { document.getElementById('roleModal').classList.remove('open'); }
 
- function loginAsAdmin() {
+ let _adminLoginBusy = false;
+ async function loginAsAdmin() {
+ if (_adminLoginBusy) return;
  const pinInput = document.getElementById('adminPinInput');
  const errEl = document.getElementById('roleModalMsg');
  const entered = (pinInput ? pinInput.value : '').trim();
- if (entered === getAdminPin()) {
+ if (!entered) {
+ if (errEl) errEl.textContent = 'Vui lòng nhập mật khẩu Admin.';
+ return;
+ }
+ _adminLoginBusy = true;
+ if (errEl) {
+ errEl.style.color = '#0369a1';
+ errEl.textContent = '⏳ Đang kiểm tra mật khẩu trên máy chủ Google...';
+ }
+ try {
+ const resp = await callGasAuthAction({ action: 'verifyAdminPin', pin: entered });
+ if (resp.status === 'ok' && resp.valid === true) {
  localStorage.setItem(ROLE_STORAGE_KEY, 'admin');
  applyRolePermissions();
  closeRoleModal();
- showAppMessage('Đã đăng nhập quyền ADMIN.', 'ok');
- } else if (errEl) {
- errEl.textContent = '❌ Mã PIN Admin không đúng!';
+ showAppMessage('Đã đăng nhập quyền ADMIN (xác thực qua máy chủ).', 'ok');
+ } else if (resp.status === 'ok' && resp.valid === false) {
+ if (errEl) {
+ errEl.style.color = '#dc2626';
+ errEl.textContent = '❌ Mật khẩu Admin không đúng!';
+ }
+ } else {
+ if (errEl) {
+ errEl.style.color = '#dc2626';
+ errEl.textContent = resp.message || '❌ Không thể xác thực mật khẩu lúc này.';
+ }
+ }
+ } catch (e) {
+ if (errEl) {
+ errEl.style.color = '#dc2626';
+ errEl.textContent = '❌ Lỗi mạng khi kiểm tra mật khẩu. Vui lòng thử lại khi có Internet.';
+ }
+ } finally {
+ _adminLoginBusy = false;
  }
  }
 
@@ -7138,44 +7318,44 @@ function readConfig_(ss) {
  if (errEl) errEl.textContent = '';
  }
 
- function submitPinChangeModal() {
+ let _pinChangeBusy = false;
+ async function submitPinChangeModal() {
+ if (_pinChangeBusy) return;
  const cIn = document.getElementById('pinChangeCurrentInput');
  const nIn = document.getElementById('pinChangeNewInput');
  const errEl = document.getElementById('pinChangeModalMsg');
  const cur = cIn ? cIn.value.trim() : '';
  const nxt = nIn ? nIn.value.trim() : '';
- if (_pinChangeTarget === 'sync') {
- if (cur !== getSyncPin()) {
- if (errEl) errEl.textContent = '❌ Mã PIN Đồng bộ hiện tại không đúng!';
+ if (!cur || nxt.length < 4) {
+ if (errEl) {
+ errEl.style.color = '#dc2626';
+ errEl.textContent = '❌ Vui lòng nhập đủ mã cũ và mã mới (tối thiểu 4 ký tự).';
+ }
  return;
  }
- if (nxt.length < 4) {
- if (errEl) errEl.textContent = '❌ Mã PIN Đồng bộ mới phải có ít nhất 4 ký tự.';
- return;
+ _pinChangeBusy = true;
+ if (errEl) {
+ errEl.style.color = '#0369a1';
+ errEl.textContent = '⏳ Đang cập nhật mã PIN trên máy chủ Google...';
  }
- if (nxt === getAdminPin()) {
- if (errEl) errEl.textContent = '❌ Mã PIN Đồng bộ phải khác mã PIN Admin để tránh nhầm lẫn.';
- return;
- }
- localStorage.setItem(SYNC_PASS_KEY, nxt);
+ const action = _pinChangeTarget === 'sync' ? 'changeSyncPin' : 'changeAdminPin';
+ try {
+ const resp = await callGasAuthAction({ action: action, currentPin: cur, newPin: nxt });
+ if (resp.status === 'ok') {
+ if (_pinChangeTarget === 'sync') _verifiedSyncPin = nxt;
  closePinChangeModal();
- showAppMessage('Đã cập nhật mã PIN Đồng bộ thành công!', 'ok');
- } else {
- if (cur !== getAdminPin()) {
- if (errEl) errEl.textContent = '❌ Mã PIN Admin hiện tại không đúng!';
- return;
+ showAppMessage(resp.message || 'Đã cập nhật mã PIN trên máy chủ thành công!', 'ok');
+ } else if (errEl) {
+ errEl.style.color = '#dc2626';
+ errEl.textContent = '❌ ' + (resp.message || 'Không thể đổi mã PIN.');
  }
- if (nxt.length < 4) {
- if (errEl) errEl.textContent = '❌ Mã PIN Admin mới phải có ít nhất 4 ký tự.';
- return;
+ } catch (_) {
+ if (errEl) {
+ errEl.style.color = '#dc2626';
+ errEl.textContent = '❌ Lỗi mạng khi đổi mã PIN. Vui lòng thử lại.';
  }
- if (typeof getSyncPin === 'function' && nxt === getSyncPin()) {
- if (errEl) errEl.textContent = '❌ Mã PIN Admin phải khác mã PIN Đồng bộ để tránh nhầm lẫn.';
- return;
- }
- localStorage.setItem(ADMIN_PASS_KEY, nxt);
- closePinChangeModal();
- showAppMessage('Đã cập nhật mã PIN Admin thành công!', 'ok');
+ } finally {
+ _pinChangeBusy = false;
  }
  }
 
@@ -13824,7 +14004,7 @@ function switchTab(tab) {
 </script>
 
 <script>
-// ===== v2.103: CHIA SẺ VỊ TRÍ CỦA TÔI (SƠ ĐỒ NỘI BỘ & GOOGLE MAPS) + MỞ LINK ?pos= =====
+// ===== v2.104: CHIA SẺ VỊ TRÍ CỦA TÔI (SƠ ĐỒ NỘI BỘ & GOOGLE MAPS) + MỞ LINK ?pos= =====
 var _shareLocCurrent = null; // { lat, lng, acc, nearLabel }
 var _incomingSharedPos = null; // { lat, lng, label }
 var _sharedPosDeepLinkHandled = false;
@@ -14210,6 +14390,42 @@ function syncRouteOptionHeaderMirrors() {
     bindSync();
   }
 })();
+
+ // ===== v2.104: Khóa Ctrl+U / F12 / chuột phải / DevTools cho Người xem =====
+ (function initViewerProtection() {
+ let lastWarnAt = 0;
+ function notifyViewerLocked() {
+ const now = Date.now();
+ if (now - lastWarnAt < 1800) return;
+ lastWarnAt = now;
+ if (typeof showAppMessage === 'function') {
+ showAppMessage('🔒 Chế độ Người xem đã tắt thao tác này.', 'info');
+ }
+ }
+ document.addEventListener('contextmenu', function(e) {
+ if (typeof isAdmin === 'function' && isAdmin()) return;
+ const tag = (e.target && e.target.tagName) ? e.target.tagName.toUpperCase() : '';
+ if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+ e.preventDefault();
+ notifyViewerLocked();
+ });
+ document.addEventListener('keydown', function(e) {
+ if (typeof isAdmin === 'function' && isAdmin()) return;
+ const key = String(e.key || '').toUpperCase();
+ const ctrlOrCmd = !!(e.ctrlKey || e.metaKey);
+ const isF12 = key === 'F12' || e.keyCode === 123;
+ const isViewSource = ctrlOrCmd && (key === 'U' || key === 'S');
+ const isDevTools = (ctrlOrCmd && e.shiftKey && (key === 'I' || key === 'J' || key === 'C')) ||
+ (e.metaKey && e.altKey && (key === 'I' || key === 'J' || key === 'C' || key === 'U'));
+ if (isF12 || isViewSource || isDevTools) {
+ e.preventDefault();
+ e.stopPropagation();
+ notifyViewerLocked();
+ return false;
+ }
+ }, true);
+ })();
+
 </script>
 </body>
 </html>
