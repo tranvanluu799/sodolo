@@ -5003,7 +5003,7 @@ function doGet(e) {
  }
 }
 
-// ===== v2.126: XÁC THỰC MẬT KHẨU ADMIN &amp; PIN ĐỒNG BỘ TRÊN MÁY CHỦ GOOGLE =====
+// ===== v2.128: XÁC THỰC MẬT KHẨU ADMIN &amp; PIN ĐỒNG BỘ TRÊN MÁY CHỦ GOOGLE =====
 // Mật khẩu được lưu kín trong Script Properties (PropertiesService), KHÔNG BAO GIỜ lộ ra GitHub hay doGet().
 const PROP_ADMIN_PIN = &#x27;TVL_ADMIN_PIN&#x27;;
 const PROP_SYNC_PIN = &#x27;TVL_SYNC_PIN&#x27;;
@@ -5634,7 +5634,7 @@ function writeConfigKeys_(ss, updates) {
   }
 }
 
-// ===== v2.126: ĐỒNG BỘ KÝ HIỆU TÙY CHỈNH (KyHieu_TuyChinh) =====
+// ===== v2.128: ĐỒNG BỘ KÝ HIỆU TÙY CHỈNH (KyHieu_TuyChinh) =====
 function readMarkerTypes_(ss) {
  const sh = ss.getSheetByName(SHEET_MARKER_TYPES);
  if (!sh) return [];
@@ -5702,7 +5702,7 @@ function writeMarkerTypes_(ss, markerTypes) {
 }
 
 
-// ===== v2.126: ĐỒNG BỘ KIỂU ĐƯỜNG &amp; LOẠI ĐƯỜNG TÙY CHỈNH (sheet KyHieu_Duong) =====
+// ===== v2.128: ĐỒNG BỘ KIỂU ĐƯỜNG &amp; LOẠI ĐƯỜNG TÙY CHỈNH (sheet KyHieu_Duong) =====
 function readRoadStyles_(ss) {
  const sh = ss.getSheetByName(SHEET_ROAD_STYLES);
  if (!sh) return [];
@@ -12942,11 +12942,12 @@ function openMarkerTypeMgrModal() {
      for (let i = 0; i < this.roadDrawPoints.length - 1; i++) {
        const seg = { from: this.roadDrawPoints[i], to: this.roadDrawPoints[i + 1] };
        if (meta.kind && meta.kind !== 'normal') seg.roadStyleKey = meta.kind;
+       const isCustomStyle = Boolean(st && st.isCustom);
        if (isNonDriveable) {
          seg.isBoundary = true;
-       } else if (meta.kind === 'moto' || (stVehs && stVehs.length === 1 && stVehs[0] === 'bike')) {
+       } else if (meta.kind === 'moto' || (!isCustomStyle && stVehs && stVehs.length === 1 && stVehs[0] === 'bike')) {
          seg.motoOnly = true;
-       } else if (meta.kind === 'truck' || (stVehs && stVehs.includes('truck') && meta.kind !== 'shared')) {
+       } else if (meta.kind === 'truck') {
          seg.truckOk = true;
        }
        if (stVehs && !isNonDriveable) seg.vehicles = stVehs;
@@ -13976,17 +13977,31 @@ function openMarkerTypeMgrModal() {
 
  _mergeAndAutoSplitRoads(existingRoads, newSegs, snapMeters = 18, snapExisting = false) {
    const raw = [];
-   const pushValid = (s) => {
+   const pushValid = (s, isNew = false) => {
      if (!s || !Array.isArray(s.from) || !Array.isArray(s.to)) return;
      const a = [Number(s.from[0]), Number(s.from[1])];
      const b = [Number(s.to[0]), Number(s.to[1])];
      if (!Number.isFinite(a[0]) || !Number.isFinite(a[1]) || !Number.isFinite(b[0]) || !Number.isFinite(b[1])) return;
      if (this.haversine(a[0], a[1], b[0], b[1]) < 0.8) return;
-     raw.push({ from: a, to: b, motoOnly: !!s.motoOnly && !s.isBoundary, truckOk: !!s.truckOk && !s.isBoundary && !s.motoOnly, isBoundary: !!s.isBoundary, name: (typeof s.name === 'string' ? s.name.trim() : '') });
+     const cleanStyle = (typeof s.roadStyleKey === 'string') ? s.roadStyleKey.trim() : '';
+     const cleanVehs = Array.isArray(s.vehicles)
+       ? s.vehicles.filter(v => typeof v === 'string' && v.trim()).map(v => v.trim())
+       : null;
+     raw.push({
+       from: a,
+       to: b,
+       motoOnly: !!s.motoOnly && !s.isBoundary,
+       truckOk: !!s.truckOk && !s.isBoundary && !s.motoOnly,
+       isBoundary: !!s.isBoundary,
+       name: (typeof s.name === 'string' ? s.name.trim() : ''),
+       roadStyleKey: cleanStyle,
+       vehicles: cleanVehs,
+       isNew: !!isNew
+     });
    };
-   (existingRoads || []).forEach(pushValid);
+   (existingRoads || []).forEach(s => pushValid(s, false));
    const existingCountValid = raw.length;
-   (newSegs || []).forEach(pushValid);
+   (newSegs || []).forEach(s => pushValid(s, true));
    if (raw.length === 0) return [];
 
    const refLat = raw.reduce((acc, s) => acc + s.from[0] + s.to[0], 0) / (2 * raw.length);
@@ -13998,7 +14013,17 @@ function openMarkerTypeMgrModal() {
    const toLL = (xy) => [Number((refLat + xy[1] / M_LAT).toFixed(6)), Number((refLng + xy[0] / M_LNG).toFixed(6))];
 
    // Build local segments in meters
-   let segs = raw.map(s => ({ a: toXY(s.from), b: toXY(s.to), motoOnly: !!s.motoOnly, truckOk: !!s.truckOk, isBoundary: !!s.isBoundary, name: s.name || '' }));
+   let segs = raw.map(s => ({
+     a: toXY(s.from),
+     b: toXY(s.to),
+     motoOnly: !!s.motoOnly,
+     truckOk: !!s.truckOk,
+     isBoundary: !!s.isBoundary,
+     name: s.name || '',
+     roadStyleKey: s.roadStyleKey || '',
+     vehicles: Array.isArray(s.vehicles) ? s.vehicles.slice() : null,
+     isNew: !!s.isNew
+   }));
 
    // Step 1: Snap nearby endpoints within snapMeters (18m)
    const distPt = (p, q) => Math.hypot(p[0] - q[0], p[1] - q[1]);
@@ -14104,19 +14129,50 @@ function openMarkerTypeMgrModal() {
        if (seen.has(edgeKey)) {
          const prev = seen.get(edgeKey);
          if (prev) {
-           if (segs[i].isBoundary) { prev.isBoundary = true; delete prev.motoOnly; delete prev.truckOk; }
-           else {
-             if (!segs[i].motoOnly && prev.motoOnly) delete prev.motoOnly;
-             if (segs[i].truckOk && !prev.truckOk && !prev.isBoundary) prev.truckOk = true;
+           if (segs[i].isNew) {
+             // Đoạn vừa vẽ đè lên đoạn cũ: ưu tiên áp dụng kiểu đường, loại xe và tên mới
+             delete prev.isBoundary;
+             delete prev.motoOnly;
+             delete prev.truckOk;
+             delete prev.roadStyleKey;
+             delete prev.vehicles;
+             if (segs[i].roadStyleKey) prev.roadStyleKey = segs[i].roadStyleKey;
+             if (segs[i].isBoundary) {
+               prev.isBoundary = true;
+             } else {
+               if (segs[i].motoOnly) prev.motoOnly = true;
+               else if (segs[i].truckOk) prev.truckOk = true;
+               if (Array.isArray(segs[i].vehicles)) prev.vehicles = segs[i].vehicles.slice();
+             }
+             if (segs[i].name) prev.name = segs[i].name;
+           } else {
+             if (segs[i].isBoundary) {
+               prev.isBoundary = true;
+               delete prev.motoOnly;
+               delete prev.truckOk;
+               delete prev.vehicles;
+             } else {
+               if (!segs[i].motoOnly && prev.motoOnly) delete prev.motoOnly;
+               if (segs[i].truckOk && !prev.truckOk && !prev.isBoundary) prev.truckOk = true;
+               if (Array.isArray(segs[i].vehicles) && !Array.isArray(prev.vehicles) && !prev.isBoundary) {
+                 prev.vehicles = segs[i].vehicles.slice();
+               }
+             }
+             if (segs[i].roadStyleKey && !prev.roadStyleKey) prev.roadStyleKey = segs[i].roadStyleKey;
+             if (segs[i].name && !prev.name) prev.name = segs[i].name;
            }
-           if (segs[i].name && !prev.name) prev.name = segs[i].name;
          }
          continue;
        }
        const item = { from: ll0, to: ll1 };
-       if (segs[i].isBoundary) item.isBoundary = true;
-       else if (segs[i].motoOnly) item.motoOnly = true;
-       else if (segs[i].truckOk) item.truckOk = true;
+       if (segs[i].roadStyleKey) item.roadStyleKey = segs[i].roadStyleKey;
+       if (segs[i].isBoundary) {
+         item.isBoundary = true;
+       } else {
+         if (segs[i].motoOnly) item.motoOnly = true;
+         else if (segs[i].truckOk) item.truckOk = true;
+         if (Array.isArray(segs[i].vehicles)) item.vehicles = segs[i].vehicles.slice();
+       }
        if (segs[i].name) item.name = segs[i].name;
        seen.set(edgeKey, item);
        out.push(item);
@@ -15076,15 +15132,16 @@ function openMarkerTypeMgrModal() {
  const segVehs = (!isBoundary && Array.isArray(s && s.vehicles)) ? s.vehicles : [];
  const segName = (s && typeof s.name === 'string') ? s.name.trim() : '';
  const _rs = (typeof getRoadStyles === 'function') ? getRoadStyles() : null;
- const _hasCustomStyle = Boolean(s && s.roadStyleKey && _rs && _rs[s.roadStyleKey] && _rs[s.roadStyleKey].isCustom);
- let _styleKey = (s && s.roadStyleKey && _rs && _rs[s.roadStyleKey]) ? s.roadStyleKey : 'shared';
+ const _hasExplicitStyle = Boolean(s && s.roadStyleKey && _rs && _rs[s.roadStyleKey]);
+ const _hasCustomStyle = Boolean(_hasExplicitStyle && _rs[s.roadStyleKey].isCustom);
+ let _styleKey = _hasExplicitStyle ? s.roadStyleKey : 'shared';
  if (isBoundary && !_hasCustomStyle) _styleKey = 'boundary';
- else if (!_hasCustomStyle && isMoto) _styleKey = 'moto';
- else if (!_hasCustomStyle && isTruck) _styleKey = 'truck';
- else if (!_hasCustomStyle && segVehs.length === 1) _styleKey = segVehs[0] === 'bike' ? 'moto' : segVehs[0];
- else if (!_hasCustomStyle && segVehs.includes('tractor') && !segVehs.includes('car') && !segVehs.includes('truck')) _styleKey = 'tractor';
- else if (!_hasCustomStyle && segVehs.includes('light_truck') && !segVehs.includes('truck')) _styleKey = 'light_truck';
- else if (!_hasCustomStyle && segVehs.includes('car') && !segVehs.includes('truck') && !segVehs.includes('light_truck')) _styleKey = 'car';
+ else if (!_hasExplicitStyle && isMoto) _styleKey = 'moto';
+ else if (!_hasExplicitStyle && isTruck) _styleKey = 'truck';
+ else if (!_hasExplicitStyle && segVehs.length === 1) _styleKey = segVehs[0] === 'bike' ? 'moto' : segVehs[0];
+ else if (!_hasExplicitStyle && segVehs.includes('tractor') && !segVehs.includes('car') && !segVehs.includes('truck')) _styleKey = 'tractor';
+ else if (!_hasExplicitStyle && segVehs.includes('light_truck') && !segVehs.includes('truck')) _styleKey = 'light_truck';
+ else if (!_hasExplicitStyle && segVehs.includes('car') && !segVehs.includes('truck') && !segVehs.includes('light_truck')) _styleKey = 'car';
  const _st = _rs ? (_rs[_styleKey] || _rs.shared) : null;
  const opts = _st
  ? { color: _st.color, weight: _st.weight, opacity: _st.opacity, ...( _st.dashed ? { dashArray: isBoundary ? '4,6' : '7,5' } : {} ) }
@@ -15097,6 +15154,7 @@ function openMarkerTypeMgrModal() {
  if (typeof line.bindTooltip === 'function') {
  const parts = [];
  if (isBoundary) parts.push('🚧 ' + escapeHtml((_st && _st.label) || 'Giáp ranh') + ' (không đi được)');
+ else if (_hasCustomStyle) parts.push('🛣️ ' + escapeHtml((_st && _st.label) || 'Đường tùy chỉnh'));
  else if (isMoto) parts.push('🏍️ ' + escapeHtml((_st && _st.label) || 'Chỉ xe máy'));
  else if (isTruck) parts.push('🚛 ' + escapeHtml((_st && _st.label) || 'Xe tải nặng đi được'));
  if (!isBoundary && segVehs.length > 0) {
