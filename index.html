@@ -5375,7 +5375,7 @@ function doGet(e) {
  }
 }
 
-// ===== v2.135: XÁC THỰC MẬT KHẨU ADMIN &amp; PIN ĐỒNG BỘ TRÊN MÁY CHỦ GOOGLE =====
+// ===== v2.136: XÁC THỰC MẬT KHẨU ADMIN &amp; PIN ĐỒNG BỘ TRÊN MÁY CHỦ GOOGLE =====
 // Mật khẩu được lưu kín trong Script Properties (PropertiesService), KHÔNG BAO GIỜ lộ ra GitHub hay doGet().
 const PROP_ADMIN_PIN = &#x27;TVL_ADMIN_PIN&#x27;;
 const PROP_SYNC_PIN = &#x27;TVL_SYNC_PIN&#x27;;
@@ -6006,7 +6006,7 @@ function writeConfigKeys_(ss, updates) {
   }
 }
 
-// ===== v2.135: ĐỒNG BỘ KÝ HIỆU TÙY CHỈNH (KyHieu_TuyChinh) =====
+// ===== v2.136: ĐỒNG BỘ KÝ HIỆU TÙY CHỈNH (KyHieu_TuyChinh) =====
 function readMarkerTypes_(ss) {
  const sh = ss.getSheetByName(SHEET_MARKER_TYPES);
  if (!sh) return [];
@@ -6074,7 +6074,7 @@ function writeMarkerTypes_(ss, markerTypes) {
 }
 
 
-// ===== v2.135: ĐỒNG BỘ KIỂU ĐƯỜNG &amp; LOẠI ĐƯỜNG TÙY CHỈNH (sheet KyHieu_Duong) =====
+// ===== v2.136: ĐỒNG BỘ KIỂU ĐƯỜNG &amp; LOẠI ĐƯỜNG TÙY CHỈNH (sheet KyHieu_Duong) =====
 function readRoadStyles_(ss) {
  const sh = ss.getSheetByName(SHEET_ROAD_STYLES);
  if (!sh) return [];
@@ -16494,6 +16494,11 @@ function openMarkerTypeMgrModal() {
  this.multiStopRouteHidden = false;
  this.multiStopCollapsed = true;
  this.isFollowUser = true;
+ if (typeof this.recomputeAndRender === 'function') {
+ this.recomputeAndRender();
+ } else if (typeof this.renderMultiStopOnMap === 'function') {
+ this.renderMultiStopOnMap(false);
+ }
  if (typeof this.locateMeAndFocus === 'function') {
  this.locateMeAndFocus();
  }
@@ -17807,7 +17812,7 @@ function syncRouteOptionHeaderMirrors() {
     const det = document.getElementById('rnSingleRouteDetails');
     if (!det || det.dataset.srBound === '1') return;
     det.dataset.srBound = '1';
-    // Ưu tiên luôn mở khi mở web/file (theo yêu cầu v2.135)
+    // Ưu tiên luôn mở khi mở web/file (theo yêu cầu v2.136)
     det.open = true;
     applySrState();
     det.addEventListener('toggle', function() {
@@ -17825,7 +17830,7 @@ function syncRouteOptionHeaderMirrors() {
     const det = document.getElementById('rnMultiStopDetails');
     if (!det || det.dataset.msBound === '1') return;
     det.dataset.msBound = '1';
-    // Ưu tiên luôn mở khi mở web/file (theo yêu cầu v2.135)
+    // Ưu tiên luôn mở khi mở web/file (theo yêu cầu v2.136)
     det.open = true;
     applyMsState();
     det.addEventListener('toggle', function() {
