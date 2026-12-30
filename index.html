@@ -4841,10 +4841,10 @@ body.force-mobile-view #rnTypeFilterBar {
  </div>
  <div class="rn-filter-legend-wrap" id="rnMarkerFilterLegend">
    <div style="display:flex;align-items:center;justify-content:flex-start;margin-bottom:4px;">
-     <button type="button" class="btn btn-outline btn-sm" id="rnToggleTypeFilterBtn" onclick="RouteNav.toggleTypeFilterBar()" aria-expanded="false" style="padding:3px 10px;font-size:11.5px;border-radius:999px;">🏷️ Lọc loại điểm ▾</button>
+     <button type="button" class="btn btn-outline btn-sm" id="rnToggleTypeFilterBtn" onclick="RouteNav.toggleTypeFilterBar()" aria-expanded="true" style="padding:3px 10px;font-size:11.5px;border-radius:999px;">🏷️ Ẩn lọc loại ▴</button>
      <button type="button" class="rn-type-chip is-manage-btn admin-only" id="rnManageMarkerTypesBtn" onclick="openMarkerTypeMgrModal()" title="Thêm, sửa hoặc xóa ký hiệu/loại điểm">＋ Ký hiệu</button>
    </div>
-   <div id="rnTypeFilterBar" class="is-collapsed" role="tablist" aria-label="Lọc nhanh loại điểm trên bản đồ">
+   <div id="rnTypeFilterBar" role="tablist" aria-label="Lọc nhanh loại điểm trên bản đồ">
      <button type="button" class="rn-type-chip is-active" data-type="all" onclick="RouteNav.setMarkerTypeFilter('all')">Tất cả <span class="rn-tc-count" id="rnTypeCntAll">(0)</span></button>
      <button type="button" class="rn-type-chip" data-type="lot_kd" onclick="RouteNav.setMarkerTypeFilter('lot_kd')"><svg width="11" height="11" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="#ffffff" stroke="#334155" stroke-width="3"/></svg> Lô KD <span class="rn-tc-count" id="rnTypeCntLotKd">(0)</span></button>
      <button type="button" class="rn-type-chip" data-type="lot_ktcb" onclick="RouteNav.setMarkerTypeFilter('lot_ktcb')"><svg width="11" height="11" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="#22c55e" stroke="#14532d" stroke-width="3"/></svg> Lô KTCB <span class="rn-tc-count" id="rnTypeCntLotKtcb">(0)</span></button>
@@ -5003,7 +5003,7 @@ function doGet(e) {
  }
 }
 
-// ===== v2.122: XÁC THỰC MẬT KHẨU ADMIN &amp; PIN ĐỒNG BỘ TRÊN MÁY CHỦ GOOGLE =====
+// ===== v2.126: XÁC THỰC MẬT KHẨU ADMIN &amp; PIN ĐỒNG BỘ TRÊN MÁY CHỦ GOOGLE =====
 // Mật khẩu được lưu kín trong Script Properties (PropertiesService), KHÔNG BAO GIỜ lộ ra GitHub hay doGet().
 const PROP_ADMIN_PIN = &#x27;TVL_ADMIN_PIN&#x27;;
 const PROP_SYNC_PIN = &#x27;TVL_SYNC_PIN&#x27;;
@@ -5634,7 +5634,7 @@ function writeConfigKeys_(ss, updates) {
   }
 }
 
-// ===== v2.122: ĐỒNG BỘ KÝ HIỆU TÙY CHỈNH (KyHieu_TuyChinh) =====
+// ===== v2.126: ĐỒNG BỘ KÝ HIỆU TÙY CHỈNH (KyHieu_TuyChinh) =====
 function readMarkerTypes_(ss) {
  const sh = ss.getSheetByName(SHEET_MARKER_TYPES);
  if (!sh) return [];
@@ -5696,12 +5696,13 @@ function writeMarkerTypes_(ss, markerTypes) {
  sh.getRange(1, 1, rows.length, headers.length).setValues(rows);
  if (rows.length &gt; 1) {
  sh.getRange(2, 1, rows.length - 1, 7).setNumberFormat(&#x27;@&#x27;);
+ sh.getRange(2, 9, rows.length - 1, 1).setNumberFormat(&#x27;@&#x27;);
  }
  sh.getRange(1, 1, 1, headers.length).setFontWeight(&#x27;bold&#x27;);
 }
 
 
-// ===== v2.122: ĐỒNG BỘ KIỂU ĐƯỜNG &amp; LOẠI ĐƯỜNG TÙY CHỈNH (sheet KyHieu_Duong) =====
+// ===== v2.126: ĐỒNG BỘ KIỂU ĐƯỜNG &amp; LOẠI ĐƯỜNG TÙY CHỈNH (sheet KyHieu_Duong) =====
 function readRoadStyles_(ss) {
  const sh = ss.getSheetByName(SHEET_ROAD_STYLES);
  if (!sh) return [];
@@ -5789,6 +5790,7 @@ function writeRoadStyles_(ss, roadStyles) {
  sh.getRange(1, 1, rows.length, headers.length).setValues(rows);
  if (rows.length &gt; 1) {
  sh.getRange(2, 1, rows.length - 1, 8).setNumberFormat(&#x27;@&#x27;);
+ sh.getRange(2, 10, rows.length - 1, 1).setNumberFormat(&#x27;@&#x27;);
  }
  sh.getRange(1, 1, 1, headers.length).setFontWeight(&#x27;bold&#x27;);
 }
@@ -7826,26 +7828,46 @@ function writeRoadStyles_(ss, roadStyles) {
  }
 
  const serverSupportsMarkerTypes = (respJson && typeof respJson.markerTypesCount === 'number');
+ const pushedMarkerHiddenCount = (includeMarkerTypes && Array.isArray(markerTypesPayload))
+ ? markerTypesPayload.filter(d => d && (d.hidden === true || d.hidden === 'true' || d.hidden === 1 || d.hidden === '1')).length
+ : 0;
+ const serverMarkerHiddenCount = (includeMarkerTypes && Array.isArray(respJson.markerTypes))
+ ? respJson.markerTypes.filter(d => d && (d.hidden === true || d.hidden === 'true' || d.hidden === 1 || d.hidden === '1')).length
+ : 0;
+ const serverLostMarkerHidden = (includeMarkerTypes && pushedMarkerHiddenCount > 0 && Array.isArray(respJson.markerTypes) && serverMarkerHiddenCount === 0);
  if (includeMarkerTypes && Array.isArray(respJson.markerTypes) && respJson.markerTypes.length > 0 && typeof applyRemoteMarkerTypes === 'function') {
+ if (!serverLostMarkerHidden) {
  applyRemoteMarkerTypes(respJson.markerTypes);
+ }
  }
 
  const serverSupportsRoadStyles = (respJson && typeof respJson.roadStylesCount === 'number');
+ const pushedRoadHiddenCount = (includeRoadStyles && Array.isArray(roadStylesPayload))
+ ? roadStylesPayload.filter(r => r && (r.hidden === true || r.hidden === 'true' || r.hidden === 1 || r.hidden === '1')).length
+ : 0;
+ const serverRoadHiddenCount = (includeRoadStyles && Array.isArray(respJson.roadStyles))
+ ? respJson.roadStyles.filter(r => r && (r.hidden === true || r.hidden === 'true' || r.hidden === 1 || r.hidden === '1')).length
+ : 0;
+ const serverLostRoadHidden = (includeRoadStyles && pushedRoadHiddenCount > 0 && Array.isArray(respJson.roadStyles) && serverRoadHiddenCount === 0);
  if (includeRoadStyles && Array.isArray(respJson.roadStyles) && respJson.roadStyles.length > 0 && typeof applyRemoteRoadStyles === 'function') {
+ if (!serverLostRoadHidden) {
  applyRemoteRoadStyles(respJson.roadStyles);
+ }
  }
 
  const serverSupportsRoads = (respJson && typeof respJson.roadsCount === 'number');
  syncErrorBackoffUntil = 0;
- hasUnsyncedLocalEdits = (serverLostMotoFlags || serverLostTruckFlags || (includeMarkerTypes && !serverSupportsMarkerTypes) || (includeRoadStyles && !serverSupportsRoadStyles)) ? true : false;
+ hasUnsyncedLocalEdits = (serverLostMotoFlags || serverLostTruckFlags || serverLostMarkerHidden || serverLostRoadHidden || (includeMarkerTypes && !serverSupportsMarkerTypes) || (includeRoadStyles && !serverSupportsRoadStyles)) ? true : false;
  const nowStr = new Date().toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' });
  const pushedRoadsCount = Array.isArray(roadsPayload) ? roadsPayload.length : 0;
  let summary;
  if (scope === 'markerTypes' || scope === 'roadStyles') {
  if (scope === 'markerTypes' && !serverSupportsMarkerTypes) {
- summary = `⚠️ Apps Script cũ chưa hỗ trợ sheet KyHieu_TuyChinh. Hãy dán & triển khai Code_v2_117.gs!`;
+ summary = `⚠️ Apps Script cũ chưa hỗ trợ sheet KyHieu_TuyChinh. Hãy dán & triển khai Code_v2_124.gs!`;
  } else if (!serverSupportsRoadStyles) {
- summary = `⚠️ Apps Script chưa hỗ trợ sheet KyHieu_Duong (${scope === 'markerTypes' ? 'đã lưu ký hiệu điểm' : 'chưa lưu kiểu đường'}). Hãy dán & triển khai Code_v2_117.gs!`;
+ summary = `⚠️ Apps Script chưa hỗ trợ sheet KyHieu_Duong (${scope === 'markerTypes' ? 'đã lưu ký hiệu điểm' : 'chưa lưu kiểu đường'}). Hãy dán & triển khai Code_v2_124.gs!`;
+ } else if (serverLostMarkerHidden || serverLostRoadHidden) {
+ summary = `⚠️ Apps Script trên Google Sheet chưa lưu cột Ẩn/Hiện (An_Hien). Đã giữ nguyên trạng thái trên máy — hãy dán & triển khai mới Code_v2_124.gs!`;
  } else if (scope === 'roadStyles') {
  summary = `✓ Đã đồng bộ ${respJson.roadStylesCount} kiểu đường lên Google Sheet lúc ${nowStr}`;
  } else {
@@ -7858,7 +7880,7 @@ function writeRoadStyles_(ss, roadStyles) {
  const missParts = [];
  if (serverLostMotoFlags) missParts.push(`${pushedMotoCount} đoạn xe máy`);
  if (serverLostTruckFlags) missParts.push(`${pushedTruckCount} đoạn xe tải nặng`);
- summary = `⚠️ Đã lưu ${respJson.roadsCount} đoạn nhưng Apps Script cũ chưa giữ nhãn ${missParts.join(' & ')}. Đã giữ nguyên trên máy — hãy cập nhật Code_v2_107.gs!`;
+ summary = `⚠️ Đã lưu ${respJson.roadsCount} đoạn nhưng Apps Script cũ chưa giữ nhãn ${missParts.join(' & ')}. Đã giữ nguyên trên máy — hãy cập nhật Code_v2_124.gs!`;
  } else {
  const tagParts = [];
  if (serverMotoCount > 0) tagParts.push(`${serverMotoCount} xe máy`);
@@ -7871,12 +7893,14 @@ function writeRoadStyles_(ss, roadStyles) {
  if (serverTruckCount > 0) roadTags.push(`${serverTruckCount} xe tải`);
  summary = `✓ Đã đồng bộ (${lots.length} lô, ${Object.keys(diagramPayload.cells).length} ô sơ đồ, ${diagramPayload.shapes.length} hình vẽ${includeRoads && serverSupportsRoads ? `, ${respJson.roadsCount} đoạn đường${roadTags.length ? ` [${roadTags.join(', ')}]` : ''}` : ''}${includeMarkerTypes && serverSupportsMarkerTypes ? `, ${respJson.markerTypesCount} ký hiệu` : ''}) lúc ${nowStr}`;
  if (includeRoads && !serverSupportsRoads && pushedRoadsCount > 0) {
- summary += ' (cập nhật Code_v2_107.gs để lưu DuongNoiBo_GPS)';
+ summary += ' (cập nhật Code_v2_124.gs để lưu DuongNoiBo_GPS)';
  } else if (serverLostMotoFlags || serverLostTruckFlags) {
- summary += ' (⚠️ cập nhật Code_v2_107.gs để giữ đủ nhãn xe máy & xe tải nặng)';
+ summary += ' (⚠️ cập nhật Code_v2_124.gs để giữ đủ nhãn xe máy & xe tải nặng)';
  }
  if (includeMarkerTypes && !serverSupportsMarkerTypes) {
- summary += ' (⚠️ cập nhật Code_v2_107.gs để lưu KyHieu_TuyChinh)';
+ summary += ' (⚠️ cập nhật Code_v2_124.gs để lưu KyHieu_TuyChinh)';
+ } else if (serverLostMarkerHidden || serverLostRoadHidden) {
+ summary += ' (⚠️ Apps Script cũ chưa lưu cột Ẩn/Hiện — hãy cập nhật Code_v2_124.gs!)';
  }
  }
  const finalType = (
@@ -9761,6 +9785,7 @@ function switchTab(tab) {
  const labelText = item.lotName || item.id;
  const mapsUrl = `https://www.google.com/maps/dir/?api=1&destination=${lat},${lng}&travelmode=driving`;
  const mt = normalizeLotMarkerType(item.markerType);
+ if (typeof isMarkerTypeHidden === 'function' && isMarkerTypeHidden(mt)) return;
  const mtIconSize = isLotCircleMarkerType(mt) ? 18 : 22;
  const markerIcon = L.divIcon({
  className: 'tvl-marker-icon',
@@ -10062,11 +10087,13 @@ function switchTab(tab) {
    if (clean.length === 0) return false;
    saveMarkerTypeDefs(clean);
    if (typeof RouteNav !== 'undefined' && RouteNav.markerTypeFilter && RouteNav.markerTypeFilter !== 'all') {
-     if (!clean.some(d => d.id === RouteNav.markerTypeFilter)) {
+     const matchedCur = clean.find(d => d.id === RouteNav.markerTypeFilter);
+     if (!matchedCur || matchedCur.hidden) {
        RouteNav.markerTypeFilter = 'all';
      }
    }
    if (typeof syncAllMarkerTypeUIs === 'function') syncAllMarkerTypeUIs();
+   if (typeof applyRoadStylesLive === 'function') applyRoadStylesLive();
    const modal = document.getElementById('markerTypeMgrModal');
    if (modal && modal.classList.contains('open') && typeof renderMtmTypeList === 'function') {
      renderMtmTypeList(); if (typeof renderRoadStyleManagerList === 'function') renderRoadStyleManagerList();
@@ -10080,6 +10107,15 @@ function switchTab(tab) {
    const target = String(id || '').trim();
    const defs = getMarkerTypeDefs();
    return defs.find(d => d.id === target) || defs.find(d => d.id === 'lot') || DEFAULT_MARKER_TYPE_DEFS[3];
+ }
+
+ function isMarkerTypeHidden(id) {
+   const target = String(id || '').trim();
+   const defs = getMarkerTypeDefs();
+   const found = defs.find(d => d.id === target);
+   if (found) return Boolean(found.hidden);
+   const fallback = defs.find(d => d.id === 'lot');
+   return Boolean(fallback && fallback.hidden);
  }
 
  function darkenHexFallback(hex) {
@@ -10175,10 +10211,11 @@ function switchTab(tab) {
    }
    if (typeof RouteNav !== 'undefined') {
      if (typeof RouteNav.updateMarkerTypeFilterCounts === 'function') RouteNav.updateMarkerTypeFilterCounts();
+     if (typeof RouteNav.populateDestinationSelect === 'function') RouteNav.populateDestinationSelect();
      if (RouteNav.map && typeof RouteNav.renderLotsOnMap === 'function') RouteNav.renderLotsOnMap();
    }
-   if (typeof renderMap === 'function' && typeof leafletMap !== 'undefined' && leafletMap) {
-     renderMap();
+   if (typeof renderMapMarkers === 'function' && typeof markersLayer !== 'undefined' && markersLayer) {
+     renderMapMarkers(false);
    }
  }
 
@@ -10381,7 +10418,7 @@ function applyRoadStylesLive() {
   const leg = document.getElementById('rnMarkerLegend');
   if (leg) {
     const rs = getRoadStyles();
-    const defs = (typeof getAllMarkerTypes === 'function') ? getAllMarkerTypes() : [];
+    const defs = (typeof getMarkerTypeDefs === 'function') ? getMarkerTypeDefs() : [];
     const svgFn = (typeof renderShapeSvg === 'function') ? renderShapeSvg : null;
     let legHtml = defs.filter(d => !d.hidden).map(d => `<span class="rn-leg-item">${svgFn ? svgFn(d.shape, 11, d.fill, d.stroke) : ''} ${escapeHtml(d.legend || d.name)}</span>`).join('');
     getRoadStyleOrder(rs).forEach(k => {
@@ -10700,7 +10737,7 @@ function openMarkerTypeMgrModal() {
    }
    saveMarkerTypeDefs(defs);
    hasUnsyncedLocalEdits = true;
-   if (typeof updateUnsyncBadge === 'function') updateUnsyncBadge();
+   if (typeof refreshUnsyncIndicator === 'function') refreshUnsyncIndicator();
    resetMtmForm();
    renderMtmTypeList();
    syncAllMarkerTypeUIs();
@@ -10718,7 +10755,7 @@ function openMarkerTypeMgrModal() {
    const next = defs.filter(d => d.id !== id);
    saveMarkerTypeDefs(next);
    hasUnsyncedLocalEdits = true;
-   if (typeof updateUnsyncBadge === 'function') updateUnsyncBadge();
+   if (typeof refreshUnsyncIndicator === 'function') refreshUnsyncIndicator();
    if (typeof RouteNav !== 'undefined' && RouteNav.markerTypeFilter === id) {
      RouteNav.markerTypeFilter = 'all';
    }
@@ -10730,7 +10767,7 @@ function openMarkerTypeMgrModal() {
  function resetAllMarkerTypesToDefault() {
    saveMarkerTypeDefs(DEFAULT_MARKER_TYPE_DEFS.map(d => Object.assign({}, d)));
    hasUnsyncedLocalEdits = true;
-   if (typeof updateUnsyncBadge === 'function') updateUnsyncBadge();
+   if (typeof refreshUnsyncIndicator === 'function') refreshUnsyncIndicator();
    if (typeof RouteNav !== 'undefined') RouteNav.markerTypeFilter = 'all';
    resetMtmForm();
    renderMtmTypeList();
@@ -10765,13 +10802,15 @@ function openMarkerTypeMgrModal() {
    if (idx < 0) return;
    defs[idx].hidden = !Boolean(defs[idx].hidden);
    saveMarkerTypeDefs(defs);
+   hasUnsyncedLocalEdits = true;
+   if (typeof refreshUnsyncIndicator === 'function') refreshUnsyncIndicator();
    if (defs[idx].hidden && typeof RouteNav !== 'undefined' && RouteNav.markerTypeFilter === id) {
      RouteNav.markerTypeFilter = 'all';
    }
    renderMtmTypeList();
    if (typeof syncAllMarkerTypeUIs === 'function') syncAllMarkerTypeUIs();
    if (typeof showAppMessage === 'function') {
-     showAppMessage((defs[idx].hidden ? 'Đã ẩn' : 'Đã hiện') + ' ký hiệu "' + defs[idx].name + '" ở ngoài. Nhớ bấm Đồng bộ để cập nhật máy khác.', 'info');
+     showAppMessage((defs[idx].hidden ? 'Đã ẩn' : 'Đã hiện') + ' ký hiệu "' + defs[idx].name + '" ở ngoài (chưa đồng bộ). Nhớ bấm ⬆️ Đẩy lên Sheet để cập nhật máy khác.', 'info');
    }
  }
 
@@ -10780,14 +10819,16 @@ function openMarkerTypeMgrModal() {
    if (!styles[key]) return;
    styles[key].hidden = !Boolean(styles[key].hidden);
    saveRoadStyles(styles);
+   hasUnsyncedLocalEdits = true;
+   if (typeof refreshUnsyncIndicator === 'function') refreshUnsyncIndicator();
    if (typeof renderRoadStyleManagerList === 'function') renderRoadStyleManagerList();
-   if (typeof applyRoadStylesToLegend === 'function') applyRoadStylesToLegend();
+   if (typeof applyRoadStylesLive === 'function') applyRoadStylesLive();
    if (typeof syncAllMarkerTypeUIs === 'function') syncAllMarkerTypeUIs();
    if (typeof RouteNav !== 'undefined' && RouteNav.map && typeof RouteNav.renderRoadsOnMap === 'function') {
      RouteNav.renderRoadsOnMap();
    }
    if (typeof showAppMessage === 'function') {
-     showAppMessage((styles[key].hidden ? 'Đã ẩn' : 'Đã hiện') + ' ký hiệu đường "' + styles[key].label + '" ở ngoài. Nhớ bấm Đồng bộ để cập nhật máy khác.', 'info');
+     showAppMessage((styles[key].hidden ? 'Đã ẩn' : 'Đã hiện') + ' ký hiệu đường "' + styles[key].label + '" ở ngoài (chưa đồng bộ). Nhớ bấm ⬆️ Đẩy lên Sheet để cập nhật máy khác.', 'info');
    }
  }
 
@@ -12408,7 +12449,7 @@ function openMarkerTypeMgrModal() {
  if (qfSheet && qfSheet.classList.contains('open')) this.renderQuickFindResults();
  },
 
- isTypeFilterBarOpen: false,
+ isTypeFilterBarOpen: true,
 
  toggleTypeFilterBar() {
  this.isTypeFilterBarOpen = !this.isTypeFilterBarOpen;
@@ -12448,7 +12489,11 @@ function openMarkerTypeMgrModal() {
    if (!(mt in countsMap)) countsMap[mt] = (countsMap[mt] || 0) + 1;
  });
  const setTxt = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = '(' + val + ')'; };
- setTxt('rnTypeCntAll', gpsLots.length);
+ const visibleCount = gpsLots.filter(l => {
+   const mt = (typeof normalizeLotMarkerType === 'function') ? normalizeLotMarkerType(l.markerType) : 'lot';
+   return !(typeof isMarkerTypeHidden === 'function' && isMarkerTypeHidden(mt));
+ }).length;
+ setTxt('rnTypeCntAll', visibleCount);
  setTxt('rnTypeCntLotKd', cKd);
  setTxt('rnTypeCntLotKtcb', cKtcb);
  setTxt('rnTypeCntLotOther', cOther);
@@ -12462,9 +12507,10 @@ function openMarkerTypeMgrModal() {
  },
 
  _matchesMarkerTypeFilter(lotObj) {
+ const mt = (typeof normalizeLotMarkerType === 'function') ? normalizeLotMarkerType(lotObj && lotObj.markerType) : 'lot';
+ if (typeof isMarkerTypeHidden === 'function' && isMarkerTypeHidden(mt)) return false;
  const f = this.markerTypeFilter || 'all';
  if (f === 'all') return true;
- const mt = (typeof normalizeLotMarkerType === 'function') ? normalizeLotMarkerType(lotObj && lotObj.markerType) : 'lot';
  return mt === f;
  },
 
