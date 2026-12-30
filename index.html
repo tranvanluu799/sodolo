@@ -3282,6 +3282,16 @@ body.role-viewer .admin-only,
     background: #dc2626;
     color: #ffffff;
   }
+  #rnThumbBar.is-ms-trip {
+    grid-template-columns: 0.88fr 0.88fr 1.75fr;
+  }
+  #rnThumbNavBtn.is-ms-trip {
+    white-space: normal;
+    line-height: 1.15;
+    font-size: 12.5px;
+    padding: 6px 8px;
+    text-align: center;
+  }
   /* Cách 1: Khi đang dẫn đường, thanh ETA nằm gọn phía trên 3 nút to */
   #routeMap.is-nav-active ~ #rnGmBottomBar {
     left: 10px !important;
@@ -5303,7 +5313,7 @@ function doGet(e) {
  }
 }
 
-// ===== v2.133: XÁC THỰC MẬT KHẨU ADMIN &amp; PIN ĐỒNG BỘ TRÊN MÁY CHỦ GOOGLE =====
+// ===== v2.134: XÁC THỰC MẬT KHẨU ADMIN &amp; PIN ĐỒNG BỘ TRÊN MÁY CHỦ GOOGLE =====
 // Mật khẩu được lưu kín trong Script Properties (PropertiesService), KHÔNG BAO GIỜ lộ ra GitHub hay doGet().
 const PROP_ADMIN_PIN = &#x27;TVL_ADMIN_PIN&#x27;;
 const PROP_SYNC_PIN = &#x27;TVL_SYNC_PIN&#x27;;
@@ -5934,7 +5944,7 @@ function writeConfigKeys_(ss, updates) {
   }
 }
 
-// ===== v2.133: ĐỒNG BỘ KÝ HIỆU TÙY CHỈNH (KyHieu_TuyChinh) =====
+// ===== v2.134: ĐỒNG BỘ KÝ HIỆU TÙY CHỈNH (KyHieu_TuyChinh) =====
 function readMarkerTypes_(ss) {
  const sh = ss.getSheetByName(SHEET_MARKER_TYPES);
  if (!sh) return [];
@@ -6002,7 +6012,7 @@ function writeMarkerTypes_(ss, markerTypes) {
 }
 
 
-// ===== v2.133: ĐỒNG BỘ KIỂU ĐƯỜNG &amp; LOẠI ĐƯỜNG TÙY CHỈNH (sheet KyHieu_Duong) =====
+// ===== v2.134: ĐỒNG BỘ KIỂU ĐƯỜNG &amp; LOẠI ĐƯỜNG TÙY CHỈNH (sheet KyHieu_Duong) =====
 function readRoadStyles_(ss) {
  const sh = ss.getSheetByName(SHEET_ROAD_STYLES);
  if (!sh) return [];
@@ -12373,6 +12383,10 @@ function openMarkerTypeMgrModal() {
  },
 
  onThumbNavAction() {
+ if (this.multiStopStarted) {
+ this.toggleMultiStopStart();
+ return;
+ }
  if (this.isGmNavigating) {
  this.stopGmNavigation();
  return;
@@ -12411,9 +12425,16 @@ function openMarkerTypeMgrModal() {
  locBtn.classList.toggle('is-locate-following', !!(this.isFollowUser && this.currentPos));
  }
 
- // Nút 3: Tự đổi theo 3 trạng thái
- navBtn.classList.remove('is-nav-idle', 'is-nav-ready', 'is-nav-stop');
- if (isNav) {
+ // Nút 3: Tự đổi theo trạng thái tuyến nhiều điểm / dẫn đường đơn / chờ chọn lô
+ const isMsTrip = !!this.multiStopStarted;
+ const thumbBar = document.getElementById('rnThumbBar');
+ if (thumbBar) thumbBar.classList.toggle('is-ms-trip', isMsTrip);
+ navBtn.classList.remove('is-nav-idle', 'is-nav-ready', 'is-nav-stop', 'is-ms-trip');
+ if (isMsTrip) {
+ navBtn.textContent = '⏹️ Kết thúc chuyến đi (đang đi)';
+ navBtn.classList.add('is-nav-stop', 'is-ms-trip');
+ navBtn.setAttribute('aria-label', 'Kết thúc chuyến đi (đang đi)');
+ } else if (isNav) {
  navBtn.textContent = '⏹ Dừng';
  navBtn.classList.add('is-nav-stop');
  navBtn.setAttribute('aria-label', 'Dừng dẫn đường');
@@ -14000,10 +14021,8 @@ function openMarkerTypeMgrModal() {
    fsStartBtn.classList.toggle('is-exit', !!this.isGmNavigating);
    fsStartBtn.classList.toggle('is-active', !this.isGmNavigating);
  }
- const thumbNavBtn = document.getElementById('rnThumbNavBtn');
- if (thumbNavBtn) {
-   thumbNavBtn.textContent = this.isGmNavigating ? '⏹️ Dừng' : '🧭 Đi đến';
-   thumbNavBtn.classList.toggle('is-nav-stop', !!this.isGmNavigating);
+ if (typeof this._updateThumbBarUI === 'function') {
+   this._updateThumbBarUI();
  }
  const isSharedTarget = this.targetLotId === '__SHARED_POS__';
  const shareBtn = document.getElementById('rnShareLotBtn');
@@ -16406,12 +16425,25 @@ function openMarkerTypeMgrModal() {
  if (!this.multiStopStarted) {
  this.multiStopStarted = true;
  this.multiStopCollapsed = true;
+ this.isFollowUser = true;
  if (typeof this.locateMeAndFocus === 'function') {
  this.locateMeAndFocus();
  }
  if (!this.isTracking && !this.isSimMode && navigator.geolocation && typeof this.startTracking === 'function') {
  this.startTracking(true);
  }
+ const mapWrap = document.querySelector('.rn-map-wrap') || document.getElementById('routeMap');
+ if (mapWrap && typeof mapWrap.scrollIntoView === 'function') {
+ mapWrap.scrollIntoView({ behavior: 'smooth', block: 'start' });
+ }
+ setTimeout(() => {
+ if (this.map && typeof this.map.invalidateSize === 'function') {
+ this.map.invalidateSize();
+ }
+ if (this.multiStopStarted && typeof this.locateMeAndFocus === 'function') {
+ this.locateMeAndFocus();
+ }
+ }, 220);
  if (typeof showAppMessage === 'function') {
  showAppMessage(`🟢 Đã bắt đầu tuyến (${stops.length} điểm) — bản đồ đang đưa về vị trí của bạn.`, 'ok');
  }
@@ -16422,6 +16454,9 @@ function openMarkerTypeMgrModal() {
  }
  }
  this.renderMultiStopUI();
+ if (typeof this._updateThumbBarUI === 'function') {
+ this._updateThumbBarUI();
+ }
  },
 
  clearMultiStop() {
@@ -16630,6 +16665,9 @@ function openMarkerTypeMgrModal() {
  startBtn.disabled = stops.length < 2;
  startBtn.classList.toggle('is-running', isStarted);
  startBtn.textContent = isStarted ? '⏹️ Kết thúc chuyến (đang đi)' : '▶️ Bắt đầu (về vị trí tôi)';
+ }
+ if (typeof this._updateThumbBarUI === 'function') {
+ this._updateThumbBarUI();
  }
  const statusPill = document.getElementById('rnMsStatusPill');
  if (statusPill) statusPill.classList.toggle('show', isStarted);
