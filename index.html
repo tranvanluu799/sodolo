@@ -1302,6 +1302,196 @@
   .rn-lot-label.is-target::before {
     border-top-color: #dc2626 !important;
   }
+  .rn-sr-details {
+    border: 1.5px solid #cbd5e1;
+    border-radius: 10px;
+    background: #ffffff;
+    padding: 8px 10px;
+  }
+  .rn-sr-details > summary {
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 700;
+    color: #0f172a;
+    list-style: none;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .rn-sr-details > summary::-webkit-details-marker { display: none; }
+  .rn-sr-toggle-pill {
+    display: inline-flex;
+    align-items: center;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: #e2e8f0;
+    color: #334155;
+    font-size: 11px;
+    font-weight: 700;
+    flex: 0 0 auto;
+  }
+  .rn-sr-body {
+    margin-top: 8px;
+  }
+  .rn-ms-details {
+    border: 1.5px solid #99f6e4;
+    border-radius: 10px;
+    background: #f0fdfa;
+    padding: 8px 10px;
+    margin-top: 8px;
+  }
+  .rn-ms-details > summary {
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 700;
+    color: #0f766e;
+    list-style: none;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .rn-ms-details > summary::-webkit-details-marker { display: none; }
+  .rn-ms-badge-count {
+    display: inline-flex;
+    align-items: center;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: #0d9488;
+    color: #ffffff;
+    font-size: 11px;
+    font-weight: 700;
+  }
+  .rn-ms-body {
+    margin-top: 8px;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+  }
+  .rn-ms-add-row {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+  }
+  .rn-ms-add-row select {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+  .rn-ms-list {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    max-height: 280px;
+    overflow-y: auto;
+  }
+  .rn-ms-item {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    padding: 6px 8px;
+    font-size: 12.5px;
+  }
+  .rn-ms-num {
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: #0d9488;
+    color: #ffffff;
+    font-weight: 800;
+    font-size: 11.5px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 22px;
+  }
+  .rn-ms-num.is-fixed-end {
+    background: #dc2626;
+  }
+  .rn-ms-info {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+  .rn-ms-name {
+    font-weight: 700;
+    color: #0f172a;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .rn-ms-leg {
+    font-size: 11px;
+    color: #475569;
+  }
+  .rn-ms-actions {
+    display: inline-flex;
+    gap: 3px;
+    flex: 0 0 auto;
+  }
+  .rn-ms-mini-btn {
+    border: 1px solid #cbd5e1;
+    background: #f8fafc;
+    color: #0f172a;
+    border-radius: 6px;
+    width: 24px;
+    height: 24px;
+    font-size: 11.5px;
+    font-weight: 700;
+    cursor: pointer;
+    padding: 0;
+    line-height: 1;
+  }
+  .rn-ms-mini-btn.is-del {
+    color: #dc2626;
+    border-color: #fecaca;
+    background: #fef2f2;
+  }
+  .rn-ms-opt-row {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    font-weight: 600;
+    color: #115e59;
+  }
+  .rn-ms-summary {
+    background: #ffffff;
+    border: 1px solid #99f6e4;
+    border-radius: 8px;
+    padding: 7px 9px;
+    font-size: 12px;
+    color: #0f172a;
+    line-height: 1.45;
+  }
+  .rn-ms-btn-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .rn-ms-btn-grid > button {
+    flex: 1 1 auto;
+  }
+  .rn-ms-pin-icon {
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background: #0d9488;
+    color: #ffffff;
+    border: 2.5px solid #ffffff;
+    box-shadow: 0 2px 7px rgba(0, 0, 0, 0.35);
+    font-weight: 800;
+    font-size: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 1;
+  }
+  .rn-ms-pin-icon.is-fixed-end {
+    background: #dc2626;
+  }
   .rn-road-details {
     border: 1px dashed #fcd34d;
     border-radius: 8px;
@@ -3391,6 +3581,70 @@ body.role-viewer .admin-only,
   }
   .rn-leg-line.is-air { border-top: 3px dashed #7c3aed; }
   .rn-leg-line.is-moto { border-top: 3px dashed #dc2626; }
+  .rn-leg-line.is-multistop { border-top: 4px solid #0d9488; }
+  .rn-ms-status-pill {
+    display: none;
+    align-items: center;
+    gap: 4px;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: #16a34a;
+    color: #ffffff;
+    font-size: 10.5px;
+    font-weight: 800;
+    letter-spacing: 0.1px;
+    animation: rnMsPulse 1.8s ease-in-out infinite;
+  }
+  .rn-ms-status-pill.show { display: inline-flex; }
+  @keyframes rnMsPulse {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(22, 163, 74, 0.45); }
+    50% { box-shadow: 0 0 0 5px rgba(22, 163, 74, 0); }
+  }
+  .rn-ms-top-actions {
+    display: none;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+  }
+  .rn-ms-top-actions.show { display: flex; }
+  .rn-ms-status-banner {
+    display: none;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 9px;
+    border-radius: 8px;
+    background: #dcfce7;
+    border: 1px solid #86efac;
+    color: #166534;
+    font-size: 12px;
+    font-weight: 700;
+  }
+  .rn-ms-status-banner.show { display: flex; }
+  .rn-ms-hidden-mid {
+    text-align: center;
+    font-size: 11.5px;
+    font-weight: 600;
+    color: #0f766e;
+    background: #ccfbf1;
+    border: 1px dashed #5eead4;
+    border-radius: 8px;
+    padding: 5px 8px;
+    cursor: pointer;
+  }
+  .rn-ms-btn-start {
+    grid-column: 1 / -1;
+    background: #16a34a !important;
+    border-color: #15803d !important;
+    color: #ffffff !important;
+    font-weight: 800 !important;
+    font-size: 13px !important;
+    padding: 8px 10px !important;
+  }
+  .rn-ms-btn-start.is-running {
+    background: #dc2626 !important;
+    border-color: #b91c1c !important;
+    color: #ffffff !important;
+  }
   .rn-leg-line.is-shared { border-top: 3px solid #d97706; }
   .rn-leg-line.is-truck { border-top: 4px solid #0f766e; }
   .rn-leg-line.is-boundary { border-top: 3.5px dashed #7c3aed; }
@@ -4865,13 +5119,19 @@ body.force-mobile-view #rnTypeFilterBar {
      <span class="rn-leg-item"><span class="rn-leg-line is-truck"></span> Xe tải</span>
       <span class="rn-leg-item"><span class="rn-leg-line is-boundary"></span> Giáp ranh</span>
      <span class="rn-leg-item"><span class="rn-leg-line"></span> Đang đi</span>
+     <span class="rn-leg-item"><span class="rn-leg-line is-multistop"></span> Tuyến nhiều điểm</span>
      <span id="rnFilterStatsText" class="admin-only" data-admin-display="inline" style="margin-left:auto;color:#64748b;"></span>
    </div>
  </div>
  </div>
 
  <div class="rn-side-box">
- <div class="rn-card">
+ <details class="rn-sr-details" id="rnSingleRouteDetails" open>
+ <summary>
+ <span>🧭 Dẫn đường 1 điểm</span>
+ <span class="rn-sr-toggle-pill" id="rnSrTogglePill">Ẩn ▾</span>
+ </summary>
+ <div class="rn-sr-body">
  <div class="rn-dest-quick-guide">💡 <strong>Cách dùng nhanh:</strong> Gõ tên lô ở Bước 2 (hoặc chạm thẳng chấm trên bản đồ) rồi bấm <strong>🧭 Dẫn đường</strong>.</div>
  <div class="rn-step-box">
    <div class="rn-step-head"><span class="rn-step-badge">1</span><span>Điểm đi (mặc định: Vị trí của tôi)</span></div>
@@ -4910,6 +5170,46 @@ body.force-mobile-view #rnTypeFilterBar {
 
  </div>
  </div>
+ </details>
+
+ <details class="rn-ms-details" id="rnMultiStopDetails">
+ <summary>
+ <span>📍 Tuyến nhiều điểm dừng (gom mủ / kiểm tra)</span>
+ <span style="display:inline-flex;align-items:center;gap:5px;flex:0 0 auto;">
+ <span class="rn-ms-status-pill" id="rnMsStatusPill">● Đang đi</span>
+ <span class="rn-ms-badge-count" id="rnMsCountBadge">0 điểm</span>
+ </span>
+ </summary>
+ <div class="rn-ms-body">
+ <div id="rnMsEditControls" style="display:flex;flex-direction:column;gap:7px;">
+ <input type="text" id="rnMsSearchInput" placeholder="Gõ tìm lô / Trạm cân để thêm vào tuyến..." oninput="RouteNav.populateMultiStopSelect()" />
+ <div class="rn-ms-add-row">
+ <select id="rnMsAddSelect">
+ <option value="">-- Chọn điểm dừng có GPS --</option>
+ </select>
+ <button type="button" class="btn btn-primary btn-sm" onclick="RouteNav.addMultiStopFromSelect()">+ Thêm</button>
+ </div>
+ <label class="rn-ms-opt-row">
+ <input type="checkbox" id="rnMsKeepLastFixed" onchange="RouteNav.onMultiStopFixedEndToggle(this.checked)" />
+ <span>🔒 Giữ điểm cuối cố định (VD: kết thúc tại Trạm cân)</span>
+ </label>
+ </div>
+ <div class="rn-ms-status-banner" id="rnMsStatusBanner">🟢 Đang di chuyển theo tuyến — bản đồ đang bám theo vị trí của bạn.</div>
+ <div class="rn-ms-top-actions" id="rnMsTopActions">
+ <span id="rnMsModeHint" style="font-size:11.5px;font-weight:700;color:#0f766e;">Danh sách điểm dừng</span>
+ <button type="button" class="btn btn-outline btn-sm" id="rnMsCollapseBtn" style="padding:3px 9px;font-size:11.5px;" onclick="RouteNav.toggleMultiStopCollapse()">🔼 Thu gọn</button>
+ </div>
+ <div class="rn-ms-list" id="rnMsStopList"></div>
+ <div class="rn-ms-summary" id="rnMsSummary">Thêm ít nhất 2 điểm dừng (không giới hạn số lượng) để vẽ tuyến liền mạch, tự sắp thứ tự gần nhất và chia sẻ cho người khác.</div>
+ <div class="rn-ms-btn-grid">
+ <button type="button" class="btn btn-sm rn-ms-btn-start" id="rnMsStartBtn" onclick="RouteNav.toggleMultiStopStart()" disabled>▶️ Bắt đầu (về vị trí tôi)</button>
+ <button type="button" class="btn btn-accent btn-sm" id="rnMsOptBtn" onclick="RouteNav.optimizeAndRenderMultiStop()" disabled>⚡ Tự sắp gần nhất</button>
+ <button type="button" class="btn btn-primary btn-sm" id="rnMsShareBtn" onclick="RouteNav.shareMultiStopRoute()" disabled>📤 Chia sẻ tuyến</button>
+ <button type="button" class="btn btn-outline btn-sm" id="rnMsGmBtn" onclick="RouteNav.openMultiStopGoogleMaps()" disabled>🗺️ GG Maps</button>
+ <button type="button" class="btn btn-outline btn-sm" id="rnMsClearBtn" style="color:#dc2626;border-color:#fca5a5;" onclick="RouteNav.clearMultiStop()" disabled>🗑️ Xóa tuyến</button>
+ </div>
+ </div>
+ </details>
 
  <details class="rn-road-details admin-only" data-admin-display="block" id="rnRoadDetailsBox">
  <summary>🛣️ Tùy chọn nâng cao: Mạng lưới đường nội bộ (không bắt buộc)</summary>
@@ -5003,7 +5303,7 @@ function doGet(e) {
  }
 }
 
-// ===== v2.128: XÁC THỰC MẬT KHẨU ADMIN &amp; PIN ĐỒNG BỘ TRÊN MÁY CHỦ GOOGLE =====
+// ===== v2.133: XÁC THỰC MẬT KHẨU ADMIN &amp; PIN ĐỒNG BỘ TRÊN MÁY CHỦ GOOGLE =====
 // Mật khẩu được lưu kín trong Script Properties (PropertiesService), KHÔNG BAO GIỜ lộ ra GitHub hay doGet().
 const PROP_ADMIN_PIN = &#x27;TVL_ADMIN_PIN&#x27;;
 const PROP_SYNC_PIN = &#x27;TVL_SYNC_PIN&#x27;;
@@ -5634,7 +5934,7 @@ function writeConfigKeys_(ss, updates) {
   }
 }
 
-// ===== v2.128: ĐỒNG BỘ KÝ HIỆU TÙY CHỈNH (KyHieu_TuyChinh) =====
+// ===== v2.133: ĐỒNG BỘ KÝ HIỆU TÙY CHỈNH (KyHieu_TuyChinh) =====
 function readMarkerTypes_(ss) {
  const sh = ss.getSheetByName(SHEET_MARKER_TYPES);
  if (!sh) return [];
@@ -5702,7 +6002,7 @@ function writeMarkerTypes_(ss, markerTypes) {
 }
 
 
-// ===== v2.128: ĐỒNG BỘ KIỂU ĐƯỜNG &amp; LOẠI ĐƯỜNG TÙY CHỈNH (sheet KyHieu_Duong) =====
+// ===== v2.133: ĐỒNG BỘ KIỂU ĐƯỜNG &amp; LOẠI ĐƯỜNG TÙY CHỈNH (sheet KyHieu_Duong) =====
 function readRoadStyles_(ss) {
  const sh = ss.getSheetByName(SHEET_ROAD_STYLES);
  if (!sh) return [];
@@ -7681,6 +7981,7 @@ function writeRoadStyles_(ss, roadStyles) {
  if (typeof RouteNav.recomputeAndRender === 'function') RouteNav.recomputeAndRender();
  }
  if (typeof handleLotDeepLinkIfNeeded === 'function') handleLotDeepLinkIfNeeded();
+ if (typeof handleRouteDeepLinkIfNeeded === 'function') handleRouteDeepLinkIfNeeded();
 
  syncErrorBackoffUntil = 0;
  hasUnsyncedLocalEdits = false;
@@ -9628,6 +9929,54 @@ function toggleMobileToolsDrawer() {
  return true;
  }
 
+ let _routeDeepLinkHandled = false;
+
+ function handleRouteDeepLinkIfNeeded() {
+ if (_routeDeepLinkHandled) return false;
+ let rawRoute = '';
+ let fixEnd = false;
+ try {
+ const params = new URLSearchParams(location.search || '');
+ rawRoute = String(params.get('route') || '').trim();
+ fixEnd = params.get('fixEnd') === '1' || params.get('fixEnd') === 'true';
+ } catch (_) {}
+ if (!rawRoute) { _routeDeepLinkHandled = true; return false; }
+ if (!Array.isArray(lots) || lots.length === 0) return false;
+ const tokens = rawRoute.split(',').map(t => decodeURIComponent(t.trim())).filter(Boolean);
+ const matchedIds = [];
+ const seen = new Set();
+ tokens.forEach(tok => {
+ const needle = tok.toLowerCase();
+ const found = lots.find(x =>
+ String(x.id || '').trim().toLowerCase() === needle ||
+ String(x.lotName || '').trim().toLowerCase() === needle ||
+ String(x.lotCode || '').trim().toLowerCase() === needle
+ );
+ if (found && parseValidLatLng(found.lat, found.lng) && !seen.has(String(found.id))) {
+ seen.add(String(found.id));
+ matchedIds.push(String(found.id));
+ }
+ });
+ if (matchedIds.length === 0) return false;
+ _routeDeepLinkHandled = true;
+ if (typeof RouteNav !== 'undefined') {
+ RouteNav._msLoadedFromStorage = true;
+ RouteNav.multiStopIds = matchedIds;
+ RouteNav.multiStopKeepLastFixed = fixEnd;
+ RouteNav.saveMultiStopToStorage();
+ if (typeof switchTab === 'function') switchTab('route');
+ const det = document.getElementById('rnMultiStopDetails');
+ if (det) det.open = true;
+ RouteNav.populateMultiStopSelect();
+ RouteNav.renderMultiStopOnMap(true);
+ RouteNav.renderMultiStopUI();
+ if (typeof showAppMessage === 'function') {
+ showAppMessage(`📍 Đã mở tuyến chia sẻ (${matchedIds.length} điểm dừng).`, 'ok');
+ }
+ }
+ return true;
+ }
+
  function showSwUpdateBanner(worker) {
  _pendingSwWorker = worker || null;
  const el = document.getElementById('swUpdateBanner');
@@ -10262,11 +10611,12 @@ const DEFAULT_ROAD_STYLES = {
   tractor:     { key: 'tractor',     label: 'Máy cày/xe kéo',  badge: 'Máy cày',       color: '#92400e', weight: 4,   dashed: true,  opacity: 0.90, vehicles: ['tractor'], isCustom: false },
   boundary:    { key: 'boundary',    label: 'Giáp ranh',       badge: 'Không đi',      color: '#7c3aed', weight: 3.5, dashed: true,  opacity: 0.90, vehicles: [], isCustom: false },
   air:         { key: 'air',         label: 'Chim bay',        badge: 'Đường thẳng',   color: '#7c3aed', weight: 3,   dashed: true,  opacity: 0.88, vehicles: null, isCustom: false },
-  active:      { key: 'active',      label: 'Đang đi',         badge: 'Tuyến chọn',    color: '#2563eb', weight: 4.5, dashed: false, opacity: 0.95, vehicles: null, isCustom: false }
+  active:      { key: 'active',      label: 'Đang đi',         badge: 'Tuyến chọn',    color: '#2563eb', weight: 4.5, dashed: false, opacity: 0.95, vehicles: null, isCustom: false },
+  multistop:   { key: 'multistop',   label: 'Tuyến nhiều điểm', badge: 'Nhiều điểm dừng', color: '#0d9488', weight: 4,   dashed: false, opacity: 0.96, vehicles: null, isCustom: false }
 };
 
-const NON_VEHICLE_ROAD_STYLE_KEYS = ['air', 'active'];
-const BUILTIN_ROAD_STYLE_ORDER = ['shared', 'moto', 'car', 'light_truck', 'truck', 'tractor', 'boundary', 'air', 'active'];
+const NON_VEHICLE_ROAD_STYLE_KEYS = ['air', 'active', 'multistop'];
+const BUILTIN_ROAD_STYLE_ORDER = ['shared', 'moto', 'car', 'light_truck', 'truck', 'tractor', 'boundary', 'air', 'active', 'multistop'];
 let _newRoadStyleVehicles = ['bike', 'car'];
 
 function formatRoadVehicleBadge(vehicles, fallbackBadge) {
@@ -10433,6 +10783,7 @@ function applyRoadStylesLive() {
     if (typeof RouteNav.populateDrawRoadKindSelect === 'function') RouteNav.populateDrawRoadKindSelect();
     if (typeof RouteNav.renderRoadsOnMap === 'function') RouteNav.renderRoadsOnMap();
     if (typeof RouteNav.recomputeAndRender === 'function') RouteNav.recomputeAndRender();
+    if (typeof RouteNav.renderMultiStopOnMap === 'function') RouteNav.renderMultiStopOnMap(false);
   }
 }
 
@@ -10826,6 +11177,9 @@ function openMarkerTypeMgrModal() {
    if (typeof syncAllMarkerTypeUIs === 'function') syncAllMarkerTypeUIs();
    if (typeof RouteNav !== 'undefined' && RouteNav.map && typeof RouteNav.renderRoadsOnMap === 'function') {
      RouteNav.renderRoadsOnMap();
+   }
+   if (key === 'multistop' && typeof RouteNav !== 'undefined' && typeof RouteNav.renderMultiStopOnMap === 'function') {
+     RouteNav.renderMultiStopOnMap(false);
    }
    if (typeof showAppMessage === 'function') {
      showAppMessage((styles[key].hidden ? 'Đã ẩn' : 'Đã hiện') + ' ký hiệu đường "' + styles[key].label + '" ở ngoài (chưa đồng bộ). Nhớ bấm ⬆️ Đẩy lên Sheet để cập nhật máy khác.', 'info');
@@ -11610,6 +11964,15 @@ function openMarkerTypeMgrModal() {
  STORAGE_HEADING_UP_KEY: 'tvluu_route_heading_up_v1',
  STORAGE_TYPE_FILTER_KEY: 'tvluu_route_marker_type_filter_v1',
  markerTypeFilter: 'all',
+ STORAGE_MULTISTOP_KEY: 'tvluu_route_multistop_v1',
+ multiStopIds: [],
+ multiStopKeepLastFixed: false,
+ multiStopLayer: null,
+ multiStopLegs: [],
+ multiStopTotalDist: 0,
+ multiStopCollapsed: false,
+ multiStopStarted: false,
+ _msLoadedFromStorage: false,
  isHeadingUp: true,
  _currentMapRotDeg: 0,
  _mapHeadingWrappedDeg: 0,
@@ -11782,6 +12145,7 @@ function openMarkerTypeMgrModal() {
  this.roadsLayer = L.layerGroup().addTo(this.map);
  this.roadGapLayer = L.layerGroup().addTo(this.map);
  this.routeLayer = L.layerGroup().addTo(this.map);
+ this.multiStopLayer = L.layerGroup().addTo(this.map);
  this.lotsLayer = L.layerGroup().addTo(this.map);
  this.simLayer = L.layerGroup().addTo(this.map);
  this.userLayer = L.layerGroup().addTo(this.map);
@@ -11869,6 +12233,9 @@ function openMarkerTypeMgrModal() {
  this._syncMarkerTypeFilterUI();
  this.populateDestinationSelect();
  this.populateDrawRoadKindSelect();
+ this.loadMultiStopFromStorage();
+ this.populateMultiStopSelect();
+ this.renderMultiStopUI();
  this.renderLotsOnMap();
  this.renderRoadsOnMap();
  if (typeof syncAllMarkerTypeUIs === 'function') syncAllMarkerTypeUIs();
@@ -13769,6 +14136,11 @@ function openMarkerTypeMgrModal() {
  if (this.routeLayer) this.routeLayer.clearLayers();
  this.activeRouteCoords = [];
  this.activeRouteUsesGraph = false;
+ if (Array.isArray(this.multiStopIds) && this.multiStopIds.length > 0) {
+ this.renderMultiStopOnMap(false);
+ } else if (this.multiStopLayer) {
+ this.multiStopLayer.clearLayers();
+ }
  if (offBanner) offBanner.classList.remove('show');
  if (infoBanner) infoBanner.classList.remove('show');
 
@@ -15892,6 +16264,509 @@ function openMarkerTypeMgrModal() {
  },
 
  // ===== LIÊN KẾT GOOGLE MAPS & SƠ ĐỒ EXCEL =====
+ loadMultiStopFromStorage() {
+ if (this._msLoadedFromStorage) return;
+ this._msLoadedFromStorage = true;
+ try {
+ const raw = localStorage.getItem(this.STORAGE_MULTISTOP_KEY);
+ if (!raw) return;
+ const parsed = JSON.parse(raw);
+ if (parsed && Array.isArray(parsed.ids)) {
+ this.multiStopIds = parsed.ids.map(x => String(x || '').trim()).filter(Boolean);
+ this.multiStopKeepLastFixed = !!parsed.keepLastFixed;
+ const cb = document.getElementById('rnMsKeepLastFixed');
+ if (cb) cb.checked = this.multiStopKeepLastFixed;
+ }
+ } catch (_) {}
+ },
+
+ saveMultiStopToStorage() {
+ try {
+ localStorage.setItem(this.STORAGE_MULTISTOP_KEY, JSON.stringify({
+ ids: this.multiStopIds,
+ keepLastFixed: !!this.multiStopKeepLastFixed
+ }));
+ } catch (_) {}
+ },
+
+ getMultiStopResolvedLots() {
+ const gpsMap = new Map(this.getGpsLotsReadOnly().map(l => [String(l.id), l]));
+ const out = [];
+ const seen = new Set();
+ (this.multiStopIds || []).forEach(id => {
+ const k = String(id || '');
+ if (!k || seen.has(k)) return;
+ const lot = gpsMap.get(k);
+ if (lot) {
+ seen.add(k);
+ out.push(lot);
+ }
+ });
+ return out;
+ },
+
+ populateMultiStopSelect() {
+ const sel = document.getElementById('rnMsAddSelect');
+ if (!sel) return;
+ const qEl = document.getElementById('rnMsSearchInput');
+ const q = (qEl ? qEl.value : '').trim().toLowerCase();
+ const selectedSet = new Set(this.multiStopIds || []);
+ const list = this.getGpsLotsReadOnly().filter(l => {
+ if (selectedSet.has(String(l.id))) return false;
+ if (!q) return true;
+ return `${l.lotName} ${l.lotCode} ${l.id} ${l.group} ${l.note}`.toLowerCase().includes(q);
+ });
+ const opts = ['<option value="">-- Chọn điểm dừng (' + list.length + ' còn lại) --</option>'];
+ list.forEach(l => {
+ opts.push(`<option value="${escapeHtml(l.id)}">${escapeHtml(l.lotName)}${l.lotCode ? ' • ' + escapeHtml(l.lotCode) : ''}${l.group ? ' (' + escapeHtml(l.group) + ')' : ''}</option>`);
+ });
+ sel.innerHTML = opts.join('');
+ },
+
+ addMultiStopById(lotId, openPanel = true) {
+ const id = String(lotId || '').trim();
+ if (!id) return false;
+ this.loadMultiStopFromStorage();
+ const exists = this.getGpsLotsReadOnly().some(l => String(l.id) === id);
+ if (!exists) return false;
+ if (this.multiStopIds.includes(id)) {
+ if (typeof showAppMessage === 'function') showAppMessage('Điểm này đã có trong tuyến.', 'info');
+ return false;
+ }
+ this.multiStopIds.push(id);
+ this.saveMultiStopToStorage();
+ const qEl = document.getElementById('rnMsSearchInput');
+ if (qEl) qEl.value = '';
+ this.populateMultiStopSelect();
+ if (openPanel) {
+ const det = document.getElementById('rnMultiStopDetails');
+ if (det) det.open = true;
+ }
+ this.renderMultiStopOnMap(false);
+ this.renderMultiStopUI();
+ return true;
+ },
+
+ addMultiStopFromSelect() {
+ const sel = document.getElementById('rnMsAddSelect');
+ if (!sel || !sel.value) {
+ if (typeof showAppMessage === 'function') showAppMessage('Hãy chọn 1 lô hoặc điểm dừng có GPS trước khi bấm Thêm.', 'info');
+ return;
+ }
+ this.addMultiStopById(sel.value, true);
+ },
+
+ removeMultiStop(idx) {
+ if (idx < 0 || idx >= this.multiStopIds.length) return;
+ this.multiStopIds.splice(idx, 1);
+ this.saveMultiStopToStorage();
+ this.populateMultiStopSelect();
+ this.renderMultiStopOnMap(false);
+ this.renderMultiStopUI();
+ },
+
+ moveMultiStop(idx, dir) {
+ const target = idx + dir;
+ if (idx < 0 || target < 0 || idx >= this.multiStopIds.length || target >= this.multiStopIds.length) return;
+ const tmp = this.multiStopIds[idx];
+ this.multiStopIds[idx] = this.multiStopIds[target];
+ this.multiStopIds[target] = tmp;
+ this.saveMultiStopToStorage();
+ this.renderMultiStopOnMap(false);
+ this.renderMultiStopUI();
+ },
+
+ onMultiStopFixedEndToggle(checked) {
+ this.multiStopKeepLastFixed = !!checked;
+ this.saveMultiStopToStorage();
+ this.renderMultiStopOnMap(false);
+ this.renderMultiStopUI();
+ },
+
+ toggleMultiStopCollapse(forceState) {
+ const stops = this.getMultiStopResolvedLots();
+ if (stops.length < 2) {
+ this.multiStopCollapsed = false;
+ } else if (typeof forceState === 'boolean') {
+ this.multiStopCollapsed = forceState;
+ } else {
+ this.multiStopCollapsed = !this.multiStopCollapsed;
+ }
+ this.renderMultiStopUI();
+ },
+
+ toggleMultiStopStart() {
+ const stops = this.getMultiStopResolvedLots();
+ if (stops.length < 2) {
+ if (typeof showAppMessage === 'function') {
+ showAppMessage('Hãy chọn ít nhất 2 điểm dừng trước khi bấm Bắt đầu.', 'err');
+ }
+ return;
+ }
+ if (!this.multiStopStarted) {
+ this.multiStopStarted = true;
+ this.multiStopCollapsed = true;
+ if (typeof this.locateMeAndFocus === 'function') {
+ this.locateMeAndFocus();
+ }
+ if (!this.isTracking && !this.isSimMode && navigator.geolocation && typeof this.startTracking === 'function') {
+ this.startTracking(true);
+ }
+ if (typeof showAppMessage === 'function') {
+ showAppMessage(`🟢 Đã bắt đầu tuyến (${stops.length} điểm) — bản đồ đang đưa về vị trí của bạn.`, 'ok');
+ }
+ } else {
+ this.multiStopStarted = false;
+ if (typeof showAppMessage === 'function') {
+ showAppMessage('⏹️ Đã kết thúc trạng thái di chuyển theo tuyến.', 'info');
+ }
+ }
+ this.renderMultiStopUI();
+ },
+
+ clearMultiStop() {
+ this.multiStopIds = [];
+ this.multiStopLegs = [];
+ this.multiStopTotalDist = 0;
+ this.multiStopCollapsed = false;
+ this.multiStopStarted = false;
+ this.saveMultiStopToStorage();
+ if (this.multiStopLayer) this.multiStopLayer.clearLayers();
+ this.populateMultiStopSelect();
+ this.renderMultiStopUI();
+ },
+
+ _computeLegBetween(a, b) {
+ if (this.roads && this.roads.length > 0 && typeof this.findShortestPathDijkstra === 'function') {
+ const pr = this.findShortestPathDijkstra(a.lat, a.lng, b.lat, b.lng);
+ if (pr && Array.isArray(pr.coords) && pr.coords.length >= 2) {
+ return { dist: pr.totalDist, coords: pr.coords, usesGraph: true };
+ }
+ }
+ return {
+ dist: this.haversine(a.lat, a.lng, b.lat, b.lng),
+ coords: [[a.lat, a.lng], [b.lat, b.lng]],
+ usesGraph: false
+ };
+ },
+
+ optimizeAndRenderMultiStop() {
+ const stops = this.getMultiStopResolvedLots();
+ if (stops.length < 2) {
+ if (typeof showAppMessage === 'function') showAppMessage('Cần ít nhất 2 điểm dừng để tối ưu thứ tự.', 'info');
+ return;
+ }
+ const origin = (typeof this.getEffectiveOrigin === 'function') ? this.getEffectiveOrigin() : (this.currentPos ? { lat: this.currentPos.lat, lng: this.currentPos.lng, label: 'Vị trí của tôi', isLot: false } : null);
+ const keepEnd = !!this.multiStopKeepLastFixed && stops.length >= 2;
+ const fixedEnd = keepEnd ? stops[stops.length - 1] : null;
+ let pool = keepEnd ? stops.slice(0, stops.length - 1) : stops.slice();
+
+ // Cache pairwise distances (uses internal road network when available, else Haversine)
+ const distCache = new Map();
+ const getDist = (p1, p2) => {
+ const key = `${p1.lat.toFixed(6)},${p1.lng.toFixed(6)}->${p2.lat.toFixed(6)},${p2.lng.toFixed(6)}`;
+ if (distCache.has(key)) return distCache.get(key);
+ const leg = this._computeLegBetween(p1, p2);
+ distCache.set(key, leg.dist);
+ return leg.dist;
+ };
+
+ // 1) Nearest-Neighbor starting from origin (or first selected stop if no GPS/origin)
+ const ordered = [];
+ let currPt = origin ? { lat: origin.lat, lng: origin.lng } : pool.shift();
+ if (!origin) ordered.push(currPt);
+
+ while (pool.length > 0) {
+ let bestIdx = 0;
+ let bestDist = Infinity;
+ for (let i = 0; i < pool.length; i++) {
+ const d = getDist(currPt, pool[i]);
+ if (d < bestDist) {
+ bestDist = d;
+ bestIdx = i;
+ }
+ }
+ const nextStop = pool.splice(bestIdx, 1)[0];
+ ordered.push(nextStop);
+ currPt = nextStop;
+ }
+
+ // 2) 2-opt improvement pass on the movable stops (safe & fast for large routes)
+ if (ordered.length >= 3 && ordered.length <= 80) {
+ const pathCost = (arr) => {
+ let sum = 0;
+ if (origin) sum += getDist(origin, arr[0]);
+ for (let i = 0; i < arr.length - 1; i++) sum += getDist(arr[i], arr[i + 1]);
+ if (fixedEnd) sum += getDist(arr[arr.length - 1], fixedEnd);
+ return sum;
+ };
+ let improved = true;
+ let guard = 0;
+ let bestCost = pathCost(ordered);
+ while (improved && guard < 25) {
+ improved = false;
+ guard++;
+ const startI = origin ? 0 : 1;
+ for (let i = startI; i < ordered.length - 1; i++) {
+ for (let k = i + 1; k < ordered.length; k++) {
+ const candidate = ordered.slice(0, i).concat(ordered.slice(i, k + 1).reverse(), ordered.slice(k + 1));
+ const cCost = pathCost(candidate);
+ if (cCost + 0.5 < bestCost) {
+ for (let m = 0; m < ordered.length; m++) ordered[m] = candidate[m];
+ bestCost = cCost;
+ improved = true;
+ }
+ }
+ }
+ }
+ }
+
+ if (fixedEnd) ordered.push(fixedEnd);
+ this.multiStopIds = ordered.map(s => String(s.id));
+ this.saveMultiStopToStorage();
+ this.renderMultiStopOnMap(true);
+ this.renderMultiStopUI();
+ if (typeof showAppMessage === 'function') {
+ showAppMessage(`⚡ Đã tối ưu tuyến ${ordered.length} điểm (~${this.formatDist(this.multiStopTotalDist)}).`, 'ok');
+ }
+ },
+
+ renderMultiStopOnMap(fitBoundsAfter = false) {
+ const stops = this.getMultiStopResolvedLots();
+ this.multiStopLegs = [];
+ this.multiStopTotalDist = 0;
+ if (this.multiStopLayer) this.multiStopLayer.clearLayers();
+ if (stops.length === 0) return;
+ const msStyle = (typeof getRoadStyles === 'function' && getRoadStyles().multistop)
+   ? getRoadStyles().multistop
+   : { color: '#0d9488', weight: 4, dashed: false, opacity: 0.96, hidden: false };
+ const hideMsRoute = Boolean(msStyle.hidden);
+ const msColor = msStyle.color || '#0d9488';
+ const msWeight = Math.max(2, Math.min(8, Number(msStyle.weight) || 4));
+ const msOpacity = Number.isFinite(Number(msStyle.opacity)) ? Number(msStyle.opacity) : 0.96;
+ const msDash = msStyle.dashed ? '8,6' : null;
+
+ const origin = (typeof this.getEffectiveOrigin === 'function') ? this.getEffectiveOrigin() : (this.currentPos ? { lat: this.currentPos.lat, lng: this.currentPos.lng, label: 'Vị trí của tôi', isLot: false } : null);
+ const pointsSeq = [];
+ if (origin && (origin.isLot ? !stops.some(s => Math.abs(s.lat - origin.lat) < 1e-6 && Math.abs(s.lng - origin.lng) < 1e-6) : true)) {
+ pointsSeq.push({ lat: origin.lat, lng: origin.lng, label: origin.label || 'Vị trí của tôi', isOrigin: true });
+ }
+ stops.forEach(s => pointsSeq.push({ lat: s.lat, lng: s.lng, lot: s }));
+
+ const allBounds = [];
+ let total = 0;
+ for (let i = 0; i < pointsSeq.length - 1; i++) {
+ const a = pointsSeq[i];
+ const b = pointsSeq[i + 1];
+ const leg = this._computeLegBetween(a, b);
+ total += leg.dist;
+ if (b.lot) {
+ this.multiStopLegs.push({ fromLabel: a.lot ? a.lot.lotName : (a.label || 'Bắt đầu'), toId: b.lot.id, toName: b.lot.lotName, dist: leg.dist, usesGraph: leg.usesGraph });
+ }
+ if (this.multiStopLayer && typeof L !== 'undefined') {
+ if (!hideMsRoute) {
+ const lineOpts = { color: msColor, weight: msWeight, opacity: msOpacity, lineCap: 'round', lineJoin: 'round' };
+ if (msDash) lineOpts.dashArray = msDash;
+ if (leg.usesGraph && typeof this._drawTwoLayerRoute === 'function') {
+ L.polyline(leg.coords, { color: '#0f172a', weight: msWeight + 3, opacity: 0.72, lineCap: 'round', lineJoin: 'round' }).addTo(this.multiStopLayer);
+ L.polyline(leg.coords, lineOpts).addTo(this.multiStopLayer);
+ } else if (leg.usesGraph) {
+ L.polyline(leg.coords, lineOpts).addTo(this.multiStopLayer);
+ } else {
+ const airOpts = { color: msColor, weight: Math.max(2.5, msWeight - 0.5), opacity: 0.9, dashArray: '8,6' };
+ L.polyline(leg.coords, airOpts).addTo(this.multiStopLayer);
+ }
+ }
+ leg.coords.forEach(pt => allBounds.push(pt));
+ }
+ }
+ this.multiStopTotalDist = total;
+
+ if (this.multiStopLayer && typeof L !== 'undefined') {
+ stops.forEach((s, idx) => {
+ const isFirstStop = idx === 0;
+ const isLastStop = idx === stops.length - 1;
+ if (hideMsRoute && !isFirstStop && !isLastStop) return;
+ const isFixedEnd = !!this.multiStopKeepLastFixed && stops.length >= 2 && isLastStop;
+ const icon = L.divIcon({
+ className: '',
+ html: `<div class="rn-ms-pin-icon${isFixedEnd ? ' is-fixed-end' : ''}">${idx + 1}</div>`,
+ iconSize: [26, 26],
+ iconAnchor: [13, 13]
+ });
+ const marker = L.marker([s.lat, s.lng], { icon, zIndexOffset: 900 }).addTo(this.multiStopLayer);
+ marker.bindTooltip(`${idx + 1}. ${escapeHtml(s.lotName)}${isFixedEnd ? ' (Điểm cuối)' : ''}`, { direction: 'top', offset: [0, -12] });
+ allBounds.push([s.lat, s.lng]);
+ });
+ if (fitBoundsAfter && this.map && allBounds.length >= 2 && typeof this.map.fitBounds === 'function') {
+ this.map.fitBounds(allBounds, { padding: [44, 44], maxZoom: 16 });
+ }
+ }
+ },
+
+ renderMultiStopUI() {
+ const stops = this.getMultiStopResolvedLots();
+ const badge = document.getElementById('rnMsCountBadge');
+ if (badge) badge.textContent = `${stops.length} điểm`;
+
+ const listEl = document.getElementById('rnMsStopList');
+ const sumEl = document.getElementById('rnMsSummary');
+ const optBtn = document.getElementById('rnMsOptBtn');
+ const shareBtn = document.getElementById('rnMsShareBtn');
+ const gmBtn = document.getElementById('rnMsGmBtn');
+ const clrBtn = document.getElementById('rnMsClearBtn');
+ const cb = document.getElementById('rnMsKeepLastFixed');
+ if (cb) cb.checked = !!this.multiStopKeepLastFixed;
+
+ if (stops.length < 2) {
+ this.multiStopCollapsed = false;
+ this.multiStopStarted = false;
+ }
+ const isCollapsed = !!this.multiStopCollapsed && stops.length >= 2;
+ const isStarted = !!this.multiStopStarted && stops.length >= 2;
+
+ const startBtn = document.getElementById('rnMsStartBtn');
+ if (startBtn) {
+ startBtn.disabled = stops.length < 2;
+ startBtn.classList.toggle('is-running', isStarted);
+ startBtn.textContent = isStarted ? '⏹️ Kết thúc chuyến (đang đi)' : '▶️ Bắt đầu (về vị trí tôi)';
+ }
+ const statusPill = document.getElementById('rnMsStatusPill');
+ if (statusPill) statusPill.classList.toggle('show', isStarted);
+ const statusBanner = document.getElementById('rnMsStatusBanner');
+ if (statusBanner) statusBanner.classList.toggle('show', isStarted);
+ const editCtrls = document.getElementById('rnMsEditControls');
+ if (editCtrls) editCtrls.style.display = isCollapsed ? 'none' : 'flex';
+ const topActions = document.getElementById('rnMsTopActions');
+ if (topActions) topActions.classList.toggle('show', stops.length >= 2);
+ const modeHint = document.getElementById('rnMsModeHint');
+ if (modeHint) modeHint.textContent = isCollapsed ? 'Chế độ gọn (điểm đầu → cuối)' : `Danh sách ${stops.length} điểm dừng`;
+ const colBtn = document.getElementById('rnMsCollapseBtn');
+ if (colBtn) colBtn.textContent = isCollapsed ? `🔽 Mở rộng (${stops.length} điểm)` : '🔼 Thu gọn';
+
+ if (optBtn) optBtn.disabled = stops.length < 2;
+ if (shareBtn) shareBtn.disabled = stops.length < 2;
+ if (gmBtn) gmBtn.disabled = stops.length < 2;
+ if (clrBtn) clrBtn.disabled = stops.length === 0;
+
+ const legByToId = new Map((this.multiStopLegs || []).map(x => [String(x.toId), x]));
+ const buildStopCard = (s, idx, compact) => {
+ const isFixedEnd = !!this.multiStopKeepLastFixed && stops.length >= 2 && idx === stops.length - 1;
+ const leg = legByToId.get(String(s.id));
+ const legTxt = compact
+ ? (idx === 0 ? 'Điểm đầu' : 'Điểm cuối') + (leg ? ` • ~${this.formatDist(leg.dist)}` : '')
+ : (leg
+ ? `Từ ${escapeHtml(leg.fromLabel)} → ~${this.formatDist(leg.dist)}${leg.usesGraph ? ' (đường nội bộ)' : ' (chim bay)'}`
+ : (idx === 0 ? 'Điểm dừng đầu tiên' : ''));
+ const actionsHtml = compact ? '' :
+ `<div class="rn-ms-actions">` +
+ `<button type="button" class="rn-ms-mini-btn" title="Lên trước" onclick="RouteNav.moveMultiStop(${idx}, -1)" ${idx === 0 ? 'disabled' : ''}>↑</button>` +
+ `<button type="button" class="rn-ms-mini-btn" title="Xuống sau" onclick="RouteNav.moveMultiStop(${idx}, 1)" ${idx === stops.length - 1 ? 'disabled' : ''}>↓</button>` +
+ `<button type="button" class="rn-ms-mini-btn is-del" title="Xóa điểm này" onclick="RouteNav.removeMultiStop(${idx})">✕</button>` +
+ `</div>`;
+ return `<div class="rn-ms-item">` +
+ `<span class="rn-ms-num${isFixedEnd ? ' is-fixed-end' : ''}">${idx + 1}</span>` +
+ `<div class="rn-ms-info"><div class="rn-ms-name">${escapeHtml(s.lotName)}${isFixedEnd ? ' 🔒' : ''}</div>` +
+ `${legTxt ? `<div class="rn-ms-leg">${legTxt}</div>` : ''}</div>` +
+ actionsHtml + `</div>`;
+ };
+
+ if (listEl) {
+ if (stops.length === 0) {
+ listEl.innerHTML = '';
+ } else if (isCollapsed) {
+ const first = buildStopCard(stops[0], 0, true);
+ const midCount = stops.length - 2;
+ const midPill = midCount > 0
+ ? `<div class="rn-ms-hidden-mid" onclick="RouteNav.toggleMultiStopCollapse(false)">⋯ Đã ẩn ${midCount} điểm giữa — chạm để xem / sửa ⋯</div>`
+ : '';
+ const last = buildStopCard(stops[stops.length - 1], stops.length - 1, true);
+ listEl.innerHTML = first + midPill + last;
+ } else {
+ listEl.innerHTML = stops.map((s, idx) => buildStopCard(s, idx, false)).join('');
+ }
+ }
+
+ if (sumEl) {
+ if (stops.length < 2) {
+ sumEl.textContent = stops.length === 0
+ ? 'Thêm ít nhất 2 điểm dừng (không giới hạn số lượng) để vẽ tuyến liền mạch, tự sắp thứ tự gần nhất và chia sẻ cho người khác.'
+ : `Đã chọn 1 điểm (${stops[0].lotName}). Hãy thêm ít nhất 1 điểm nữa để vẽ tuyến.`;
+ } else {
+ const graphLegs = (this.multiStopLegs || []).filter(l => l.usesGraph).length;
+ const totalLegs = (this.multiStopLegs || []).length;
+ const namesChain = stops.map((s, i) => `${i + 1}.${s.lotName}`).join(' → ');
+ sumEl.innerHTML =
+ `<div><strong>Tổng quãng đường:</strong> ~${this.formatDist(this.multiStopTotalDist)} (${stops.length} điểm${totalLegs > 0 ? ` • ${graphLegs}/${totalLegs} chặng theo đường nội bộ` : ''})</div>` +
+ `<div style="margin-top:3px;color:#0f766e;font-weight:600;">${escapeHtml(namesChain)}</div>`;
+ }
+ }
+ },
+
+ buildMultiStopShareUrl() {
+ const stops = this.getMultiStopResolvedLots();
+ let base = (typeof DEFAULT_PUBLIC_WEB_URL !== 'undefined' && DEFAULT_PUBLIC_WEB_URL) ? DEFAULT_PUBLIC_WEB_URL : 'https://tranvanluu799.github.io/sodolo/';
+ try {
+ const cfgUrl = (window.APP_CONFIG && window.APP_CONFIG.PUBLIC_WEB_URL) ? String(window.APP_CONFIG.PUBLIC_WEB_URL).trim() : '';
+ if (cfgUrl && /^https?:\/\//i.test(cfgUrl) && !cfgUrl.includes('DIEN_TEN_TAI_KHOAN')) {
+ base = cfgUrl.split('?')[0].split('#')[0];
+ }
+ } catch (_) {}
+ if (base && !base.endsWith('/') && !/\.[a-z0-9]+$/i.test(base)) base += '/';
+ if (stops.length === 0) return base;
+ const routeKeys = stops.map(s => encodeURIComponent(s.lotName || s.id)).join(',');
+ const fixFlag = this.multiStopKeepLastFixed ? '&fixEnd=1' : '';
+ return `${base}?route=${routeKeys}${fixFlag}`;
+ },
+
+ shareMultiStopRoute() {
+ const stops = this.getMultiStopResolvedLots();
+ if (stops.length < 2) {
+ if (typeof showAppMessage === 'function') showAppMessage('Cần ít nhất 2 điểm dừng để chia sẻ tuyến.', 'err');
+ return;
+ }
+ const url = this.buildMultiStopShareUrl();
+ const chain = stops.map((s, i) => `${i + 1}. ${s.lotName}`).join(' → ');
+ const shareText = `Tuyến ${stops.length} điểm (~${this.formatDist(this.multiStopTotalDist)}): ${chain}\n${url}`;
+ if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+ navigator.clipboard.writeText(shareText).then(() => {
+ if (typeof showAppMessage === 'function') showAppMessage(`📤 Đã copy link tuyến ${stops.length} điểm — dán gửi Zalo ngay!`, 'ok');
+ }).catch(() => {
+ if (typeof openAppCopyModal === 'function') {
+ openAppCopyModal(`📤 Chia sẻ tuyến ${stops.length} điểm`, 'Nhấn Sao chép hoặc giữ chọn để gửi qua Zalo:', shareText);
+ }
+ });
+ } else if (typeof openAppCopyModal === 'function') {
+ openAppCopyModal(`📤 Chia sẻ tuyến ${stops.length} điểm`, 'Nhấn Sao chép hoặc giữ chọn để gửi qua Zalo:', shareText);
+ }
+ },
+
+ openMultiStopGoogleMaps() {
+ const stops = this.getMultiStopResolvedLots();
+ if (stops.length < 2) return;
+ // Google Maps URL supports origin + up to 9 waypoints + destination (11 pts max).
+ // Internal map handles unlimited stops without any cap.
+ const origin = (typeof this.getEffectiveOrigin === 'function') ? this.getEffectiveOrigin() : (this.currentPos ? { lat: this.currentPos.lat, lng: this.currentPos.lng } : null);
+ const pts = stops.slice();
+ let originStr = '';
+ if (origin) {
+ originStr = `${origin.lat},${origin.lng}`;
+ } else {
+ const first = pts.shift();
+ originStr = `${first.lat},${first.lng}`;
+ }
+ const dest = pts.pop();
+ const limitedWaypoints = pts.slice(0, 9);
+ if (pts.length > 9 && typeof showAppMessage === 'function') {
+ showAppMessage('Google Maps giới hạn 9 điểm trung gian qua link — app nội bộ vẫn vẽ đủ toàn bộ ' + stops.length + ' điểm.', 'info');
+ }
+ const wpParam = limitedWaypoints.length > 0
+ ? '&waypoints=' + encodeURIComponent(limitedWaypoints.map(p => `${p.lat},${p.lng}`).join('|'))
+ : '';
+ const url = `https://www.google.com/maps/dir/?api=1&origin=${encodeURIComponent(originStr)}&destination=${encodeURIComponent(dest.lat + ',' + dest.lng)}${wpParam}&travelmode=driving`;
+ window.open(url, '_blank', 'noopener');
+ },
+
  openGoogleMaps() {
  const dest = this.getActiveDestination();
  if (!dest) {
@@ -16800,6 +17675,37 @@ function syncRouteOptionHeaderMirrors() {
  }
  }, true);
  })();
+
+
+(function initSingleRouteToggle() {
+  const KEY = 'tvluu_rn_single_open_v1';
+  function applySrState() {
+    const det = document.getElementById('rnSingleRouteDetails');
+    const pill = document.getElementById('rnSrTogglePill');
+    if (!det) return;
+    if (pill) pill.textContent = det.open ? 'Ẩn ▾' : 'Hiện ▸';
+  }
+  function bindSrToggle() {
+    const det = document.getElementById('rnSingleRouteDetails');
+    if (!det || det.dataset.srBound === '1') return;
+    det.dataset.srBound = '1';
+    try {
+      const saved = localStorage.getItem(KEY);
+      if (saved === '0') det.open = false;
+      else if (saved === '1') det.open = true;
+    } catch (e) {}
+    applySrState();
+    det.addEventListener('toggle', function() {
+      applySrState();
+      try { localStorage.setItem(KEY, det.open ? '1' : '0'); } catch (e) {}
+    });
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', bindSrToggle);
+  } else {
+    bindSrToggle();
+  }
+})();
 
 </script>
 </body>
