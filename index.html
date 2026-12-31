@@ -4766,6 +4766,77 @@ body.force-mobile-view #rnTypeFilterBar {
     display: inline-flex !important;
     z-index: 1680 !important;
   }
+  #rnFloatingCompassBtn {
+    position: absolute;
+    right: 10px !important;
+    top: 199px !important;
+    bottom: auto !important;
+    z-index: 1680 !important;
+    width: 34px !important;
+    height: 34px !important;
+    padding: 0 !important;
+    border-radius: 50% !important;
+    border: 1.5px solid #cbd5e1 !important;
+    background: rgba(255, 255, 255, 0.96) !important;
+    color: #0f172a !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.22) !important;
+    cursor: pointer;
+    transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
+  }
+  #rnFloatingCompassBtn.is-active {
+    border-color: #0284c7 !important;
+    background: #f0f9ff !important;
+    box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.25), 0 3px 10px rgba(0, 0, 0, 0.22) !important;
+  }
+  #rnCompassNeedle {
+    display: block;
+    transition: transform 0.12s linear;
+    transform-origin: center center;
+  }
+  #rnSnapToastBar {
+    display: none;
+    position: absolute;
+    left: 10px;
+    right: 10px;
+    bottom: 66px;
+    z-index: 1690;
+    background: rgba(15, 23, 42, 0.94);
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 10px;
+    padding: 8px 10px;
+    font-size: 12px;
+    line-height: 1.35;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.3);
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  #rnSnapToastBar.show { display: flex; }
+  #rnSnapToastBar .rn-snap-undo-btn {
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    background: #0284c7;
+    color: #ffffff;
+    border-radius: 7px;
+    padding: 4px 9px;
+    font-size: 11.5px;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  #rnSnapToastBar .rn-snap-close-btn {
+    border: none;
+    background: transparent;
+    color: rgba(255, 255, 255, 0.72);
+    font-size: 14px;
+    font-weight: 700;
+    padding: 2px 5px;
+    cursor: pointer;
+  }
 </style>
 </head>
 <body>
@@ -5197,7 +5268,7 @@ body.force-mobile-view #rnTypeFilterBar {
      <button type="button" id="rnMapPickDoneBtn" onclick="RouteNav.stopMapPickMode()">✓ Xong</button>
    </div>
  </div>
- <div id="rnLiveHudBar" role="status aria-live="polite">📍 Đang chờ tín hiệu GPS...</div>
+ <div id="rnLiveHudBar" role="status" aria-live="polite">📍 Đang chờ tín hiệu GPS...</div>
 
  <div id="rnFsToolbar" role="toolbar" aria-label="Thanh tác vụ chế độ toàn màn hình">
    <button type="button" class="rn-fs-btn" id="rnFsLabelsBtn" onclick="RouteNav.toggleLotLabels()" title="Hiện / Ẩn tên lô trên bản đồ">🏷️ Tên lô</button>
@@ -5240,6 +5311,8 @@ body.force-mobile-view #rnTypeFilterBar {
  </div>
  <button type="button" id="rnFloatingExpandBtn" onclick="RouteNav.toggleFullscreenMap()" title="Mở rộng / Thu nhỏ bản đồ toàn màn hình">⛶ Mở rộng</button>
  <button type="button" id="rnFloatingOfflineBtn" onclick="RouteNav.toggleOfflineBasemap()" title="Đổi giữa ảnh vệ tinh và nền nhẹ khi mất sóng 4G">🛰️ Ảnh vệ tinh</button>
+ <button type="button" id="rnFloatingCompassBtn" onclick="RouteNav.toggleCompass()" title="Bật/tắt la bàn mũi tên khi đứng yên" aria-label="La bàn hướng mũi tên"><svg id="rnCompassNeedle" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><polygon points="12,2.5 16,12 12,10.5 8,12" fill="#dc2626"/><polygon points="12,21.5 16,12 12,13.5 8,12" fill="#64748b"/><circle cx="12" cy="12" r="2" fill="#0f172a"/></svg></button>
+ <div id="rnSnapToastBar" role="status" aria-live="polite"><span id="rnSnapToastText"></span><div style="display:flex;align-items:center;gap:4px;"><button type="button" class="rn-snap-undo-btn" onclick="RouteNav.undoLastSnapToRawPoint()">Dùng điểm vừa chấm</button><button type="button" class="rn-snap-close-btn" onclick="RouteNav.hideSnapToast()" aria-label="Đóng">✕</button></div></div>
  <button type="button" id="rnFloatingLocateBtn" onclick="RouteNav.locateMeAndFocus()" title="Đưa bản đồ về vị trí hiện tại của tôi">📍 Về chỗ tôi</button>
  <div id="rnQuickFindSheet" role="dialog" aria-label="Tìm nhanh lô trên bản đồ">
    <div class="rn-qf-head">
@@ -5473,7 +5546,7 @@ function doGet(e) {
  }
 }
 
-// ===== v2.140: XÁC THỰC MẬT KHẨU ADMIN &amp; PIN ĐỒNG BỘ TRÊN MÁY CHỦ GOOGLE =====
+// ===== v2.141: XÁC THỰC MẬT KHẨU ADMIN &amp; PIN ĐỒNG BỘ TRÊN MÁY CHỦ GOOGLE =====
 // Mật khẩu được lưu kín trong Script Properties (PropertiesService), KHÔNG BAO GIỜ lộ ra GitHub hay doGet().
 const PROP_ADMIN_PIN = &#x27;TVL_ADMIN_PIN&#x27;;
 const PROP_SYNC_PIN = &#x27;TVL_SYNC_PIN&#x27;;
@@ -6104,7 +6177,7 @@ function writeConfigKeys_(ss, updates) {
   }
 }
 
-// ===== v2.140: ĐỒNG BỘ KÝ HIỆU TÙY CHỈNH (KyHieu_TuyChinh) =====
+// ===== v2.141: ĐỒNG BỘ KÝ HIỆU TÙY CHỈNH (KyHieu_TuyChinh) =====
 function readMarkerTypes_(ss) {
  const sh = ss.getSheetByName(SHEET_MARKER_TYPES);
  if (!sh) return [];
@@ -6172,7 +6245,7 @@ function writeMarkerTypes_(ss, markerTypes) {
 }
 
 
-// ===== v2.140: ĐỒNG BỘ KIỂU ĐƯỜNG &amp; LOẠI ĐƯỜNG TÙY CHỈNH (sheet KyHieu_Duong) =====
+// ===== v2.141: ĐỒNG BỘ KIỂU ĐƯỜNG &amp; LOẠI ĐƯỜNG TÙY CHỈNH (sheet KyHieu_Duong) =====
 function readRoadStyles_(ss) {
  const sh = ss.getSheetByName(SHEET_ROAD_STYLES);
  if (!sh) return [];
@@ -12243,6 +12316,14 @@ function openMarkerTypeMgrModal() {
  currentAcc: null,
  currentSpeedKmh: null,
  currentHeading: null,
+ isCompassOn: false,
+ compassHeading: null,
+ _compassHandler: null,
+ _compassLastApplyAt: 0,
+ _compassEventName: '',
+ snapToLotMaxMeters: 40,
+ lastSnapInfo: null,
+ _snapToastTimer: null,
  lastAcceptedPos: null,
  lastAcceptedTs: null,
  droppedNoiseCount: 0,
@@ -14330,13 +14411,14 @@ function openMarkerTypeMgrModal() {
  }).addTo(this.userLayer);
  const mapRotActive = this._shouldApplyHeadingUp();
  const mapRotApplied = mapRotActive ? this._applyMapRotation(this.currentHeading) : (this._clearMapRotation(), 0);
- const headingDeg = Number.isFinite(this.currentHeading) ? Math.round(this.currentHeading) : null;
+ const effHeading = this.getEffectiveHeading();
+ const headingDeg = Number.isFinite(effHeading) ? Math.round(effHeading) : null;
  const arrowScreenUpDeg = headingDeg !== null ? headingDeg : 0;
  const arrowColor = this.currentPos.isSimulated ? '#7e22ce' : '#1d4ed8';
  const arrowHtml = headingDeg !== null
  ? `<div class="rn-heading-arrow-wrap" style="transform:rotate(${arrowScreenUpDeg}deg);"><div class="rn-heading-arrow" style="border-bottom-color:${arrowColor};"></div></div>`
  : '';
- const useGmArrow = (this.isGmNavigating || mapRotActive) && Number.isFinite(this.currentHeading);
+ const useGmArrow = (this.isGmNavigating || mapRotActive) && Number.isFinite(effHeading);
  const gmArrowHtml = `<div class="rn-nav-arrow-wrap" style="transform:rotate(${arrowScreenUpDeg}deg);"><svg width="32" height="32" viewBox="0 0 32 32"><circle cx="16" cy="16" r="13" fill="rgba(26,115,232,0.22)"/><polygon points="16,4 25,25 16,20.5 7,25" fill="${this.currentPos.isSimulated ? '#7e22ce' : '#1a73e8'}" stroke="#ffffff" stroke-width="2.2" stroke-linejoin="round"/></svg></div>`;
  const icon = L.divIcon({
  className: '',
@@ -17396,11 +17478,245 @@ function openMarkerTypeMgrModal() {
  }
  },
 
+ _normalizeAngle360(deg) {
+ return ((Number(deg) % 360) + 360) % 360;
+ },
+
+ _smoothAngleDeg(prev, next, alpha = 0.28) {
+ if (!Number.isFinite(prev)) return this._normalizeAngle360(next);
+ let diff = ((next - prev + 540) % 360) - 180;
+ return this._normalizeAngle360(prev + diff * alpha);
+ },
+
+ getEffectiveHeading() {
+ const speed = Number.isFinite(this.currentSpeedKmh) ? this.currentSpeedKmh : 0;
+ if (speed >= 3.0 && Number.isFinite(this.currentHeading)) {
+ return this._normalizeAngle360(this.currentHeading);
+ }
+ if (this.isCompassOn && Number.isFinite(this.compassHeading)) {
+ return this._normalizeAngle360(this.compassHeading);
+ }
+ return Number.isFinite(this.currentHeading) ? this._normalizeAngle360(this.currentHeading) : null;
+ },
+
+ async toggleCompass() {
+ if (this.isCompassOn) {
+ this.stopCompass();
+ if (typeof showAppMessage === 'function') showAppMessage('Đã tắt la bàn hướng mũi tên.', 'info');
+ return;
+ }
+ if (typeof window === 'undefined' || !('DeviceOrientationEvent' in window)) {
+ if (typeof showAppMessage === 'function') showAppMessage('Thiết bị không hỗ trợ cảm biến la bàn.', 'err');
+ return;
+ }
+ if (typeof DeviceOrientationEvent.requestPermission === 'function') {
+ try {
+ const res = await DeviceOrientationEvent.requestPermission();
+ if (res !== 'granted') {
+ if (typeof showAppMessage === 'function') showAppMessage('Bạn chưa cấp quyền la bàn cho trình duyệt.', 'err');
+ return;
+ }
+ } catch (err) {
+ if (typeof showAppMessage === 'function') showAppMessage('Không thể xin quyền la bàn trên thiết bị này.', 'err');
+ return;
+ }
+ }
+ this.startCompass();
+ },
+
+ startCompass() {
+ if (this._compassHandler) return;
+ this.isCompassOn = true;
+ this._compassEventName = ('ondeviceorientationabsolute' in window) ? 'deviceorientationabsolute' : 'deviceorientation';
+ this._compassHandler = (ev) => this._onDeviceOrientation(ev);
+ window.addEventListener(this._compassEventName, this._compassHandler, true);
+ if (this._compassEventName === 'deviceorientationabsolute') {
+ window.addEventListener('deviceorientation', this._compassHandler, true);
+ }
+ this._updateCompassBtnUI();
+ if (typeof showAppMessage === 'function') {
+ showAppMessage('🧭 Đã bật la bàn — đứng yên xoay điện thoại để xem hướng rẽ.', 'ok');
+ }
+ },
+
+ stopCompass() {
+ this.isCompassOn = false;
+ if (this._compassHandler) {
+ window.removeEventListener('deviceorientationabsolute', this._compassHandler, true);
+ window.removeEventListener('deviceorientation', this._compassHandler, true);
+ this._compassHandler = null;
+ }
+ this._updateCompassBtnUI();
+ if (this.currentPos) this.recomputeAndRender();
+ },
+
+ _updateCompassBtnUI() {
+ const btn = document.getElementById('rnFloatingCompassBtn');
+ if (btn) {
+ btn.classList.toggle('is-active', !!this.isCompassOn);
+ btn.title = this.isCompassOn
+ ? 'Đang bật la bàn mũi tên khi đứng yên — chạm để tắt'
+ : 'Bật/tắt la bàn mũi tên khi đứng yên';
+ }
+ const needle = document.getElementById('rnCompassNeedle');
+ if (needle) {
+ const deg = (this.isCompassOn && Number.isFinite(this.compassHeading)) ? Math.round(-this.compassHeading) : 0;
+ needle.style.transform = `rotate(${deg}deg)`;
+ }
+ },
+
+ _onDeviceOrientation(ev) {
+ if (!this.isCompassOn || !ev) return;
+ let rawHeading = null;
+ if (typeof ev.webkitCompassHeading === 'number' && Number.isFinite(ev.webkitCompassHeading)) {
+ rawHeading = ev.webkitCompassHeading;
+ } else if (typeof ev.alpha === 'number' && Number.isFinite(ev.alpha)) {
+ if (ev.type === 'deviceorientation' && this._compassEventName === 'deviceorientationabsolute' && ev.absolute !== true) {
+ return;
+ }
+ rawHeading = (360 - ev.alpha) % 360;
+ }
+ if (rawHeading === null || !Number.isFinite(rawHeading)) return;
+ this.compassHeading = this._smoothAngleDeg(this.compassHeading, rawHeading, 0.28);
+ const now = Date.now();
+ if (now - this._compassLastApplyAt < 80) return;
+ this._compassLastApplyAt = now;
+ this._applyLiveCompassRotation();
+ },
+
+ _applyLiveCompassRotation() {
+ this._updateCompassBtnUI();
+ const effHeading = this.getEffectiveHeading();
+ if (!Number.isFinite(effHeading)) return;
+ const deg = Math.round(effHeading);
+ const wrap = document.querySelector('#routeMap .rn-heading-arrow-wrap, #routeMap .rn-nav-arrow-wrap');
+ if (wrap) {
+ wrap.style.transform = `rotate(${deg}deg)`;
+ } else if (this.currentPos) {
+ this.recomputeAndRender();
+ }
+ },
+
+ findNearestSnapLot(lat, lng, maxMeters = 40) {
+ const limit = Number.isFinite(maxMeters) ? maxMeters : (this.snapToLotMaxMeters || 40);
+ const candidates = this.getGpsLotsReadOnly();
+ let best = null;
+ for (let i = 0; i < candidates.length; i++) {
+ const l = candidates[i];
+ if (!l || !Number.isFinite(l.lat) || !Number.isFinite(l.lng)) continue;
+ const dist = this.haversine(lat, lng, l.lat, l.lng);
+ if (dist <= limit && (!best || dist < best.dist)) {
+ best = { lot: l, dist };
+ }
+ }
+ return best;
+ },
+
+ showSnapToast(lotName, distMeters) {
+ const bar = document.getElementById('rnSnapToastBar');
+ const txt = document.getElementById('rnSnapToastText');
+ if (!bar || !txt) return;
+ const d = Math.max(0, Math.round(distMeters));
+ const cleanName = String(lotName || '').trim();
+ const displayLot = /^lô/i.test(cleanName) ? cleanName : `Lô ${cleanName}`;
+ txt.innerHTML = `Đã gắn: <strong>${escapeHtml(displayLot)}</strong> (cách ${d}m)`;
+ bar.classList.add('show');
+ if (this._snapToastTimer) clearTimeout(this._snapToastTimer);
+ this._snapToastTimer = setTimeout(() => { this.hideSnapToast(); }, 9000);
+ },
+
+ hideSnapToast() {
+ if (this._snapToastTimer) {
+ clearTimeout(this._snapToastTimer);
+ this._snapToastTimer = null;
+ }
+ const bar = document.getElementById('rnSnapToastBar');
+ if (bar) bar.classList.remove('show');
+ },
+
+ undoLastSnapToRawPoint() {
+ const info = this.lastSnapInfo;
+ if (!info) {
+ this.hideSnapToast();
+ return;
+ }
+ this.lastSnapInfo = null;
+ this.hideSnapToast();
+ const pLat = info.origLat;
+ const pLng = info.origLng;
+ if (info.mode === 'single') {
+ this.customDestPin = {
+ id: '__MAP_PICK__',
+ lotName: `Điểm chấm (${pLat.toFixed(5)}, ${pLng.toFixed(5)})`,
+ lat: pLat,
+ lng: pLng,
+ isCustomPin: true
+ };
+ this.selectDestination('__MAP_PICK__');
+ if (typeof showAppMessage === 'function') {
+ showAppMessage('Đã giữ nguyên vị trí gốc bạn vừa chấm.', 'info');
+ }
+ return;
+ }
+ if (info.mode === 'multi') {
+ if (!this.multiStopCustomPins || typeof this.multiStopCustomPins !== 'object') this.multiStopCustomPins = {};
+ const nextNum = Object.keys(this.multiStopCustomPins).length + 1;
+ const pid = `__MP_${Date.now()}_${nextNum}`;
+ this.multiStopCustomPins[pid] = {
+ id: pid,
+ lotName: `Điểm chấm #${nextNum}`,
+ lat: pLat,
+ lng: pLng,
+ isCustomPin: true
+ };
+ if (Array.isArray(this.multiStopIds)) {
+ const idx = this.multiStopIds.lastIndexOf(info.snappedId);
+ if (idx !== -1 && !info.wasAlreadyLast) {
+ this.multiStopIds[idx] = pid;
+ } else {
+ this.multiStopIds.push(pid);
+ }
+ } else {
+ this.multiStopIds = [pid];
+ }
+ this.multiStopRouteHidden = false;
+ this._msLastRenderSig = '';
+ this.saveMultiStopToStorage();
+ this.renderMultiStopOnMap(false);
+ this.renderMultiStopUI();
+ if (typeof showAppMessage === 'function') {
+ showAppMessage(`Đã đổi lại thành vị trí gốc (Điểm chấm #${nextNum}).`, 'info');
+ }
+ }
+ },
+
  handleMapPickClick(lat, lng) {
  const pLat = Number(lat.toFixed(6));
  const pLng = Number(lng.toFixed(6));
  if (!Number.isFinite(pLat) || !Number.isFinite(pLng)) return;
+ const snap = this.findNearestSnapLot(pLat, pLng, this.snapToLotMaxMeters || 40);
  if (this.mapPickMode === 'single') {
+ if (snap) {
+ this.customDestPin = null;
+ this.lastSnapInfo = {
+ mode: 'single',
+ origLat: pLat,
+ origLng: pLng,
+ snappedId: snap.lot.id,
+ lotName: snap.lot.lotName,
+ dist: snap.dist
+ };
+ this.stopMapPickMode();
+ this.selectDestination(snap.lot.id);
+ this.showSnapToast(snap.lot.lotName, snap.dist);
+ if (typeof showAppMessage === 'function') {
+ const nm = /^lô\b/i.test(String(snap.lot.lotName || '').trim()) ? snap.lot.lotName : `Lô ${snap.lot.lotName}`;
+ showAppMessage(`Đã gắn: ${nm} (cách ${Math.round(snap.dist)}m)`, 'ok');
+ }
+ return;
+ }
+ this.lastSnapInfo = null;
+ this.hideSnapToast();
  this.customDestPin = {
  id: '__MAP_PICK__',
  lotName: `Điểm chấm (${pLat.toFixed(5)}, ${pLng.toFixed(5)})`,
@@ -17416,6 +17732,30 @@ function openMarkerTypeMgrModal() {
  return;
  }
  if (this.mapPickMode === 'multi') {
+ this.multiStopIds = Array.isArray(this.multiStopIds) ? this.multiStopIds : [];
+ if (snap) {
+ const lastId = this.multiStopIds.length > 0 ? this.multiStopIds[this.multiStopIds.length - 1] : '';
+ const wasAlreadyLast = (lastId === snap.lot.id);
+ if (!wasAlreadyLast) this.multiStopIds.push(snap.lot.id);
+ this.lastSnapInfo = {
+ mode: 'multi',
+ origLat: pLat,
+ origLng: pLng,
+ snappedId: snap.lot.id,
+ lotName: snap.lot.lotName,
+ dist: snap.dist,
+ wasAlreadyLast
+ };
+ this.multiStopRouteHidden = false;
+ this._msLastRenderSig = '';
+ this.saveMultiStopToStorage();
+ this.renderMultiStopOnMap(false);
+ this.renderMultiStopUI();
+ this.showSnapToast(snap.lot.lotName, snap.dist);
+ return;
+ }
+ this.lastSnapInfo = null;
+ this.hideSnapToast();
  if (!this.multiStopCustomPins || typeof this.multiStopCustomPins !== 'object') this.multiStopCustomPins = {};
  const nextNum = Object.keys(this.multiStopCustomPins).length + 1;
  const pid = `__MP_${Date.now()}_${nextNum}`;
@@ -17426,7 +17766,6 @@ function openMarkerTypeMgrModal() {
  lng: pLng,
  isCustomPin: true
  };
- this.multiStopIds = Array.isArray(this.multiStopIds) ? this.multiStopIds : [];
  this.multiStopIds.push(pid);
  this.multiStopRouteHidden = false;
  this._msLastRenderSig = '';
@@ -18549,7 +18888,7 @@ function syncRouteOptionHeaderMirrors() {
     const det = document.getElementById('rnSingleRouteDetails');
     if (!det || det.dataset.srBound === '1') return;
     det.dataset.srBound = '1';
-    // Ưu tiên luôn mở khi mở web/file (theo yêu cầu v2.140)
+    // Ưu tiên luôn mở khi mở web/file (theo yêu cầu v2.141)
     det.open = true;
     applySrState();
     det.addEventListener('toggle', function() {
@@ -18567,7 +18906,7 @@ function syncRouteOptionHeaderMirrors() {
     const det = document.getElementById('rnMultiStopDetails');
     if (!det || det.dataset.msBound === '1') return;
     det.dataset.msBound = '1';
-    // Ưu tiên luôn mở khi mở web/file (theo yêu cầu v2.140)
+    // Ưu tiên luôn mở khi mở web/file (theo yêu cầu v2.141)
     det.open = true;
     applyMsState();
     det.addEventListener('toggle', function() {
