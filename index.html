@@ -2184,6 +2184,45 @@ body.role-viewer .admin-only,
     background-size: 28px 28px !important;
   }
   #routeMap.is-nav-active ~ #rnLiveHudBar { display: none !important; }
+  #rnMapPickBar {
+    display: none;
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    right: 54px;
+    z-index: 690;
+    background: rgba(15, 23, 42, 0.94);
+    color: #fff;
+    border-radius: 10px;
+    padding: 8px 10px;
+    font-size: 12px;
+    line-height: 1.35;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.32);
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+    backdrop-filter: blur(4px);
+  }
+  #rnMapPickBar.show { display: flex; }
+  #rnMapPickBar .rn-mp-btns { display: inline-flex; gap: 6px; flex: 0 0 auto; }
+  #rnMapPickBar button {
+    border: 1px solid rgba(255,255,255,0.32);
+    background: #16a34a;
+    color: #fff;
+    border-radius: 6px;
+    padding: 4px 10px;
+    font-size: 11.5px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  #rnMapPickBar button.is-cancel { background: #dc2626; border-color: #b91c1c; }
+  body.rn-map-picking #routeMap { cursor: crosshair !important; }
+  .rn-btn-pick-map.is-active {
+    background: #0f766e !important;
+    color: #fff !important;
+    border-color: #0f766e !important;
+  }
   #rnGmBottomBar {
     display: none;
     position: absolute;
@@ -4418,12 +4457,6 @@ body.force-mobile-view #rnTypeFilterBar {
     color: #991b1b;
     box-shadow: 0 1px 4px rgba(239, 68, 68, 0.16);
   }
-  #rnQuickWakeBtn.is-active {
-    background: linear-gradient(135deg, #fef9c3 0%, #dcfce7 100%);
-    border-color: #84cc16;
-    color: #365314;
-    box-shadow: 0 1px 5px rgba(132, 204, 22, 0.28);
-  }
   #rnQuickHeadingUpBtn.is-active {
     background: #0284c7;
     border-color: #0369a1;
@@ -5158,7 +5191,13 @@ body.force-mobile-view #rnTypeFilterBar {
  <div>
  <div class="rn-map-wrap">
  <div id="routeMap"></div>
- <div id="rnLiveHudBar" role="status" aria-live="polite">📍 Đang chờ tín hiệu GPS...</div>
+ <div id="rnMapPickBar" role="status" aria-live="polite">
+   <span id="rnMapPickText">📍 Chạm vào bản đồ để chọn vị trí đi đến</span>
+   <div class="rn-mp-btns">
+     <button type="button" id="rnMapPickDoneBtn" onclick="RouteNav.stopMapPickMode()">✓ Xong</button>
+   </div>
+ </div>
+ <div id="rnLiveHudBar" role="status aria-live="polite">📍 Đang chờ tín hiệu GPS...</div>
 
  <div id="rnFsToolbar" role="toolbar" aria-label="Thanh tác vụ chế độ toàn màn hình">
    <button type="button" class="rn-fs-btn" id="rnFsLabelsBtn" onclick="RouteNav.toggleLotLabels()" title="Hiện / Ẩn tên lô trên bản đồ">🏷️ Tên lô</button>
@@ -5265,6 +5304,7 @@ body.force-mobile-view #rnTypeFilterBar {
  <option value="">-- Chọn điểm dừng có GPS --</option>
  </select>
  <button type="button" class="btn btn-primary btn-sm" onclick="RouteNav.addMultiStopFromSelect()">+ Thêm</button>
+ <button type="button" class="btn btn-outline btn-sm rn-btn-pick-map" id="rnMsPickMapBtn" onclick="RouteNav.toggleMapPickMode('multi')" title="Chạm thẳng lên bản đồ để thêm điểm dừng">📍 Chấm bản đồ</button>
  </div>
  <label class="rn-ms-opt-row">
  <input type="checkbox" id="rnMsKeepLastFixed" onchange="RouteNav.onMultiStopFixedEndToggle(this.checked)" />
@@ -5324,7 +5364,8 @@ body.force-mobile-view #rnTypeFilterBar {
      <select id="rnDestSelect" style="flex:1 1 auto;" onchange="RouteNav.selectDestination(this.value)">
        <option value="">-- Chọn Điểm đến có GPS --</option>
      </select>
-     <button type="button" class="btn btn-outline btn-sm" id="rnClearDestBtn" onclick="RouteNav.clearDestination()" title="Xóa điểm đến đã chọn">✕ Xóa</button>
+     <button type="button" class="btn btn-outline btn-sm rn-btn-pick-map" id="rnDestPickMapBtn" onclick="RouteNav.toggleMapPickMode('single')" title="Chạm thẳng lên bản đồ để chọn điểm đến như Google Maps">📍 Chấm bản đồ</button>
+       <button type="button" class="btn btn-outline btn-sm" id="rnClearDestBtn" onclick="RouteNav.clearDestination()" title="Xóa điểm đến đã chọn">✕ Xóa</button>
    </div>
  </div>
 
@@ -5432,7 +5473,7 @@ function doGet(e) {
  }
 }
 
-// ===== v2.137: XÁC THỰC MẬT KHẨU ADMIN &amp; PIN ĐỒNG BỘ TRÊN MÁY CHỦ GOOGLE =====
+// ===== v2.140: XÁC THỰC MẬT KHẨU ADMIN &amp; PIN ĐỒNG BỘ TRÊN MÁY CHỦ GOOGLE =====
 // Mật khẩu được lưu kín trong Script Properties (PropertiesService), KHÔNG BAO GIỜ lộ ra GitHub hay doGet().
 const PROP_ADMIN_PIN = &#x27;TVL_ADMIN_PIN&#x27;;
 const PROP_SYNC_PIN = &#x27;TVL_SYNC_PIN&#x27;;
@@ -6063,7 +6104,7 @@ function writeConfigKeys_(ss, updates) {
   }
 }
 
-// ===== v2.137: ĐỒNG BỘ KÝ HIỆU TÙY CHỈNH (KyHieu_TuyChinh) =====
+// ===== v2.140: ĐỒNG BỘ KÝ HIỆU TÙY CHỈNH (KyHieu_TuyChinh) =====
 function readMarkerTypes_(ss) {
  const sh = ss.getSheetByName(SHEET_MARKER_TYPES);
  if (!sh) return [];
@@ -6131,7 +6172,7 @@ function writeMarkerTypes_(ss, markerTypes) {
 }
 
 
-// ===== v2.137: ĐỒNG BỘ KIỂU ĐƯỜNG &amp; LOẠI ĐƯỜNG TÙY CHỈNH (sheet KyHieu_Duong) =====
+// ===== v2.140: ĐỒNG BỘ KIỂU ĐƯỜNG &amp; LOẠI ĐƯỜNG TÙY CHỈNH (sheet KyHieu_Duong) =====
 function readRoadStyles_(ss) {
  const sh = ss.getSheetByName(SHEET_ROAD_STYLES);
  if (!sh) return [];
@@ -10303,6 +10344,9 @@ function switchTab(tab) {
  function formatGeoErrorVN(err) {
  const msg = String((err && err.message) || '').toLowerCase();
  const code = err ? err.code : 0;
+ if (typeof isFileProtocol === 'function' && isFileProtocol() && (code === 1 || msg.includes('secure') || msg.includes('denied') || msg.includes('origin'))) {
+ return 'Đang mở file trực tiếp từ máy tính (file://), trình duyệt thường chặn quyền GPS. Hãy mở link GitHub Pages https://tranvanluu799.github.io/sodolo/ để dùng GPS thật — hoặc dùng nút "🧪 Giả lập GPS" để thử ngay trên máy tính.';
+ }
  if (msg.includes('origin does not have permission') || msg.includes('permissions policy') || msg.includes('iframe')) {
  return 'Khung xem thử này đang chặn quyền GPS. Hãy mở file bằng Safari/Chrome qua link GitHub Pages (https://...) để bật GPS thật — hoặc dùng nút "🧪 Giả lập GPS" ở tab Dẫn đường nội bộ.';
  }
@@ -12119,6 +12163,15 @@ function openMarkerTypeMgrModal() {
  travelMode: 'bike',
  isFollowUser: true,
  originLotId: '',
+ mapPickMode: '',
+ customDestPin: null,
+ multiStopCustomPins: {},
+ _roadGraphCache: {},
+ _roadGraphVersion: 1,
+ _legCache: new Map(),
+ _msLastRenderPos: null,
+ _msLastRenderSig: '',
+ _msLastRenderTs: 0,
  sharedPosLayer: null,
  formatGeoErrorVN(err) { return formatGeoErrorVN(err); },
  approachingLotId: '',
@@ -12177,6 +12230,12 @@ function openMarkerTypeMgrModal() {
  simLayer: null,
  watchId: null,
  isTracking: false,
+ _gpsUsingFallback: false,
+ _gpsLastFixAt: 0,
+ _gpsRetryCount: 0,
+ _gpsRetryTimer: null,
+ _gpsWatchdogTimer: null,
+ _gpsUpgradeTimer: null,
  isSimMode: false,
  rawBuffer: [],
  history: [],
@@ -12314,6 +12373,10 @@ function openMarkerTypeMgrModal() {
    this.addRoadGridPoint(ev.latlng.lat, ev.latlng.lng);
    return;
  }
+ if (this.mapPickMode) {
+   this.handleMapPickClick(ev.latlng.lat, ev.latlng.lng);
+   return;
+ }
  if (this.isRoadDrawMode) {
    this.addRoadDrawPoint(ev.latlng.lat, ev.latlng.lng);
    return;
@@ -12342,10 +12405,30 @@ function openMarkerTypeMgrModal() {
  if (typeof document !== 'undefined' && !this._rnVisBound) {
  this._rnVisBound = true;
  document.addEventListener('visibilitychange', () => {
- if (document.visibilityState === 'visible' && this.preferWakeLock && this._isRouteTabActive() && !this.isWakeLockOn) {
+ if (document.visibilityState === 'visible' && this._isRouteTabActive()) {
+ if (this.preferWakeLock && !this.isWakeLockOn) {
  try { this.ensureWakeLock(true); } catch (_) {}
  }
+ if (!this.isSimMode && !this._autoGpsFailedOnce && navigator.geolocation) {
+ const staleMs = this._gpsLastFixAt ? (Date.now() - this._gpsLastFixAt) : Infinity;
+ if (!this.isTracking || staleMs >= 15000) {
+ this.startTracking(true, false, true);
+ }
+ }
+ }
  });
+ if (typeof window !== 'undefined') {
+ window.addEventListener('pageshow', () => {
+ if (this._isRouteTabActive() && !this.isSimMode && !this._autoGpsFailedOnce && navigator.geolocation) {
+ this.startTracking(true, false, true);
+ }
+ });
+ window.addEventListener('online', () => {
+ if (this._isRouteTabActive() && this.isTracking && !this.isSimMode && navigator.geolocation) {
+ this._kickSinglePositionFix();
+ }
+ });
+ }
  }
  if (typeof window !== 'undefined' && !this._rnResizeBound) {
  this._rnResizeBound = true;
@@ -12595,11 +12678,6 @@ function openMarkerTypeMgrModal() {
  ob.classList.toggle('rn-toggle-on', !!this.showOffRouteWarn);
  ob.textContent = this.showOffRouteWarn ? '🚧 Cảnh báo lệch làn: BẬT' : '🚧 Cảnh báo lệch làn: TẮT';
  }
- const nb = document.getElementById('rnToggleNearbyBtn');
- if (nb) {
- nb.classList.toggle('rn-toggle-on', !!this.showNearbyPanel);
- nb.textContent = this.showNearbyPanel ? '📍 Đang gần lô nào: HIỆN' : '📍 Đang gần lô nào: ẨN';
- }
 
  this._updateTravelModeUI();
  if (typeof this._updateThumbBarUI === 'function') this._updateThumbBarUI();
@@ -12624,11 +12702,6 @@ function openMarkerTypeMgrModal() {
    qMode.classList.toggle('is-car', m.key === 'car' || m.key === 'light_truck');
    qMode.classList.toggle('is-truck', m.key === 'truck' || m.key === 'tractor');
    qMode.setAttribute('aria-pressed', m.key !== 'bike' ? 'true' : 'false');
- }
- const fsMode = document.getElementById('rnFsModeBtn');
- if (fsMode) {
-   fsMode.textContent = `${m.icon} ${m.short}`;
-   fsMode.classList.toggle('is-active', m.key !== 'bike');
  }
  },
 
@@ -12802,11 +12875,6 @@ function openMarkerTypeMgrModal() {
  qBtn.classList.toggle('is-active', !!this.isHeadingUp);
  qBtn.setAttribute('aria-pressed', this.isHeadingUp ? 'true' : 'false');
  }
- const fsBtn = (typeof document !== 'undefined') ? document.getElementById('rnFsHeadingBtn') : null;
- if (fsBtn) {
- fsBtn.classList.toggle('is-heading-on', !!this.isHeadingUp);
- fsBtn.textContent = this.isHeadingUp ? '🔄 Tự xoay' : '🧭 Bắc';
- }
  },
 
  _updateWakeLockUI() {
@@ -12821,15 +12889,6 @@ function openMarkerTypeMgrModal() {
  if (fsWBtn) {
  fsWBtn.classList.toggle('is-active', on || pref);
  fsWBtn.textContent = (on || pref) ? '🔆 Giữ màn hình: BẬT' : '🔆 Giữ màn hình';
- }
- const qBtn = (typeof document !== 'undefined') ? document.getElementById('rnQuickWakeBtn') : null;
- if (qBtn) {
- qBtn.classList.toggle('is-active', on || pref);
- qBtn.setAttribute('aria-pressed', (on || pref) ? 'true' : 'false');
- qBtn.textContent = (on || pref) ? '🔆 Sáng màn hình' : '🌙 Sáng màn hình';
- qBtn.title = on
- ? 'Đang bật giữ sáng màn hình (bấm để tắt)'
- : (pref ? 'Ưu tiên tự bật giữ sáng khi dùng tab Chỉ đường (bấm để bật ngay hoặc tắt)' : 'Đang tắt giữ sáng màn hình (bấm để bật lại)');
  }
  },
 
@@ -13338,11 +13397,6 @@ function openMarkerTypeMgrModal() {
        ? 'Đang dùng nền tối giản (Offline) — bấm để quay lại Vệ tinh'
        : 'Đang dùng Vệ tinh — bấm để chuyển nền tối giản (Offline)';
    }
-   const fsOff = document.getElementById('rnFsOfflineBtn');
-   if (fsOff) {
-     fsOff.classList.toggle('is-active', !!this.isOfflineBasemap);
-     fsOff.textContent = this.isOfflineBasemap ? '📶 Nền nhẹ (offline)' : '🛰️ Ảnh vệ tinh';
-   }
  },
 
  toggleRoadDrawMode() {
@@ -13581,12 +13635,65 @@ function openMarkerTypeMgrModal() {
  }
  },
 
- startTracking(isAuto = false, useLowAccuracyFallback = false) {
+ _clearGpsTimers() {
+ if (this._gpsRetryTimer) { clearTimeout(this._gpsRetryTimer); this._gpsRetryTimer = null; }
+ if (this._gpsWatchdogTimer) { clearInterval(this._gpsWatchdogTimer); this._gpsWatchdogTimer = null; }
+ if (this._gpsUpgradeTimer) { clearTimeout(this._gpsUpgradeTimer); this._gpsUpgradeTimer = null; }
+ },
+
+ _startGpsWatchdog(isAuto = false) {
+ if (this._gpsWatchdogTimer) clearInterval(this._gpsWatchdogTimer);
+ this._gpsWatchdogTimer = setInterval(() => {
+ if (!this.isTracking || this.isSimMode) return;
+ if (typeof this._isRouteTabActive === 'function' && !this._isRouteTabActive()) return;
+ if (typeof document !== 'undefined' && document.visibilityState === 'hidden') return;
+ const now = Date.now();
+ const idleMs = this._gpsLastFixAt ? (now - this._gpsLastFixAt) : (this._gpsWatchStartedAt ? (now - this._gpsWatchStartedAt) : 0);
+ if (idleMs >= 25000) {
+ // WatchPosition có thể bị "đứng hình" im lặng trên iOS/Android -> tự khởi động lại
+ const nextFallback = !this._gpsUsingFallback;
+ this.startTracking(isAuto, nextFallback, true);
+ } else if (idleMs >= 15000) {
+ const pill = document.getElementById('rnTrackStatePill');
+ if (pill) {
+ const _msg = 'GPS đang dò lại tín hiệu...';
+ pill.textContent = ''; pill.className = 'rn-gps-dot is-warn'; pill.title = _msg; pill.setAttribute('aria-label', _msg);
+ }
+ this._kickSinglePositionFix();
+ }
+ }, 6000);
+ },
+
+ _kickSinglePositionFix() {
+ if (!navigator.geolocation || !this.isTracking || this.isSimMode) return;
+ try {
+ navigator.geolocation.getCurrentPosition(
+ (pos) => { if (this.isTracking && !this.isSimMode) this.handlePositionSample(pos, false); },
+ () => {},
+ { enableHighAccuracy: false, maximumAge: 30000, timeout: 10000 }
+ );
+ } catch (e) {}
+ },
+
+ _scheduleGpsRetry(isAuto, useFallback) {
+ if (this._gpsRetryTimer) clearTimeout(this._gpsRetryTimer);
+ this._gpsRetryCount = Math.min(6, (this._gpsRetryCount || 0) + 1);
+ const delayMs = this._gpsRetryCount <= 1 ? 3000 : (this._gpsRetryCount === 2 ? 6000 : 10000);
+ this._gpsRetryTimer = setTimeout(() => {
+ this._gpsRetryTimer = null;
+ if (!this.isTracking || this.isSimMode) return;
+ if (typeof this._isRouteTabActive === 'function' && !this._isRouteTabActive()) return;
+ this.startTracking(isAuto, useFallback, true);
+ }, delayMs);
+ },
+
+ startTracking(isAuto = false, useLowAccuracyFallback = false, forceRestart = false) {
  if (!navigator.geolocation) {
  if (!isAuto) showAppMessage('Trình duyệt không hỗ trợ định vị GPS (Geolocation).', 'err');
  return;
  }
- if (this.isTracking && !useLowAccuracyFallback) return;
+ if (this.isTracking && !useLowAccuracyFallback && !forceRestart) return;
+ this._clearGpsTimers();
  if (this.watchId !== null) {
  try { navigator.geolocation.clearWatch(this.watchId); } catch (e) {}
  this.watchId = null;
@@ -13596,39 +13703,47 @@ function openMarkerTypeMgrModal() {
  this._updateSimUI();
  this.isTracking = true;
  this._gpsUsingFallback = !!useLowAccuracyFallback;
+ this._gpsWatchStartedAt = Date.now();
  this._updateTrackButtons();
  const pill = document.getElementById('rnTrackStatePill');
  if (pill) {
- const _msg = useLowAccuracyFallback ? 'GPS đang dò (mạng/Wi-Fi)...' : 'GPS đang dò...';
+ const _msg = useLowAccuracyFallback ? 'GPS đang dò (mạng/Wi-Fi)...' : 'GPS đang dò vệ tinh...';
  pill.textContent = ''; pill.className = 'rn-gps-dot is-warn'; pill.title = _msg; pill.setAttribute('aria-label', _msg);
- pill.className = 'rn-pill warn';
  }
 
- // Lấy nhanh 1 điểm định vị ban đầu (Wi-Fi/trạm sóng) để chấm xanh hiện sớm dưới tán cây
- if (!this.currentPos && !useLowAccuracyFallback) {
- try {
- navigator.geolocation.getCurrentPosition(
- (pos) => { if (!this.currentPos && this.isTracking) this.handlePositionSample(pos, false); },
- () => {},
- { enableHighAccuracy: false, maximumAge: 60000, timeout: 10000 }
- );
- } catch (e) {}
+ // Lấy nhanh 1 điểm định vị ban đầu nếu chưa có vị trí, vị trí đã cũ (>= 10s) hoặc sai số kém (> 120m)
+ const fixAgeMs = this._gpsLastFixAt ? (Date.now() - this._gpsLastFixAt) : Infinity;
+ const needQuickFix = !this.currentPos || fixAgeMs >= 10000 || (Number.isFinite(this.currentAcc) && this.currentAcc > this.config.maxAcceptableAccuracy);
+ if (needQuickFix) {
+ this._kickSinglePositionFix();
  }
+
+ // Nếu đang chạy ở chế độ fallback Wi-Fi/mạng, tự động nâng cấp lại lên GPS vệ tinh sau 25s
+ if (useLowAccuracyFallback) {
+ this._gpsUpgradeTimer = setTimeout(() => {
+ this._gpsUpgradeTimer = null;
+ if (this.isTracking && !this.isSimMode && this._gpsUsingFallback) {
+ this.startTracking(isAuto, false, true);
+ }
+ }, 25000);
+ }
+
+ this._startGpsWatchdog(isAuto);
 
  const geoOpts = useLowAccuracyFallback
- ? { enableHighAccuracy: false, maximumAge: 30000, timeout: 20000 }
- : { enableHighAccuracy: true, maximumAge: 2000, timeout: 20000 };
+ ? { enableHighAccuracy: false, maximumAge: 30000, timeout: 15000 }
+ : { enableHighAccuracy: true, maximumAge: 2000, timeout: 15000 };
 
  this.watchId = navigator.geolocation.watchPosition(
- (pos) => this.handlePositionSample(pos, false),
+ (pos) => {
+ this._gpsRetryCount = 0;
+ this.handlePositionSample(pos, false);
+ },
  (err) => {
  const code = err ? err.code : 0;
- // Nếu GPS chính xác cao bị quá thời gian (code 3) hoặc tạm mất sóng (code 2), tự chuyển sang định vị mạng/Wi-Fi
- if (!useLowAccuracyFallback && (code === 2 || code === 3)) {
- this.startTracking(isAuto, true);
- return;
- }
- // Quan trọng: reset isTracking=false để bấm thử lại không bị kẹt nút!
+ // Nếu bị từ chối quyền (code 1): dừng hẳn và báo rõ cho người dùng
+ if (code === 1) {
+ this._clearGpsTimers();
  if (this.watchId !== null) {
  try { navigator.geolocation.clearWatch(this.watchId); } catch (e) {}
  this.watchId = null;
@@ -13636,7 +13751,6 @@ function openMarkerTypeMgrModal() {
  this.isTracking = false;
  this._gpsUsingFallback = false;
  this._updateTrackButtons();
-
  if (isAuto) {
  this._autoGpsFailedOnce = true;
  const hud = document.getElementById('rnLiveHudBar');
@@ -13647,11 +13761,24 @@ function openMarkerTypeMgrModal() {
  }
  const pillEl = document.getElementById('rnTrackStatePill');
  if (pillEl) {
- const _msg = code === 1 ? 'GPS chưa cấp quyền' : 'GPS lỗi tín hiệu';
+ const _msg = 'GPS chưa cấp quyền';
  pillEl.textContent = ''; pillEl.className = 'rn-gps-dot is-off'; pillEl.title = _msg; pillEl.setAttribute('aria-label', _msg);
  }
- if (!isAuto) {
- showAppMessage(formatGeoErrorVN(err), 'err');
+ if (!isAuto) showAppMessage(formatGeoErrorVN(err), 'err');
+ return;
+ }
+
+ // Lỗi tạm mất sóng (code 2) hoặc quá thời gian (code 3):
+ // KHÔNG tự tắt hẳn GPS! Chuyển sang fallback Wi-Fi/mạng hoặc hẹn tự thử lại.
+ const pillEl = document.getElementById('rnTrackStatePill');
+ if (pillEl) {
+ const _msg = useLowAccuracyFallback ? 'GPS tạm mất sóng — đang tự dò lại...' : 'Đang chuyển sang mạng/Wi-Fi...';
+ pillEl.textContent = ''; pillEl.className = 'rn-gps-dot is-warn'; pillEl.title = _msg; pillEl.setAttribute('aria-label', _msg);
+ }
+ if (!useLowAccuracyFallback) {
+ this.startTracking(isAuto, true, true);
+ } else {
+ this._scheduleGpsRetry(isAuto, false);
  }
  },
  geoOpts
@@ -13659,11 +13786,13 @@ function openMarkerTypeMgrModal() {
  },
 
  pauseTracking(autoPaused = false) {
+ this._clearGpsTimers();
  if (this.watchId !== null && navigator.geolocation) {
  try { navigator.geolocation.clearWatch(this.watchId); } catch (e) {}
  }
  this.watchId = null;
  this.isTracking = false;
+ this._gpsUsingFallback = false;
  this._updateTrackButtons();
  const pill = document.getElementById('rnTrackStatePill');
  if (pill) {
@@ -13687,11 +13816,6 @@ function openMarkerTypeMgrModal() {
  btn.classList.remove('btn-warn');
  btn.classList.add('btn-primary');
  }
- }
- const fsGps = document.getElementById('rnFsGpsBtn');
- if (fsGps) {
- fsGps.classList.toggle('is-active', !!this.isTracking);
- fsGps.textContent = this.isTracking ? '⏸️ GPS' : '▶️ GPS';
  }
  },
 
@@ -13718,8 +13842,26 @@ function openMarkerTypeMgrModal() {
  return;
  }
 
+ // Ghi nhận thời điểm thiết bị còn trả tín hiệu GPS thật để watchdog biết GPS vẫn sống
+ if (!isSimulated) {
+ this._gpsLastFixAt = Date.now();
+ }
+
  // Chặn mẫu GPS nhảy cóc bất thường (> 45 m/s ~ 162 km/h) (#9)
- if (!isSimulated && this.lastAcceptedPos && this.lastAcceptedTs) {
+ // NGOẠI LỆ QUAN TRỌNG: nếu điểm mới CHÍNH XÁC HƠN rõ rệt so với điểm hiện tại (VD: vừa từ Wi-Fi/IP ±2000m
+ // nhảy về GPS vệ tinh thật ±8m), phải CHO QUA NGAY và xóa rawBuffer cũ để không bị kẹt sai vị trí!
+ const prevAccForJump = Number.isFinite(this.currentAcc) ? this.currentAcc : 9999;
+ const isMuchMoreAccurate = (prevAccForJump > this.config.maxAcceptableAccuracy && acc <= this.config.maxAcceptableAccuracy)
+ || (acc <= 80 && acc < prevAccForJump * 0.5);
+ if (!isSimulated && isMuchMoreAccurate && this.lastAcceptedPos) {
+ const jumpD = this.haversine(this.lastAcceptedPos.lat, this.lastAcceptedPos.lng, rawLat, rawLng);
+ if (jumpD > 100) {
+ this.rawBuffer = [];
+ this.history = [];
+ this.lastAcceptedPos = null;
+ this.lastAcceptedTs = 0;
+ }
+ } else if (!isSimulated && this.lastAcceptedPos && this.lastAcceptedTs) {
  const jumpDist = this.haversine(this.lastAcceptedPos.lat, this.lastAcceptedPos.lng, rawLat, rawLng);
  const dtSec = Math.max(0.5, (ts - this.lastAcceptedTs) / 1000);
  if (jumpDist > 150 && (jumpDist / dtSec) > 45) {
@@ -13734,9 +13876,15 @@ function openMarkerTypeMgrModal() {
  const rawHeading = Number.isFinite(pos.coords.heading) && pos.coords.heading !== null && pos.coords.heading >= 0
  ? pos.coords.heading : null;
 
- // Bộ lọc chống nhiễu: luôn nhận điểm định vị ĐẦU TIÊN (<= 2500m) để chấm xanh hiện ngay,
- // sau khi đã có vị trí mới lọc bỏ các mẫu nhiễu kém hơn ngưỡng maxAcceptableAccuracy.
- const accLimit = this.currentPos ? this.config.maxAcceptableAccuracy : 2500;
+ // Bộ lọc chống nhiễu (tối ưu cả khi đứng yên & chạy thử trên máy tính):
+ // - Điểm đầu tiên nhận đến 10.000m (Wi-Fi/IP trên máy tính thường ±150m đến ±5.000m).
+ // - Nếu vị trí hiện tại vẫn kém (> maxAcceptableAccuracy), vẫn nhận mẫu mới chính xác hơn để hội tụ dần.
+ let accLimit = this.config.maxAcceptableAccuracy;
+ if (!this.currentPos) {
+ accLimit = 10000;
+ } else if (Number.isFinite(this.currentAcc) && this.currentAcc > this.config.maxAcceptableAccuracy) {
+ accLimit = Math.max(this.config.maxAcceptableAccuracy, this.currentAcc * 1.1);
+ }
  if (!isSimulated && acc > accLimit) {
  this.droppedNoiseCount += 1;
  this._updateStatusPills(acc, null, null, true);
@@ -13763,12 +13911,22 @@ function openMarkerTypeMgrModal() {
  smoothedLng = sumLng / sumW;
  }
 
- // Chỉ cập nhật nếu đổi vị trí đáng kể để tránh nhảy lô liên tục dưới tán cây
+ // Khi đứng yên (< minMoveUpdateMeters): tránh nhảy lô nhưng vẫn làm mới vòng sai số & đưa tốc độ về 0 km/h
  if (!isSimulated && this.lastAcceptedPos) {
  const moveDist = this.haversine(this.lastAcceptedPos.lat, this.lastAcceptedPos.lng, smoothedLat, smoothedLng);
  if (moveDist < this.config.minMoveUpdateMeters) {
+ const prevAcc = Number.isFinite(this.currentAcc) ? this.currentAcc : acc;
+ const accImproved = (prevAcc - acc) >= Math.max(5, prevAcc * 0.15);
+ const dtIdleMs = this.lastAcceptedTs ? (ts - this.lastAcceptedTs) : 0;
  this.currentAcc = acc;
+ if (dtIdleMs >= 3000) {
+ this.currentSpeedKmh = 0;
+ this.lastAcceptedTs = ts;
+ }
  this._updateStatusPills(acc, this.currentSpeedKmh, this.currentHeading, false);
+ if ((accImproved || dtIdleMs >= 3000) && typeof this.recomputeAndRender === 'function') {
+ this.recomputeAndRender();
+ }
  return;
  }
  }
@@ -13901,6 +14059,15 @@ function openMarkerTypeMgrModal() {
  },
 
  getActiveDestination(gpsLots) {
+   if (this.targetLotId === '__MAP_PICK__' && this.customDestPin && Number.isFinite(this.customDestPin.lat) && Number.isFinite(this.customDestPin.lng)) {
+     return {
+       id: '__MAP_PICK__',
+       lotName: this.customDestPin.lotName || 'Điểm chọn trên bản đồ',
+       lat: Number(this.customDestPin.lat),
+       lng: Number(this.customDestPin.lng),
+       isCustomPin: true
+     };
+   }
    if (this.targetLotId === '__SHARED_POS__' && typeof _incomingSharedPos !== 'undefined' && _incomingSharedPos) {
      const lbl = _incomingSharedPos.label ? _incomingSharedPos.label : 'Vị trí chia sẻ';
      return {
@@ -13948,6 +14115,7 @@ function openMarkerTypeMgrModal() {
  this.stopGmNavigation(false);
  }
  this.targetLotId = '';
+ this.customDestPin = null;
  const dSearch = document.getElementById('rnDestSearchInput');
  if (dSearch) dSearch.value = '';
  const sel = document.getElementById('rnDestSelect');
@@ -14138,27 +14306,16 @@ function openMarkerTypeMgrModal() {
  const approachSub = document.getElementById('rnApproachSub');
  const destSummary = document.getElementById('rnDestSummary');
  const gmBtn = document.getElementById('rnGoogleMapsBtn');
- const xlBtn = document.getElementById('rnJumpExcelBtn');
  const offBanner = document.getElementById('rnOffRouteBanner');
  const infoBanner = document.getElementById('rnRouteInfoBanner');
 
  if (gmBtn) gmBtn.disabled = !this.targetLotId;
- const fsStartBtn = document.getElementById('rnFsStartNavBtn');
- if (fsStartBtn) {
-   fsStartBtn.disabled = !this.targetLotId && !this.isGmNavigating;
-   fsStartBtn.textContent = this.isGmNavigating ? '⏹️ Dừng' : '🧭 Bắt đầu';
-   fsStartBtn.classList.toggle('is-exit', !!this.isGmNavigating);
-   fsStartBtn.classList.toggle('is-active', !this.isGmNavigating);
- }
  if (typeof this._updateThumbBarUI === 'function') {
    this._updateThumbBarUI();
  }
  const isSharedTarget = this.targetLotId === '__SHARED_POS__';
- const shareBtn = document.getElementById('rnShareLotBtn');
- if (shareBtn) shareBtn.disabled = !this.targetLotId || isSharedTarget;
  const inlineBtn = document.getElementById('rnDestInlineRouteBtn');
  if (inlineBtn) inlineBtn.disabled = !this.targetLotId;
- if (xlBtn) xlBtn.disabled = !this.targetLotId || isSharedTarget;
 
  // 1) Vẽ vị trí người dùng
  if (this.userLayer) {
@@ -14286,7 +14443,19 @@ function openMarkerTypeMgrModal() {
  this.activeRouteUsesGraph = false;
  if (Array.isArray(this.multiStopIds) && this.multiStopIds.length > 0 && !this.multiStopRouteHidden) {
  const _msAutoArrived = this._checkMultiStopAutoArrive();
+ const _msStyleObj = (typeof getRoadStyles === 'function' && getRoadStyles().multistop) || {};
+ const _msSig = `${this.multiStopIds.join(',')}|${(this.multiStopVisitedIds || []).join(',')}|${this.multiStopKeepLastFixed ? 1 : 0}|${this.multiStopReturnToStart ? 1 : 0}|${this.originLotId || ''}|${this.travelMode || 'bike'}|${this._roadGraphVersion || 0}|${_msStyleObj.hidden ? 1 : 0}|${_msStyleObj.color || ''}|${_msStyleObj.weight || 4}|${_msStyleObj.dashed ? 1 : 0}|${this.multiStopRerouteLeg ? 'R' : ''}`;
+ const _msNow = Date.now();
+ const _msMoved = (!this._msLastRenderPos || !this.currentPos)
+ ? 999
+ : this.haversine(this._msLastRenderPos.lat, this._msLastRenderPos.lng, this.currentPos.lat, this.currentPos.lng);
+ const _needMsRedraw = _msAutoArrived || _msSig !== this._msLastRenderSig || (_msMoved >= 8 && (_msNow - (this._msLastRenderTs || 0)) >= 900);
+ if (_needMsRedraw) {
  this.renderMultiStopOnMap(false);
+ this._msLastRenderSig = _msSig;
+ this._msLastRenderPos = this.currentPos ? { lat: this.currentPos.lat, lng: this.currentPos.lng } : null;
+ this._msLastRenderTs = _msNow;
+ }
  if (_msAutoArrived) this.renderMultiStopUI();
  } else if (this.multiStopLayer) {
  this.multiStopLayer.clearLayers();
@@ -15258,11 +15427,6 @@ function openMarkerTypeMgrModal() {
        ? 'Thu nhỏ bản đồ (hiện lại bảng điều khiển)'
        : 'Mở rộng bản đồ toàn màn hình';
    }
-   const topBtn = document.getElementById('rnTopExpandBtn');
-   if (topBtn) {
-     topBtn.classList.toggle('rn-toggle-on', this.isMapFullscreen);
-     topBtn.textContent = this.isMapFullscreen ? '↙ Thu gọn' : '⛶ Mở rộng';
-   }
    this._updateTrackButtons();
    this._updateOfflineBasemapBtn();
    const lblBtn = document.getElementById('rnFsLabelsBtn');
@@ -15489,10 +15653,12 @@ function openMarkerTypeMgrModal() {
  } catch (e) {
  this.roads = [];
  }
+ this._invalidateRoadGraphCache();
  this._updateRoadStats();
  },
 
  saveRoads() {
+ this._invalidateRoadGraphCache();
  safeSetStorage(this.STORAGE_ROADS_KEY, JSON.stringify(this.roads));
  this._updateRoadStats();
  this.renderRoadsOnMap();
@@ -15502,6 +15668,7 @@ function openMarkerTypeMgrModal() {
  applyRemoteRoads(remoteRoads) {
  if (!Array.isArray(remoteRoads)) return false;
  this.roads = this._normalizeRoads(remoteRoads);
+ this._invalidateRoadGraphCache();
  safeSetStorage(this.STORAGE_ROADS_KEY, JSON.stringify(this.roads));
  this._updateRoadStats();
  if (this.map) {
@@ -16173,63 +16340,201 @@ function openMarkerTypeMgrModal() {
  };
  },
 
+ _invalidateRoadGraphCache() {
+ this._roadGraphCache = {};
+ this._roadGraphVersion = (this._roadGraphVersion || 0) + 1;
+ if (this._legCache && typeof this._legCache.clear === 'function') this._legCache.clear();
+ this._msLastRenderSig = '';
+ },
+
+ _getCachedRoadGraph(modeOverride) {
+ const mode = modeOverride || this.travelMode || 'bike';
+ if (!this._roadGraphCache) this._roadGraphCache = {};
+ const key = `${mode}|${this._roadGraphVersion || 0}|${(this.roads || []).length}`;
+ if (this._roadGraphCache[key]) return this._roadGraphCache[key];
+ const built = this._buildConnectedRoadGraph(mode);
+ // Precompute node lookups for O(1) non-mutating snap & fast Dijkstra
+ this._roadGraphCache[key] = built;
+ return built;
+ },
+
+ _findVirtualSnapInfo(graph, lat, lng) {
+ let best = null;
+ const segs = graph.rawSegs || [];
+ for (let idx = 0; idx < segs.length; idx++) {
+ const s = segs[idx];
+ const proj = this._projectPointToSegmentLatLng(lat, lng, s.from[0], s.from[1], s.to[0], s.to[1]);
+ if (!best || proj.dist < best.dist) {
+ best = { lat: proj.lat, lng: proj.lng, t: proj.t, dist: proj.dist, segIdx: idx, existingId: null };
+ }
+ }
+ const nodes = graph.nodes || [];
+ for (let i = 0; i < nodes.length; i++) {
+ const n = nodes[i];
+ const d = this.haversine(lat, lng, n.lat, n.lng);
+ if (!best || d < best.dist) {
+ best = { lat: n.lat, lng: n.lng, t: 0, dist: d, segIdx: -1, existingId: n.id };
+ }
+ }
+ if (!best) return null;
+ if (Number.isInteger(best.existingId)) {
+ return { existingId: best.existingId, lat: best.lat, lng: best.lng, snapDist: best.dist, segIdx: -1, neighbors: [] };
+ }
+ const pts = (graph.segSplits[best.segIdx] || []).slice().sort((a, b) => a.t - b.t);
+ if (pts.length === 0) return null;
+ let prevPt = pts[0], nextPt = pts[pts.length - 1];
+ for (let k = 0; k < pts.length - 1; k++) {
+ if (best.t >= pts[k].t && best.t <= pts[k + 1].t) {
+ prevPt = pts[k];
+ nextPt = pts[k + 1];
+ break;
+ }
+ }
+ const findNodeId = (pt) => {
+ if (Number.isInteger(pt.forcedId)) return pt.forcedId;
+ let bestId = 0, bestD = Infinity;
+ for (let i = 0; i < nodes.length; i++) {
+ const d = this.haversine(pt.lat, pt.lng, nodes[i].lat, nodes[i].lng);
+ if (d < bestD) { bestD = d; bestId = nodes[i].id; }
+ }
+ return bestId;
+ };
+ const prevId = findNodeId(prevPt);
+ const nextId = findNodeId(nextPt);
+ const neighbors = [];
+ if (Number.isInteger(prevId) && nodes[prevId]) {
+ neighbors.push({ to: prevId, w: this.haversine(best.lat, best.lng, nodes[prevId].lat, nodes[prevId].lng) });
+ }
+ if (Number.isInteger(nextId) && nextId !== prevId && nodes[nextId]) {
+ neighbors.push({ to: nextId, w: this.haversine(best.lat, best.lng, nodes[nextId].lat, nodes[nextId].lng) });
+ }
+ return { existingId: null, lat: best.lat, lng: best.lng, snapDist: best.dist, segIdx: best.segIdx, neighbors };
+ },
+
+ _minHeapPush(heap, item) {
+ heap.push(item);
+ let i = heap.length - 1;
+ while (i > 0) {
+ const p = (i - 1) >> 1;
+ if (heap[p][0] <= heap[i][0]) break;
+ const tmp = heap[p]; heap[p] = heap[i]; heap[i] = tmp;
+ i = p;
+ }
+ },
+
+ _minHeapPop(heap) {
+ if (heap.length === 0) return null;
+ const top = heap[0];
+ const last = heap.pop();
+ if (heap.length > 0) {
+ heap[0] = last;
+ let i = 0;
+ const n = heap.length;
+ while (true) {
+ const l = (i << 1) + 1;
+ const r = l + 1;
+ let s = i;
+ if (l < n && heap[l][0] < heap[s][0]) s = l;
+ if (r < n && heap[r][0] < heap[s][0]) s = r;
+ if (s === i) break;
+ const tmp = heap[i]; heap[i] = heap[s]; heap[s] = tmp;
+ i = s;
+ }
+ }
+ return top;
+ },
+
  findShortestPathDijkstra(startLat, startLng, endLat, endLng, modeOverride) {
  if (!this.roads.length) return null;
- const graph = this._buildConnectedRoadGraph(modeOverride);
- if (graph.nodes.length === 0) return null;
+ const graph = this._getCachedRoadGraph(modeOverride);
+ if (!graph || !graph.nodes || graph.nodes.length === 0) return null;
 
- const startSnap = this._attachVirtualSnapPoint(graph, startLat, startLng);
- const endSnap = this._attachVirtualSnapPoint(graph, endLat, endLng);
+ const startSnap = this._findVirtualSnapInfo(graph, startLat, startLng);
+ const endSnap = this._findVirtualSnapInfo(graph, endLat, endLng);
  if (!startSnap || !endSnap) return null;
- const startKey = startSnap.nodeId;
- const endKey = endSnap.nodeId;
- const startSnapD = startSnap.snapDist;
- const endSnapD = endSnap.snapDist;
- const effectiveMode = modeOverride || this.travelMode || 'bike';
  const maxSnap = this.config.snapToRoadMaxMeters;
- if (startSnapD > maxSnap || endSnapD > maxSnap) {
- return null;
+ if (startSnap.snapDist > maxSnap || endSnap.snapDist > maxSnap) return null;
+
+ const N = graph.nodes.length;
+ const startKey = Number.isInteger(startSnap.existingId) ? startSnap.existingId : N;
+ const endKey = Number.isInteger(endSnap.existingId) ? endSnap.existingId : (startKey === N ? N + 1 : N);
+
+ // Virtual reverse edges pointing into endKey (non-mutating on cached graph!)
+ const endIncoming = new Map();
+ if (endKey >= N) {
+ for (let i = 0; i < endSnap.neighbors.length; i++) {
+ const nb = endSnap.neighbors[i];
+ endIncoming.set(nb.to, nb.w);
+ }
+ }
+ const sameSegDirect = (startKey >= N && endKey >= N && startSnap.segIdx >= 0 && startSnap.segIdx === endSnap.segIdx)
+ ? this.haversine(startSnap.lat, startSnap.lng, endSnap.lat, endSnap.lng)
+ : null;
+
+ const totalSlots = Math.max(N, startKey + 1, endKey + 1);
+ const dist = new Float64Array(totalSlots);
+ const prev = new Int32Array(totalSlots);
+ const visited = new Uint8Array(totalSlots);
+ dist.fill(Infinity);
+ prev.fill(-1);
+ dist[startKey] = 0;
+
+ const heap = [[0, startKey]];
+ while (heap.length > 0) {
+ const top = this._minHeapPop(heap);
+ const d = top[0], u = top[1];
+ if (visited[u]) continue;
+ visited[u] = 1;
+ if (u === endKey) break;
+
+ if (u === startKey && startKey >= N) {
+ if (sameSegDirect !== null && d + sameSegDirect < dist[endKey]) {
+ dist[endKey] = d + sameSegDirect;
+ prev[endKey] = u;
+ this._minHeapPush(heap, [dist[endKey], endKey]);
+ }
+ for (let i = 0; i < startSnap.neighbors.length; i++) {
+ const e = startSnap.neighbors[i];
+ if (visited[e.to]) continue;
+ const alt = d + e.w;
+ if (alt < dist[e.to]) { dist[e.to] = alt; prev[e.to] = u; this._minHeapPush(heap, [alt, e.to]); }
+ }
+ continue;
  }
 
- const dist = new Map();
- const prev = new Map();
- const visited = new Set();
- graph.nodes.forEach(n => dist.set(n.id, Infinity));
- dist.set(startKey, 0);
-
- while (visited.size < graph.nodes.length) {
- let u = null, bestD = Infinity;
- dist.forEach((d, k) => {
- if (!visited.has(k) && d < bestD) { bestD = d; u = k; }
- });
- if (u === null || u === endKey) break;
- visited.add(u);
- const edges = graph.adj.get(u) || [];
- edges.forEach(e => {
- if (visited.has(e.to)) return;
- const alt = bestD + e.w;
- if (alt < dist.get(e.to)) {
- dist.set(e.to, alt);
- prev.set(e.to, u);
+ const edges = graph.adj.get(u);
+ if (edges) {
+ for (let i = 0; i < edges.length; i++) {
+ const e = edges[i];
+ if (visited[e.to]) continue;
+ const alt = d + e.w;
+ if (alt < dist[e.to]) { dist[e.to] = alt; prev[e.to] = u; this._minHeapPush(heap, [alt, e.to]); }
  }
- });
+ }
+ if (endKey >= N && endIncoming.has(u) && !visited[endKey]) {
+ const altEnd = d + endIncoming.get(u);
+ if (altEnd < dist[endKey]) { dist[endKey] = altEnd; prev[endKey] = u; this._minHeapPush(heap, [altEnd, endKey]); }
+ }
  }
 
- const pathDist = dist.get(endKey);
+ const pathDist = dist[endKey];
  if (!Number.isFinite(pathDist)) return null;
 
  const pathIds = [];
  let cur = endKey;
- while (cur !== undefined && cur !== null) {
- pathIds.unshift(cur);
- cur = prev.get(cur);
+ while (cur !== -1) {
+ pathIds.push(cur);
+ cur = prev[cur];
  }
+ pathIds.reverse();
  const roadCoords = pathIds.map(id => {
+ if (id === startKey && startKey >= N) return [startSnap.lat, startSnap.lng];
+ if (id === endKey && endKey >= N) return [endSnap.lat, endSnap.lng];
  const n = graph.nodes[id];
  return [n.lat, n.lng];
  });
  const coords = [[startLat, startLng], ...roadCoords, [endLat, endLng]];
- return { coords, roadCoords, totalDist: startSnapD + pathDist + endSnapD };
+ return { coords, roadCoords, totalDist: startSnap.snapDist + pathDist + endSnap.snapDist };
  },
 
  findNearestCarReachableLot(startLat, startLng, destLot, gpsLots) {
@@ -16248,22 +16553,23 @@ function openMarkerTypeMgrModal() {
  graph.nodes.forEach(n => dist.set(n.id, Infinity));
  dist.set(startSnap.nodeId, 0);
 
- while (visited.size < graph.nodes.length) {
- let u = null, bestD = Infinity;
- dist.forEach((d, k) => {
- if (!visited.has(k) && d < bestD) { bestD = d; u = k; }
- });
- if (u === null || !Number.isFinite(bestD)) break;
+ const _carHeap = [[0, startSnap.nodeId]];
+ while (_carHeap.length > 0) {
+ const top = this._minHeapPop(_carHeap);
+ const bestD = top[0], u = top[1];
+ if (visited.has(u)) continue;
  visited.add(u);
  const edges = graph.adj.get(u) || [];
- edges.forEach(e => {
- if (visited.has(e.to)) return;
+ for (let i = 0; i < edges.length; i++) {
+ const e = edges[i];
+ if (visited.has(e.to)) continue;
  const alt = bestD + e.w;
  if (alt < dist.get(e.to)) {
  dist.set(e.to, alt);
  prev.set(e.to, u);
+ this._minHeapPush(_carHeap, [alt, e.to]);
  }
- });
+ }
  }
 
  // Evaluate every candidate lot that is strictly within maxSnap of a reachable car road segment
@@ -16428,6 +16734,9 @@ function openMarkerTypeMgrModal() {
  this.multiStopVisitedIds = Array.isArray(parsed.visitedIds)
  ? parsed.visitedIds.map(x => String(x || '').trim()).filter(Boolean)
  : [];
+ this.multiStopCustomPins = (parsed.customPins && typeof parsed.customPins === 'object')
+ ? parsed.customPins
+ : {};
  const cb = document.getElementById('rnMsKeepLastFixed');
  if (cb) cb.checked = this.multiStopKeepLastFixed;
  const cbRet = document.getElementById('rnMsReturnStart');
@@ -16442,7 +16751,8 @@ function openMarkerTypeMgrModal() {
  ids: this.multiStopIds,
  keepLastFixed: !!this.multiStopKeepLastFixed,
  returnToStart: !!this.multiStopReturnToStart,
- visitedIds: Array.isArray(this.multiStopVisitedIds) ? this.multiStopVisitedIds : []
+ visitedIds: Array.isArray(this.multiStopVisitedIds) ? this.multiStopVisitedIds : [],
+ customPins: (this.multiStopCustomPins && typeof this.multiStopCustomPins === 'object') ? this.multiStopCustomPins : {}
  }));
  } catch (_) {}
  },
@@ -16454,10 +16764,10 @@ function openMarkerTypeMgrModal() {
  (this.multiStopIds || []).forEach(id => {
  const k = String(id || '');
  if (!k || seen.has(k)) return;
- const lot = gpsMap.get(k);
- if (lot) {
+ const lot = gpsMap.get(k) || (this.multiStopCustomPins && this.multiStopCustomPins[k]);
+ if (lot && Number.isFinite(Number(lot.lat)) && Number.isFinite(Number(lot.lng))) {
  seen.add(k);
- out.push(lot);
+ out.push({ ...lot, lat: Number(lot.lat), lng: Number(lot.lng) });
  }
  });
  return out;
@@ -16784,6 +17094,8 @@ function openMarkerTypeMgrModal() {
  this.multiStopStartOrigin = null;
  this.multiStopRerouteLeg = null;
  this.multiStopReturnLeg = null;
+ this.multiStopCustomPins = {};
+ this._msLastRenderSig = '';
  this.saveMultiStopToStorage();
  if (this.multiStopLayer) this.multiStopLayer.clearLayers();
  this.populateMultiStopSelect();
@@ -16791,17 +17103,27 @@ function openMarkerTypeMgrModal() {
  },
 
  _computeLegBetween(a, b) {
+ const mode = this.travelMode || 'bike';
+ const cKey = `${mode}|${this._roadGraphVersion || 0}|${Number(a.lat).toFixed(5)},${Number(a.lng).toFixed(5)}->${Number(b.lat).toFixed(5)},${Number(b.lng).toFixed(5)}`;
+ if (!this._legCache) this._legCache = new Map();
+ if (this._legCache.has(cKey)) return this._legCache.get(cKey);
+ let res;
  if (this.roads && this.roads.length > 0 && typeof this.findShortestPathDijkstra === 'function') {
  const pr = this.findShortestPathDijkstra(a.lat, a.lng, b.lat, b.lng);
  if (pr && Array.isArray(pr.coords) && pr.coords.length >= 2) {
- return { dist: pr.totalDist, coords: pr.coords, usesGraph: true };
+ res = { dist: pr.totalDist, coords: pr.coords, usesGraph: true };
  }
  }
- return {
+ if (!res) {
+ res = {
  dist: this.haversine(a.lat, a.lng, b.lat, b.lng),
  coords: [[a.lat, a.lng], [b.lat, b.lng]],
  usesGraph: false
  };
+ }
+ if (this._legCache.size > 600) this._legCache.clear();
+ this._legCache.set(cKey, res);
+ return res;
  },
 
  optimizeAndRenderMultiStop() {
@@ -17021,6 +17343,98 @@ function openMarkerTypeMgrModal() {
  });
  if (fitBoundsAfter && this.map && allBounds.length >= 2 && typeof this.map.fitBounds === 'function') {
  this.map.fitBounds(allBounds, { padding: [44, 44], maxZoom: 16 });
+ }
+ }
+ },
+
+ toggleMapPickMode(mode) {
+ const next = (this.mapPickMode === mode) ? '' : (mode === 'multi' ? 'multi' : 'single');
+ if (!next) { this.stopMapPickMode(); return; }
+ this.mapPickMode = next;
+ // Turn off conflicting admin road draw modes safely
+ this.isRoadDrawMode = false;
+ this.isRoadEraseMode = false;
+ this.isRoadGridMode = false;
+ this.isRoadMotoOnlyMode = false;
+ this.isRoadTruckMode = false;
+ this.isRoadRenameMode = false;
+ this.isRoadBoundaryMode = false;
+ this.initMapIfNeeded();
+ if (typeof document !== 'undefined') {
+ if (document.body) document.body.classList.add('rn-map-picking');
+ const bar = document.getElementById('rnMapPickBar');
+ const txt = document.getElementById('rnMapPickText');
+ const doneBtn = document.getElementById('rnMapPickDoneBtn');
+ if (txt) {
+ txt.textContent = next === 'multi'
+ ? '📍 Chạm bản đồ để THÊM điểm dừng vào tuyến'
+ : '📍 Chạm bản đồ để CHỌN điểm đến';
+ }
+ if (doneBtn) doneBtn.textContent = next === 'multi' ? '✓ Xong' : '✕ Hủy';
+ if (bar) bar.classList.add('show');
+ const bSingle = document.getElementById('rnDestPickMapBtn');
+ const bMulti = document.getElementById('rnMsPickMapBtn');
+ if (bSingle) bSingle.classList.toggle('is-active', next === 'single');
+ if (bMulti) bMulti.classList.toggle('is-active', next === 'multi');
+ const mapEl = document.getElementById('routeMap');
+ if (mapEl && typeof mapEl.scrollIntoView === 'function') {
+ mapEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+ }
+ }
+ },
+
+ stopMapPickMode() {
+ this.mapPickMode = '';
+ if (typeof document !== 'undefined') {
+ if (document.body) document.body.classList.remove('rn-map-picking');
+ const bar = document.getElementById('rnMapPickBar');
+ if (bar) bar.classList.remove('show');
+ const bSingle = document.getElementById('rnDestPickMapBtn');
+ const bMulti = document.getElementById('rnMsPickMapBtn');
+ if (bSingle) bSingle.classList.remove('is-active');
+ if (bMulti) bMulti.classList.remove('is-active');
+ }
+ },
+
+ handleMapPickClick(lat, lng) {
+ const pLat = Number(lat.toFixed(6));
+ const pLng = Number(lng.toFixed(6));
+ if (!Number.isFinite(pLat) || !Number.isFinite(pLng)) return;
+ if (this.mapPickMode === 'single') {
+ this.customDestPin = {
+ id: '__MAP_PICK__',
+ lotName: `Điểm chấm (${pLat.toFixed(5)}, ${pLng.toFixed(5)})`,
+ lat: pLat,
+ lng: pLng,
+ isCustomPin: true
+ };
+ this.stopMapPickMode();
+ this.selectDestination('__MAP_PICK__');
+ if (typeof showAppMessage === 'function') {
+ showAppMessage('📍 Đã chọn điểm đến trên bản đồ — bấm "🧭 Dẫn đường" để bắt đầu!', 'ok');
+ }
+ return;
+ }
+ if (this.mapPickMode === 'multi') {
+ if (!this.multiStopCustomPins || typeof this.multiStopCustomPins !== 'object') this.multiStopCustomPins = {};
+ const nextNum = Object.keys(this.multiStopCustomPins).length + 1;
+ const pid = `__MP_${Date.now()}_${nextNum}`;
+ this.multiStopCustomPins[pid] = {
+ id: pid,
+ lotName: `Điểm chấm #${nextNum}`,
+ lat: pLat,
+ lng: pLng,
+ isCustomPin: true
+ };
+ this.multiStopIds = Array.isArray(this.multiStopIds) ? this.multiStopIds : [];
+ this.multiStopIds.push(pid);
+ this.multiStopRouteHidden = false;
+ this._msLastRenderSig = '';
+ this.saveMultiStopToStorage();
+ this.renderMultiStopOnMap(false);
+ this.renderMultiStopUI();
+ if (typeof showAppMessage === 'function') {
+ showAppMessage(`📍 Đã thêm Điểm chấm #${nextNum} vào tuyến (${this.multiStopIds.length} điểm).`, 'ok');
  }
  }
  },
@@ -18135,7 +18549,7 @@ function syncRouteOptionHeaderMirrors() {
     const det = document.getElementById('rnSingleRouteDetails');
     if (!det || det.dataset.srBound === '1') return;
     det.dataset.srBound = '1';
-    // Ưu tiên luôn mở khi mở web/file (theo yêu cầu v2.137)
+    // Ưu tiên luôn mở khi mở web/file (theo yêu cầu v2.140)
     det.open = true;
     applySrState();
     det.addEventListener('toggle', function() {
@@ -18153,7 +18567,7 @@ function syncRouteOptionHeaderMirrors() {
     const det = document.getElementById('rnMultiStopDetails');
     if (!det || det.dataset.msBound === '1') return;
     det.dataset.msBound = '1';
-    // Ưu tiên luôn mở khi mở web/file (theo yêu cầu v2.137)
+    // Ưu tiên luôn mở khi mở web/file (theo yêu cầu v2.140)
     det.open = true;
     applyMsState();
     det.addEventListener('toggle', function() {
