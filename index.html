@@ -1550,6 +1550,58 @@
     justify-content: center;
     line-height: 1;
   }
+  .rn-ms-pin-icon.is-visited {
+    background: #64748b !important;
+    opacity: 0.62;
+  }
+  .rn-ms-pin-icon.is-return-home {
+    background: #7c3aed !important;
+  }
+  .rn-ms-item.is-visited {
+    opacity: 0.56;
+    background: #f1f5f9;
+    border-color: #e2e8f0;
+  }
+  .rn-ms-item.is-visited .rn-ms-name {
+    text-decoration: line-through;
+    color: #475569;
+  }
+  .rn-ms-check {
+    width: 18px;
+    height: 18px;
+    accent-color: #16a34a;
+    cursor: pointer;
+    flex: 0 0 18px;
+    margin: 0;
+  }
+  .rn-ms-return-card {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    background: #f5f3ff;
+    border: 1px dashed #c4b5fd;
+    border-radius: 8px;
+    padding: 6px 8px;
+    font-size: 12px;
+    color: #5b21b6;
+  }
+  .rn-ms-offroute-bar {
+    display: none;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    background: #fff7ed;
+    border: 1px solid #fdba74;
+    color: #9a3412;
+    border-radius: 8px;
+    padding: 6px 9px;
+    font-size: 12px;
+    font-weight: 600;
+    flex-wrap: wrap;
+  }
+  .rn-ms-offroute-bar.show {
+    display: flex;
+  }
   .rn-ms-pin-icon.is-fixed-end {
     background: #dc2626;
   }
@@ -4779,7 +4831,6 @@ body.force-mobile-view #rnTypeFilterBar {
  </div>
 
  <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
- <button type="button" class="btn btn-accent btn-sm" onclick="captureQuickCurrentGPS()">📍 Vị trí của tôi &amp; Chia sẻ</button>
  <button type="button" class="btn btn-primary btn-sm admin-only" data-admin-display="inline-flex" style="display:none;" onclick="openAddLotModal()">➕ Thêm lô</button>
  <button type="button" class="btn btn-outline btn-sm admin-only" data-admin-display="inline-flex" style="display:none;" onclick="exportCSV()">💾 Xuất CSV</button>
  <label class="btn btn-outline btn-sm admin-only" data-admin-display="inline-flex" style="display:none; cursor:pointer;">
@@ -5161,7 +5212,7 @@ body.force-mobile-view #rnTypeFilterBar {
  <div id="rnThumbBar" role="toolbar" aria-label="Thao tác nhanh trong tầm ngón cái">
    <button type="button" id="rnThumbFindBtn" onclick="RouteNav.toggleQuickFindSheet()">🔍 Tìm kiếm</button>
    <button type="button" id="rnThumbLocateBtn" onclick="RouteNav.locateMeAndFocus()">📍 Vị trí tôi</button>
-   <button type="button" id="rnThumbNavBtn" class="is-nav-idle" onclick="RouteNav.onThumbNavAction()">🧭 Đi đến</button>
+   <button type="button" id="rnThumbNavBtn" class="is-nav-idle" onclick="RouteNav.onThumbNavAction()">🧭 Bắt đầu</button>
  </div>
  </div>
  <div class="rn-filter-legend-wrap" id="rnMarkerFilterLegend">
@@ -5197,6 +5248,52 @@ body.force-mobile-view #rnTypeFilterBar {
  </div>
 
  <div class="rn-side-box">
+ <details class="rn-ms-details" id="rnMultiStopDetails" open>
+ <summary>
+ <span style="min-width:0;flex:1 1 auto;">📍 Tuyến nhiều điểm dừng (gom mủ / kiểm tra)</span>
+ <span style="display:inline-flex;align-items:center;gap:5px;flex:0 0 auto;flex-wrap:wrap;justify-content:flex-end;">
+ <span class="rn-ms-status-pill" id="rnMsStatusPill">● Đang đi</span>
+ <span class="rn-ms-badge-count" id="rnMsCountBadge">0 điểm</span>
+ <span class="rn-sr-toggle-pill rn-ms-toggle-pill" id="rnMsTogglePill">Ẩn ▾</span>
+ </span>
+ </summary>
+ <div class="rn-ms-body">
+ <div id="rnMsEditControls" style="display:flex;flex-direction:column;gap:7px;">
+ <input type="text" id="rnMsSearchInput" placeholder="Gõ tìm lô / Trạm cân để thêm vào tuyến..." oninput="RouteNav.populateMultiStopSelect()" />
+ <div class="rn-ms-add-row">
+ <select id="rnMsAddSelect">
+ <option value="">-- Chọn điểm dừng có GPS --</option>
+ </select>
+ <button type="button" class="btn btn-primary btn-sm" onclick="RouteNav.addMultiStopFromSelect()">+ Thêm</button>
+ </div>
+ <label class="rn-ms-opt-row">
+ <input type="checkbox" id="rnMsKeepLastFixed" onchange="RouteNav.onMultiStopFixedEndToggle(this.checked)" />
+ <span>🔒 Giữ điểm cuối cố định (VD: kết thúc tại Trạm cân)</span>
+ </label>
+ <label class="rn-ms-opt-row">
+ <input type="checkbox" id="rnMsReturnStart" onchange="RouteNav.onMultiStopReturnStartToggle(this.checked)" />
+ <span>🔁 Quay về điểm xuất phát (vòng khép kín)</span>
+ </label>
+ </div>
+ <div class="rn-ms-status-banner" id="rnMsStatusBanner">🟢 Đang di chuyển theo tuyến — bản đồ đang bám theo vị trí của bạn.</div>
+ <div class="rn-ms-offroute-bar" id="rnMsOffRouteBar"><span id="rnMsOffRouteText">⚠️ Bạn đang lệch tuyến.</span><button type="button" class="btn btn-sm" style="background:#ea580c;color:#fff;padding:3px 9px;font-size:11.5px;" onclick="RouteNav.rerouteToNearestUnvisited()">🔄 Về điểm gần nhất</button></div>
+ <div class="rn-ms-top-actions" id="rnMsTopActions">
+ <span id="rnMsModeHint" style="font-size:11.5px;font-weight:700;color:#0f766e;">Danh sách điểm dừng</span>
+ <span style="display:inline-flex;gap:4px;align-items:center;flex-wrap:wrap;"><button type="button" class="btn btn-outline btn-sm" id="rnMsResetVisitedBtn" style="display:none;padding:3px 8px;font-size:11px;" onclick="RouteNav.resetMultiStopVisited()" title="Bỏ tích tất cả điểm đã đến">↺ Bỏ tích</button><button type="button" class="btn btn-outline btn-sm" id="rnMsCollapseBtn" style="padding:3px 9px;font-size:11.5px;" onclick="RouteNav.toggleMultiStopCollapse()">🔼 Thu gọn</button></span>
+ </div>
+ <div class="rn-ms-list" id="rnMsStopList"></div>
+ <div class="rn-ms-summary" id="rnMsSummary">Thêm ít nhất 2 điểm dừng (không giới hạn số lượng) để vẽ tuyến liền mạch, tự sắp thứ tự gần nhất và chia sẻ cho người khác.</div>
+ <div class="rn-ms-btn-grid">
+ <button type="button" class="btn btn-sm rn-ms-btn-start" id="rnMsStartBtn" onclick="RouteNav.toggleMultiStopStart()" disabled>▶️ Bắt đầu (về vị trí tôi)</button>
+ <button type="button" class="btn btn-accent btn-sm" id="rnMsOptBtn" onclick="RouteNav.optimizeAndRenderMultiStop()" disabled>⚡ Tự sắp gần nhất</button>
+ <button type="button" class="btn btn-primary btn-sm" id="rnMsShareBtn" onclick="RouteNav.shareMultiStopRoute()" disabled>📤 Chia sẻ tuyến</button>
+ <button type="button" class="btn btn-outline btn-sm" id="rnMsGmBtn" onclick="RouteNav.openMultiStopGoogleMaps()" disabled>🗺️ GG Maps</button>
+ <button type="button" class="btn btn-outline btn-sm" id="rnMsRerouteBtn" style="color:#c2410c;border-color:#fdba74;background:#fff7ed;" onclick="RouteNav.rerouteToNearestUnvisited()" disabled>🔄 Về điểm gần nhất</button>
+ <button type="button" class="btn btn-outline btn-sm" id="rnMsClearBtn" style="color:#dc2626;border-color:#fca5a5;" onclick="RouteNav.clearMultiStop()" disabled>🗑️ Xóa tuyến</button>
+ </div>
+ </div>
+ </details>
+
  <details class="rn-sr-details" id="rnSingleRouteDetails" open>
  <summary>
  <span>🧭 Dẫn đường 1 điểm</span>
@@ -5239,46 +5336,6 @@ body.force-mobile-view #rnTypeFilterBar {
      <button type="button" class="btn btn-outline btn-sm" id="rnGoogleMapsBtn" onclick="RouteNav.openGoogleMaps()" disabled>🗺️ Mở Google Maps</button>
    </div>
 
- </div>
- </div>
- </details>
-
- <details class="rn-ms-details" id="rnMultiStopDetails" open>
- <summary>
- <span style="min-width:0;flex:1 1 auto;">📍 Tuyến nhiều điểm dừng (gom mủ / kiểm tra)</span>
- <span style="display:inline-flex;align-items:center;gap:5px;flex:0 0 auto;flex-wrap:wrap;justify-content:flex-end;">
- <span class="rn-ms-status-pill" id="rnMsStatusPill">● Đang đi</span>
- <span class="rn-ms-badge-count" id="rnMsCountBadge">0 điểm</span>
- <span class="rn-sr-toggle-pill rn-ms-toggle-pill" id="rnMsTogglePill">Ẩn ▾</span>
- </span>
- </summary>
- <div class="rn-ms-body">
- <div id="rnMsEditControls" style="display:flex;flex-direction:column;gap:7px;">
- <input type="text" id="rnMsSearchInput" placeholder="Gõ tìm lô / Trạm cân để thêm vào tuyến..." oninput="RouteNav.populateMultiStopSelect()" />
- <div class="rn-ms-add-row">
- <select id="rnMsAddSelect">
- <option value="">-- Chọn điểm dừng có GPS --</option>
- </select>
- <button type="button" class="btn btn-primary btn-sm" onclick="RouteNav.addMultiStopFromSelect()">+ Thêm</button>
- </div>
- <label class="rn-ms-opt-row">
- <input type="checkbox" id="rnMsKeepLastFixed" onchange="RouteNav.onMultiStopFixedEndToggle(this.checked)" />
- <span>🔒 Giữ điểm cuối cố định (VD: kết thúc tại Trạm cân)</span>
- </label>
- </div>
- <div class="rn-ms-status-banner" id="rnMsStatusBanner">🟢 Đang di chuyển theo tuyến — bản đồ đang bám theo vị trí của bạn.</div>
- <div class="rn-ms-top-actions" id="rnMsTopActions">
- <span id="rnMsModeHint" style="font-size:11.5px;font-weight:700;color:#0f766e;">Danh sách điểm dừng</span>
- <button type="button" class="btn btn-outline btn-sm" id="rnMsCollapseBtn" style="padding:3px 9px;font-size:11.5px;" onclick="RouteNav.toggleMultiStopCollapse()">🔼 Thu gọn</button>
- </div>
- <div class="rn-ms-list" id="rnMsStopList"></div>
- <div class="rn-ms-summary" id="rnMsSummary">Thêm ít nhất 2 điểm dừng (không giới hạn số lượng) để vẽ tuyến liền mạch, tự sắp thứ tự gần nhất và chia sẻ cho người khác.</div>
- <div class="rn-ms-btn-grid">
- <button type="button" class="btn btn-sm rn-ms-btn-start" id="rnMsStartBtn" onclick="RouteNav.toggleMultiStopStart()" disabled>▶️ Bắt đầu (về vị trí tôi)</button>
- <button type="button" class="btn btn-accent btn-sm" id="rnMsOptBtn" onclick="RouteNav.optimizeAndRenderMultiStop()" disabled>⚡ Tự sắp gần nhất</button>
- <button type="button" class="btn btn-primary btn-sm" id="rnMsShareBtn" onclick="RouteNav.shareMultiStopRoute()" disabled>📤 Chia sẻ tuyến</button>
- <button type="button" class="btn btn-outline btn-sm" id="rnMsGmBtn" onclick="RouteNav.openMultiStopGoogleMaps()" disabled>🗺️ GG Maps</button>
- <button type="button" class="btn btn-outline btn-sm" id="rnMsClearBtn" style="color:#dc2626;border-color:#fca5a5;" onclick="RouteNav.clearMultiStop()" disabled>🗑️ Xóa tuyến</button>
  </div>
  </div>
  </details>
@@ -5375,7 +5432,7 @@ function doGet(e) {
  }
 }
 
-// ===== v2.136: XÁC THỰC MẬT KHẨU ADMIN &amp; PIN ĐỒNG BỘ TRÊN MÁY CHỦ GOOGLE =====
+// ===== v2.137: XÁC THỰC MẬT KHẨU ADMIN &amp; PIN ĐỒNG BỘ TRÊN MÁY CHỦ GOOGLE =====
 // Mật khẩu được lưu kín trong Script Properties (PropertiesService), KHÔNG BAO GIỜ lộ ra GitHub hay doGet().
 const PROP_ADMIN_PIN = &#x27;TVL_ADMIN_PIN&#x27;;
 const PROP_SYNC_PIN = &#x27;TVL_SYNC_PIN&#x27;;
@@ -6006,7 +6063,7 @@ function writeConfigKeys_(ss, updates) {
   }
 }
 
-// ===== v2.136: ĐỒNG BỘ KÝ HIỆU TÙY CHỈNH (KyHieu_TuyChinh) =====
+// ===== v2.137: ĐỒNG BỘ KÝ HIỆU TÙY CHỈNH (KyHieu_TuyChinh) =====
 function readMarkerTypes_(ss) {
  const sh = ss.getSheetByName(SHEET_MARKER_TYPES);
  if (!sh) return [];
@@ -6074,7 +6131,7 @@ function writeMarkerTypes_(ss, markerTypes) {
 }
 
 
-// ===== v2.136: ĐỒNG BỘ KIỂU ĐƯỜNG &amp; LOẠI ĐƯỜNG TÙY CHỈNH (sheet KyHieu_Duong) =====
+// ===== v2.137: ĐỒNG BỘ KIỂU ĐƯỜNG &amp; LOẠI ĐƯỜNG TÙY CHỈNH (sheet KyHieu_Duong) =====
 function readRoadStyles_(ss) {
  const sh = ss.getSheetByName(SHEET_ROAD_STYLES);
  if (!sh) return [];
@@ -8365,7 +8422,7 @@ function writeRoadStyles_(ss, roadStyles) {
  if (hintTextEl) {
  hintTextEl.innerHTML = admin
  ? '🛡️ <strong>Chế độ Quản trị (Admin):</strong> Nên chỉnh sửa sơ đồ, vẽ hình &amp; đồng bộ Sheet trên <strong>máy tính/tablet</strong>; đi thực địa dùng điện thoại để bắt &amp; lưu điểm mốc GPS.'
- : '📱 <strong>Chế độ Người xem (Thực địa):</strong> Bấm <em>"📍 Vị trí của tôi &amp; Chia sẻ"</em> để gửi vị trí đang đứng qua Zalo/SMS, hoặc chọn lô để mở dẫn đường.';
+ : '📱 <strong>Chế độ Người xem (Thực địa):</strong> Dùng nút chia sẻ vị trí ngay trên bản đồ để gửi tọa độ đang đứng qua Zalo/SMS, hoặc chọn lô để mở dẫn đường.';
  }
  populateQuickAssignSelect();
 
@@ -12040,6 +12097,12 @@ function openMarkerTypeMgrModal() {
  STORAGE_MULTISTOP_KEY: 'tvluu_route_multistop_v1',
  multiStopIds: [],
  multiStopKeepLastFixed: false,
+ multiStopReturnToStart: false,
+ multiStopVisitedIds: [],
+ multiStopStartOrigin: null,
+ multiStopRerouteLeg: null,
+ multiStopReturnLeg: null,
+ multiStopAutoArriveMeters: 45,
  multiStopLayer: null,
  multiStopLegs: [],
  multiStopTotalDist: 0,
@@ -12329,6 +12392,8 @@ function openMarkerTypeMgrModal() {
  this._updateTravelModeUI();
  this._applyDisplayPrefsUI();
  if (typeof syncRouteOptionHeaderMirrors === 'function') syncRouteOptionHeaderMirrors();
+ this.isFollowUser = true;
+ if (typeof this._updateToggleButtons === 'function') this._updateToggleButtons();
  this.recomputeAndRender();
  if (!this.isTracking && !this.isSimMode && !this._autoGpsFailedOnce && navigator.geolocation) {
  this.startTracking(true);
@@ -12499,15 +12564,15 @@ function openMarkerTypeMgrModal() {
  navBtn.classList.add('is-nav-stop', 'is-ms-trip');
  navBtn.setAttribute('aria-label', 'Kết thúc chuyến đi');
  } else if (isNav) {
- navBtn.textContent = '⏹ Dừng';
+ navBtn.textContent = '⏹ Kết thúc';
  navBtn.classList.add('is-nav-stop');
- navBtn.setAttribute('aria-label', 'Dừng dẫn đường');
+ navBtn.setAttribute('aria-label', 'Kết thúc dẫn đường');
  } else if (hasTarget) {
- navBtn.textContent = '🧭 Đi đến';
+ navBtn.textContent = '🧭 Bắt đầu';
  navBtn.classList.add('is-nav-ready');
  navBtn.setAttribute('aria-label', shortLotName ? ('Bắt đầu dẫn đường tới lô ' + shortLotName) : 'Bắt đầu dẫn đường');
  } else {
- navBtn.textContent = '🧭 Đi đến';
+ navBtn.textContent = '🧭 Bắt đầu';
  navBtn.classList.add('is-nav-idle');
  navBtn.setAttribute('aria-label', 'Chọn lô đích để dẫn đường');
  }
@@ -14220,7 +14285,9 @@ function openMarkerTypeMgrModal() {
  this.activeRouteCoords = [];
  this.activeRouteUsesGraph = false;
  if (Array.isArray(this.multiStopIds) && this.multiStopIds.length > 0 && !this.multiStopRouteHidden) {
+ const _msAutoArrived = this._checkMultiStopAutoArrive();
  this.renderMultiStopOnMap(false);
+ if (_msAutoArrived) this.renderMultiStopUI();
  } else if (this.multiStopLayer) {
  this.multiStopLayer.clearLayers();
  }
@@ -16357,8 +16424,14 @@ function openMarkerTypeMgrModal() {
  if (parsed && Array.isArray(parsed.ids)) {
  this.multiStopIds = parsed.ids.map(x => String(x || '').trim()).filter(Boolean);
  this.multiStopKeepLastFixed = !!parsed.keepLastFixed;
+ this.multiStopReturnToStart = !!parsed.returnToStart;
+ this.multiStopVisitedIds = Array.isArray(parsed.visitedIds)
+ ? parsed.visitedIds.map(x => String(x || '').trim()).filter(Boolean)
+ : [];
  const cb = document.getElementById('rnMsKeepLastFixed');
  if (cb) cb.checked = this.multiStopKeepLastFixed;
+ const cbRet = document.getElementById('rnMsReturnStart');
+ if (cbRet) cbRet.checked = this.multiStopReturnToStart;
  }
  } catch (_) {}
  },
@@ -16367,7 +16440,9 @@ function openMarkerTypeMgrModal() {
  try {
  localStorage.setItem(this.STORAGE_MULTISTOP_KEY, JSON.stringify({
  ids: this.multiStopIds,
- keepLastFixed: !!this.multiStopKeepLastFixed
+ keepLastFixed: !!this.multiStopKeepLastFixed,
+ returnToStart: !!this.multiStopReturnToStart,
+ visitedIds: Array.isArray(this.multiStopVisitedIds) ? this.multiStopVisitedIds : []
  }));
  } catch (_) {}
  },
@@ -16469,6 +16544,155 @@ function openMarkerTypeMgrModal() {
  this.renderMultiStopUI();
  },
 
+ onMultiStopReturnStartToggle(checked) {
+ this.multiStopReturnToStart = !!checked;
+ this.multiStopRouteHidden = false;
+ if (this.multiStopReturnToStart && !this.multiStopStartOrigin) {
+ const orig = (typeof this.getEffectiveOrigin === 'function') ? this.getEffectiveOrigin() : (this.currentPos ? { lat: this.currentPos.lat, lng: this.currentPos.lng, label: 'Vị trí của tôi', isLot: false } : null);
+ if (orig) this.multiStopStartOrigin = { lat: orig.lat, lng: orig.lng, label: orig.label || 'Điểm xuất phát', isLot: !!orig.isLot };
+ }
+ this.saveMultiStopToStorage();
+ this.renderMultiStopOnMap(false);
+ this.renderMultiStopUI();
+ },
+
+ isMultiStopVisited(id) {
+ const k = String(id || '');
+ return Array.isArray(this.multiStopVisitedIds) && this.multiStopVisitedIds.includes(k);
+ },
+
+ toggleMultiStopVisited(id) {
+ const k = String(id || '');
+ if (!k) return;
+ if (!Array.isArray(this.multiStopVisitedIds)) this.multiStopVisitedIds = [];
+ const idx = this.multiStopVisitedIds.indexOf(k);
+ if (idx >= 0) {
+ this.multiStopVisitedIds.splice(idx, 1);
+ } else {
+ this.multiStopVisitedIds.push(k);
+ if (this.multiStopRerouteLeg && String(this.multiStopRerouteLeg.toId) === k) {
+ this.multiStopRerouteLeg = null;
+ }
+ }
+ this.saveMultiStopToStorage();
+ this.renderMultiStopOnMap(false);
+ this.renderMultiStopUI();
+ },
+
+ resetMultiStopVisited() {
+ this.multiStopVisitedIds = [];
+ this.multiStopRerouteLeg = null;
+ this.saveMultiStopToStorage();
+ this.renderMultiStopOnMap(false);
+ this.renderMultiStopUI();
+ if (typeof showAppMessage === 'function') {
+ showAppMessage('Đã bỏ tích tất cả điểm đã đến.', 'info');
+ }
+ },
+
+ _checkMultiStopAutoArrive() {
+ if (!this.multiStopStarted || !this.currentPos) return false;
+ const stops = this.getMultiStopResolvedLots();
+ if (stops.length === 0) return false;
+ const radius = Number(this.multiStopAutoArriveMeters) || 45;
+ if (!Array.isArray(this.multiStopVisitedIds)) this.multiStopVisitedIds = [];
+ let newlyArrived = [];
+ stops.forEach(s => {
+ const k = String(s.id);
+ if (this.multiStopVisitedIds.includes(k)) return;
+ const d = this.haversine(this.currentPos.lat, this.currentPos.lng, s.lat, s.lng);
+ if (d <= radius) {
+ this.multiStopVisitedIds.push(k);
+ newlyArrived.push(s.lotName);
+ if (this.multiStopRerouteLeg && String(this.multiStopRerouteLeg.toId) === k) {
+ this.multiStopRerouteLeg = null;
+ }
+ }
+ });
+ if (newlyArrived.length > 0) {
+ this.saveMultiStopToStorage();
+ if (typeof showAppMessage === 'function') {
+ showAppMessage(`✅ Đã đến điểm dừng: ${newlyArrived.join(', ')} (tự động tích & làm mờ).`, 'ok');
+ }
+ return true;
+ }
+ return false;
+ },
+
+ getNearestUnvisitedStop() {
+ const stops = this.getMultiStopResolvedLots();
+ const unvisited = stops.filter(s => !this.isMultiStopVisited(s.id));
+ if (unvisited.length === 0) return null;
+ const origin = this.currentPos
+ ? { lat: this.currentPos.lat, lng: this.currentPos.lng }
+ : ((typeof this.getEffectiveOrigin === 'function') ? this.getEffectiveOrigin() : null);
+ if (!origin) return { stop: unvisited[0], leg: null };
+ let best = null;
+ unvisited.forEach(s => {
+ const leg = this._computeLegBetween(origin, s);
+ if (!best || leg.dist < best.leg.dist) {
+ best = { stop: s, leg };
+ }
+ });
+ return best;
+ },
+
+ rerouteToNearestUnvisited() {
+ const stops = this.getMultiStopResolvedLots();
+ if (stops.length === 0) return;
+ if (!this.currentPos) {
+ if (typeof showAppMessage === 'function') {
+ showAppMessage('Chưa có tín hiệu GPS — hãy bật định vị để tìm đường gần nhất về điểm chưa đi.', 'err');
+ }
+ return;
+ }
+ const best = this.getNearestUnvisitedStop();
+ if (!best || !best.stop) {
+ if (this.multiStopReturnToStart && this.multiStopStartOrigin) {
+ const retLeg = this._computeLegBetween(this.currentPos, this.multiStopStartOrigin);
+ this.multiStopRerouteLeg = {
+ toId: '__RETURN_HOME__',
+ toName: this.multiStopStartOrigin.label || 'Điểm xuất phát',
+ dist: retLeg.dist,
+ coords: retLeg.coords,
+ usesGraph: retLeg.usesGraph
+ };
+ this.multiStopRouteHidden = false;
+ this.isFollowUser = true;
+ this.renderMultiStopOnMap(false);
+ this.renderMultiStopUI();
+ if (this.map && retLeg.coords.length >= 2 && typeof this.map.fitBounds === 'function') {
+ this.map.fitBounds(retLeg.coords, { padding: [48, 48], maxZoom: 17 });
+ }
+ if (typeof showAppMessage === 'function') {
+ showAppMessage(`🔁 Bạn đã đi hết các điểm — đang dẫn về ${this.multiStopRerouteLeg.toName} (~${this.formatDist(retLeg.dist)}).`, 'ok');
+ }
+ return;
+ }
+ if (typeof showAppMessage === 'function') {
+ showAppMessage('🎉 Tất cả điểm dừng đã được tích "Đã đến"!', 'ok');
+ }
+ return;
+ }
+ this.multiStopRerouteLeg = {
+ toId: String(best.stop.id),
+ toName: best.stop.lotName,
+ dist: best.leg.dist,
+ coords: best.leg.coords,
+ usesGraph: best.leg.usesGraph
+ };
+ this.multiStopRouteHidden = false;
+ this.isFollowUser = true;
+ this.renderMultiStopOnMap(false);
+ this.renderMultiStopUI();
+ if (this.map && best.leg && Array.isArray(best.leg.coords) && best.leg.coords.length >= 2 && typeof this.map.fitBounds === 'function') {
+ this.map.fitBounds(best.leg.coords, { padding: [48, 48], maxZoom: 17 });
+ }
+ if (typeof showAppMessage === 'function') {
+ showAppMessage(`🔄 Đường ngắn nhất quay về điểm chưa đi: ${best.stop.lotName} (~${this.formatDist(best.leg.dist)})${best.leg.usesGraph ? ' theo đường nội bộ' : ' (chim bay)'}.`, 'ok');
+ }
+ },
+
  toggleMultiStopCollapse(forceState) {
  const stops = this.getMultiStopResolvedLots();
  if (stops.length < 2) {
@@ -16494,6 +16718,11 @@ function openMarkerTypeMgrModal() {
  this.multiStopRouteHidden = false;
  this.multiStopCollapsed = true;
  this.isFollowUser = true;
+ this.multiStopRerouteLeg = null;
+ const _orig = (typeof this.getEffectiveOrigin === 'function') ? this.getEffectiveOrigin() : (this.currentPos ? { lat: this.currentPos.lat, lng: this.currentPos.lng, label: 'Vị trí của tôi', isLot: false } : null);
+ if (_orig) {
+ this.multiStopStartOrigin = { lat: _orig.lat, lng: _orig.lng, label: _orig.label || 'Điểm xuất phát', isLot: !!_orig.isLot };
+ }
  if (typeof this.recomputeAndRender === 'function') {
  this.recomputeAndRender();
  } else if (typeof this.renderMultiStopOnMap === 'function') {
@@ -16523,6 +16752,7 @@ function openMarkerTypeMgrModal() {
  } else {
  this.multiStopStarted = false;
  this.multiStopRouteHidden = true;
+ this.multiStopRerouteLeg = null;
  if (this.isGmNavigating) {
  this.isGmNavigating = false;
  const mapEl = document.getElementById('routeMap');
@@ -16549,6 +16779,11 @@ function openMarkerTypeMgrModal() {
  this.multiStopCollapsed = false;
  this.multiStopStarted = false;
  this.multiStopRouteHidden = false;
+ this.multiStopVisitedIds = [];
+ this.multiStopReturnToStart = false;
+ this.multiStopStartOrigin = null;
+ this.multiStopRerouteLeg = null;
+ this.multiStopReturnLeg = null;
  this.saveMultiStopToStorage();
  if (this.multiStopLayer) this.multiStopLayer.clearLayers();
  this.populateMultiStopSelect();
@@ -16675,31 +16910,95 @@ function openMarkerTypeMgrModal() {
 
  const allBounds = [];
  let total = 0;
+ const allLegCoords = [];
+ this.multiStopReturnLeg = null;
  for (let i = 0; i < pointsSeq.length - 1; i++) {
  const a = pointsSeq[i];
  const b = pointsSeq[i + 1];
  const leg = this._computeLegBetween(a, b);
  total += leg.dist;
+ const isVisitedLeg = !!(b.lot && this.isMultiStopVisited(b.lot.id));
  if (b.lot) {
- this.multiStopLegs.push({ fromLabel: a.lot ? a.lot.lotName : (a.label || 'Bắt đầu'), toId: b.lot.id, toName: b.lot.lotName, dist: leg.dist, usesGraph: leg.usesGraph });
+ this.multiStopLegs.push({ fromLabel: a.lot ? a.lot.lotName : (a.label || 'Bắt đầu'), toId: b.lot.id, toName: b.lot.lotName, dist: leg.dist, usesGraph: leg.usesGraph, visited: isVisitedLeg });
  }
  if (this.multiStopLayer && typeof L !== 'undefined') {
  if (!hideMsRoute) {
- const lineOpts = { color: msColor, weight: msWeight, opacity: msOpacity, lineCap: 'round', lineJoin: 'round' };
+ const legOpacity = isVisitedLeg ? 0.34 : msOpacity;
+ const lineOpts = { color: isVisitedLeg ? '#64748b' : msColor, weight: msWeight, opacity: legOpacity, lineCap: 'round', lineJoin: 'round' };
  if (msDash) lineOpts.dashArray = msDash;
  if (leg.usesGraph && typeof this._drawTwoLayerRoute === 'function') {
+ if (!isVisitedLeg) {
  L.polyline(leg.coords, { color: '#0f172a', weight: msWeight + 3, opacity: 0.72, lineCap: 'round', lineJoin: 'round' }).addTo(this.multiStopLayer);
+ }
  L.polyline(leg.coords, lineOpts).addTo(this.multiStopLayer);
  } else if (leg.usesGraph) {
  L.polyline(leg.coords, lineOpts).addTo(this.multiStopLayer);
  } else {
- const airOpts = { color: msColor, weight: Math.max(2.5, msWeight - 0.5), opacity: 0.9, dashArray: '8,6' };
+ const airOpts = { color: isVisitedLeg ? '#64748b' : msColor, weight: Math.max(2.5, msWeight - 0.5), opacity: isVisitedLeg ? 0.35 : 0.9, dashArray: '8,6' };
  L.polyline(leg.coords, airOpts).addTo(this.multiStopLayer);
  }
  }
- leg.coords.forEach(pt => allBounds.push(pt));
+ leg.coords.forEach(pt => { allBounds.push(pt); if (!isVisitedLeg) allLegCoords.push(pt); });
  }
  }
+
+ // Return to start leg (round-trip)
+ const retAnchor = this.multiStopReturnToStart
+ ? (this.multiStopStartOrigin || origin || { lat: stops[0].lat, lng: stops[0].lng, label: stops[0].lotName, isLot: true })
+ : null;
+ if (this.multiStopReturnToStart && retAnchor && stops.length >= 1) {
+ const lastStop = stops[stops.length - 1];
+ const dBack = this.haversine(lastStop.lat, lastStop.lng, retAnchor.lat, retAnchor.lng);
+ if (dBack > 15) {
+ const retLeg = this._computeLegBetween(lastStop, retAnchor);
+ total += retLeg.dist;
+ this.multiStopReturnLeg = {
+ fromLabel: lastStop.lotName,
+ toLabel: retAnchor.label || 'Điểm xuất phát',
+ lat: retAnchor.lat,
+ lng: retAnchor.lng,
+ dist: retLeg.dist,
+ usesGraph: retLeg.usesGraph
+ };
+ if (this.multiStopLayer && typeof L !== 'undefined' && !hideMsRoute) {
+ L.polyline(retLeg.coords, { color: '#7c3aed', weight: Math.max(3, msWeight), opacity: 0.88, dashArray: '9,6', lineCap: 'round' }).addTo(this.multiStopLayer);
+ const homeIcon = L.divIcon({
+ className: '',
+ html: `<div class="rn-ms-pin-icon is-return-home">↺</div>`,
+ iconSize: [24, 24],
+ iconAnchor: [12, 12]
+ });
+ L.marker([retAnchor.lat, retAnchor.lng], { icon: homeIcon, zIndexOffset: 880 }).addTo(this.multiStopLayer)
+ .bindTooltip(`Điểm xuất phát: ${escapeHtml(retAnchor.label || 'Vị trí đầu')}`, { direction: 'top', offset: [0, -10] });
+ }
+ retLeg.coords.forEach(pt => allBounds.push(pt));
+ }
+ }
+
+ // Reroute highlight line (shortest path back to nearest unvisited stop)
+ if (this.multiStopRerouteLeg && Array.isArray(this.multiStopRerouteLeg.coords) && this.multiStopRerouteLeg.coords.length >= 2 && this.multiStopLayer && typeof L !== 'undefined') {
+ L.polyline(this.multiStopRerouteLeg.coords, { color: '#7c2d12', weight: msWeight + 4, opacity: 0.78, lineCap: 'round', lineJoin: 'round' }).addTo(this.multiStopLayer);
+ L.polyline(this.multiStopRerouteLeg.coords, { color: '#f97316', weight: msWeight + 1.5, opacity: 0.98, lineCap: 'round', lineJoin: 'round' }).addTo(this.multiStopLayer);
+ }
+
+ // Check off-route banner during active multi-stop trip
+ const offMsBar = document.getElementById('rnMsOffRouteBar');
+ const offMsTxt = document.getElementById('rnMsOffRouteText');
+ if (offMsBar && this.multiStopStarted && this.currentPos && allLegCoords.length >= 2 && typeof this.minDistToPolyline === 'function') {
+ const offDist = this.minDistToPolyline(this.currentPos.lat, this.currentPos.lng, allLegCoords);
+ const warnM = (this.config && this.config.offRouteWarnMeters) ? this.config.offRouteWarnMeters : 60;
+ if (offDist > warnM) {
+ const nearestUnv = this.getNearestUnvisitedStop();
+ const hint = nearestUnv && nearestUnv.stop ? ` điểm gần nhất: ${nearestUnv.stop.lotName} (~${this.formatDist(nearestUnv.leg ? nearestUnv.leg.dist : 0)})` : '';
+ if (offMsTxt) offMsTxt.textContent = `⚠️ Bạn đang lệch tuyến ~${Math.round(offDist)}m.${hint}`;
+ offMsBar.classList.add('show');
+ } else {
+ offMsBar.classList.remove('show');
+ }
+ } else if (offMsBar && (!this.multiStopStarted || !this.multiStopRerouteLeg)) {
+ if (!this.multiStopStarted) offMsBar.classList.remove('show');
+ }
+
  this.multiStopTotalDist = total;
 
  if (this.multiStopLayer && typeof L !== 'undefined') {
@@ -16708,14 +17007,16 @@ function openMarkerTypeMgrModal() {
  const isLastStop = idx === stops.length - 1;
  if (hideMsRoute && !isFirstStop && !isLastStop) return;
  const isFixedEnd = !!this.multiStopKeepLastFixed && stops.length >= 2 && isLastStop;
+ const isVisited = this.isMultiStopVisited(s.id);
+ const cls = `rn-ms-pin-icon${isFixedEnd ? ' is-fixed-end' : ''}${isVisited ? ' is-visited' : ''}`;
  const icon = L.divIcon({
  className: '',
- html: `<div class="rn-ms-pin-icon${isFixedEnd ? ' is-fixed-end' : ''}">${idx + 1}</div>`,
+ html: `<div class="${cls}">${isVisited ? '✓' : (idx + 1)}</div>`,
  iconSize: [26, 26],
  iconAnchor: [13, 13]
  });
- const marker = L.marker([s.lat, s.lng], { icon, zIndexOffset: 900 }).addTo(this.multiStopLayer);
- marker.bindTooltip(`${idx + 1}. ${escapeHtml(s.lotName)}${isFixedEnd ? ' (Điểm cuối)' : ''}`, { direction: 'top', offset: [0, -12] });
+ const marker = L.marker([s.lat, s.lng], { icon, zIndexOffset: isVisited ? 820 : 900 }).addTo(this.multiStopLayer);
+ marker.bindTooltip(`${idx + 1}. ${escapeHtml(s.lotName)}${isVisited ? ' (Đã đến)' : (isFixedEnd ? ' (Điểm cuối)' : '')}`, { direction: 'top', offset: [0, -12] });
  allBounds.push([s.lat, s.lng]);
  });
  if (fitBoundsAfter && this.map && allBounds.length >= 2 && typeof this.map.fitBounds === 'function') {
@@ -16767,6 +17068,14 @@ function openMarkerTypeMgrModal() {
  const colBtn = document.getElementById('rnMsCollapseBtn');
  if (colBtn) colBtn.textContent = isCollapsed ? `🔽 Mở rộng (${stops.length} điểm)` : '🔼 Thu gọn';
 
+ const cbRet = document.getElementById('rnMsReturnStart');
+ if (cbRet) cbRet.checked = !!this.multiStopReturnToStart;
+ const visitedCount = stops.filter(s => this.isMultiStopVisited(s.id)).length;
+ const resetVisBtn = document.getElementById('rnMsResetVisitedBtn');
+ if (resetVisBtn) resetVisBtn.style.display = visitedCount > 0 ? 'inline-flex' : 'none';
+ const rerouteBtn = document.getElementById('rnMsRerouteBtn');
+ if (rerouteBtn) rerouteBtn.disabled = stops.length === 0;
+
  if (optBtn) optBtn.disabled = stops.length < 2;
  if (shareBtn) shareBtn.disabled = stops.length < 2;
  if (gmBtn) gmBtn.disabled = stops.length < 2;
@@ -16775,20 +17084,22 @@ function openMarkerTypeMgrModal() {
  const legByToId = new Map((this.multiStopLegs || []).map(x => [String(x.toId), x]));
  const buildStopCard = (s, idx, compact) => {
  const isFixedEnd = !!this.multiStopKeepLastFixed && stops.length >= 2 && idx === stops.length - 1;
+ const isVisited = this.isMultiStopVisited(s.id);
  const leg = legByToId.get(String(s.id));
  const legTxt = compact
- ? (idx === 0 ? 'Điểm đầu' : 'Điểm cuối') + (leg ? ` • ~${this.formatDist(leg.dist)}` : '')
- : (leg
+ ? (idx === 0 ? 'Điểm đầu' : 'Điểm cuối') + (isVisited ? ' • Đã đến' : '') + (leg ? ` • ~${this.formatDist(leg.dist)}` : '')
+ : (isVisited ? '✓ Đã đến' + (leg ? ` • ~${this.formatDist(leg.dist)}` : '') : (leg
  ? `Từ ${escapeHtml(leg.fromLabel)} → ~${this.formatDist(leg.dist)}${leg.usesGraph ? ' (đường nội bộ)' : ' (chim bay)'}`
- : (idx === 0 ? 'Điểm dừng đầu tiên' : ''));
+ : (idx === 0 ? 'Điểm dừng đầu tiên' : '')));
  const actionsHtml = compact ? '' :
  `<div class="rn-ms-actions">` +
  `<button type="button" class="rn-ms-mini-btn" title="Lên trước" onclick="RouteNav.moveMultiStop(${idx}, -1)" ${idx === 0 ? 'disabled' : ''}>↑</button>` +
  `<button type="button" class="rn-ms-mini-btn" title="Xuống sau" onclick="RouteNav.moveMultiStop(${idx}, 1)" ${idx === stops.length - 1 ? 'disabled' : ''}>↓</button>` +
  `<button type="button" class="rn-ms-mini-btn is-del" title="Xóa điểm này" onclick="RouteNav.removeMultiStop(${idx})">✕</button>` +
  `</div>`;
- return `<div class="rn-ms-item">` +
- `<span class="rn-ms-num${isFixedEnd ? ' is-fixed-end' : ''}">${idx + 1}</span>` +
+ return `<div class="rn-ms-item${isVisited ? ' is-visited' : ''}">` +
+ `<input type="checkbox" class="rn-ms-check" title="Tích đã đến điểm này" ${isVisited ? 'checked' : ''} onchange="RouteNav.toggleMultiStopVisited('${jsAttr(s.id)}')" />` +
+ `<span class="rn-ms-num${isFixedEnd ? ' is-fixed-end' : ''}">${isVisited ? '✓' : (idx + 1)}</span>` +
  `<div class="rn-ms-info"><div class="rn-ms-name">${escapeHtml(s.lotName)}${isFixedEnd ? ' 🔒' : ''}</div>` +
  `${legTxt ? `<div class="rn-ms-leg">${legTxt}</div>` : ''}</div>` +
  actionsHtml + `</div>`;
@@ -16804,9 +17115,15 @@ function openMarkerTypeMgrModal() {
  ? `<div class="rn-ms-hidden-mid" onclick="RouteNav.toggleMultiStopCollapse(false)">⋯ Đã ẩn ${midCount} điểm giữa — chạm để xem / sửa ⋯</div>`
  : '';
  const last = buildStopCard(stops[stops.length - 1], stops.length - 1, true);
- listEl.innerHTML = first + midPill + last;
+ const returnCardHtml = (this.multiStopReturnToStart && this.multiStopReturnLeg)
+ ? `<div class="rn-ms-return-card"><span>🔁</span><span><strong>Quay về ${escapeHtml(this.multiStopReturnLeg.toLabel)}</strong> (~${this.formatDist(this.multiStopReturnLeg.dist)}${this.multiStopReturnLeg.usesGraph ? ' • đường nội bộ' : ' • chim bay'})</span></div>`
+ : '';
+ listEl.innerHTML = first + midPill + last + returnCardHtml;
  } else {
- listEl.innerHTML = stops.map((s, idx) => buildStopCard(s, idx, false)).join('');
+ const returnCardHtml = (this.multiStopReturnToStart && this.multiStopReturnLeg)
+ ? `<div class="rn-ms-return-card"><span>🔁</span><span><strong>Quay về ${escapeHtml(this.multiStopReturnLeg.toLabel)}</strong> (~${this.formatDist(this.multiStopReturnLeg.dist)}${this.multiStopReturnLeg.usesGraph ? ' • đường nội bộ' : ' • chim bay'})</span></div>`
+ : '';
+ listEl.innerHTML = stops.map((s, idx) => buildStopCard(s, idx, false)).join('') + returnCardHtml;
  }
  }
 
@@ -16820,7 +17137,7 @@ function openMarkerTypeMgrModal() {
  const totalLegs = (this.multiStopLegs || []).length;
  const namesChain = stops.map((s, i) => `${i + 1}.${s.lotName}`).join(' → ');
  sumEl.innerHTML =
- `<div><strong>Tổng quãng đường:</strong> ~${this.formatDist(this.multiStopTotalDist)} (${stops.length} điểm${totalLegs > 0 ? ` • ${graphLegs}/${totalLegs} chặng theo đường nội bộ` : ''})</div>` +
+ `<div><strong>Tổng quãng đường:</strong> ~${this.formatDist(this.multiStopTotalDist)} (${visitedCount}/${stops.length} đã đến${this.multiStopReturnToStart ? ' • khép kín' : ''}${totalLegs > 0 ? ` • ${graphLegs}/${totalLegs} chặng nội bộ` : ''})</div>` +
  `<div style="margin-top:3px;color:#0f766e;font-weight:600;">${escapeHtml(namesChain)}</div>`;
  }
  }
@@ -16878,7 +17195,13 @@ function openMarkerTypeMgrModal() {
  const first = pts.shift();
  originStr = `${first.lat},${first.lng}`;
  }
- const dest = pts.pop();
+ let dest = null;
+ if (this.multiStopReturnToStart) {
+ const anchor = this.multiStopStartOrigin || origin || stops[0];
+ dest = { lat: anchor.lat, lng: anchor.lng };
+ } else {
+ dest = pts.pop();
+ }
  const limitedWaypoints = pts.slice(0, 9);
  if (pts.length > 9 && typeof showAppMessage === 'function') {
  showAppMessage('Google Maps giới hạn 9 điểm trung gian qua link — app nội bộ vẫn vẽ đủ toàn bộ ' + stops.length + ' điểm.', 'info');
@@ -17812,7 +18135,7 @@ function syncRouteOptionHeaderMirrors() {
     const det = document.getElementById('rnSingleRouteDetails');
     if (!det || det.dataset.srBound === '1') return;
     det.dataset.srBound = '1';
-    // Ưu tiên luôn mở khi mở web/file (theo yêu cầu v2.136)
+    // Ưu tiên luôn mở khi mở web/file (theo yêu cầu v2.137)
     det.open = true;
     applySrState();
     det.addEventListener('toggle', function() {
@@ -17830,7 +18153,7 @@ function syncRouteOptionHeaderMirrors() {
     const det = document.getElementById('rnMultiStopDetails');
     if (!det || det.dataset.msBound === '1') return;
     det.dataset.msBound = '1';
-    // Ưu tiên luôn mở khi mở web/file (theo yêu cầu v2.136)
+    // Ưu tiên luôn mở khi mở web/file (theo yêu cầu v2.137)
     det.open = true;
     applyMsState();
     det.addEventListener('toggle', function() {
